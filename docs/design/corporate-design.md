@@ -1,6 +1,6 @@
 # Corporate Design – Feuerwehr Piflas (Website)
 
-Stand: 04.12.2026 · Quelle: Briefpapier des Vereins (Logo), Grafiken des Vereins vom 30.11.2026 (Logos, Balken, Flyer zum Jubiläum) und Demo v5 (freigegebene Gestaltung, Lastenheft N-08)
+Stand: 04.12.2026 (Buttons ergänzt) · Quelle: Briefpapier des Vereins (Logo), Grafiken des Vereins vom 30.11.2026 (Logos, Balken, Flyer zum Jubiläum) und Demo v5 (freigegebene Gestaltung, Lastenheft N-08)
 
 Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text und lässt sich deshalb nicht als Projektdokument hochladen. Das Logo ist hier beschrieben. Die Logo-Dateien liegen im Backup unter `assets/logo.svg`, `assets/logo-weiss.svg` und als PNG unter `assets/logo-png/`, das Briefpapier unter `assets/briefpapier.docx`.
 
@@ -18,6 +18,8 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 
 - **Logos** rot (#C50E1F), grau (#4B4B4D) und weiß als SVG. Der Schriftzug ist darin als Text in der Schrift „Capture it“ gespeichert, nicht als Form. Ohne diese Schrift erscheint er falsch. Für die Website deshalb weiter `assets/logo.svg` (in Formen umgewandelt) nutzen, bis die neuen Logos mit „Text in Pfade umwandeln“ vorliegen.
 - **Balken:** `assets/grafiken/balken-design-ff-piflas.svg` (Used-Look) und `assets/grafiken/balken-schraeg.svg` (schlichter schräger Balken). Einsatz als Schmuck über Überschriften, in der Bühne und im Jubiläumsbereich, immer `aria-hidden`. Die Demo färbt sie über `currentColor` im Website-Rot.
+- **Buttons (N-08, N-14):** Alle Buttons haben die Form des schrägen Balkens (`balken-schraeg.svg`, 20,6°), die Schrift bleibt gerade. Wichtige Buttons und Hervorhebungen zeigen links die ganze Grafik `balken-design-ff-piflas.svg` und sind nach rechts als rotes Parallelogramm verlängert; darauf steht der Text.
+- **Regeln für die Balken-Grafik (N-14):** Sie gehört zur Corporate Identity (Kleidung, Fahrzeuge) und wird **nie gestaucht, abgeschnitten oder verändert** (Seitenverhältnis 298,7 : 44,2). Alle Balken-Elemente einer Seite sind gleich hoch (48 px), nur die Verlängerung nach rechts ist variabel. Wo der Platz nicht reicht, kommt das einfache Parallelogramm.
 - **Jubiläum 2027:** Flyer „Save the Date“ und „Piflaser-Kuppel-Cup“ mit Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“. Die Flyer selbst liegen nicht im Repository (historisches Foto mit erkennbaren Personen, Signet der Bayerischen Feuerwehren).
 
 ## Farben

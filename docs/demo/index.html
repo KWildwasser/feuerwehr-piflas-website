@@ -155,7 +155,8 @@ body.mopen .drawer{transform:none}
 .jubrow .cal{background:#F6E7C1}
 .seal{width:112px;height:112px;flex:none;border-radius:50%;background:var(--rot);color:#fff;border:5px solid #C99A2E;box-shadow:0 0 0 3px #fff inset;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 44px/0.9 FwCond,sans-serif}
 .seal small{font:600 14px/1.2 FwText,sans-serif;letter-spacing:.02em}
-.balken{display:block;width:min(260px,70%);height:auto;color:var(--rot)}
+.balken{display:block;height:48px;width:calc(48px * 6.7579);background:var(--ul) left top/100% 100% no-repeat;flex:none}
+.balken.fb{width:96px;background:#CD1719;transform:skewX(-20.6deg);margin-left:9px}
 .jub{background:#FFF4E0;border-top:4px solid #C99A2E;border-bottom:4px solid #C99A2E}
 .jubg{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .jubg .stack{flex:1 1 280px}
@@ -435,6 +436,26 @@ h3{letter-spacing:-.005em}
 .btn:active{transform:translateY(1px)}
 .btn.o,.btn.dk,.btn[disabled]{box-shadow:none}
 .btn.o{border-width:1.5px}
+/* N-08: Buttons als schräger Balken (balken-schraeg, 20,6°); Schrift bleibt gerade */
+.btn{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border:0!important;--bf:var(--rot);padding:0 28px}
+.btn::before{content:"";position:absolute;inset:0 9px;z-index:-1;background:var(--bf);transform:skewX(-20.6deg);transition:background .15s,filter .15s}
+.btn:hover{--bf:var(--rot-d)}.btn.sm{padding:0 22px}
+.btn.o{--bf:transparent}.btn.o::before{border:2px solid currentColor}.btn.o:hover{--bf:rgba(127,127,127,.12)}
+.btn.dk{--bf:var(--ink)}.btn[disabled]{--bf:#B8B5AE}.btn.o[disabled]{--bf:transparent}
+.drawer .dlogin .btn{--bf:#3A3F45}.drawer .dlogin .btn:hover{--bf:var(--ink)}
+/* N-14: Balken-Grafik (balken-design-ff-piflas.svg) ist Corporate Identity: nie gestaucht, abgeschnitten oder verändert.
+   Wichtige Buttons und Hervorhebungen: links die ganze Grafik (298,7 : 44,2, Höhe 48 px wie alle Balken-Elemente),
+   rechts als rotes Parallelogramm (20,6°) verlängert, darauf der Text. Passt das nicht (Klasse .fb, gesetzt von fitBalken),
+   kommt das einfache Parallelogramm wie bei allen übrigen Buttons. */
+:root{--ul:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 298.7 44.2%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23CD1719%22 d=%22M103.1,44.2l-4.6-.5.3-2.4,7.4.9-.2,2h19.2l4.1-10.6h-.2c0,0,.4-3.1.4-3.1h1l3.2-8.2c-3-1.2-6.4-1.8-10.2-1.8l.2-1.5c4.8,0,7.3-1.1,7.6-3.2h1.8c1,0,1.9.6,2.6,1.6L142.4,0h-31.9l-17.2,44.3h9.8ZM113.4,11.1l3.4,1.5-.2,1.5-3.4-1.5.2-1.5ZM116.1,3.3v-.8c3.7,0,5.6-.8,5.8-2.4h5.7l1.7.8-2.1,2.4c0,1,2.2,1.5,7,1.5-1.9,2.1-5.1,3.7-9.5,4.7l.3-2.4c.3-2.5-2.7-3.8-8.9-3.8M103.7,32.8v-.8h1.9c4.8,0,8.7,2.3,11.8,7h-7.2c.4-3.9-1.7-6-6.5-6.2M48.7,0c-.6.1-1.2.1-1.9.1l-1.2-.3h-28.6l-3.3,8.6,1.3-.5,3.2,3.2-5.9.6L-.1,44.2h9.6c-2.6-.6-3.8-2.1-3.6-4.4v-.8c0,0,5.4.8,5.4.8l11.2-3.8h2.2l-9.9,4.6-.2,1.7,4.5,2h6l5.8-.5c.6-1,1.3-1.8,1.9-2.5l5.1-13.3-6.9-.6.5-4h1.8c-.2,2.1,1.4,3.2,5,3.2h0L48.7,0ZM12.2,32l-.2,2.5h-3.6l.2-2.5h3.6ZM25,14.9l-.5,4h-3.6l.3-2.4,3.8-1.6ZM43.8,10.3l-.3,2.3-3.4-1.5v-.8h3.7ZM95.5-.2h-12V.1l-11,1.7-4,3.8-1.9.8.3-2.3,3.8-2.3.2-2h-7.2l-17.1,44.4h27l3.1-1.2c0,.4,0,.8.5,1.2h1.3l10.7-27.8h0l-5.3-.8.3-2.3c2.4,0,3.5.8,3.3,2.3h2.1L95.5-.2ZM84.5,9.6l-.3,2.3-3.8-1.5.3-2.4,3.8,1.6ZM189-.2h-8.6V.9c-.1,0,2,.9,2,.9-13.4,0-20.2,1-20.5,3.1l-6.4-.7-5.5,14.3,6.1,2.7-5.5.8v-.8c.1,0-1.4-.7-1.4-.7l-2.1,5.4h1.2l-.3,2.3-1.9.8h-.2l-5.9,15.3h17.2l.3-2.9,7.3,2.9h7l2.6-6.7h-2.1c-2-3.7-5.4-5.5-10.1-5.5l.3-2.3h7.2l-2.1,2.3,7.3,4.1,5.5-14.2h-2.6l2.5-3v-.8c.1,0-2-.9-2-.9-4.8,0-7.1-.5-7-1.5h-10.8v-.8c.1,0,9.2-.8,9.2-.8l-1.4-3.8v-.8c.1,0,3.9-1.7,3.9-1.7h1.8l9.1,1.7-.3,2.3.7,1.9L189-.2ZM155.8,38.3c-1.7,0-3.4-1-5-3h3.6l1.4,3ZM258.5-.2c-106.1,0,78.8,0-27.3,0-2,3.4-4.4,5.1-7.2,5.1l.3-2.3,5.4-2.8h-30.4l-.4,1.1h1.9c-.2,1.4,1.4,3,4.8,4.7v.8c-.1,0-9.7,2.3-9.7,2.3h-.1l-1.8,4.8,10.6.7-.2,1.5c-2.4,0-3.7.8-3.9,2.4h-1.8l.2-1.7h-2.2l-4.1.3-3.4,8.8,9.2-5.1h1.8l-.2,1.5c5.9.7,8.8,1.5,8.7,2.3-6.7,0-12.4,1.3-17,4h-3.5l-5.8,15v1h3.9l.4-3.7h3.6l1,3.7h9.3c1.6-.9,2.5-1.9,2.6-2.9,2.4,0,3.5.8,3.3,2.4h9.3l3.8-1.5.6-4.7h-11.2c-2.4,0-3.7.8-3.9,2.3l-5.2-1.5c6.2-1.7,9.4-3.8,9.7-6.3h3.6l.5-4.6,1.9-.8,5.6,1.5-3.9,2.3-.5,4c-.1,1,3.4,1.5,10.6,1.5-.2,2,2.2,3,7.2,3l-6.2,4v1.2c-.1,0,15.8,0,15.8,0l-.9-2h1.8l9.2,1.5v.5h-29.1,56.6c3.5-9.1,7-18.3,10.6-27.5,2.2-5.7,4.3-11.3,6.5-17-13.6.2-27,.2-40.4.2ZM226.1,17.2l-.2,1.7-5.5.8h-1.8l.3-2.4h7.2ZM237.8,12.6l-.2,1.5h-7.5l3.8-1.5h3.9ZM244.2,35.2l-1.9.8c-3.8-.6-7.2-3.2-10.2-7.8l4.1-1.5c-.4,3.1,2.3,6,8,8.5M247.9,3.3l-.2,1.5h-9l.2-1.5s9,0,9,0Z%22/%3E%3C/svg%3E")}
+.btn.wl,.jubchip,.tag.hl{--uh:48px;--uz:calc(var(--uh) * 6.7579);position:relative;isolation:isolate;background:none!important;color:#fff!important;height:var(--uh);min-height:var(--uh);padding:0 30px 0 calc(var(--uz) + 4px);border-radius:0;display:inline-flex;align-items:center;white-space:nowrap;flex:none;font-size:17px;font-weight:700;text-decoration:none}
+.btn.wl::before,.jubchip::before,.tag.hl::before{content:"";position:absolute;left:0;top:0;bottom:0;right:auto;width:var(--uz);height:var(--uh);z-index:-1;transform:none;border:0;background:var(--ul) left top/100% 100% no-repeat}
+.btn.wl::after,.jubchip::after,.tag.hl::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--uz) - var(--uh) * .7);right:calc(var(--uh) * .19);z-index:-1;background:#CD1719;transform:skewX(-20.6deg)}
+.btn.wl:hover::before,.btn.wl:hover::after,.jubchip:hover::before,.jubchip:hover::after{filter:brightness(.85)}
+.btn.wl:hover{--bf:var(--rot)}
+.btn.wl.fb,.jubchip.fb,.tag.hl.fb{padding:0 28px;white-space:normal}
+.btn.wl.fb::before,.jubchip.fb::before,.tag.hl.fb::before{left:9px;right:9px;width:auto;background:#CD1719;transform:skewX(-20.6deg)}
+.btn.wl.fb::after,.jubchip.fb::after,.tag.hl.fb::after{display:none}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
 .chip:hover{background:#EFEDE8}
 .chip[aria-pressed=true]{box-shadow:none}
@@ -867,12 +888,12 @@ const IGF = [
   ['ig1','Geräteraum-Mittwoch: Löschgruppenfahrzeug von Iveco Magirus']
 ];
 /* Gestaltungselement „Balken“ aus der Grafik des Vereins (balken-design-ff-piflas.svg), Farbe über currentColor */
-const BALKEN = `<svg class="balken" viewBox="0 0 298.7 44.2" aria-hidden="true" focusable="false"><path fill="currentColor" d="M103.1,44.2l-4.6-.5.3-2.4,7.4.9-.2,2h19.2l4.1-10.6h-.2c0,0,.4-3.1.4-3.1h1l3.2-8.2c-3-1.2-6.4-1.8-10.2-1.8l.2-1.5c4.8,0,7.3-1.1,7.6-3.2h1.8c1,0,1.9.6,2.6,1.6L142.4,0h-31.9l-17.2,44.3h9.8ZM113.4,11.1l3.4,1.5-.2,1.5-3.4-1.5.2-1.5ZM116.1,3.3v-.8c3.7,0,5.6-.8,5.8-2.4h5.7l1.7.8-2.1,2.4c0,1,2.2,1.5,7,1.5-1.9,2.1-5.1,3.7-9.5,4.7l.3-2.4c.3-2.5-2.7-3.8-8.9-3.8M103.7,32.8v-.8h1.9c4.8,0,8.7,2.3,11.8,7h-7.2c.4-3.9-1.7-6-6.5-6.2M48.7,0c-.6.1-1.2.1-1.9.1l-1.2-.3h-28.6l-3.3,8.6,1.3-.5,3.2,3.2-5.9.6L-.1,44.2h9.6c-2.6-.6-3.8-2.1-3.6-4.4v-.8c0,0,5.4.8,5.4.8l11.2-3.8h2.2l-9.9,4.6-.2,1.7,4.5,2h6l5.8-.5c.6-1,1.3-1.8,1.9-2.5l5.1-13.3-6.9-.6.5-4h1.8c-.2,2.1,1.4,3.2,5,3.2h0L48.7,0ZM12.2,32l-.2,2.5h-3.6l.2-2.5h3.6ZM25,14.9l-.5,4h-3.6l.3-2.4,3.8-1.6ZM43.8,10.3l-.3,2.3-3.4-1.5v-.8h3.7ZM95.5-.2h-12V.1l-11,1.7-4,3.8-1.9.8.3-2.3,3.8-2.3.2-2h-7.2l-17.1,44.4h27l3.1-1.2c0,.4,0,.8.5,1.2h1.3l10.7-27.8h0l-5.3-.8.3-2.3c2.4,0,3.5.8,3.3,2.3h2.1L95.5-.2ZM84.5,9.6l-.3,2.3-3.8-1.5.3-2.4,3.8,1.6ZM189-.2h-8.6V.9c-.1,0,2,.9,2,.9-13.4,0-20.2,1-20.5,3.1l-6.4-.7-5.5,14.3,6.1,2.7-5.5.8v-.8c.1,0-1.4-.7-1.4-.7l-2.1,5.4h1.2l-.3,2.3-1.9.8h-.2l-5.9,15.3h17.2l.3-2.9,7.3,2.9h7l2.6-6.7h-2.1c-2-3.7-5.4-5.5-10.1-5.5l.3-2.3h7.2l-2.1,2.3,7.3,4.1,5.5-14.2h-2.6l2.5-3v-.8c.1,0-2-.9-2-.9-4.8,0-7.1-.5-7-1.5h-10.8v-.8c.1,0,9.2-.8,9.2-.8l-1.4-3.8v-.8c.1,0,3.9-1.7,3.9-1.7h1.8l9.1,1.7-.3,2.3.7,1.9L189-.2ZM155.8,38.3c-1.7,0-3.4-1-5-3h3.6l1.4,3ZM258.5-.2c-106.1,0,78.8,0-27.3,0-2,3.4-4.4,5.1-7.2,5.1l.3-2.3,5.4-2.8h-30.4l-.4,1.1h1.9c-.2,1.4,1.4,3,4.8,4.7v.8c-.1,0-9.7,2.3-9.7,2.3h-.1l-1.8,4.8,10.6.7-.2,1.5c-2.4,0-3.7.8-3.9,2.4h-1.8l.2-1.7h-2.2l-4.1.3-3.4,8.8,9.2-5.1h1.8l-.2,1.5c5.9.7,8.8,1.5,8.7,2.3-6.7,0-12.4,1.3-17,4h-3.5l-5.8,15v1h3.9l.4-3.7h3.6l1,3.7h9.3c1.6-.9,2.5-1.9,2.6-2.9,2.4,0,3.5.8,3.3,2.4h9.3l3.8-1.5.6-4.7h-11.2c-2.4,0-3.7.8-3.9,2.3l-5.2-1.5c6.2-1.7,9.4-3.8,9.7-6.3h3.6l.5-4.6,1.9-.8,5.6,1.5-3.9,2.3-.5,4c-.1,1,3.4,1.5,10.6,1.5-.2,2,2.2,3,7.2,3l-6.2,4v1.2c-.1,0,15.8,0,15.8,0l-.9-2h1.8l9.2,1.5v.5h-29.1,56.6c3.5-9.1,7-18.3,10.6-27.5,2.2-5.7,4.3-11.3,6.5-17-13.6.2-27,.2-40.4.2ZM226.1,17.2l-.2,1.7-5.5.8h-1.8l.3-2.4h7.2ZM237.8,12.6l-.2,1.5h-7.5l3.8-1.5h3.9ZM244.2,35.2l-1.9.8c-3.8-.6-7.2-3.2-10.2-7.8l4.1-1.5c-.4,3.1,2.3,6,8,8.5M247.9,3.3l-.2,1.5h-9l.2-1.5s9,0,9,0Z"/></svg>`;
+const BALKEN = `<span class="balken" aria-hidden="true"></span>`;
 const jubBand = () => { const n = jubNext(); return `<section class="band jub" id="jub-band"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack">${BALKEN}
   <span style="font-weight:600;color:#6B4A00">${JUB.founded} – ${JUB.founded + 125}</span><h2>125 Jahre Feuerwehr Piflas – feier mit uns!</h2>
   <p>Ein ganzes Jahr voller Veranstaltungen: Fischgrillen, Piflaser-Kuppel-Cup, Piflaser Blaulichttag und traditionelles Dorffest.</p>
   ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}
-  <a class="btn" href="#jubilaeum" style="align-self:flex-start">Alle Veranstaltungen</a></div></div></section>`; };
+  <a class="btn wl" href="#jubilaeum" style="align-self:flex-start">Alle Veranstaltungen</a></div></div></section>`; };
 const nextUebung = () => pubT().find(t => t.k === 'Übung');
 const tile = n => `<button data-act="article" data-id="${n.id}" aria-label="Artikel lesen: ${esc(n.t)}">${n.img ? `<img src="${IMG[n.img]}" alt="${esc(n.alt || n.t)}">` : `<span class="phx">Foto folgt</span>`}<span class="ov"><span class="tag ${n.cat === '125 Jahre' ? 't-jub' : 't-news'}">${esc(n.cat || 'Verein')}</span><b>${esc(n.t)}</b></span></button>`;
 V.start = () => {
@@ -883,7 +904,7 @@ V.start = () => {
   <div class="stack">${jubActive() ? `<a class="jubchip" href="#jubilaeum">125 Jahre · Festjahr 2027</a>` : ''}<span class="k">Ortsfeuerwehr des Marktes Ergolding</span>
   <h1>Für Piflas im Einsatz. Ehrenamtlich, rund um die Uhr.</h1>
   <p class="l">Brände, Unfälle, Hochwasser: Wir sind da, wenn du uns brauchst. Und wir suchen Verstärkung – vielleicht dich?</p>
-  <div class="row2"><a class="btn" href="#mitmachen">Mitmachen</a><a class="btn o" href="#foerdern">Fördermitglied werden</a></div></div>
+  <div class="row2"><a class="btn wl" href="#mitmachen">Mitmachen</a><a class="btn o" href="#foerdern">Fördermitglied werden</a></div></div>
 </div></section>
 ${sec(`<div class="k112"><a href="tel:112" aria-label="Notruf 112 anrufen">112</a><span><b>Im Notfall immer 112 wählen.</b> Die Integrierte Leitstelle alarmiert uns direkt. Das Gerätehaus ist nicht ständig besetzt.</span></div>`)}
 ${warnBand()}
@@ -906,7 +927,7 @@ ${sec(`<div class="sh"><h2>Aus dem Vereinsleben</h2><a href="#aktuelles">Alle Be
     ${f('Telefon oder E-Mail', '<input name="kontakt" required autocomplete="tel" maxlength="120">')}
     ${f('Interesse', '<select name="int"><option>Aktiv mitmachen</option><option>Jugendfeuerwehr</option><option>Fördermitglied</option><option>Erst mal reinschnuppern</option></select>')}
     <label class="chk"><input type="checkbox" name="ds" required><span class="ct">Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> gelesen.</span></label>
-    <p class="err" id="e-quick"></p><button class="btn" type="submit">Ich bin interessiert</button></form>
+    <p class="err" id="e-quick"></p><button class="btn wl" type="submit">Ich bin interessiert</button></form>
   ${u ? `<div class="vorbei"><b>Oder komm einfach vorbei:</b> Nächster Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2.</div>` : ''}
 </div></section>
 ${(tp => sec(`<a class="tip${tp.sonder ? ' sonder' : ''}" id="tip" href="#buerger">${tp.sonder ? I.bell : I.bulb}<span><b style="display:block;font-size:15px">${esc(tp.t)}</b><span style="font-size:18px;font-weight:600" id="tip-text">${esc(tp.x)}</span><span style="display:block;margin-top:6px;font-weight:600;color:var(--rot-d)">Mehr Bürgerinfos</span></span></a>`))(tipNow())}
@@ -998,7 +1019,7 @@ ${sec(`<div class="grid">
     <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px"><li>Beitrittserklärung herunterladen</li><li>Ausfüllen und unterschreiben – bist du unter 18, unterschreiben auch deine Eltern</li><li>Im Gerätehaus, beim Vorstand oder per Post abgeben: Feuerwehr Piflas e.V., Gartenstraße 2, 84030 Ergolding</li></ol>
     <p id="satzung-hinweis">Mitglied bist du, sobald der Vorstand deinen Beitritt schriftlich bestätigt. Den Jahresbeitrag legt die Mitgliederversammlung fest. Kinder bis 12 Jahre zahlen keinen Beitrag.</p>
     <div class="kv"><span>Jahresbeitrag</span><b>[Betrag] €</b></div>
-    <button class="btn" data-act="pdf" data-doc="Beitrittserklärung">Beitrittserklärung (PDF)</button><span class="mini">Stand: [Datum]</span></div>
+    <button class="btn wl" data-act="pdf" data-doc="Beitrittserklärung">Beitrittserklärung (PDF)</button><span class="mini">Stand: [Datum]</span></div>
   <div class="card"><h2 style="font-size:30px">Spenden</h2><p>Spenden nimmt der Verein nicht über diese Website entgegen. Alle Angaben findest du im Spendenformular.</p>
     <button class="btn o" data-act="pdf" data-doc="Spendenformular" style="color:var(--ink)">Spendenformular (PDF)</button><span class="mini">Stand: [Datum]</span></div>
 </div>`)}
@@ -1012,7 +1033,7 @@ V.mitmachen = () => { const u = nextUebung(); return sec(`<h1>Mach mit!</h1>
   ${f('Interesse', '<select name="thema"><option>Aktiv im Einsatzdienst</option><option>Jugendfeuerwehr</option><option>Fördermitglied</option><option>Erst mal reinschnuppern</option><option>Brandschutzerziehung anfragen</option></select>')}
   <p class="mini" style="font-size:14px">Du bist unter 16? Dann melde dich bitte gemeinsam mit einem Elternteil.</p>
   <label class="chk"><input type="checkbox" name="ds" required><span class="ct">Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> gelesen.</span></label>
-  <p class="err" id="e-kontakt"></p><button class="btn" type="submit">Ich bin interessiert</button></form>
+  <p class="err" id="e-kontakt"></p><button class="btn wl" type="submit">Ich bin interessiert</button></form>
   ${u ? `<div class="stat" style="font-size:17px;max-width:640px"><b>Oder komm einfach vorbei:</b> Nächster Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2. Ohne Anmeldung.</div>` : ''}
   <div class="grid"><a class="card" href="#jugend" style="text-decoration:none;color:var(--ink)"><h3>Jugendfeuerwehr</h3><p style="color:var(--grau)">Technik, Teamgeist und Spaß für Jugendliche.</p></a><a class="card" href="#foerdern" style="text-decoration:none;color:var(--ink)"><h3>Fördermitglied</h3><p style="color:var(--grau)">Keine Zeit für den Einsatzdienst? Unterstütze uns als Fördermitglied.</p></a></div>
   <figure style="margin:0;max-width:760px"><img class="pic" src="${IMG.thl}" alt="Übung Technische Hilfeleistung: Pkw mit entfernten Türen" style="aspect-ratio:16/9"><figcaption class="cap">Technische Hilfeleistung – eine von vielen Übungen im Jahr</figcaption></figure>`); };
@@ -1020,7 +1041,7 @@ V.mitmachen = () => { const u = nextUebung(); return sec(`<h1>Mach mit!</h1>
 V.fahrzeuge = () => { const ft = S.fz.find(f => f.neu && !f.hid), rest = S.fz.filter(f => f !== ft && !f.hid);
   const pic = (k, alt) => k && IMG[k] ? `<img src="${IMG[k]}" alt="${esc(alt)}">` : `<div class="ph" style="border-radius:0;aspect-ratio:4/3;min-height:0">Foto folgt</div>`;
   return sec(`<h1>Fahrzeuge & Technik</h1><p>Unsere Fahrzeuge und Anhänger bringen Mannschaft und Ausrüstung schnell zum Einsatzort. Jeden Mittwoch zeigen wir auf Instagram einen Geräteraum – hier eine Auswahl.</p>
-  ${ft ? `<div class="feat">${pic(ft.hero || ft.img, ft.alt)}<div class="b"><span class="tag" style="background:var(--rot);color:#fff;align-self:flex-start">Neu im Fuhrpark</span><h2>${esc(ft.n.replace(/ \(.*\)$/, ''))}</h2><p style="color:#E3E4E6">${esc(ft.lang || ft.d)}</p></div></div>` : ''}
+  ${ft ? `<div class="feat">${pic(ft.hero || ft.img, ft.alt)}<div class="b"><span class="tag hl" style="align-self:flex-start">Neu im Fuhrpark</span><h2>${esc(ft.n.replace(/ \(.*\)$/, ''))}</h2><p style="color:#E3E4E6">${esc(ft.lang || ft.d)}</p></div></div>` : ''}
   <div class="fz">${rest.map(f => `<div class="card">${pic(f.img, f.alt)}<div class="b"><h3>${esc(f.n)}</h3><span>${esc(f.d)}</span></div></div>`).join('')}</div>
   <h2 style="margin-top:12px">Ausrüstung</h2>
   <div class="gal">${S.ger.filter(g => !g.hid).map(g => `<figure>${g.img && IMG[g.img] ? `<img src="${IMG[g.img]}" alt="${esc(g.alt)}">` : '<div class="ph" style="aspect-ratio:1;min-height:0">Foto folgt</div>'}<figcaption>${esc(g.n)}</figcaption></figure>`).join('')}</div>
@@ -1028,7 +1049,7 @@ V.fahrzeuge = () => { const ft = S.fz.find(f => f.neu && !f.hid), rest = S.fz.fi
 V.partner = () => sec(`<h1>Partnerfeuerwehren</h1><p>Gemeinsam für den Markt Ergolding: Bei Einsätzen, Übungen und Festen arbeiten wir eng mit unseren Nachbarwehren zusammen.</p>
   <div class="grid partner">${PARTNER().map(([n,u]) => `<div class="card"><h2 style="font-size:24px">${esc(n)}</h2><p>[Kurzbeschreibung, z. B. gemeinsame Übungen, Einsatzgebiet]</p>${u ? `<a class="btn o sm" href="${esc(u)}" rel="noopener" target="_blank" style="color:var(--ink);align-self:flex-start">Zur Website</a><small class="mini">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} – öffnet eine externe Seite</small>` : '<p class="mini">Link folgt</p>'}</div>`).join('')}</div>
   <p>Gemeinsame Veranstaltungen findest du unter <a href="#termine">Termine</a>.</p>`);
-V.jugend = () => sec(`<h1>Jugendfeuerwehr</h1><p>Teamgeist, Technik und Spaß: In der Jugendfeuerwehr lernst du alles, was Feuerwehr ausmacht.</p><div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Foto: Jugendgruppe bei der Übung (mit Einwilligung der Eltern)</div><div class="card"><h3>Gruppenstunde</h3><p>[Wochentag und Uhrzeit] im Gerätehaus. Ansprechperson: [Jugendwart].</p></div><a class="btn" href="#mitmachen" style="align-self:flex-start">Schnuppern kommen</a>`);
+V.jugend = () => sec(`<h1>Jugendfeuerwehr</h1><p>Teamgeist, Technik und Spaß: In der Jugendfeuerwehr lernst du alles, was Feuerwehr ausmacht.</p><div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Foto: Jugendgruppe bei der Übung (mit Einwilligung der Eltern)</div><div class="card"><h3>Gruppenstunde</h3><p>[Wochentag und Uhrzeit] im Gerätehaus. Ansprechperson: [Jugendwart].</p></div><a class="btn wl" href="#mitmachen" style="align-self:flex-start">Schnuppern kommen</a>`);
 V.verein = () => {
   const y27 = today() >= new Date(2027, 0, 1);
   const rueck = jubOver() ? `<li id="chronik-2027"><b class="y">${JUB.founded + 125}</b><b>125 Jahre Feuerwehr Piflas – das Festjahr</b><p>Mit einer einmaligen Veranstaltungsreihe feierten wir unser Jubiläum:</p><ul style="margin:6px 0 0;padding-left:18px">${JUB.events.map(e => `<li><button class="btn o sm" data-act="article" data-id="r${e.id}" style="color:var(--ink);margin:4px 0">${esc(e.t)} (${dmy(e)})</button></li>`).join('')}</ul></li>`
@@ -2336,6 +2357,17 @@ window.__demo = { state: () => S, render: () => render({keep:true}) };
 window.addEventListener('hashchange', () => { closeAll(); if (route() !== 'redaktion') $('#push').classList.remove('on'); render({focusMain:true}); });
 render();
 }
+
+/* N-14: Balken-Grafik nur, wenn sie ganz hineinpasst – sonst das einfache Parallelogramm (.fb) */
+const fitBalken = () => document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken').forEach(el => {
+  el.classList.remove('fb');
+  const p = el.parentElement, cs = getComputedStyle(p);
+  const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (el.offsetWidth > frei + .5 || el.getBoundingClientRect().right > document.documentElement.clientWidth) el.classList.add('fb');
+});
+new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
+addEventListener('resize', () => requestAnimationFrame(fitBalken));
+requestAnimationFrame(fitBalken);
 </script>
 </body>
 </html>
