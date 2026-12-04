@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-05.12.2026 · Korbinian · Version 1.26 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+05.12.2026 · Korbinian · Version 1.27 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -304,7 +304,7 @@ Es ist davon auszugehen, dass nicht alle Mitglieder gern Weiterbildungen machen 
 | N-05 | Sicherheit | 2FA, Login-Drosselung, Zugangsschlüssel in wp-config.php, HTTPS, Security-Header. Eingaben werden immer als Text ausgegeben, nie als HTML oder Skript. Jede schreibende Aktion prüft Rolle und Nonce auf dem Server, auch wenn kein Knopf dafür sichtbar ist (B-03). Externe Links nur mit https://, geprüft beim Speichern und bei der Ausgabe. Begrenzung von Änderungen: höchstens 30 Speichervorgänge je Person in 10 Minuten, danach Hinweis „Bitte warte ein paar Minuten“; Höchstlängen der Felder (B-20). |
 | N-06 | Betrieb | Tägliches Backup auf externen Speicher, Wiederherstellung regelmäßig getestet. |
 | N-07 | Kosten | Keine laufenden Kosten über das Hosting hinaus, ggf. wenige Euro für Backup-Speicher. Ausnahme: Variante B (4.3). |
-| N-08 | Design | Rot #CD1719, Logo aus dem Briefpapier, Roboto bzw. Roboto Condensed. Die Demo ist freigegebene Grundlage (Projektdokument „Corporate Design“). Buttons haben die Form des schrägen Balkens (`balken-schraeg.svg`, 20,6°), die Schrift bleibt gerade. Wichtige Buttons und Hervorhebungen siehe N-14. |
+| N-08 | Design | Vereinsfarben Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D (Corporate Identity), Logo aus dem Briefpapier, Roboto bzw. Roboto Condensed. Die Demo ist freigegebene Grundlage (Projektdokument „Corporate Design“). Buttons haben die Form des schrägen Balkens (`balken-schraeg.svg`, 20,6°), die Schrift bleibt gerade. Wichtige Buttons und Hervorhebungen siehe N-14. |
 | N-09 | Ansprache | Durchgehend Du-Form, auch im Mitgliederbereich, in Mails, Rechtstexten und im Handbuch. |
 | N-10 | Bildrechte | Standardnachweis „Fotos: Feuerwehr Piflas“. Fremde Fotos nur mit schriftlicher Erlaubnis. |
 | N-11 | Tests | Die Prüfungen der Demo-Testsuite sind die Abnahmeliste: Rollen, Anonymisierung, Freigabe-Sperre, keine externen Anfragen, Darstellung ab 360 px, Robustheit gegen fehlerhafte Eingaben. Dazu Sicherheits- und Ausfalltests (test_security.py): Rechte je Rolle und Aktion, Schadcode in allen Formularen, Anmelde-Sperre, gestörte Schnittstellen, Doppelklicks. Welche ID welche Prüfung hat, steht in demo/ABDECKUNG.md; dort ist für jede ID auch die Prüfung in der echten Website festgelegt. |
@@ -424,7 +424,8 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 - [ ] Kommandant (Impressum), Vorstandschaft mit allen Ämtern laut Satzung § 8 (F-08), Vertretung im Impressum (L-07), Jugendwart und Gruppenstunde
 - [ ] Meilensteine der Chronik (Gründung 1902 und die Jubiläumstermine 2027 sind geklärt)
 - [ ] Jubiläums-Schriftzug „125 Jahre“ als eigene Vektordatei; Vereinslogos mit in Pfade umgewandelter Schrift (die neuen SVGs nutzen die Schrift „Capture it“ als Text)
-- [ ] Ist #C50E1F (neue Grafiken) das offizielle Rot? Bisher #CD1719. Schriften der Flyer: Namen und Lizenz für die Website
+- [x] Offizielles Rot #C50E1F, dazu Gelb #EEE544 und Grau #4B4B4D (05.12.2026)
+- [ ] Schriften der Flyer: Namen und Lizenz für die Website; Einsatz des Vereins-Gelbs
 - [ ] Historisches Foto „Festzug“ (Save-the-Date): Urheber und Erlaubnis zur Veröffentlichung klären (L-06)
 - [ ] Liste der Ortsteile und häufigen Nachbargemeinden für Einsatzberichte (D-09)
 - [ ] Name für „Verantwortlich nach § 18 Abs. 2 MStV“ im Impressum
@@ -462,7 +463,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.26 |
+| Lastenheft | Version 1.27 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -605,3 +606,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.24 | 04.12.2026 | F-01: Buttons der Bühne am Rechner nebeneinander unter Text und Foto, Überschrift ohne Worttrennung; F-11: „Anmelden“ am Rechner ganz rechts im Kopf. Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
 | 1.25 | 05.12.2026 | J-03: Flyer zum Festjahr auf der Jubiläumsseite; Mail-Versand geprüft; 2-Faktor mit dem Plugin „Two Factor“ (B-04, auf der Testseite eingerichtet); Website-Icon „FP“ (Corporate Design). Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
 | 1.26 | 05.12.2026 | N-14: zweite Form „Grafik rechts“ (um 180° gedreht), frei wählbar und automatisch bei Platzmangel, darf über den rechten Bildschirmrand laufen; einfaches Parallelogramm nur noch als Notlösung. Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |
+| 1.27 | 05.12.2026 | N-08: Vereinsfarben Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D; Website, Demo, Handbuch, Übergangsseite und Skizzen auf das Vereinsrot umgestellt; Jubiläum: Jahreszahlen weiß im Balken (N-14). Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |

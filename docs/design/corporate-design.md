@@ -29,17 +29,26 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 
 ## Farben
 
+**Vereinsfarben (Corporate Identity, vom Verein festgelegt am 05.12.2026)**
+
+| Name | RGB | Hex | Einsatz |
+|---|---|---|---|
+| Rot | 197 / 14 / 31 | **#C50E1F** | Hauptfarbe: Buttons, Balken, Hervorhebungen, Notruf. Weiß auf Rot hat etwa 6 : 1 Kontrast (WCAG AA auch für normale Schrift) |
+| Gelb | 238 / 229 / 68 | **#EEE544** | Akzentfläche, nur mit dunkler Schrift (Tinte); als Schrift auf Weiß nicht lesbar (Kontrast etwa 1,2 : 1). Einsatz auf der Website noch offen |
+| Grau | 75 / 75 / 77 | **#4B4B4D** | Nebentext, graue Logo-Variante |
+
+**Ergänzende Website-Farben (aus der Demo, keine Vereinsfarben)**
+
 | Name | Wert | Einsatz |
 |---|---|---|
-| Rot | #CD1719 | Hauptfarbe: Buttons, Kopfzeile, Hervorhebungen, Notruf. Die neuen Grafiken nutzen #C50E1F – offen, welches das offizielle Rot ist |
-| Rot dunkel | #A51214 | Hover, Text in Rot auf Weiß (besserer Kontrast) |
+| Rot dunkel | #A51214 | Hover, kleiner roter Text auf Weiß |
 | Tinte | #1F2328 | Fließtext, dunkle Flächen |
-| Grau | #4A4F55 | Nebentext |
 | Grau 2 | #5B6168 | Bildunterschriften, Metadaten |
 | Hell | #F4F3F0 | Hintergründe von Karten und Abschnitten |
 | Linie | #E4E2DD | Trennlinien, Rahmen |
+| Gold (Jubiläum) | #C99A2E | Rahmen des Jubiläumsbereichs (Demo); ob es durch das Vereins-Gelb ersetzt wird, ist offen |
 
-Kontraste nach WCAG 2.2 AA (N-02): Weiß auf #CD1719 nur für große, fette Schrift und Buttons. Kleiner roter Text immer in #A51214.
+Kontraste nach WCAG 2.2 AA (N-02) werden in der Testsuite geprüft. Die Logo-Datei aus dem Briefpapier (`assets/logo.svg`) hat noch das frühere Rot #CD1719; sie wird nicht umgefärbt, sondern durch die Logo-Dateien mit Pfaden im Vereinsrot ersetzt, sobald sie vorliegen.
 
 ## Schrift
 
@@ -60,7 +69,7 @@ Kontraste nach WCAG 2.2 AA (N-02): Weiß auf #CD1719 nur für große, fette Schr
 
 - [ ] Jubiläums-Schriftzug „125 Jahre“ als eigene Vektordatei (mit Pfaden)
 - [ ] Logos mit in Pfade umgewandelter Schrift („Capture it“) und Lizenz der Schrift klären
-- [ ] Offizielles Rot: #C50E1F oder #CD1719?
+- [ ] Offizielles Rot: #C50E1F oder #C50E1F?
 - [ ] Schriften der Flyer (Namen, Lizenz zum Selbst-Hosten) – sonst bleibt Roboto
 - [ ] Rechte am historischen Foto „Festzug“ (Save-the-Date)
 - [ ] Nutzungsregeln für das Signet der Bayerischen Feuerwehren prüfen

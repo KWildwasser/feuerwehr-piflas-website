@@ -315,7 +315,7 @@ async def main():
         ig = pg.locator('main input[id^=ig-]')
         rec(await ig.count() > 0, 'W-06: eigenes Häkchen „Auch auf Instagram“ je Einreichung')
         root = await pg.evaluate("[getComputedStyle(document.documentElement).getPropertyValue('--rot').trim(), getComputedStyle(document.body).fontFamily]")
-        rec(root[0].upper() == '#CD1719' and 'FwText' in root[1], 'N-08: Rot #CD1719 und selbst gehostete Roboto', str(root))
+        rec(root[0].upper() == '#C50E1F' and 'FwText' in root[1], 'N-08: Rot #C50E1F und selbst gehostete Roboto', str(root))
         rec(not ext, 'N-01/L-09: während aller Sicherheitstests keine Anfrage an fremde Server', ', '.join(ext[:3]))
         rec(not errs, 'Keine JS-Fehler während der Sicherheits- und Ausfalltests', '; '.join(errs)[:400])
         await br.close()

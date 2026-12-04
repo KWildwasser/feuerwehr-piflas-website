@@ -1,6 +1,6 @@
 """Eigene Skizzen für die Beispiel-Lernthemen (keine fremden Grafiken).
 
-Einheitlicher Stil: 640 × 400, ruhiger heller Grund, wenige Farben (Rot #CD1719,
+Einheitlicher Stil: 640 × 400, ruhiger heller Grund, wenige Farben (Rot #C50E1F,
 Anthrazit #1F2328, Grau), Linien 3 px, große Schrift (mind. 22 px, am Handy lesbar).
 Erzeugt docs/demo/sketches.js (für die Demo) und docs/demo/sketches/*.svg.
 Aufruf: python tools/sketches.py
@@ -9,7 +9,7 @@ import json, pathlib, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, H = 640, 400
-RED, RED_L, INK, G1, G2, G3, BG = '#CD1719', '#FBE9E9', '#1F2328', '#5B6168', '#A9ADB3', '#E4E2DD', '#F7F6F3'
+RED, RED_L, INK, G1, G2, G3, BG = '#C50E1F', '#FBE9E9', '#1F2328', '#5B6168', '#A9ADB3', '#E4E2DD', '#F7F6F3'
 FONT = 'font-family="Roboto, Helvetica, Arial, sans-serif"'
 
 

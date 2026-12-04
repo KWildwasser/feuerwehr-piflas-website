@@ -24,7 +24,7 @@ DIAG = '''<figure class="diag"><svg viewBox="0 0 760 330" xmlns="http://www.w3.o
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8d91"/></marker></defs>
 <style>.b{fill:#fff;stroke:#c9c6bf;stroke-width:1.5}.t{font-size:14px;font-weight:700;fill:#202124}.s{font-size:11.5px;fill:#5f6368}.l{font-size:11px;fill:#6b6e73}.ln{stroke:#8a8d91;stroke-width:1.4;fill:none;marker-end:url(#a)}</style>
 <rect class="b" x="10" y="20" width="210" height="80" rx="10"/><text class="t" x="24" y="46">DIVERA 24/7</text><text class="s" x="24" y="66">Alarme und Termine</text><text class="s" x="24" y="82">per API (Zugangsschlüssel)</text>
-<rect x="275" y="14" width="210" height="140" rx="10" fill="#FDECEC" stroke="#CD1719" stroke-width="2.2"/><text class="t" x="289" y="40" fill="#A31012">WordPress (euer Hosting)</text>
+<rect x="275" y="14" width="210" height="140" rx="10" fill="#FDECEC" stroke="#C50E1F" stroke-width="2.2"/><text class="t" x="289" y="40" fill="#A31012">WordPress (euer Hosting)</text>
 <text class="s" x="289" y="62">Theme „ff-piflas“</text><text class="s" x="289" y="79">Plugin Einsatzverwaltung</text><text class="s" x="289" y="96">Plugin ff-piflas-connect</text><text class="s" x="289" y="113">Rollen, 2FA, Backups, Ampel</text><text class="s" x="289" y="132" font-weight="700">Entwurf → Freigabe → online</text>
 <rect class="b" x="540" y="20" width="210" height="80" rx="10"/><text class="t" x="554" y="46">Instagram</text><text class="s" x="554" y="66">Business-Konto</text><text class="s" x="554" y="82">Vorschau lesen, Posts veröffentlichen</text>
 <rect class="b" x="10" y="230" width="210" height="80" rx="10"/><text class="t" x="24" y="256">Mitglieder mit Konto</text><text class="s" x="24" y="276">Admins, Kommandant, Redaktion</text><text class="s" x="24" y="292">Login mit 2FA, am Handy</text>
@@ -61,28 +61,28 @@ css = f'''
 *{{box-sizing:border-box}}
 body{{font-family:FwText,sans-serif;font-size:9.6pt;line-height:1.45;color:#202124;margin:0}}
 .cover{{height:296mm;width:210mm;position:relative;page-break-after:always;padding:30mm 22mm;background:#fff}}
-.cover .bar{{position:absolute;left:0;top:0;bottom:0;width:12mm;background:#CD1719}}
+.cover .bar{{position:absolute;left:0;top:0;bottom:0;width:12mm;background:#C50E1F}}
 .cover img{{width:95mm}}
 .cover h1{{font-family:FwCond;font-weight:800;font-size:38pt;line-height:1.05;margin:38mm 0 6mm;color:#202124}}
 .cover .sub{{font-size:15pt;color:#5f6368;margin:0 0 18mm}}
 .cover table.meta{{width:auto;border:0;font-size:11pt}}
 .cover table.meta td{{border:0;padding:3px 18px 3px 0;background:none}}
 .cover table.meta td:first-child{{color:#6b6e73}}
-.cover .foot{{position:absolute;left:22mm;right:22mm;bottom:22mm;font-size:9pt;color:#6b6e73;border-top:2px solid #CD1719;padding-top:4mm}}
+.cover .foot{{position:absolute;left:22mm;right:22mm;bottom:22mm;font-size:9pt;color:#6b6e73;border-top:2px solid #C50E1F;padding-top:4mm}}
 .toc{{page-break-after:always}}
 .toc ol{{list-style:none;padding:0;margin:0}}
 .toc li{{padding:3px 0;border-bottom:1px dotted #d6d3cc}}
 .toc li.l3{{padding-left:9mm;color:#3c4043}}
 .toc li.l2{{font-weight:700;margin-top:6px}}
 .toc a{{color:inherit;text-decoration:none}}
-h2{{font-family:FwCond;font-weight:800;font-size:19pt;color:#CD1719;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #CD1719;page-break-after:avoid}}
+h2{{font-family:FwCond;font-weight:800;font-size:19pt;color:#C50E1F;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #C50E1F;page-break-after:avoid}}
 main h2{{page-break-before:always}}
 main h2:first-child{{page-break-before:auto}}
 h3{{font-family:FwCond;font-weight:700;font-size:13.5pt;margin:7mm 0 2.5mm;page-break-after:avoid;color:#202124}}
 p{{margin:0 0 2.5mm}}
 strong{{font-weight:700}}
 ul,ol{{margin:0 0 3mm;padding-left:6mm}} li{{margin:0 0 1mm}}
-li.cb{{list-style:none;margin-left:-5mm}} li.cb::before{{content:"☐ ";font-size:11pt;color:#CD1719}}
+li.cb{{list-style:none;margin-left:-5mm}} li.cb::before{{content:"☐ ";font-size:11pt;color:#C50E1F}}
 table{{width:100%;border-collapse:collapse;margin:1mm 0 4mm;font-size:8.6pt;page-break-inside:auto}}
 thead{{display:table-header-group}}
 tr{{page-break-inside:avoid}}
@@ -93,7 +93,7 @@ td.id{{white-space:nowrap;font-weight:700;color:#A31012;width:12mm}}
 td.prio{{white-space:nowrap;width:12mm;font-weight:700}}
 td.muss{{color:#A31012}} td.soll{{color:#8a5a00}} td.kann{{color:#5f6368}}
 code{{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8pt;background:#f1efea;padding:0 3px;border-radius:3px}}
-pre{{background:#f7f6f3;border-left:3px solid #CD1719;padding:3mm 4mm;font-size:7.6pt;line-height:1.4;white-space:pre-wrap;page-break-inside:auto}}
+pre{{background:#f7f6f3;border-left:3px solid #C50E1F;padding:3mm 4mm;font-size:7.6pt;line-height:1.4;white-space:pre-wrap;page-break-inside:auto}}
 pre code{{background:none;padding:0}}
 a{{color:#A31012}}
 table.bs td:nth-child(1){{width:24%;font-weight:700}} table.bs td:nth-child(2){{width:38%}} table.bs td:nth-child(3){{width:38%}}

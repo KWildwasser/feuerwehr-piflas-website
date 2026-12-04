@@ -23,23 +23,23 @@ css = f'''
 *{{box-sizing:border-box}}
 body{{font-family:FwText,sans-serif;font-size:10.4pt;line-height:1.5;color:#1F2328;margin:0}}
 .cover{{height:296mm;width:210mm;position:relative;padding:30mm 22mm}}
-.cover .bar{{position:absolute;left:0;top:0;bottom:0;width:12mm;background:#CD1719}}
+.cover .bar{{position:absolute;left:0;top:0;bottom:0;width:12mm;background:#C50E1F}}
 .cover img{{width:95mm}}
 .cover h1{{font-family:FwCond;font-weight:800;font-size:40pt;line-height:1.05;margin:36mm 0 6mm}}
-.cover .sub{{font-size:15pt;color:#4A4F55;margin:0 0 16mm}}
+.cover .sub{{font-size:15pt;color:#4B4B4D;margin:0 0 16mm}}
 .cover .rollen{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14mm}}
 .cover table{{font-size:11pt;border:0}} .cover td{{border:0;padding:3px 18px 3px 0;background:none!important}} .cover td:first-child{{color:#5B6168}}
-.cover .foot{{position:absolute;left:22mm;right:22mm;bottom:22mm;font-size:9pt;color:#5B6168;border-top:2px solid #CD1719;padding-top:4mm}}
+.cover .foot{{position:absolute;left:22mm;right:22mm;bottom:22mm;font-size:9pt;color:#5B6168;border-top:2px solid #C50E1F;padding-top:4mm}}
 .toc{{page-break-after:always}} .toc ol{{list-style:none;padding:0;margin:0}}
-.toc li{{padding:2.2px 0;border-bottom:1px dotted #d6d3cc;font-size:9.6pt}} .toc li.l2{{font-weight:700;margin-top:6px}} .toc li.l3{{padding-left:9mm;color:#4A4F55}}
+.toc li{{padding:2.2px 0;border-bottom:1px dotted #d6d3cc;font-size:9.6pt}} .toc li.l2{{font-weight:700;margin-top:6px}} .toc li.l3{{padding-left:9mm;color:#4B4B4D}}
 .toc a{{color:inherit;text-decoration:none}}
-h2{{font-family:FwCond;font-weight:800;font-size:21pt;color:#CD1719;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #CD1719;page-break-after:avoid;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
+h2{{font-family:FwCond;font-weight:800;font-size:21pt;color:#C50E1F;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #C50E1F;page-break-after:avoid;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
 main h2{{page-break-before:always}} main h2:first-child{{page-break-before:auto}}
 h3{{font-family:FwCond;font-weight:700;font-size:14.5pt;margin:6mm 0 2.5mm;page-break-after:avoid}}
 p{{margin:0 0 2.5mm}} ul,ol{{margin:0 0 3mm;padding-left:6mm}} li{{margin:0 0 1.4mm}}
 ol.steps{{list-style:none;counter-reset:s;padding-left:0}}
 ol.steps>li{{counter-increment:s;position:relative;padding-left:10mm;margin-bottom:2.2mm}}
-ol.steps>li::before{{content:counter(s);position:absolute;left:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;background:#CD1719;color:#fff;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center}}
+ol.steps>li::before{{content:counter(s);position:absolute;left:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;background:#C50E1F;color:#fff;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center}}
 .two{{display:grid;grid-template-columns:1.25fr 1fr;gap:7mm;align-items:start;margin-bottom:3mm}}
 figure.shot{{margin:0 0 3mm;page-break-inside:avoid}}
 figure.shot img{{width:100%;border:1px solid #E4E2DD;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:block}}
@@ -47,18 +47,18 @@ figure.shot img{{width:100%;border:1px solid #E4E2DD;border-radius:8px;box-shado
 main > figure.shot img{{width:48mm;margin:0 auto}} main > figure.shot{{text-align:center}}
 figure.sm img{{width:62%}}
 figcaption{{font-size:8.5pt;color:#5B6168;margin-top:1.5mm}}
-.note{{font-size:9.3pt;color:#4A4F55;border-left:3px solid #E4E2DD;padding-left:3mm}}
+.note{{font-size:9.3pt;color:#4B4B4D;border-left:3px solid #E4E2DD;padding-left:3mm}}
 .box{{background:#F4F3F0;border-radius:8px;padding:4mm 5mm;margin:3mm 0 4mm;page-break-inside:avoid}}
 .box.warn{{background:#FFF6DB;border:1px solid #F3E3B0}}
 .box .two{{grid-template-columns:1fr 1fr;margin:2mm 0}}
 .ok{{color:#1E6B35;font-weight:700;margin:0 0 1mm}} .no{{color:#A51214;font-weight:700;margin:0 0 1mm}}
-ul.cl{{list-style:none;padding-left:0}} ul.cl li::before{{content:"☐  ";color:#CD1719;font-size:12pt}}
+ul.cl{{list-style:none;padding-left:0}} ul.cl li::before{{content:"☐  ";color:#C50E1F;font-size:12pt}}
 table{{width:100%;border-collapse:collapse;margin:1mm 0 4mm;font-size:9.3pt}}
 thead{{display:table-header-group}} tr{{page-break-inside:avoid}}
 th{{background:#1F2328;color:#fff;text-align:left;padding:5px 6px}} td{{border-bottom:1px solid #E4E2DD;padding:5px 6px;vertical-align:top}}
 tbody tr:nth-child(even) td{{background:#F8F7F4}}
 .r{{display:inline-block;font-family:FwText;font-size:8.5pt;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;vertical-align:middle;letter-spacing:.02em}}
-.r.a{{background:#4A4F55}} .r.f{{background:#A51214}} .r.ad{{background:#1F2328}}
+.r.a{{background:#4B4B4D}} .r.f{{background:#A51214}} .r.ad{{background:#1F2328}}
 .g{{color:#1E6B35;font-weight:700}} .y{{color:#8A5A00;font-weight:700}} .rd{{color:#A51214;font-weight:700}}
 dl.faq dt{{font-weight:700;margin-top:3mm}} dl.faq dd{{margin:1mm 0 0 0}}
 '''

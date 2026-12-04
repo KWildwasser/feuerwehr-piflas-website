@@ -901,7 +901,7 @@ async def main():
             rec('125 Jahre' in await pg.text_content('#mnav'), 'Jubiläum: Menüpunkt vorhanden')
             cd = await pg.inner_text('#jub-band .cd')
             rec('Tage bis' in cd and 'Fischgrillen' in cd and '21.03.2027' in cd, 'Jubiläum: Countdown zum nächsten Fest', cd)
-            rec(await pg.locator('#jub-band .balken[aria-hidden=true]').count() == 1, 'Jubiläum: Balken aus der Vereinsgrafik, für Screenreader ausgeblendet')
+            rec((await pg.inner_text('#jub-band .tag.hl.jahre')).strip() == '1902 – 2027', 'Jubiläum: Jahreszahlen weiß im Balken aus der Vereinsgrafik (N-14)')
             await pg.evaluate("location.hash='termine'"); await pg.wait_for_timeout(100)
             await pg.click('button.chip[data-k="Jubiläum"]'); await pg.wait_for_timeout(60)
             rec(await pg.locator('main .list .li').count() == 4, 'Termine: Filter Jubiläum zeigt 4 Feste')
