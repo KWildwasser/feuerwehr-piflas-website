@@ -118,6 +118,13 @@ async def main():
             rec(all(x['right'] <= vw + .5 for x in bl), f'[{vname}] N-14: Balken-Elemente ragen nicht über den Rand')
             if vname == '1280':
                 rec(any(not x['fb'] for x in bl), '[1280] N-14: am Rechner zeigt der Haupt-Button die ganze Balken-Grafik')
+            if vname == '1280':
+                lay = await pg.evaluate("""(() => { const b = [...document.querySelectorAll('.hero .hrow .btn')].map(e => e.getBoundingClientRect()), f = document.querySelector('.hero figure').getBoundingClientRect();
+                    const tr = document.querySelector('.top .tr').getBoundingClientRect(), a = document.querySelector('.top .hanm').getBoundingClientRect();
+                    return {zeile: b.length == 2 && Math.abs(b[0].top - b[1].top) < 2, unter: b[0].top >= f.bottom - 30, rechts: a.width > 0 && a.right >= tr.right - 1, hyph: getComputedStyle(document.querySelector('.hero h1')).hyphens}; })()""")
+                rec(lay['zeile'] and lay['unter'], '[1280] F-01: Buttons nebeneinander unter Bild und Text', str(lay))
+                rec(lay['rechts'], '[1280] F-11: Anmelden am Rechner ganz rechts im Kopf', str(lay))
+            rec((await pg.evaluate("getComputedStyle(document.querySelector('.hero h1')).hyphens")) == 'manual', f'[{vname}] F-01: Überschrift der Bühne ohne Worttrennung')
             tr = await pg.evaluate("getComputedStyle(document.querySelector('.hero .btn.o'), '::before').transform")
             rec(tr.startswith('matrix'), f'[{vname}] N-08: Buttons als schräger Balken (balken-schraeg, 20,6°)', tr)
             await pg.evaluate("location.hash='fahrzeuge'"); await pg.wait_for_timeout(200)

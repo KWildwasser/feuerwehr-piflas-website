@@ -65,6 +65,8 @@ button{cursor:pointer}
 .dnav a{color:var(--ink);text-decoration:none;padding:8px 0}
 .dnav a[aria-current=page]{color:var(--rot)}
 @media(min-width:960px){.dnav{display:flex}}
+/* F-11: am Rechner „Anmelden“ ganz rechts im Kopf (dunkelgrau, schräger Balken); am Handy ganz oben im Menü */
+.hanm{display:none!important}@media(min-width:960px){.hanm{display:inline-flex!important;--bf:#3A3F45}.hanm:hover{--bf:var(--ink)}}
 
 /* Menü */
 .scrim{position:fixed;inset:0;background:rgba(20,23,26,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -86,7 +88,9 @@ body.mopen .drawer{transform:none}
 /* Bühne */
 .hero{background:var(--ink);color:#fff;padding:24px 0 30px}
 .hero .wrap{display:grid;gap:18px}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}.hero .ph{order:2}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center}.hero .ph{order:2}.hero .hrow{grid-column:1/-1;flex-wrap:nowrap}}
+/* F-01: Überschrift der Bühne ohne Worttrennung; Buttons am Rechner in einer Zeile unter Bild und Text */
+.hero h1{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
 .ph{border-radius:16px;background:#33383E;border:1px dashed #6B7178;color:#C9CBCE;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:15px}
 .hero .k{color:#C9CBCE;font-weight:500;font-size:15px}
 .hero p.l{color:#E3E4E6;font-size:18px}
@@ -846,8 +850,8 @@ const eRow = (e, i) => `<button class="li${S.neu === e.id ? ' neu' : ''}" data-a
 const tRow = (t, vm) => `<div class="li${t.neu && S.neu === 'termin' ? ' neu' : ''}${t.jub ? ' jubrow' : ''}"><span class="cal"><b>${String(t.d).padStart(2,'0')}</b><span>${MON[t.m]}</span></span><span style="flex:1">${t.jub ? '<span class="tag t-jub">125 Jahre</span> ' : ''}<b>${esc(t.t)}</b><span class="mini" style="font-size:15px">${esc(t.o)}</span></span>${vm ? `<button class="ib" data-act="vormerken" data-t="${esc(t.t)}" aria-label="${esc(t.t)} vormerken (Kalenderdatei)" title="Vormerken">${I.cal}</button>` : ''}</div>`;
 const f = (label, inner) => `<label class="f">${label}${inner}</label>`;
 const pubHead = r => `<header class="top"><div class="wrap"><a href="#start" aria-label="Feuerwehr Piflas – Startseite"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
-  <nav class="dnav" aria-label="Hauptmenü">${pubList().slice(1,6).map(([k,l]) => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${l}</a>`).join('')}<a href="#login">Anmelden</a></nav>
-  <div class="tr"><button class="ib menu" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`;
+  <nav class="dnav" aria-label="Hauptmenü">${pubList().slice(1,6).map(([k,l]) => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${l}</a>`).join('')}</nav>
+  <div class="tr"><button class="ib menu" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button><a class="btn dk sm hanm" href="#login">Anmelden</a></div></div></header>`;
 const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span>
   <span>Feuerwehr Piflas e.V.<br>Gartenstraße 2, 84030 Ergolding / Piflas<br>info@feuerwehr-piflas.de · 0871 1433372 (nicht ständig besetzt)</span>
   <nav aria-label="Fußzeile"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="https://www.instagram.com/feuerwehrpiflas/">Instagram</a><a href="https://www.facebook.com/feuerwehrpiflas">Facebook</a><a href="#partner">Partnerfeuerwehren</a><a href="#login">Anmelden für Mitglieder</a></nav>
@@ -898,8 +902,8 @@ V.start = () => {
   <figure style="margin:0"><img class="pic" src="${IMG.halle}" alt="Gerätehaus der Feuerwehr Piflas bei Nacht, Tore offen, Einsatzfahrzeuge in der Halle"><figcaption class="cap">Unser Gerätehaus in der Gartenstraße</figcaption></figure>
   <div class="stack">${jubActive() ? `<a class="jubchip" href="#jubilaeum">125 Jahre · Festjahr 2027</a>` : ''}<span class="k">Ortsfeuerwehr des Marktes Ergolding</span>
   <h1>Für Piflas im Einsatz. Ehrenamtlich, rund um die Uhr.</h1>
-  <p class="l">Brände, Unfälle, Hochwasser: Wir sind da, wenn du uns brauchst. Und wir suchen Verstärkung – vielleicht dich?</p>
-  <div class="row2"><a class="btn wl" href="#mitmachen">Mitmachen</a><a class="btn o" href="#foerdern">Fördermitglied werden</a></div></div>
+  <p class="l">Brände, Unfälle, Hochwasser: Wir sind da, wenn du uns brauchst. Und wir suchen Verstärkung – vielleicht dich?</p></div>
+  <div class="row2 hrow"><a class="btn wl" href="#mitmachen">Mitmachen</a><a class="btn o" href="#foerdern">Fördermitglied werden</a></div>
 </div></section>
 ${sec(`<div class="k112"><a href="tel:112" aria-label="Notruf 112 anrufen">112</a><span><b>Im Notfall immer 112 wählen.</b> Die Integrierte Leitstelle alarmiert uns direkt. Das Gerätehaus ist nicht ständig besetzt.</span></div>`)}
 ${warnBand()}

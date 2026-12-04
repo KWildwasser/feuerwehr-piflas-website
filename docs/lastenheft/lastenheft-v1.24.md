@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-04.12.2026 · Korbinian · Version 1.23 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+04.12.2026 · Korbinian · Version 1.24 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -11,7 +11,7 @@
 - **Leitprinzip:** Ehrenamtliche ohne IT-Kenntnisse können die Seite auch in Jahren noch betreuen (2.11).
 - **Vorhanden:**
   - Übergangsseite
-  - Klickbare Demo v17 mit Testsuite (726 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
+  - Klickbare Demo v17 mit Testsuite (732 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
   - Anleitung „Schnittstellen reparieren“ für die Technik (A-12)
   - Handbuch für den Mitgliederbereich
   - Backup-Paket
@@ -50,7 +50,7 @@ Priorität: **Muss** = zum Go-live, **Soll** = kurz danach, **Kann** = später. 
 
 | ID | Bereich | Inhalt | Prio |
 | --- | --- | --- | --- |
-| F-01 | Startseite | Von oben nach unten: (1) Bühne mit Foto und den Buttons „Mitmachen“ und „Fördermitglied werden“. (2) Notruf 112, darunter 14 Tage vor Warntag oder Probealarm ein Hinweis (C-07). (3) Jubiläumsbereich, nur im Festjahr (J-02). (4) Nächste 3 Termine und letzte 3 Einsätze. (5) „Aus dem Vereinsleben“: 3 Foto-Kacheln mit Link zum Beitrag. (6) Mitmach-Bereich (F-06). (7) Bürgertipp oder Sonderhinweis (C-04). (8) Instagram-Vorschau (I-01). Keine Fahrzeugdaten. | Muss |
+| F-01 | Startseite | Von oben nach unten: (1) Bühne mit Foto und den Buttons „Mitmachen“ und „Fördermitglied werden“; am Rechner stehen beide nebeneinander in einer Zeile unter Text und Foto, am Handy direkt unter dem Text. Die Überschrift der Bühne wird nicht getrennt (keine automatische Worttrennung). (2) Notruf 112, darunter 14 Tage vor Warntag oder Probealarm ein Hinweis (C-07). (3) Jubiläumsbereich, nur im Festjahr (J-02). (4) Nächste 3 Termine und letzte 3 Einsätze. (5) „Aus dem Vereinsleben“: 3 Foto-Kacheln mit Link zum Beitrag. (6) Mitmach-Bereich (F-06). (7) Bürgertipp oder Sonderhinweis (C-04). (8) Instagram-Vorschau (I-01). Keine Fahrzeugdaten. | Muss |
 | F-02 | Aktuelles | Beiträge als Liste mit Foto, filterbar nach Kategorie; zuerst die neuesten 6, weitere mit „Weitere Berichte laden“. Beitragsseite mit Titelbild, Text und Galerie. | Muss |
 | F-03 | Einsätze | Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über eine Auswahl; filterbar nach Einsatzart; je 20 Einsätze, weitere mit „Weitere Einsätze anzeigen“. Detail mit Einsatzart, Ort (Ortsteil bzw. bei überörtlichen Einsätzen die Gemeinde), gerundeter Uhrzeit, Fahrzeugen, Kurzbericht und Fotos. Jahresstatistik (D-07). | Muss |
 | F-04 | Termine | Nicht-private DIVERA-Termine (D-05) mit Kategorien. Jubiläumstermine gekennzeichnet. „Vormerken“ je Termin als Kalenderdatei (.ics) und Kalender-Abo. | Muss |
@@ -60,7 +60,7 @@ Priorität: **Muss** = zum Go-live, **Soll** = kurz danach, **Kann** = später. 
 | F-08 | Verein & Chronik | Vorstandschaft, Mitgliedschaft und Chronik ab Gründung. Das Festjahr 2027 bleibt nach dem Jubiläum in der Chronik (J-06). Verweis auf die Partnerfeuerwehren. Einleitung, Vorstandschaft und Chronik im Backend pflegbar (B-21). Die Vorstandschaft zeigt die Ämter laut Satzung § 8: Vorsitz, stellvertretender Vorsitz, Kommandant, stellvertretende Kommandanten, Schriftführung, Kasse; als Beisitz Jugendwart, zwei Vertretungen der Mannschaft und zwei Vertretungen der Löschmeister. Namen nur nach Freigabe durch die Gewählten, bis dahin [Name]. | Muss |
 | F-09 | Partnerfeuerwehren | Eigene Seite. Je Wehr (Ergolding, Oberglaim) eine Karte mit Kurzbeschreibung und Button „Zur Website“. Reine Links mit neuem Tab und rel=noopener, nichts eingebettet. Die Adressen pflegen die Admins im System-Bereich. | Muss |
 | F-10 | Bürgerinfos, Fördermitglied, Impressum/Datenschutz | Siehe 2.7, 2.8 und 3.1. | Muss |
-| F-11 | Navigation | Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 steht auf der Startseite, F-01, und in den Bürgerinfos, C-01). Im Menü ganz oben ein großer Knopf „Anmelden“ (dunkelgrau als Kontrast zum hellen Menü, nicht rot, senkrecht mittig; angemeldet: „Zum Mitgliederbereich“). Die Gruppen haben eine graue Überschrift auf hellem Band, ihre Seiten stehen eingerückt mit Linie darunter; nur die aktuelle Seite trägt eine rote Linie. Menü: Start · 125 Jahre (nur im Festjahr) · **Aktuell:** Aktuelles, Einsätze, Termine · **Mitmachen:** Aktiv mitmachen, Jugendfeuerwehr, Fördermitglied werden · **Ratgeber:** Bürgerinfos · **Über uns:** Verein & Chronik, Fahrzeuge & Technik, Partnerfeuerwehren. Neue Seiten kommen in eine bestehende Gruppe. Keine eigene Seite für den Gemeinderat. | Muss |
+| F-11 | Navigation | Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 steht auf der Startseite, F-01, und in den Bürgerinfos, C-01). Am Rechner steht „Anmelden“ ganz rechts im Kopf; im Menü ganz oben ein großer Knopf „Anmelden“ (dunkelgrau als Kontrast zum hellen Menü, nicht rot, senkrecht mittig; angemeldet: „Zum Mitgliederbereich“). Die Gruppen haben eine graue Überschrift auf hellem Band, ihre Seiten stehen eingerückt mit Linie darunter; nur die aktuelle Seite trägt eine rote Linie. Menü: Start · 125 Jahre (nur im Festjahr) · **Aktuell:** Aktuelles, Einsätze, Termine · **Mitmachen:** Aktiv mitmachen, Jugendfeuerwehr, Fördermitglied werden · **Ratgeber:** Bürgerinfos · **Über uns:** Verein & Chronik, Fahrzeuge & Technik, Partnerfeuerwehren. Neue Seiten kommen in eine bestehende Gruppe. Keine eigene Seite für den Gemeinderat. | Muss |
 | F-12 | Fußzeile | Adresse, E-Mail, Telefon (nicht ständig besetzt), Impressum, Datenschutz, Instagram, Facebook, Partnerfeuerwehren, „Anmelden für Mitglieder“, Bildnachweis. | Muss |
 | F-13 | Archiv | Ausgewählte alte Einsatzberichte aus Joomla übernehmen, alte Adressen mit 301 weiterleiten. | Soll |
 | F-14 | Suche | Volltextsuche. | Kann |
@@ -379,7 +379,7 @@ Bei Widersprüchen gilt das Lastenheft. Demo und Handbuch werden dann angepasst.
 | --- | --- | --- |
 | Lastenheft (dieses Dokument) | Was gebaut wird | Online-Dokument, Claude-Projekt, PDF |
 | Demo v17 | Verbindliche Vorlage für Aufbau, Texte und Abläufe. Statisch, ohne Datenbank; Demo-Steuerung und Schnell-Anmeldung gibt es nur dort; die Bereichsredaktion ist in der Demo nur bei der Einladung wählbar. | Artefakt-Link, Backup |
-| Testsuite (726 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
+| Testsuite (732 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
 | Anleitung „Schnittstellen reparieren“ | Reparatur von DIVERA und Instagram durch die Technik (A-12) | GitHub, Backup (`betrieb/schnittstellen.md`) |
 | Handbuch Mitgliederbereich 1.20 | Anleitung für alle Rollen (A-06), in der Demo nach dem Anmelden verlinkt | PDF, Backup |
 | Corporate Design | Logo, Farben, Schrift | Claude-Projekt |
@@ -460,9 +460,9 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Ergebnis | Stand |
 | --- | --- |
 | Übergangsseite | Fertig zum Hochladen |
-| Demo v17 + Testsuite (726 + 68 Prüfungen) | Fertig, auf GitHub Pages |
+| Demo v17 + Testsuite (732 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.23 |
+| Lastenheft | Version 1.24 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -594,7 +594,7 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.13 | 23.11.2026 | Neu 2.13 Lernen gern und leicht (E-15 bis E-28) mit Themenplan für Kommandanten. Demo v12, 686 Prüfungen, Handbuch 1.11. |
 | 1.14 | 23.11.2026 | B-10: nach dem Speichern in der Ansicht bleiben; neu B-23: öffentliche Seiten angemeldet mit Kopf und Leiste. Demo v13, 693 Prüfungen, Handbuch 1.12. |
 | 1.15 | 23.11.2026 | Aufgeräumt, ohne neue Anforderungen: Doppelungen in 2.12 und 2.13 entfernt (E-02, E-05, E-06, E-07, E-13, E-14, E-24; Widerspruch 44/56 px aufgelöst), A-06 gekürzt, offene Punkte „Lernen“ gebündelt, Änderungsverlauf gekürzt. Demo ohne ungenutzten Code. Demo v14, Testsuite (693 Prüfungen), Handbuch 1.13. |
-| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (726 Prüfungen), Handbuch 1.14. |
+| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (732 Prüfungen), Handbuch 1.14. |
 | 1.17 | 23.11.2026 | F-11: Menü-Knopf heißt nur „Login“, hell statt rot und senkrecht mittig; Gruppen-Überschriften grau, Rot nur für die aktuelle Seite. Demo v16 (ganze Website optisch überarbeitet), 700 Prüfungen, Handbuch 1.16. |
 | 1.18 | 23.11.2026 | E-17: „Los geht’s“ auf der Karte führt direkt zur ersten Seite, kein doppeltes „Los geht’s“; Überblick zählt nicht als Schritt. F-11: Login-Knopf dunkelgrau. Demo v16, 700 Prüfungen, Handbuch 1.17. |
 | 1.19 | 23.11.2026 | Prüfung der Testabdeckung, Sicherheits- und Ausfalltests. Präzisiert: B-05 (Sperre nach 5 Fehlversuchen, Passwort-Link), B-08 (Austritt), B-20 (keine Doppel-Einträge), N-05 (Rechte je Aktion, nur https-Links), N-11 (test_security.py, ABDECKUNG.md), F-04 (Vormerken je Termin). Demo v17, 700 + 68 Prüfungen, Handbuch 1.18. |
@@ -602,3 +602,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.21 | 27.11.2026 | Satzung eingearbeitet: 2.8 „keine Spenden online“ ist eine Festlegung des Projekts, keine Vorgabe der Satzung (§ 12), L-10 angepasst; Satzungsregeln für Fördermitglieder (§§ 3, 4, 6); neu S-04 (Beitritt nur schriftlich per PDF); F-08 Ämter der Vorstandschaft laut § 8; L-07 Vertretung im Impressum laut § 9 Abs. 2; offene Punkte zu Vereinsname, Pflege der Vereinsseite und Lernergebnissen (§ 16). Demo: Beispieltermine relativ zum heutigen Datum; Testsuite mit fester Uhr (23.11.2026), damit sie an jedem Tag gleich läuft. Demo v17, 703 + 68 Prüfungen, Handbuch 1.19. |
 | 1.22 | 04.12.2026 | Jubiläum (2.10): echte Termine laut Save-the-Date (Fischgrillen 21.03., Piflaser-Kuppel-Cup 24.04., Piflaser Blaulichttag 13.06., Dorffest 12.09.2027), Gründung 1902 bestätigt; Übergangsseite kündigt die Termine an; rote Balken aus den Vereinsgrafiken in der Demo; offene Punkte zu Logo-Dateien, Rot, Schriften und historischem Foto. Demo v17, 705 + 68 Prüfungen, Handbuch 1.19. |
 | 1.23 | 04.12.2026 | Neu N-14: Balken-Grafik der Corporate Identity unverändert für wichtige Buttons und Hervorhebungen, rechts als Parallelogramm verlängert, einheitliche Höhe, sonst einfaches Parallelogramm; N-08: alle Buttons als schräger Balken. Demo v17, 726 + 68 Prüfungen, Handbuch 1.20. |
+| 1.24 | 04.12.2026 | F-01: Buttons der Bühne am Rechner nebeneinander unter Text und Foto, Überschrift ohne Worttrennung; F-11: „Anmelden“ am Rechner ganz rechts im Kopf. Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
