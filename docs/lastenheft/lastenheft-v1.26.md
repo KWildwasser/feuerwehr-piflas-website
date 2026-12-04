@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-05.12.2026 · Korbinian · Version 1.25 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+05.12.2026 · Korbinian · Version 1.26 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -11,7 +11,7 @@
 - **Leitprinzip:** Ehrenamtliche ohne IT-Kenntnisse können die Seite auch in Jahren noch betreuen (2.11).
 - **Vorhanden:**
   - Übergangsseite
-  - Klickbare Demo v17 mit Testsuite (732 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
+  - Klickbare Demo v17 mit Testsuite (738 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
   - Anleitung „Schnittstellen reparieren“ für die Technik (A-12)
   - Handbuch für den Mitgliederbereich
   - Backup-Paket
@@ -310,7 +310,7 @@ Es ist davon auszugehen, dass nicht alle Mitglieder gern Weiterbildungen machen 
 | N-11 | Tests | Die Prüfungen der Demo-Testsuite sind die Abnahmeliste: Rollen, Anonymisierung, Freigabe-Sperre, keine externen Anfragen, Darstellung ab 360 px, Robustheit gegen fehlerhafte Eingaben. Dazu Sicherheits- und Ausfalltests (test_security.py): Rechte je Rolle und Aktion, Schadcode in allen Formularen, Anmelde-Sperre, gestörte Schnittstellen, Doppelklicks. Welche ID welche Prüfung hat, steht in demo/ABDECKUNG.md; dort ist für jede ID auch die Prüfung in der echten Website festgelegt. |
 | N-12 | SEO | Saubere Adressen, Sitemap, strukturierte Daten für Organisation und Termine. |
 | N-13 | Frauen und Männer | Frauen werden genauso angesprochen wie Männer – selbstverständlich, nicht aufdringlich. Wo die Wahl besteht: (1) neutrale Formen zuerst (Mitglieder, Team, Redaktion, Ansprechperson, alle, die helfen). (2) Sonst beide Formen ausgeschrieben (Bürgerinnen und Bürger), in knappen Beschriftungen mit Schrägstrich (Webmaster/in). (3) Keine Sternchen oder Doppelpunkte – besser lesbar und für Vorleseprogramme. Ausnahmen: „Kommandant“ statt „Kommando“, weil ein Kommandant die Feuerwehr leitet, und „Admin“ statt „Administration“. Feuerwehrfunktionen heißen wie in den Feuerwehr-Dienstvorschriften (FwDV) und den bayerischen Vorschriften, z. B. Gruppenführer, Maschinist, Atemschutzgeräteträger, Jugendwart. Rollen auf der Website: Admin, Kommandant · Freigabe, Redaktion, Bereichsredaktion, Mitglied. Fotos und Bildbeschreibungen zeigen, wo möglich, Frauen und Männer. Auf „Mitmachen“ steht ausdrücklich, dass Frauen und Männer gleichermaßen willkommen sind. Gilt auch für Mails, Handbuch und Textvorlagen; die Demo-Testsuite prüft auf rein männliche Formen außerhalb dieser Ausnahmen. |
-| N-14 | Balken-Grafik | Die Grafik `balken-design-ff-piflas.svg` ist Teil der Corporate Identity (auch auf Kleidung und Fahrzeugen). Sie wird nie gestaucht, abgeschnitten oder sonst in ihrem Charakter verändert, immer im Seitenverhältnis 298,7 : 44,2. Wichtige Buttons (Haupt-Aufruf, höchstens einer je Abschnitt, z. B. „Mitmachen“, „Ich bin interessiert“) und Hervorhebungen (z. B. „125 Jahre · Festjahr 2027“, „Neu im Fuhrpark“): links die ganze Grafik, rechts als rotes Parallelogramm (20,6°) verlängert, darauf der Text; die Verlängerung ist variabel. Alle Balken-Elemente einer Seite sind gleich hoch (48 px). Wo der Platz nicht reicht (z. B. am Handy oder in schmalen Spalten), steht stattdessen das einfache Parallelogramm wie bei allen übrigen Buttons. Die Grafik ist Schmuck und für Vorlesesoftware ausgeblendet; Tippfläche und Kontrast wie N-02. |
+| N-14 | Balken-Grafik | Die Grafik `balken-design-ff-piflas.svg` ist Teil der Corporate Identity (auch auf Kleidung und Fahrzeugen). Sie wird nie gestaucht, abgeschnitten oder sonst in ihrem Charakter verändert, immer im Seitenverhältnis 298,7 : 44,2. Wichtige Buttons (Haupt-Aufruf, höchstens einer je Abschnitt, z. B. „Mitmachen“, „Ich bin interessiert“) und Hervorhebungen (z. B. „125 Jahre · Festjahr 2027“, „Neu im Fuhrpark“): links die ganze Grafik, rechts als rotes Parallelogramm (20,6°) verlängert, darauf der Text; die Verlängerung ist variabel. Alle Balken-Elemente einer Seite sind gleich hoch (48 px). Zweite Form: Text links auf dem Parallelogramm, rechts die Grafik um 180° gedreht (die Schräge bleibt gleich). Sie ist frei wählbar, wo sie inhaltlich oder gestalterisch besser passt (Stil „Balken rechts (wichtig)“), und wird automatisch genommen, wo die Grafik links nicht ganz hineinpasst (z. B. am Handy). Die Grafik bleibt dabei möglichst mit Abstand im Inhalt; nur wenn der Platz nicht reicht, läuft sie über den rechten Bildschirmrand hinaus – links und innerhalb der Seite wird sie nie abgeschnitten, die Seite lässt sich nicht seitlich verschieben. Das einfache Parallelogramm nur, wenn nicht einmal der Text Platz hat. Die Grafik ist Schmuck und für Vorlesesoftware ausgeblendet; Tippfläche und Kontrast wie N-02. |
 
 ### 3.1 Rechtlicher Rahmen
 
@@ -379,7 +379,7 @@ Bei Widersprüchen gilt das Lastenheft. Demo und Handbuch werden dann angepasst.
 | --- | --- | --- |
 | Lastenheft (dieses Dokument) | Was gebaut wird | Online-Dokument, Claude-Projekt, PDF |
 | Demo v17 | Verbindliche Vorlage für Aufbau, Texte und Abläufe. Statisch, ohne Datenbank; Demo-Steuerung und Schnell-Anmeldung gibt es nur dort; die Bereichsredaktion ist in der Demo nur bei der Einladung wählbar. | Artefakt-Link, Backup |
-| Testsuite (732 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
+| Testsuite (738 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
 | Anleitung „Schnittstellen reparieren“ | Reparatur von DIVERA und Instagram durch die Technik (A-12) | GitHub, Backup (`betrieb/schnittstellen.md`) |
 | Handbuch Mitgliederbereich 1.20 | Anleitung für alle Rollen (A-06), in der Demo nach dem Anmelden verlinkt | PDF, Backup |
 | Corporate Design | Logo, Farben, Schrift | Claude-Projekt |
@@ -460,9 +460,9 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Ergebnis | Stand |
 | --- | --- |
 | Übergangsseite | Fertig zum Hochladen |
-| Demo v17 + Testsuite (732 + 68 Prüfungen) | Fertig, auf GitHub Pages |
+| Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.25 |
+| Lastenheft | Version 1.26 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -594,7 +594,7 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.13 | 23.11.2026 | Neu 2.13 Lernen gern und leicht (E-15 bis E-28) mit Themenplan für Kommandanten. Demo v12, 686 Prüfungen, Handbuch 1.11. |
 | 1.14 | 23.11.2026 | B-10: nach dem Speichern in der Ansicht bleiben; neu B-23: öffentliche Seiten angemeldet mit Kopf und Leiste. Demo v13, 693 Prüfungen, Handbuch 1.12. |
 | 1.15 | 23.11.2026 | Aufgeräumt, ohne neue Anforderungen: Doppelungen in 2.12 und 2.13 entfernt (E-02, E-05, E-06, E-07, E-13, E-14, E-24; Widerspruch 44/56 px aufgelöst), A-06 gekürzt, offene Punkte „Lernen“ gebündelt, Änderungsverlauf gekürzt. Demo ohne ungenutzten Code. Demo v14, Testsuite (693 Prüfungen), Handbuch 1.13. |
-| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (732 Prüfungen), Handbuch 1.14. |
+| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (738 Prüfungen), Handbuch 1.14. |
 | 1.17 | 23.11.2026 | F-11: Menü-Knopf heißt nur „Login“, hell statt rot und senkrecht mittig; Gruppen-Überschriften grau, Rot nur für die aktuelle Seite. Demo v16 (ganze Website optisch überarbeitet), 700 Prüfungen, Handbuch 1.16. |
 | 1.18 | 23.11.2026 | E-17: „Los geht’s“ auf der Karte führt direkt zur ersten Seite, kein doppeltes „Los geht’s“; Überblick zählt nicht als Schritt. F-11: Login-Knopf dunkelgrau. Demo v16, 700 Prüfungen, Handbuch 1.17. |
 | 1.19 | 23.11.2026 | Prüfung der Testabdeckung, Sicherheits- und Ausfalltests. Präzisiert: B-05 (Sperre nach 5 Fehlversuchen, Passwort-Link), B-08 (Austritt), B-20 (keine Doppel-Einträge), N-05 (Rechte je Aktion, nur https-Links), N-11 (test_security.py, ABDECKUNG.md), F-04 (Vormerken je Termin). Demo v17, 700 + 68 Prüfungen, Handbuch 1.18. |
@@ -604,3 +604,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.23 | 04.12.2026 | Neu N-14: Balken-Grafik der Corporate Identity unverändert für wichtige Buttons und Hervorhebungen, rechts als Parallelogramm verlängert, einheitliche Höhe, sonst einfaches Parallelogramm; N-08: alle Buttons als schräger Balken. Demo v17, 726 + 68 Prüfungen, Handbuch 1.20. |
 | 1.24 | 04.12.2026 | F-01: Buttons der Bühne am Rechner nebeneinander unter Text und Foto, Überschrift ohne Worttrennung; F-11: „Anmelden“ am Rechner ganz rechts im Kopf. Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
 | 1.25 | 05.12.2026 | J-03: Flyer zum Festjahr auf der Jubiläumsseite; Mail-Versand geprüft; 2-Faktor mit dem Plugin „Two Factor“ (B-04, auf der Testseite eingerichtet); Website-Icon „FP“ (Corporate Design). Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
+| 1.26 | 05.12.2026 | N-14: zweite Form „Grafik rechts“ (um 180° gedreht), frei wählbar und automatisch bei Platzmangel, darf über den rechten Bildschirmrand laufen; einfaches Parallelogramm nur noch als Notlösung. Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |

@@ -16,7 +16,7 @@
 :root{color-scheme:light;--rot:#CD1719;--rot-d:#A51214;--ink:#1F2328;--grau:#4A4F55;--g2:#5B6168;--hell:#F4F3F0;--linie:#E4E2DD;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 FwText,system-ui,-apple-system,sans-serif;overflow-x:clip}
 /* Lange Wörter und Adressen umbrechen statt die Seite zu verbreitern */
 main,.foot,.top{overflow-wrap:anywhere}h1,h2,h3{hyphens:auto}
@@ -160,6 +160,7 @@ body.mopen .drawer{transform:none}
 .seal small{font:600 14px/1.2 FwText,sans-serif;letter-spacing:.02em}
 .balken{display:block;height:48px;width:calc(48px * 6.7579);background:var(--ul) left top/100% 100% no-repeat;flex:none}
 .balken.fb{width:96px;background:#CD1719;transform:skewX(-20.6deg);margin-left:9px}
+.balken.rv{transform:rotate(180deg)}
 .jub{background:#FFF4E0;border-top:4px solid #C99A2E;border-bottom:4px solid #C99A2E}
 .jubg{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .jubg .stack{flex:1 1 280px}
@@ -459,6 +460,12 @@ h3{letter-spacing:-.005em}
 .btn.wl.fb,.jubchip.fb,.tag.hl.fb{padding:0 28px;white-space:normal}
 .btn.wl.fb::before,.jubchip.fb::before,.tag.hl.fb::before{left:9px;right:9px;width:auto;background:#CD1719;transform:skewX(-20.6deg)}
 .btn.wl.fb::after,.jubchip.fb::after,.tag.hl.fb::after{display:none}
+/* N-14 (1.26): passt die Grafik links nicht, steht sie um 180° gedreht rechts am Text und darf über den rechten Bildschirmrand laufen */
+.btn.wl.rv,.jubchip.rv,.tag.hl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
+.btn.wl.rv::before,.jubchip.rv::before,.tag.hl.rv::before{left:auto;right:0;transform:rotate(180deg)}
+.btn.wl.rv::after,.btn.wl.wr:not(.fb)::after,.jubchip.rv::after,.tag.hl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
+/* N-14: frei wählbar „Grafik rechts“ (Klasse wr), wo es inhaltlich oder gestalterisch besser passt */
+.btn.wl.wr:not(.fb){padding:0 calc(var(--uz) + 4px) 0 30px}.btn.wl.wr:not(.fb)::before{left:auto;right:0;transform:rotate(180deg)}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
 .chip:hover{background:#EFEDE8}
 .chip[aria-pressed=true]{box-shadow:none}
@@ -2357,12 +2364,16 @@ window.addEventListener('hashchange', () => { closeAll(); if (route() !== 'redak
 render();
 }
 
-/* N-14: Balken-Grafik nur, wenn sie ganz hineinpasst – sonst das einfache Parallelogramm (.fb) */
+/* N-14: Balken-Grafik links, wenn sie ganz hineinpasst. Sonst um 180° gedreht rechts am Text (.rv), notfalls über den
+   rechten Bildschirmrand hinaus; das einfache Parallelogramm (.fb) nur, wenn nicht einmal der Text Platz hat. */
 const fitBalken = () => document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken').forEach(el => {
-  el.classList.remove('fb');
-  const p = el.parentElement, cs = getComputedStyle(p);
-  const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  if (el.offsetWidth > frei + .5 || el.getBoundingClientRect().right > document.documentElement.clientWidth) el.classList.add('fb');
+  el.classList.remove('fb', 'rv');
+  const p = el.parentElement, cs = getComputedStyle(p), vw = document.documentElement.clientWidth;
+  const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), wr = el.classList.contains('wr');
+  if (!wr && el.offsetWidth <= frei + .5 && el.getBoundingClientRect().right <= vw) return;
+  if (!wr) el.classList.add('rv');
+  const uz = el.classList.contains('balken') ? 0 : 48 * 6.7579 - 48 * .7;
+  if (el.getBoundingClientRect().left < 0 || el.getBoundingClientRect().right - uz > vw) { el.classList.remove('rv'); el.classList.add('fb'); }
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));
