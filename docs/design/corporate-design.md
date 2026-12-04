@@ -1,6 +1,6 @@
 # Corporate Design – Feuerwehr Piflas (Website)
 
-Stand: 23.11.2026 · Quelle: Briefpapier des Vereins (Logo) und Demo v5 (freigegebene Gestaltung, Lastenheft N-08)
+Stand: 04.12.2026 · Quelle: Briefpapier des Vereins (Logo), Grafiken des Vereins vom 30.11.2026 (Logos, Balken, Flyer zum Jubiläum) und Demo v5 (freigegebene Gestaltung, Lastenheft N-08)
 
 Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text und lässt sich deshalb nicht als Projektdokument hochladen. Das Logo ist hier beschrieben. Die Logo-Dateien liegen im Backup unter `assets/logo.svg`, `assets/logo-weiss.svg` und als PNG unter `assets/logo-png/`, das Briefpapier unter `assets/briefpapier.docx`.
 
@@ -14,11 +14,17 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 - Auf Fotos nur auf ruhigen, dunklen Bereichen oder mit roter Fläche dahinter.
 - Das Signet der Bayerischen Feuerwehren nur gemäß den Nutzungsregeln des LFV.
 
+## Grafiken des Vereins (30.11.2026)
+
+- **Logos** rot (#C50E1F), grau (#4B4B4D) und weiß als SVG. Der Schriftzug ist darin als Text in der Schrift „Capture it“ gespeichert, nicht als Form. Ohne diese Schrift erscheint er falsch. Für die Website deshalb weiter `assets/logo.svg` (in Formen umgewandelt) nutzen, bis die neuen Logos mit „Text in Pfade umwandeln“ vorliegen.
+- **Balken:** `assets/grafiken/balken-design-ff-piflas.svg` (Used-Look) und `assets/grafiken/balken-schraeg.svg` (schlichter schräger Balken). Einsatz als Schmuck über Überschriften, in der Bühne und im Jubiläumsbereich, immer `aria-hidden`. Die Demo färbt sie über `currentColor` im Website-Rot.
+- **Jubiläum 2027:** Flyer „Save the Date“ und „Piflaser-Kuppel-Cup“ mit Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“. Die Flyer selbst liegen nicht im Repository (historisches Foto mit erkennbaren Personen, Signet der Bayerischen Feuerwehren).
+
 ## Farben
 
 | Name | Wert | Einsatz |
 |---|---|---|
-| Rot | #CD1719 | Hauptfarbe: Buttons, Kopfzeile, Hervorhebungen, Notruf |
+| Rot | #CD1719 | Hauptfarbe: Buttons, Kopfzeile, Hervorhebungen, Notruf. Die neuen Grafiken nutzen #C50E1F – offen, welches das offizielle Rot ist |
 | Rot dunkel | #A51214 | Hover, Text in Rot auf Weiß (besserer Kontrast) |
 | Tinte | #1F2328 | Fließtext, dunkle Flächen |
 | Grau | #4A4F55 | Nebentext |
@@ -45,6 +51,9 @@ Kontraste nach WCAG 2.2 AA (N-02): Weiß auf #CD1719 nur für große, fette Schr
 
 ## Offene Punkte
 
-- [ ] Jubiläumslogo „125 Jahre“ (2027)
-- [ ] Logo als Vektor-Original (AI/EPS/PDF) vom Ersteller besorgen, falls vorhanden
+- [ ] Jubiläums-Schriftzug „125 Jahre“ als eigene Vektordatei (mit Pfaden)
+- [ ] Logos mit in Pfade umgewandelter Schrift („Capture it“) und Lizenz der Schrift klären
+- [ ] Offizielles Rot: #C50E1F oder #CD1719?
+- [ ] Schriften der Flyer (Namen, Lizenz zum Selbst-Hosten) – sonst bleibt Roboto
+- [ ] Rechte am historischen Foto „Festzug“ (Save-the-Date)
 - [ ] Nutzungsregeln für das Signet der Bayerischen Feuerwehren prüfen

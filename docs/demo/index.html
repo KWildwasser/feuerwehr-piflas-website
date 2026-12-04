@@ -155,6 +155,7 @@ body.mopen .drawer{transform:none}
 .jubrow .cal{background:#F6E7C1}
 .seal{width:112px;height:112px;flex:none;border-radius:50%;background:var(--rot);color:#fff;border:5px solid #C99A2E;box-shadow:0 0 0 3px #fff inset;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 44px/0.9 FwCond,sans-serif}
 .seal small{font:600 14px/1.2 FwText,sans-serif;letter-spacing:.02em}
+.balken{display:block;width:min(260px,70%);height:auto;color:var(--rot)}
 .jub{background:#FFF4E0;border-top:4px solid #C99A2E;border-bottom:4px solid #C99A2E}
 .jubg{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .jubg .stack{flex:1 1 280px}
@@ -623,10 +624,10 @@ const tKey = t => t.y * 10000 + t.m * 100 + t.d;
 const JUB = {
   founded: 1902, start: new Date(2026, 9, 1), end: new Date(2027, 11, 31, 23, 59, 59),
   events: [
-    {id:'j1', d:17, m:3, y:2027, t:'Jubiläums-Steckerlfisch-Grillen', o:'Uhrzeit folgt · Gerätehaus', txt:'Auftakt ins Festjahr – mit Steckerlfisch frisch vom Grill.'},
-    {id:'j2', d:12, m:5, y:2027, t:'Kuppelcup', o:'Uhrzeit folgt · Gerätehaus', txt:'Mannschaften aus der Region treten gegeneinander an. Details folgen.'},
-    {id:'j3', d:18, m:6, y:2027, t:'Tag der offenen Tür', o:'Uhrzeit folgt · Gerätehaus', txt:'Fahrzeuge, Technik und Vorführungen zum Anfassen – für die ganze Familie.'},
-    {id:'j4', d:12, m:8, y:2027, t:'Jubiläums-Dorffest', o:'Gottesdienst und Fest · Gerätehaus', txt:'Höhepunkt des Festjahres am Feuerwehrhaus.'}
+    {id:'j1', d:21, m:2, y:2027, t:'Fischgrillen', o:'Uhrzeit folgt · Gerätehaus', txt:'Auftakt ins Festjahr: Fisch vorbestellen – oder dieses Jahr auch vor Ort genießen.'},
+    {id:'j2', d:24, m:3, y:2027, t:'Piflaser-Kuppel-Cup', o:'ab 9:30 Uhr · Gerätehaus, Gartenstraße 2', txt:'Feuerwehr-Wettkampftag: 12 Mannschaften treten im klassischen Saugschlauchkuppeln gegeneinander an. Den ganzen Tag gibt es Leckeres vom Grill, kühle Getränke und ein Rahmenprogramm. Gäste sind herzlich willkommen – komm vorbei und feuere mit an!'},
+    {id:'j3', d:13, m:5, y:2027, t:'Piflaser Blaulichttag', o:'Uhrzeit folgt · Gerätehaus', txt:'Tag der offenen Tür mit Spiel, Spaß und Action – und Einblicken in die Arbeit der Feuerwehr Piflas.'},
+    {id:'j4', d:12, m:8, y:2027, t:'Traditionelles Dorffest', o:'Gottesdienst und Fest · Gerätehaus', txt:'Festsonntag mit feierlichem Gottesdienst und Live-Musik zum Mittagstisch.'}
   ]
 };
 const tDate = t => new Date(t.y, t.m, t.d, 23, 59);
@@ -865,9 +866,11 @@ const IGF = [
   ['ig5','Geräteraum-Mittwoch: Schlauchlager im Fahrzeug 56/1'],
   ['ig1','Geräteraum-Mittwoch: Löschgruppenfahrzeug von Iveco Magirus']
 ];
-const jubBand = () => { const n = jubNext(); return `<section class="band jub" id="jub-band"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack">
+/* Gestaltungselement „Balken“ aus der Grafik des Vereins (balken-design-ff-piflas.svg), Farbe über currentColor */
+const BALKEN = `<svg class="balken" viewBox="0 0 298.7 44.2" aria-hidden="true" focusable="false"><path fill="currentColor" d="M103.1,44.2l-4.6-.5.3-2.4,7.4.9-.2,2h19.2l4.1-10.6h-.2c0,0,.4-3.1.4-3.1h1l3.2-8.2c-3-1.2-6.4-1.8-10.2-1.8l.2-1.5c4.8,0,7.3-1.1,7.6-3.2h1.8c1,0,1.9.6,2.6,1.6L142.4,0h-31.9l-17.2,44.3h9.8ZM113.4,11.1l3.4,1.5-.2,1.5-3.4-1.5.2-1.5ZM116.1,3.3v-.8c3.7,0,5.6-.8,5.8-2.4h5.7l1.7.8-2.1,2.4c0,1,2.2,1.5,7,1.5-1.9,2.1-5.1,3.7-9.5,4.7l.3-2.4c.3-2.5-2.7-3.8-8.9-3.8M103.7,32.8v-.8h1.9c4.8,0,8.7,2.3,11.8,7h-7.2c.4-3.9-1.7-6-6.5-6.2M48.7,0c-.6.1-1.2.1-1.9.1l-1.2-.3h-28.6l-3.3,8.6,1.3-.5,3.2,3.2-5.9.6L-.1,44.2h9.6c-2.6-.6-3.8-2.1-3.6-4.4v-.8c0,0,5.4.8,5.4.8l11.2-3.8h2.2l-9.9,4.6-.2,1.7,4.5,2h6l5.8-.5c.6-1,1.3-1.8,1.9-2.5l5.1-13.3-6.9-.6.5-4h1.8c-.2,2.1,1.4,3.2,5,3.2h0L48.7,0ZM12.2,32l-.2,2.5h-3.6l.2-2.5h3.6ZM25,14.9l-.5,4h-3.6l.3-2.4,3.8-1.6ZM43.8,10.3l-.3,2.3-3.4-1.5v-.8h3.7ZM95.5-.2h-12V.1l-11,1.7-4,3.8-1.9.8.3-2.3,3.8-2.3.2-2h-7.2l-17.1,44.4h27l3.1-1.2c0,.4,0,.8.5,1.2h1.3l10.7-27.8h0l-5.3-.8.3-2.3c2.4,0,3.5.8,3.3,2.3h2.1L95.5-.2ZM84.5,9.6l-.3,2.3-3.8-1.5.3-2.4,3.8,1.6ZM189-.2h-8.6V.9c-.1,0,2,.9,2,.9-13.4,0-20.2,1-20.5,3.1l-6.4-.7-5.5,14.3,6.1,2.7-5.5.8v-.8c.1,0-1.4-.7-1.4-.7l-2.1,5.4h1.2l-.3,2.3-1.9.8h-.2l-5.9,15.3h17.2l.3-2.9,7.3,2.9h7l2.6-6.7h-2.1c-2-3.7-5.4-5.5-10.1-5.5l.3-2.3h7.2l-2.1,2.3,7.3,4.1,5.5-14.2h-2.6l2.5-3v-.8c.1,0-2-.9-2-.9-4.8,0-7.1-.5-7-1.5h-10.8v-.8c.1,0,9.2-.8,9.2-.8l-1.4-3.8v-.8c.1,0,3.9-1.7,3.9-1.7h1.8l9.1,1.7-.3,2.3.7,1.9L189-.2ZM155.8,38.3c-1.7,0-3.4-1-5-3h3.6l1.4,3ZM258.5-.2c-106.1,0,78.8,0-27.3,0-2,3.4-4.4,5.1-7.2,5.1l.3-2.3,5.4-2.8h-30.4l-.4,1.1h1.9c-.2,1.4,1.4,3,4.8,4.7v.8c-.1,0-9.7,2.3-9.7,2.3h-.1l-1.8,4.8,10.6.7-.2,1.5c-2.4,0-3.7.8-3.9,2.4h-1.8l.2-1.7h-2.2l-4.1.3-3.4,8.8,9.2-5.1h1.8l-.2,1.5c5.9.7,8.8,1.5,8.7,2.3-6.7,0-12.4,1.3-17,4h-3.5l-5.8,15v1h3.9l.4-3.7h3.6l1,3.7h9.3c1.6-.9,2.5-1.9,2.6-2.9,2.4,0,3.5.8,3.3,2.4h9.3l3.8-1.5.6-4.7h-11.2c-2.4,0-3.7.8-3.9,2.3l-5.2-1.5c6.2-1.7,9.4-3.8,9.7-6.3h3.6l.5-4.6,1.9-.8,5.6,1.5-3.9,2.3-.5,4c-.1,1,3.4,1.5,10.6,1.5-.2,2,2.2,3,7.2,3l-6.2,4v1.2c-.1,0,15.8,0,15.8,0l-.9-2h1.8l9.2,1.5v.5h-29.1,56.6c3.5-9.1,7-18.3,10.6-27.5,2.2-5.7,4.3-11.3,6.5-17-13.6.2-27,.2-40.4.2ZM226.1,17.2l-.2,1.7-5.5.8h-1.8l.3-2.4h7.2ZM237.8,12.6l-.2,1.5h-7.5l3.8-1.5h3.9ZM244.2,35.2l-1.9.8c-3.8-.6-7.2-3.2-10.2-7.8l4.1-1.5c-.4,3.1,2.3,6,8,8.5M247.9,3.3l-.2,1.5h-9l.2-1.5s9,0,9,0Z"/></svg>`;
+const jubBand = () => { const n = jubNext(); return `<section class="band jub" id="jub-band"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack">${BALKEN}
   <span style="font-weight:600;color:#6B4A00">${JUB.founded} – ${JUB.founded + 125}</span><h2>125 Jahre Feuerwehr Piflas – feier mit uns!</h2>
-  <p>Ein ganzes Jahr voller Veranstaltungen: Steckerlfisch-Grillen, Kuppelcup, Tag der offenen Tür, Dorffest und mehr.</p>
+  <p>Ein ganzes Jahr voller Veranstaltungen: Fischgrillen, Piflaser-Kuppel-Cup, Piflaser Blaulichttag und traditionelles Dorffest.</p>
   ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}
   <a class="btn" href="#jubilaeum" style="align-self:flex-start">Alle Veranstaltungen</a></div></div></section>`; };
 const nextUebung = () => pubT().find(t => t.k === 'Übung');
@@ -912,12 +915,12 @@ ${S.iface.ig.st === 'bad' || S.iface.ig.man ? sec(`<div class="sh"><h2>Instagram
 
 V.jubilaeum = () => {
   const n = jubNext();
-  return `<section class="band jub"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack">
+  return `<section class="band jub"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack">${BALKEN}
     <span style="font-weight:600;color:#6B4A00">${JUB.founded} – ${JUB.founded + 125}</span><h1>125 Jahre Feuerwehr Piflas</h1>
     <p style="font-size:18px">Seit ${JUB.founded} sind wir für Piflas da. Das feiern wir 2027 mit einer einmaligen Veranstaltungsreihe – und mit dir.</p>
     ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}</div></div></section>
   ${sec(`<h2>Das Festjahr ${JUB.founded + 125}</h2><ol class="tl">${JUB.events.map(e => { const past = tDate(e) < today(); return `<li class="${past ? 'past' : ''}${n && n.id === e.id ? ' nx' : ''}"><span class="cal"><b>${String(e.d).padStart(2,'0')}</b><span>${MON[e.m]}</span></span><span class="stack" style="gap:6px"><span>${past ? '<span class="tag t-bma">vorbei</span>' : (n && n.id === e.id ? '<span class="tag t-jub">als Nächstes</span>' : '')}</span><h3>${esc(e.t)}</h3><span class="mini" style="font-size:15px">${esc(e.o)}</span><p>${esc(e.txt)}</p>${past ? `<button class="btn o sm" data-act="article" data-id="r${e.id}" style="align-self:flex-start;color:var(--ink)">Rückblick lesen</button>` : `<button class="btn dk sm" data-act="vormerken" data-t="${esc(e.t)}" style="align-self:flex-start">Termin vormerken</button>`}</span></li>`; }).join('')}<li><span class="cal"><b>+</b><span>mehr</span></span><span><h3>Weitere Veranstaltungen folgen</h3><p class="mini" style="font-size:15px">Alle Termine erscheinen automatisch aus DIVERA (Kategorie „Jubiläum“).</p></span></li></ol>
-    <span class="mini">Beispieltermine für die Vorführung – die echten Daten trägt der Verein in DIVERA ein.</span>`)}
+    <span class="mini">Termine laut Save-the-Date des Vereins. Auf der echten Website kommen sie aus DIVERA (J-04).</span>`)}
   ${sec(`<div class="tip" style="background:#FBEAEA"><span><b style="display:block;font-size:18px">Hilf mit beim Jubiläum!</b>Für unsere Feste brauchen wir viele helfende Hände – an Grill, Kasse und Aufbau. <a href="#mitmachen">Jetzt melden</a> oder <a href="#foerdern">Fördermitglied werden</a>.</span></div><p class="mini" id="foto-hinweis" style="font-size:14px">Hinweis: Bei unseren Veranstaltungen wird fotografiert. Die Bilder können auf dieser Website und auf Instagram erscheinen. Wenn du nicht abgebildet werden möchtest, sprich unser Team an. Mehr dazu im <a href="#datenschutz">Datenschutz</a>.</p><a href="#verein">Zur Chronik des Vereins</a>`)}`;
 };
 
@@ -1836,7 +1839,7 @@ function renderSteps() {
 
 /* Datumssimulation (nur Demo): Schlüssel, Beschriftung, Datum [Jahr, Monat 0–11, Tag], was man dann sieht */
 const DATES = [['now','Heute',null,''], ['2026-12','Dez. 2026',[2026,11,10],'Advent: Kerzen-Tipp'], ['2027-01','Jan. 2027',[2027,0,10],'Festjahr beginnt, Tipp zu Asche'], ['2027-03','März 2027',[2027,2,3],'vor dem Probealarm'],
-  ['2027-04','April 2027',[2027,3,15],'kurz vor dem Steckerlfisch-Grillen'], ['2027-05','Mai 2027',[2027,4,20],'Grillsaison'], ['2027','Juli 2027',[2027,6,1],'Festjahr, Sommer'], ['2027-08','Aug. 2027',[2027,7,20],'nach dem Tag der offenen Tür'],
+  ['2027-04','April 2027',[2027,3,15],'kurz vor dem Kuppel-Cup'], ['2027-05','Mai 2027',[2027,4,20],'Grillsaison'], ['2027','Juli 2027',[2027,6,1],'Festjahr, Sommer'], ['2027-08','Aug. 2027',[2027,7,20],'nach dem Blaulichttag'],
   ['2027-09','Sept. 2027',[2027,8,1],'vor dem Warntag'], ['2027-10','Okt. 2027',[2027,9,10],'Herbst, nach dem Dorffest'], ['2027-12','Dez. 2027',[2027,11,20],'letzte Tage des Festjahres'], ['2028','Feb. 2028',[2028,1,1],'nach dem Jubiläum']];
 let tT, pT;
 /* Meldung unten; mit u = true zusätzlich der Knopf „Rückgängig“ (B-17) */

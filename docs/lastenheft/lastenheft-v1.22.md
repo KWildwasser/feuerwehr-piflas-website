@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-27.11.2026 · Korbinian · Version 1.21 (WordPress) · Referenz: Demo v17 und Handbuch 1.19
+04.12.2026 · Korbinian · Version 1.22 (WordPress) · Referenz: Demo v17 und Handbuch 1.19
 
 ## 0. Auf einen Blick
 
@@ -11,7 +11,7 @@
 - **Leitprinzip:** Ehrenamtliche ohne IT-Kenntnisse können die Seite auch in Jahren noch betreuen (2.11).
 - **Vorhanden:**
   - Übergangsseite
-  - Klickbare Demo v17 mit Testsuite (703 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
+  - Klickbare Demo v17 mit Testsuite (705 Prüfungen) und Sicherheitstests (68 Prüfungen), öffentlich auf GitHub Pages
   - Anleitung „Schnittstellen reparieren“ für die Technik (A-12)
   - Handbuch für den Mitgliederbereich
   - Backup-Paket
@@ -28,7 +28,7 @@
 - Etwa 70 Mitglieder, davon gut 50 aktiv.
 - Fuhrpark: Wechsellader mit Kran (36/1), zwei Löschfahrzeuge, 56/1, Mannschaftstransporter 11/1 und Anhänger.
 - Aktiver Kanal ist heute Instagram @feuerwehrpiflas.
-- 2027 feiert die Feuerwehr 125 Jahre (Gründung 1902, noch zu bestätigen).
+- 2027 feiert die Feuerwehr 125 Jahre (Gründung 1902, bestätigt durch das Save-the-Date des Vereins).
 
 **Ziele**
 
@@ -196,7 +196,16 @@ Ziel: mindestens ein Beitrag pro Woche.
 
 ### 2.10 Jubiläum „125 Jahre“ (2027)
 
-Über das Jahr verteilt gibt es Feste wie Steckerlfisch-Grillen, Kuppelcup, Tag der offenen Tür und Dorffest. Der Auftritt zeigt das Jubiläum zeitgesteuert und räumt danach selbst auf.
+Der Auftritt zeigt das Jubiläum zeitgesteuert und räumt danach selbst auf. Die Feste laut Save-the-Date des Vereins (Stand 30.11.2026):
+
+| Datum | Fest |
+| --- | --- |
+| So 21.03.2027 | Fischgrillen (vorbestellen oder vor Ort) |
+| Sa 24.04.2027 | Piflaser-Kuppel-Cup: Wettkampftag ab 9:30 Uhr, 12 Mannschaften im Saugschlauchkuppeln |
+| So 13.06.2027 | Piflaser Blaulichttag (Tag der offenen Tür) |
+| So 12.09.2027 | Traditionelles Dorffest mit Gottesdienst |
+
+Gestaltung: Jubiläums-Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“ und rote Balken aus den Grafiken des Vereins (siehe `design/corporate-design.md`).
 
 | ID | Anforderung | Prio |
 | --- | --- | --- |
@@ -208,7 +217,7 @@ Ziel: mindestens ein Beitrag pro Woche.
 | J-06 | Nach dem Festjahr verschwinden Bereich, Menüpunkt und Hinweis automatisch. Die Jubiläumsseite leitet dann zur Chronik weiter, keine toten Links. | Muss |
 | J-07 | Aufruf zum Mithelfen und zur Fördermitgliedschaft, dazu ein Foto-Hinweis für die Feste (L-05). | Soll |
 
-Die Jubiläumsseite muss vor dem ersten Fest online sein. Ist die Website bis dahin nicht fertig, kündigt die Übergangsseite die Termine an.
+Die Jubiläumsseite muss vor dem ersten Fest (21.03.2027) online sein. Ist die Website bis dahin nicht fertig, kündigt die Übergangsseite die Termine an. Sie enthält die vier Termine seit Version 1.22.
 
 ### 2.11 Wartbarkeit ohne IT-Kenntnisse
 
@@ -369,7 +378,7 @@ Bei Widersprüchen gilt das Lastenheft. Demo und Handbuch werden dann angepasst.
 | --- | --- | --- |
 | Lastenheft (dieses Dokument) | Was gebaut wird | Online-Dokument, Claude-Projekt, PDF |
 | Demo v17 | Verbindliche Vorlage für Aufbau, Texte und Abläufe. Statisch, ohne Datenbank; Demo-Steuerung und Schnell-Anmeldung gibt es nur dort; die Bereichsredaktion ist in der Demo nur bei der Einladung wählbar. | Artefakt-Link, Backup |
-| Testsuite (703 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
+| Testsuite (705 + 68 Prüfungen) und Abdeckungsliste | Abnahmeliste für die echte Website | GitHub, Backup (`demo/test_app.py`, `demo/test_security.py`, `demo/ABDECKUNG.md`) |
 | Anleitung „Schnittstellen reparieren“ | Reparatur von DIVERA und Instagram durch die Technik (A-12) | GitHub, Backup (`betrieb/schnittstellen.md`) |
 | Handbuch Mitgliederbereich 1.19 | Anleitung für alle Rollen (A-06), in der Demo nach dem Anmelden verlinkt | PDF, Backup |
 | Corporate Design | Logo, Farben, Schrift | Claude-Projekt |
@@ -412,7 +421,10 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 **Inhalte**
 
 - [ ] Kommandant (Impressum), Vorstandschaft mit allen Ämtern laut Satzung § 8 (F-08), Vertretung im Impressum (L-07), Jugendwart und Gruppenstunde
-- [ ] Gründungsjahr und Meilensteine der Chronik; Jubiläumstermine 2027 und Jubiläumslogo
+- [ ] Meilensteine der Chronik (Gründung 1902 und die Jubiläumstermine 2027 sind geklärt)
+- [ ] Jubiläums-Schriftzug „125 Jahre“ als eigene Vektordatei; Vereinslogos mit in Pfade umgewandelter Schrift (die neuen SVGs nutzen die Schrift „Capture it“ als Text)
+- [ ] Ist #C50E1F (neue Grafiken) das offizielle Rot? Bisher #CD1719. Schriften der Flyer: Namen und Lizenz für die Website
+- [ ] Historisches Foto „Festzug“ (Save-the-Date): Urheber und Erlaubnis zur Veröffentlichung klären (L-06)
 - [ ] Liste der Ortsteile und häufigen Nachbargemeinden für Einsatzberichte (D-09)
 - [ ] Name für „Verantwortlich nach § 18 Abs. 2 MStV“ im Impressum
 - [ ] Fahrzeugtypen und Funkrufnamen; Namen der Fotografinnen und Fotografen; Herkunft des Fotos vom 11/1
@@ -442,14 +454,14 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 
 ## 6. Umsetzungsplan
 
-**Stand 27.11.2026:**
+**Stand 04.12.2026:**
 
 | Ergebnis | Stand |
 | --- | --- |
 | Übergangsseite | Fertig zum Hochladen |
-| Demo v17 + Testsuite (703 + 68 Prüfungen) | Fertig, auf GitHub Pages |
+| Demo v17 + Testsuite (705 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.19 fertig |
-| Lastenheft | Version 1.21 |
+| Lastenheft | Version 1.22 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -581,9 +593,10 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.13 | 23.11.2026 | Neu 2.13 Lernen gern und leicht (E-15 bis E-28) mit Themenplan für Kommandanten. Demo v12, 686 Prüfungen, Handbuch 1.11. |
 | 1.14 | 23.11.2026 | B-10: nach dem Speichern in der Ansicht bleiben; neu B-23: öffentliche Seiten angemeldet mit Kopf und Leiste. Demo v13, 693 Prüfungen, Handbuch 1.12. |
 | 1.15 | 23.11.2026 | Aufgeräumt, ohne neue Anforderungen: Doppelungen in 2.12 und 2.13 entfernt (E-02, E-05, E-06, E-07, E-13, E-14, E-24; Widerspruch 44/56 px aufgelöst), A-06 gekürzt, offene Punkte „Lernen“ gebündelt, Änderungsverlauf gekürzt. Demo ohne ungenutzten Code. Demo v14, Testsuite (693 Prüfungen), Handbuch 1.13. |
-| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (703 Prüfungen), Handbuch 1.14. |
+| 1.16 | 23.11.2026 | F-11: kein Notruf-Button im Kopf, „Login für Mitglieder“ ganz oben im Menü, Menü klarer gegliedert. Neu E-29: Bilder und Skizzen je Abschnitt mit Bildbeschreibung; fünf eigene Beispielskizzen. Geändert: E-02. Demo v15, Testsuite (705 Prüfungen), Handbuch 1.14. |
 | 1.17 | 23.11.2026 | F-11: Menü-Knopf heißt nur „Login“, hell statt rot und senkrecht mittig; Gruppen-Überschriften grau, Rot nur für die aktuelle Seite. Demo v16 (ganze Website optisch überarbeitet), 700 Prüfungen, Handbuch 1.16. |
 | 1.18 | 23.11.2026 | E-17: „Los geht’s“ auf der Karte führt direkt zur ersten Seite, kein doppeltes „Los geht’s“; Überblick zählt nicht als Schritt. F-11: Login-Knopf dunkelgrau. Demo v16, 700 Prüfungen, Handbuch 1.17. |
 | 1.19 | 23.11.2026 | Prüfung der Testabdeckung, Sicherheits- und Ausfalltests. Präzisiert: B-05 (Sperre nach 5 Fehlversuchen, Passwort-Link), B-08 (Austritt), B-20 (keine Doppel-Einträge), N-05 (Rechte je Aktion, nur https-Links), N-11 (test_security.py, ABDECKUNG.md), F-04 (Vormerken je Termin). Demo v17, 700 + 68 Prüfungen, Handbuch 1.18. |
 | 1.20 | 23.11.2026 | F-11, F-12, B-23: Auf der Website heißt es überall „Anmelden“ statt „Login“ (Menü, Kopf, Fußzeile, Anmeldeseite); Texte in B-01, B-02, B-13, E-15, E-25 angeglichen. Demo v17, 700 + 68 Prüfungen, Handbuch 1.19. |
 | 1.21 | 27.11.2026 | Satzung eingearbeitet: 2.8 „keine Spenden online“ ist eine Festlegung des Projekts, keine Vorgabe der Satzung (§ 12), L-10 angepasst; Satzungsregeln für Fördermitglieder (§§ 3, 4, 6); neu S-04 (Beitritt nur schriftlich per PDF); F-08 Ämter der Vorstandschaft laut § 8; L-07 Vertretung im Impressum laut § 9 Abs. 2; offene Punkte zu Vereinsname, Pflege der Vereinsseite und Lernergebnissen (§ 16). Demo: Beispieltermine relativ zum heutigen Datum; Testsuite mit fester Uhr (23.11.2026), damit sie an jedem Tag gleich läuft. Demo v17, 703 + 68 Prüfungen, Handbuch 1.19. |
+| 1.22 | 04.12.2026 | Jubiläum (2.10): echte Termine laut Save-the-Date (Fischgrillen 21.03., Piflaser-Kuppel-Cup 24.04., Piflaser Blaulichttag 13.06., Dorffest 12.09.2027), Gründung 1902 bestätigt; Übergangsseite kündigt die Termine an; rote Balken aus den Vereinsgrafiken in der Demo; offene Punkte zu Logo-Dateien, Rot, Schriften und historischem Foto. Demo v17, 705 + 68 Prüfungen, Handbuch 1.19. |
