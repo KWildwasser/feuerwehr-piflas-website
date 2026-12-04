@@ -22,6 +22,11 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 - **Regeln für die Balken-Grafik (N-14):** Sie gehört zur Corporate Identity (Kleidung, Fahrzeuge) und wird **nie gestaucht, abgeschnitten oder verändert** (Seitenverhältnis 298,7 : 44,2). Alle Balken-Elemente einer Seite sind gleich hoch (48 px), nur die Verlängerung nach rechts ist variabel. Wo der Platz nicht reicht, kommt das einfache Parallelogramm.
 - **Jubiläum 2027:** Flyer „Save the Date“ und „Piflaser-Kuppel-Cup“ mit Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“. Die Flyer selbst liegen nicht im Repository (historisches Foto mit erkennbaren Personen, Signet der Bayerischen Feuerwehren).
 
+## Website-Icon (05.12.2026)
+
+- „FP“ aus den Buchstaben F (FEUERWEHR) und P (PIFLAS) des Logos, unverändert ausgeschnitten: F weiß, P rot auf dunklem Grund (#1F2328), abgerundetes Quadrat (Variante D, vorläufig). Datei: `assets/icon/icon-fp-d-512.png`. Im Theme als Standard-Icon hinterlegt, im Backend jederzeit austauschbar (Website-Icon).
+- Die Flyer zum Festjahr werden auf der WordPress-Seite gezeigt, aber nicht ins öffentliche Repository und die öffentliche Demo übernommen, solange die Rechte am historischen Foto und die Nutzung des Signets nicht geklärt sind.
+
 ## Farben
 
 | Name | Wert | Einsatz |

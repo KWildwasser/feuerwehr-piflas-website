@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-04.12.2026 · Korbinian · Version 1.24 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+05.12.2026 · Korbinian · Version 1.25 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -211,7 +211,7 @@ Gestaltung: Jubiläums-Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“ u
 | --- | --- | --- |
 | J-01 | Im System-Bereich: Jubiläum an/aus und Enddatum (Standard: Ankündigung ab Oktober 2026, Ende 31.12.2027). | Muss |
 | J-02 | Auf der Startseite ein Bereich mit Siegel „125 Jahre“ und Countdown zum nächsten Fest, dazu ein Hinweis in der Bühne. | Muss |
-| J-03 | Eigene Seite mit dem Festjahr als Zeitleiste: Rückblick bei vergangenen Festen, „Vormerken“ bei kommenden. | Muss |
+| J-03 | Eigene Seite mit dem Festjahr als Zeitleiste: Rückblick bei vergangenen Festen, „Vormerken“ bei kommenden. Dazu die Flyer des Vereins zum Festjahr (Save-the-Date, Piflaser-Kuppel-Cup), groß zu öffnen, mit Bildbeschreibung. | Muss |
 | J-04 | Die Termine kommen aus DIVERA (Kategorie „Jubiläum“). | Muss |
 | J-05 | Nach jedem Fest wird ein Rückblick-Entwurf angelegt. | Soll |
 | J-06 | Nach dem Festjahr verschwinden Bereich, Menüpunkt und Hinweis automatisch. Die Jubiläumsseite leitet dann zur Chronik weiter, keine toten Links. | Muss |
@@ -417,7 +417,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 - [ ] DIVERA: API-Zugang in der gebuchten Stufe? Wie sind private und Jubiläumstermine markiert?
 - [ ] Instagram auf professionelles Konto umstellen, Meta-Entwicklerkonto auf den Verein anlegen
 - [ ] Joomla sichern, Umfang des Archivs festlegen (F-13)
-- [ ] SMTP-Versand über den Hoster prüfen (Zustellbarkeit, SPF/DKIM) für Freigabe-Mails (W-09)
+- [x] Mail-Versand über den Hoster geprüft (05.12.2026: Test-Mail kommt im Posteingang an, ohne eigenes SMTP-Postfach); SPF/DKIM für eine Vereins-Absenderadresse beim Go-live prüfen (W-09)
 
 **Inhalte**
 
@@ -462,7 +462,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (732 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.24 |
+| Lastenheft | Version 1.25 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -603,3 +603,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.22 | 04.12.2026 | Jubiläum (2.10): echte Termine laut Save-the-Date (Fischgrillen 21.03., Piflaser-Kuppel-Cup 24.04., Piflaser Blaulichttag 13.06., Dorffest 12.09.2027), Gründung 1902 bestätigt; Übergangsseite kündigt die Termine an; rote Balken aus den Vereinsgrafiken in der Demo; offene Punkte zu Logo-Dateien, Rot, Schriften und historischem Foto. Demo v17, 705 + 68 Prüfungen, Handbuch 1.19. |
 | 1.23 | 04.12.2026 | Neu N-14: Balken-Grafik der Corporate Identity unverändert für wichtige Buttons und Hervorhebungen, rechts als Parallelogramm verlängert, einheitliche Höhe, sonst einfaches Parallelogramm; N-08: alle Buttons als schräger Balken. Demo v17, 726 + 68 Prüfungen, Handbuch 1.20. |
 | 1.24 | 04.12.2026 | F-01: Buttons der Bühne am Rechner nebeneinander unter Text und Foto, Überschrift ohne Worttrennung; F-11: „Anmelden“ am Rechner ganz rechts im Kopf. Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
+| 1.25 | 05.12.2026 | J-03: Flyer zum Festjahr auf der Jubiläumsseite; Mail-Versand geprüft; 2-Faktor mit dem Plugin „Two Factor“ (B-04, auf der Testseite eingerichtet); Website-Icon „FP“ (Corporate Design). Demo v17, 732 + 68 Prüfungen, Handbuch 1.20. |
