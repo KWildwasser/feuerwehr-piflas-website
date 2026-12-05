@@ -25,7 +25,7 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 
 ## Website-Icon (05.12.2026)
 
-- „FP“ aus den Buchstaben F (FEUERWEHR) und P (PIFLAS) des Logos, unverändert ausgeschnitten: F weiß, P rot auf dunklem Grund (#1F2328), abgerundetes Quadrat (Variante D, vorläufig). Datei: `assets/icon/icon-fp-d-512.png`. Im Theme als Standard-Icon hinterlegt, im Backend jederzeit austauschbar (Website-Icon).
+- „FP“ aus den Buchstaben F (FEUERWEHR) und P (PIFLAS) des Logos, unverändert ausgeschnitten: F und P weiß auf Vereinsrot (#C50E1F), abgerundetes Quadrat (Variante A, festgelegt am 06.12.2026). Datei: `assets/icon/icon-fp-a-512.png`. Im Theme als Standard-Icon hinterlegt, im Backend jederzeit austauschbar (Website-Icon).
 - Die Flyer zum Festjahr werden auf der WordPress-Seite gezeigt, aber nicht ins öffentliche Repository und die öffentliche Demo übernommen, solange die Rechte am historischen Foto und die Nutzung des Signets nicht geklärt sind.
 
 ## Farben
