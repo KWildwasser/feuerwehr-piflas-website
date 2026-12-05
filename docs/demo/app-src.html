@@ -465,9 +465,7 @@ h3{letter-spacing:-.005em}
 /* N-14 (1.26): passt die Grafik links nicht, steht sie um 180° gedreht rechts am Text und darf über den rechten Bildschirmrand laufen */
 .btn.wl.rv,.jubchip.rv,.tag.hl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
 .btn.wl.rv::before,.jubchip.rv::before,.tag.hl.rv::before{left:auto;right:0;transform:rotate(180deg)}
-.btn.wl.rv::after,.btn.wl.wr:not(.fb)::after,.jubchip.rv::after,.tag.hl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
-/* N-14: frei wählbar „Grafik rechts“ (Klasse wr), wo es inhaltlich oder gestalterisch besser passt */
-.btn.wl.wr:not(.fb){padding:0 calc(var(--uz) + 4px) 0 30px}.btn.wl.wr:not(.fb)::before{left:auto;right:0;transform:rotate(180deg)}
+.btn.wl.rv::after,.jubchip.rv::after,.tag.hl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
 .chip:hover{background:#EFEDE8}
 .chip[aria-pressed=true]{box-shadow:none}
@@ -2364,16 +2362,19 @@ window.addEventListener('hashchange', () => { closeAll(); if (route() !== 'redak
 render();
 }
 
-/* N-14: Balken-Grafik links, wenn sie ganz hineinpasst. Sonst um 180° gedreht rechts am Text (.rv), notfalls über den
-   rechten Bildschirmrand hinaus; das einfache Parallelogramm (.fb) nur, wenn nicht einmal der Text Platz hat. */
-const fitBalken = () => document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken').forEach(el => {
-  el.classList.remove('fb', 'rv');
-  const p = el.parentElement, cs = getComputedStyle(p), vw = document.documentElement.clientWidth;
-  const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), wr = el.classList.contains('wr');
-  if (!wr && el.offsetWidth <= frei + .5 && el.getBoundingClientRect().right <= vw) return;
-  if (!wr) el.classList.add('rv');
-  const uz = el.classList.contains('balken') ? 0 : 48 * 6.7579 - 48 * .7;
-  if (el.getBoundingClientRect().left < 0 || el.getBoundingClientRect().right - uz > vw) { el.classList.remove('rv'); el.classList.add('fb'); }
+/* N-14: Die Balken-Elemente einer Ansicht wechseln von oben nach unten ab: Fransen links, Fransen rechts (.rv, Grafik
+   um 180° gedreht), Fransen links … Fehlt der Platz (am Handy), laufen die Fransen auf ihrer Seite über den
+   Bildschirmrand hinaus, der Text bleibt ganz sichtbar; das einfache Parallelogramm (.fb) nur, wenn nicht einmal der
+   Text Platz hat. */
+const fitBalken = () => [...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).forEach((el, i) => {
+  el.classList.remove('fb', 'rv'); el.style.removeProperty('margin-left');
+  const rechts = i % 2 === 1; if (rechts) el.classList.add('rv');
+  const p = el.parentElement, cs = getComputedStyle(p);
+  const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = el.offsetWidth;
+  const grafik = el.classList.contains('balken') ? w : 48 * 6.7579 - 48 * .7;
+  if (w - grafik > frei + .5) { el.classList.remove('rv'); el.classList.add('fb'); return; }
+  if (w <= frei + .5) return;
+  if (!rechts) el.style.setProperty('margin-left', Math.round(frei - w) + 'px', 'important');
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));
