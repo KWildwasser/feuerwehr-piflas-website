@@ -275,6 +275,18 @@ main.bm{padding-bottom:calc(150px + var(--sab))}
 .pb .btn{flex:1 1 140px}
 .st-ok{color:#1E6B35}.st-wait{color:#6B4500}
 .login{max-width:420px;margin:0 auto}
+/* Anmeldeseite (N-15): Foto vom Gerätehaus links (am Handy oben), Anmeldung rechts; Balken „Mitgliederbereich“ mit Fransen
+   links, rot bis über den rechten Bildschirmrand (N-14) */
+.lgx{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}.lgx .login{width:100%;min-width:0}
+.lgfoto{position:relative;margin:0;border-radius:16px;overflow:hidden}
+.lgfoto img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.lgfoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,35,40,0) 40%,rgba(31,35,40,.6))}
+.lgfoto span{position:absolute;left:16px;bottom:12px;z-index:1;color:#fff;font-weight:800;font-size:26px;line-height:1.1}
+.lgb{--uh:48px;--uz:calc(var(--uh) * 6.7579);display:block;width:max-content;align-self:flex-end;height:var(--uh);line-height:var(--uh);margin-right:-120px;padding:0 150px 0 calc(var(--uz) + 4px);color:#fff;font-weight:700;font-size:18px;white-space:nowrap;
+  background:var(--ul) left top / var(--uz) 100% no-repeat,linear-gradient(var(--rot),var(--rot)) right top / calc(100% - var(--uz) + var(--uh) * .7) 100% no-repeat}
+@media(min-width:860px){.lgx{grid-template-columns:minmax(0,1fr) 420px;gap:130px;align-items:start}.lgx .login{margin:0}
+  .lgfoto img{aspect-ratio:auto;min-height:560px}.lgfoto span{left:28px;bottom:24px;font-size:40px}
+  .lgb{align-self:flex-start;width:100vw;margin:0 0 0 -80px;padding:0 0 0 calc(var(--uz) + 4px)}}
 .otp{letter-spacing:.4em;font-size:24px!important;text-align:center}
 
 /* Demo */
@@ -1089,9 +1101,9 @@ V.datenschutz = () => sec(`<h1>Datenschutz</h1><p class="mini">Entwurf – vor V
   <h3>8. Deine Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Beschwerde beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>`);
 
 V.login = () => {
-  if (S.pending2fa) return sec(`<div class="login stack"><h1>Bestätigung</h1><p>Wir haben einen 6-stelligen Code an deine Authenticator-App geschickt.</p>
-    <form class="card" id="f-2fa" novalidate>${f('Code', '<input name="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required pattern="[0-9]{6}">')}<p class="err" id="e-2fa"></p><button class="btn" type="submit">Bestätigen</button><span class="mini">Demo: beliebige 6 Ziffern.</span></form></div>`);
-  return sec(`<div class="login stack"><h1>Anmelden für Mitglieder</h1><p>Nur für eingeladene Mitglieder des Feuerwehr Piflas e.V. Deine Rolle ist in deinem Konto hinterlegt – du musst nichts auswählen.</p>
+  if (S.pending2fa) return sec(`<div class="lgx"><figure class="lgfoto"><img src="${IMG.halle}" alt="Gerätehaus der Feuerwehr Piflas bei Nacht"><span>Für Piflas im Einsatz.</span></figure><div class="login stack"><span class="lgb" aria-hidden="true">Mitgliederbereich</span><h1>Bestätigung</h1><p>Wir haben einen 6-stelligen Code an deine Authenticator-App geschickt.</p>
+    <form class="card" id="f-2fa" novalidate>${f('Code', '<input name="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required pattern="[0-9]{6}">')}<p class="err" id="e-2fa"></p><button class="btn" type="submit">Bestätigen</button><span class="mini">Demo: beliebige 6 Ziffern.</span></form></div></div>`);
+  return sec(`<div class="lgx"><figure class="lgfoto"><img src="${IMG.halle}" alt="Gerätehaus der Feuerwehr Piflas bei Nacht"><span>Für Piflas im Einsatz.</span></figure><div class="login stack"><span class="lgb" aria-hidden="true">Mitgliederbereich</span><h1>Anmelden für Mitglieder</h1><p>Nur für eingeladene Mitglieder des Feuerwehr Piflas e.V. Deine Rolle ist in deinem Konto hinterlegt – du musst nichts auswählen.</p>
     <form class="card" id="f-login" novalidate>
       ${f('E-Mail', '<input name="mail" type="email" required autocomplete="username" maxlength="120">')}
       ${f('Passwort', '<input name="pw" type="password" required autocomplete="current-password" maxlength="200">')}
@@ -1101,7 +1113,7 @@ V.login = () => {
       <span class="mini" id="demo-konten">Demo-Konten, Passwort beliebig: max@beispiel.de (Kommandant), erika@beispiel.de (Admin), jonas@beispiel.de (Redaktion), anna@beispiel.de (Mitglied)</span></form>
     ${S.pwf ? `<form class="card" id="f-pw" novalidate><b>Passwort zurücksetzen</b>${f('Deine E-Mail', '<input name="m" type="email" required autocomplete="username" maxlength="120">')}<p class="err" id="e-pw"></p><button class="btn" type="submit">Link schicken</button><span class="mini">Der Link gilt einmalig 1 Stunde. Danach legst du ein neues Passwort fest.</span></form>` : ''}
     <div class="card stack" id="quick"><b>Schnell-Anmeldung für die Demo</b><span class="mini">Ohne E-Mail und Code – einfach ein Beispielkonto wählen:</span><div class="row2 ql"><button class="btn o sm" type="button" data-act="quick-login" data-role="Freigeber" style="color:var(--ink)">Kommandant</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Administrator" style="color:var(--ink)">Admin</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Autor" style="color:var(--ink)">Redaktion</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Mitglied" style="color:var(--ink)">Mitglied</button></div>
-    </div><span class="mini">Kein Konto? Konten werden nur per Einladung durch die Admins vergeben.</span></div>`);
+    </div><span class="mini">Kein Konto? Konten werden nur per Einladung durch die Admins vergeben.</span></div></div>`);
 };
 
 /* ---------- Backend ---------- */

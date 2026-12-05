@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-05.12.2026 · Korbinian · Version 1.28 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+05.12.2026 · Korbinian · Version 1.29 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -311,6 +311,7 @@ Es ist davon auszugehen, dass nicht alle Mitglieder gern Weiterbildungen machen 
 | N-12 | SEO | Saubere Adressen, Sitemap, strukturierte Daten für Organisation und Termine. |
 | N-13 | Frauen und Männer | Frauen werden genauso angesprochen wie Männer – selbstverständlich, nicht aufdringlich. Wo die Wahl besteht: (1) neutrale Formen zuerst (Mitglieder, Team, Redaktion, Ansprechperson, alle, die helfen). (2) Sonst beide Formen ausgeschrieben (Bürgerinnen und Bürger), in knappen Beschriftungen mit Schrägstrich (Webmaster/in). (3) Keine Sternchen oder Doppelpunkte – besser lesbar und für Vorleseprogramme. Ausnahmen: „Kommandant“ statt „Kommando“, weil ein Kommandant die Feuerwehr leitet, und „Admin“ statt „Administration“. Feuerwehrfunktionen heißen wie in den Feuerwehr-Dienstvorschriften (FwDV) und den bayerischen Vorschriften, z. B. Gruppenführer, Maschinist, Atemschutzgeräteträger, Jugendwart. Rollen auf der Website: Admin, Kommandant · Freigabe, Redaktion, Bereichsredaktion, Mitglied. Fotos und Bildbeschreibungen zeigen, wo möglich, Frauen und Männer. Auf „Mitmachen“ steht ausdrücklich, dass Frauen und Männer gleichermaßen willkommen sind. Gilt auch für Mails, Handbuch und Textvorlagen; die Demo-Testsuite prüft auf rein männliche Formen außerhalb dieser Ausnahmen. |
 | N-14 | Balken-Grafik | Die Grafik `balken-design-ff-piflas.svg` ist Teil der Corporate Identity (auch auf Kleidung und Fahrzeugen). Sie wird nie gestaucht, abgeschnitten oder sonst in ihrem Charakter verändert, immer im Seitenverhältnis 298,7 : 44,2. Wichtige Buttons (Haupt-Aufruf, höchstens einer je Abschnitt, z. B. „Mitmachen“, „Ich bin interessiert“) und Hervorhebungen (z. B. „125 Jahre · Festjahr 2027“, „Neu im Fuhrpark“): links die ganze Grafik, rechts als rotes Parallelogramm (20,6°) verlängert, darauf der Text; die Verlängerung ist variabel. Alle Balken-Elemente einer Seite sind gleich hoch (48 px). Zweite Form: Text links auf dem Parallelogramm, rechts die Grafik um 180° gedreht, Fransen rechts (die Schräge bleibt gleich). Die Balken-Elemente einer Seite wechseln von oben nach unten ab: Fransen links, Fransen rechts, Fransen links … Reicht der Platz nicht (z. B. am Handy), laufen die Fransen auf ihrer Seite über den linken bzw. rechten Bildschirmrand hinaus; die Grafik selbst bleibt unverändert, der Text immer ganz sichtbar, die Seite lässt sich nicht seitlich verschieben. Das einfache Parallelogramm nur, wenn nicht einmal der Text Platz hat. Die Grafik ist Schmuck und für Vorlesesoftware ausgeblendet; Tippfläche und Kontrast wie N-02. |
+| N-15 | Anmeldeseite | Die Anmeldeseite für Mitglieder (auch „Passwort vergessen“, Einladungslink und 2-Faktor-Abfrage) ist im Vereinsdesign: am Rechner links das Foto vom Gerätehaus mit „Für Piflas im Einsatz.“, rechts Vereinslogo (Link zur Startseite), Balken „Mitgliederbereich“ und das Anmeldeformular; am Handy das Foto oben. Der Balken hat die Fransen links, beginnt mit Abstand zum Foto und ist rot bis über den rechten Bildschirmrand verlängert; am Handy laufen die Fransen links über den Rand, der Text bleibt ganz sichtbar (N-14). Das Foto ist das Bühnenfoto der Startseite. Keine Sprachauswahl, kein WordPress-Logo. |
 
 ### 3.1 Rechtlicher Rahmen
 
@@ -463,7 +464,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.28 |
+| Lastenheft | Version 1.29 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -608,3 +609,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.26 | 05.12.2026 | N-14: zweite Form „Grafik rechts“ (um 180° gedreht), frei wählbar und automatisch bei Platzmangel, darf über den rechten Bildschirmrand laufen; einfaches Parallelogramm nur noch als Notlösung. Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |
 | 1.27 | 05.12.2026 | N-08: Vereinsfarben Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D; Website, Demo, Handbuch, Übergangsseite und Skizzen auf das Vereinsrot umgestellt; Jubiläum: Jahreszahlen weiß im Balken (N-14). Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |
 | 1.28 | 05.12.2026 | N-14: Balken wechseln von oben nach unten ab (Fransen links, Fransen rechts …); bei Platzmangel laufen die Fransen links bzw. rechts über den Bildschirmrand, der Text bleibt ganz sichtbar; Stil „Balken rechts“ entfällt. Demo v17, 742 + 68 Prüfungen, Handbuch 1.20. |
+| 1.29 | 05.12.2026 | Neu N-15: Anmeldeseite im Vereinsdesign (Foto vom Gerätehaus, Balken „Mitgliederbereich“ rot bis über den Rand, ohne Sprachauswahl); Website Theme 0.1.10 und Demo. Demo v17, 746 + 68 Prüfungen, Handbuch 1.20. |

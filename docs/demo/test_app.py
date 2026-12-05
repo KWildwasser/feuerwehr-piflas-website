@@ -107,6 +107,13 @@ async def main():
                 await pg.evaluate("location.hash='lplan'"); await pg.wait_for_timeout(100); await pg.click('[data-act=lt-new] >> nth=0'); await pg.wait_for_timeout(150); await bcheck('Thema anlegen')
                 await pg.click('[data-act=lt-cancel]'); await pg.wait_for_timeout(100)
                 await pg.click('[data-act=logout]'); await pg.wait_for_timeout(120)
+            # N-15: Anmeldeseite mit Foto vom Gerätehaus und Balken „Mitgliederbereich“, Text sichtbar, kein seitliches Scrollen
+            await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(200)
+            lg = await pg.evaluate("""(() => { const i = document.querySelector('.lgfoto img'), b = document.querySelector('.lgb'), r = b.getBoundingClientRect(), cs = getComputedStyle(b), vw = document.documentElement.clientWidth;
+              const rg = document.createRange(); rg.selectNodeContents(b); const tx = rg.getBoundingClientRect(), tl = tx.left, tr = tx.right, f = i.getBoundingClientRect();
+              return {foto: i.complete && i.naturalWidth > 0, svg: cs.backgroundImage.includes('svg'), h: Math.round(r.height), text: tl >= -1 && tr <= vw + 1, tx: [Math.round(tl), Math.round(tr), Math.round(r.left), vw], rand: r.right >= vw,
+                      abstand: f.right <= r.left || f.bottom <= r.top, scroll: document.documentElement.scrollWidth <= vw}; })()""")
+            rec(all(v for k, v in lg.items() if k != 'tx'), f'[{vname}] N-15: Anmeldeseite mit Foto, Balken „Mitgliederbereich“ (rot bis an den Rand, nicht über dem Foto), ohne seitliches Scrollen', str(lg))
             # N-08/N-14: Buttons als schräger Balken; Balken-Grafik nie gestaucht oder abgeschnitten, einheitliche Höhe
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(250)
             bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), d = e.classList.contains('balken'), b = getComputedStyle(e, d ? null : '::before'), rv = e.classList.contains('rv'), g = 48 * 6.7579 - 48 * .7;
