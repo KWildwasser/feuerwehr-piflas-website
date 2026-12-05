@@ -7,7 +7,7 @@ Inhalt
   datenschutz.html      Datenschutzerklärung
   style.css             Gestaltung (keine externen Schriften o. Ä.)
   logo.svg / logo-weiss.svg  Wortmarke aus dem Briefpapier (rot / weiß)
-  favicon.svg           Browser-Symbol (vorläufig, "FP")
+  icon-32.png, icon-180.png  Website-Icon "FP" (weiß auf Vereinsrot) für Browser-Tab und Handy-Startbildschirm
   .htaccess             HTTPS, www, Weiterleitung alter Joomla-URLs, Sicherheits-Header
 
 Vor dem Hochladen ausfüllen
