@@ -175,12 +175,12 @@ body.mopen .drawer{transform:none}
 .jubband .feste b{font-size:18px;overflow:hidden;text-overflow:ellipsis}
 .jubband .fd{min-width:132px;color:#8A6510;font-weight:700;font-variant-numeric:tabular-nums}
 .jubband .cd{margin-top:18px}
-.jubmehr{display:flex;justify-content:flex-end;margin-top:26px;margin-bottom:8px}
+.jubband .jublink{margin:4px 0 0;font-weight:700}.jubband .jublink a{color:var(--rot);text-underline-offset:3px}.jubband .jublink a::after{content:" →"}
 /* Balken bis zum Bildschirmrand (N-14, wie „Mitgliederbereich“ auf der Anmeldeseite): Fransen links, rot durchgehend bis über den rechten Rand */
 /* N-14 Grundregel: rot bis zum rechten Bildschirmrand, Fransen links; am Handy Text auf dem glatten Ende der Grafik */
 .btn.wl::after{right:-100vw!important;transform:none!important;left:calc(var(--uz) - var(--uh) * .7 - 6px)!important}
 .btn.wl:not(.fb)::before{left:0!important;right:auto!important;transform:none!important}
-.hero .hrow,.jubmehr{justify-content:flex-end}
+.hero .hrow{justify-content:flex-start}
 .card:has(.btn.wl){overflow:visible}
 @media(max-width:600px){.btn.wl:not(.fb){padding-left:calc(var(--uz) - 36px)!important;padding-right:30px!important}}
 @media(max-width:600px){.jubband{padding:38px 0 32px}.jubband .feste li{gap:12px}.jubband .fd{min-width:0;font-size:15px}.jubband .feste b{font-size:16px}.jubband .wt{display:none}.jubmehr{justify-content:flex-start}}
@@ -507,8 +507,8 @@ h3{letter-spacing:-.005em}
 .btn.wl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
 /* N-14: Balken nie schmaler als ihr Inhalt (auch Formular-Buttons) – fehlt der Platz, laufen die Fransen über den Rand, der Text bleibt sichtbar */
 .btn.wl:not(.fb){width:max-content;max-width:none}
-/* N-14 (1.36): alle Balken beginnen links auf derselben Linie wie „Alle Veranstaltungen“, Text rechts */
-.btn.wl:not(.fb){box-sizing:border-box;justify-content:flex-end}
+/* N-14 (1.37): Text direkt nach den Fransen */
+.btn.wl:not(.fb){box-sizing:border-box;justify-content:flex-start}
 .btn.wl.rv::before{left:auto;right:0;transform:rotate(180deg)}
 .btn.wl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
@@ -940,12 +940,12 @@ const IGF = [
 ];
 /* Gestaltungselement „Balken“ aus der Grafik des Vereins (balken-design-ff-piflas.svg), Farbe über currentColor */
 const BALKEN = `<span class="balken" aria-hidden="true"></span>`;
-/* Jubiläum auf der Startseite als Band über die volle Breite (Zierband im Urkunden-Stil, J-02); „Alle Veranstaltungen“ darunter */
+/* Jubiläum auf der Startseite als Band über die volle Breite (Zierband im Urkunden-Stil, J-02), darin der Link zu allen Veranstaltungen */
 const jubBand = () => { const n = jubNext(); return `<section class="jubband" id="jub-band"><div class="wrap stack"><span class="jahre-rahmen">${JUB.founded} – ${JUB.founded + 125}</span><h2>125 Jahre Feuerwehr Piflas – feier mit uns!</h2>
   <p>Ein ganzes Jahr voller Veranstaltungen: Fischgrillen, Piflaser-Kuppel-Cup, Piflaser Blaulichttag und traditionelles Dorffest.</p>
   <ul class="feste">${JUB.events.map(e => `<li><span class="fd"><span class="wt">${WT[tDate(e).getDay()]}, </span>${dmy(e)}</span> <b>${esc(e.t)}</b></li>`).join('')}</ul>
-  ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}</div></section>
-<div class="wrap jubmehr"><a class="btn wl" href="#jubilaeum">Alle Veranstaltungen</a></div>`; };
+  ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}
+  <p class="jublink"><a href="#jubilaeum">Alle Veranstaltungen im Jubiläumsjahr</a></p></div></section>`; };
 const nextUebung = () => pubT().find(t => t.k === 'Übung');
 const tile = n => `<button data-act="article" data-id="${n.id}" aria-label="Artikel lesen: ${esc(n.t)}">${n.img ? `<img src="${IMG[n.img]}" alt="${esc(n.alt || n.t)}">` : `<span class="phx">Foto folgt</span>`}<span class="ov"><span class="tag ${n.cat === '125 Jahre' ? 't-jub' : 't-news'}">${esc(n.cat || 'Verein')}</span><b>${esc(n.t)}</b></span></button>`;
 V.start = () => {
@@ -2412,19 +2412,18 @@ render();
 /* N-14 (bis 1.32): Abwechseln der Fransen-Seiten – ersetzt durch die Grundregel unten. */
 /* N-14 Grundregel (Lastenheft 1.33): alle roten Balken mit Fransen links, rot bis zum rechten Bildschirmrand (CSS);
    der Text endet rechtsbündig mit dem übrigen Text des Abschnitts. Fehlt der Platz, laufen die Fransen links über den Rand. */
-/* Linke Kante von „Alle Veranstaltungen“ unter dem Jubiläumsband (Text 166 px) – alle Balken beginnen auf dieser Linie (Lastenheft 1.36) */
-const balkenLinie = el => { const vw = document.documentElement.clientWidth; return Math.min(vw - 20, vw / 2 + 430) - parseFloat(getComputedStyle(el).paddingLeft) - 166.4; };
+/* N-14 Grundregel (Lastenheft 1.37): Fransen bei einem Viertel der Inhaltsbreite, Text direkt danach, rot bis zum rechten Rand;
+   fehlt der Platz, rückt der Balken nach links, bis der Text 16 px vor dem Rand endet */
 const fitBalken = () => [...document.querySelectorAll('.btn.wl')].forEach(el => {
   el.classList.remove('fb', 'rv'); el.style.removeProperty('translate'); el.style.removeProperty('margin-left'); el.style.removeProperty('min-width');
   if (!el.getClientRects().length) return;
-  const p = el.parentElement, r = p.getBoundingClientRect(), cs = getComputedStyle(p);
-  const rechts = r.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
-  const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect();
-  if (t.width > rechts - 8) { el.classList.add('fb'); return; }
-  const soll = rechts + parseFloat(getComputedStyle(el).paddingRight) - balkenLinie(el);
-  if (soll > el.offsetWidth) el.style.setProperty('min-width', Math.round(soll) + 'px');
-  const t2 = rg.getBoundingClientRect();
-  el.style.setProperty('translate', Math.round(rechts - t2.right) + 'px 0');
+  const vw = document.documentElement.clientWidth, p = el.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p);
+  const links = pr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), rechts = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+  const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (t.width > vw - 32) { el.classList.add('fb'); return; }
+  let dx = links + (rechts - links) / 4 - r.left;
+  if (t.right + dx > vw - 16) dx -= t.right + dx - (vw - 16);
+  el.style.setProperty('translate', Math.round(dx) + 'px 0');
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));
