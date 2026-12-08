@@ -1,6 +1,6 @@
 # Webpräsenz Feuerwehr Piflas – Backup & Anleitung zum Weitermachen
 
-Stand: **05.12.2026** · Lastenheft **v1.30** · Demo **v17** · Handbuch **1.20** · Testsuite **746/746 + 68/68 Sicherheit bestanden**
+Stand: **05.12.2026** · Lastenheft **v1.30** · Demo **v17** · Handbuch **1.20** · Testsuite **747/747 + 68/68 Sicherheit bestanden**
 
 Dieses Paket enthält alles, was bisher entstanden ist: Dokumente, Code, Skripte, Bilder und Vorlagen. Damit kannst du (oder jemand aus dem Verein, oder eine neue Claude-Sitzung) jederzeit nahtlos weitermachen. Es enthält keine Zugangsdaten.
 
@@ -20,7 +20,7 @@ Dieses Paket enthält alles, was bisher entstanden ist: Dokumente, Code, Skripte
 | `demo/README.md` | Aufbau der Demo und Zuordnung der Prüfungen zu den Lastenheft-IDs |
 | `demo/app-src.html` | Quelltext der Demo – **hier wird geändert** |
 | `demo/build.py` → `demo/index.html` | Baut die fertige Demo (eine Datei, läuft offline) |
-| `demo/test_app.py`, `demo/testimg/` | Testsuite (746 Prüfungen) = Abnahmeliste für die echte Website |
+| `demo/test_app.py`, `demo/testimg/` | Testsuite (747 Prüfungen) = Abnahmeliste für die echte Website |
 | `demo/test_security.py` | Sicherheits- und Ausfalltests (68 Prüfungen) |
 | `demo/ABDECKUNG.md`, `../tools/abdeckung.py` | Jede Lastenheft-ID mit ihrer Prüfung (Demo und echte Website) |
 | `start/ARBEITSPAKETE.md` | 10 Arbeitspakete für Claude Code mit IDs und Abnahme |
@@ -66,7 +66,7 @@ python -m playwright install chromium
 
 cd demo
 python build.py          # erzeugt index.html (ca. 2,3 MB)
-python test_app.py       # 2–4 Minuten, Ergebnis: "746 von 746 Prüfungen bestanden", Exit-Code 1 bei Fehlern
+python test_app.py       # 2–4 Minuten, Ergebnis: "747 von 747 Prüfungen bestanden", Exit-Code 1 bei Fehlern
 python test_security.py  # 1–2 Minuten, "68 von 68 Sicherheits- und Ausfallprüfungen bestanden"
 
 cd ../handbuch

@@ -41,7 +41,7 @@ Planung, klickbare Demo und Dokumentation für die neue Website der Feuerwehr Pi
 pip install playwright pillow markdown pypdf && python -m playwright install chromium
 cd docs/demo
 python build.py        # baut index.html aus app-src.html und ../assets
-python test_app.py     # 746 Prüfungen, Exit-Code 1 bei Fehlern
+python test_app.py     # 747 Prüfungen, Exit-Code 1 bei Fehlern
 python test_security.py  # 68 Sicherheits- und Ausfallprüfungen
 ```
 

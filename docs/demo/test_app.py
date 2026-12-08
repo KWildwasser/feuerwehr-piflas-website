@@ -968,6 +968,8 @@ async def main():
             await pg.click('#fab'); await pg.wait_for_timeout(250); await pg.click('#sheet [data-act=reset]'); await pg.wait_for_timeout(250)
             # Kopf und Menü (F-11)
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(150)
+            k = await pg.evaluate("(() => { const k = document.querySelector('main .k112'), c = getComputedStyle(k); return [c.backgroundColor, getComputedStyle(k.querySelector('a')).color, getComputedStyle(k, '::after').backgroundImage.includes('svg')]; })()")
+            rec(k == ['rgb(197, 14, 31)', 'rgb(255, 255, 255)', True], 'F-01/C-01: Notruf-Feld im Vereinsrot, 112 weiß, Balken-Grafik als Wasserzeichen', str(k))
             rec(await pg.locator('header.top a[href="tel:112"]').count() == 0 and await pg.locator('main .k112 a[href="tel:112"]').count() == 1, 'F-11: kein Notruf-Knopf im Kopf, Notruf 112 bleibt auf der Startseite')
             await pg.click('.top .menu'); await pg.wait_for_timeout(350)
             first = await pg.evaluate("[...document.querySelectorAll('#drawer a, #drawer button')].filter(e => e.offsetParent).map(e => e.id || e.getAttribute('href'))[1]")

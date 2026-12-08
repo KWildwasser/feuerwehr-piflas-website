@@ -62,7 +62,7 @@ Kontraste nach WCAG 2.2 AA (N-02) werden in der Testsuite geprüft. Die Logo-Dat
 - **Mobile first** ab 360 px, Tippziele mindestens 44 px, keine seitlichen Scrollbalken, lange Wörter brechen um (N-03).
 - **Große Fotos** von Übungen und Vereinsleben als Blickfang. Keine erkennbaren Einsatzbetroffenen, Kennzeichen oder Adressen. Wo möglich Frauen und Männer zeigen (N-13).
 - **Klare Karten** mit hellem Hintergrund, abgerundete Ecken, wenig Linien.
-- **Notruf 112** immer gut sichtbar (Kopfzeile und Startseite).
+- **Notruf 112** immer gut sichtbar (Startseite): Feld im Vereinsrot, 112 und Text weiß, die Balken-Grafik hell und gedreht als Wasserzeichen oben rechts (im Seitenverhältnis, nicht gestaucht).
 - **Ein Hauptaufruf je Abschnitt**, „Mitmachen“ und „Fördermitglied werden“ prominent.
 - **Ansprache** durchgehend in Du-Form, kurze Sätze; Frauen und Männer gleichermaßen (N-09, N-13).
 
