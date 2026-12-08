@@ -7,6 +7,7 @@ Hinweis: Das Briefpapier selbst (Word-Datei) enthält nur Grafik und keinen Text
 ## Logo
 
 - Schriftzug „FEUERWEHR PIFLAS“ in Stencil-/Used-Look, zweizeilig, mit dynamischem Balken links vor „PIFLAS“.
+- **Einzeilig** (Variante C, gewählt am 08.12.2026, noch nicht auf der Website eingesetzt): „FEUERWEHR PIFLAS“ in einer Zeile, ohne Balken – dieselben Buchstabenformen, nur nebeneinander gesetzt. Dateien:  (rot) und .
 - Varianten:
   - **Rot auf Weiß:** Standard auf hellen Flächen.
   - **Weiß auf Rot:** Kopfzeile, Bühne, Instagram-Grafiken.
