@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 08.12.2026 · Lastenheft 1.30 · Demo v17 · `test_app.py` (747 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 08.12.2026 · Lastenheft 1.31 · Demo v17 · `test_app.py` (747 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -107,7 +107,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | I-04 | Muss | Der Zugangsschlüssel (Token) erneuert sich automatisch. Bei Problemen … | „Wartbarkeit: Instagram mit einem Klick neu verbinden“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-05 | Kann | Facebook-Crosspost. | – (Kann) | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | J-01 | Muss | Im System-Bereich: Jubiläum an/aus und Enddatum (Standard: Ankündigung… | Bereich „Jubiläum“ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
-| J-02 | Muss | Auf der Startseite ein Bereich mit Siegel „125 Jahre“ und Countdown zu… | Bereich „Jubiläum“ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
+| J-02 | Muss | Auf der Startseite ein Jubiläumsband über die volle Bildschirmbreite (… | 1× direkt, z. B. „Jubiläum: Band über die volle Breite, Jahreszahlen mit “ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
 | J-03 | Muss | Eigene Seite mit dem Festjahr als Zeitleiste: Rückblick bei vergangene… | Bereich „Jubiläum“ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
 | J-04 | Muss | Die Termine kommen aus DIVERA (Kategorie „Jubiläum“). | Bereich „Jubiläum“ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
 | J-05 | Soll | Nach jedem Fest wird ein Rückblick-Entwurf angelegt. | Bereich „Jubiläum“ | PHPUnit: Zeitsteuerung mit gesetztem Datum; Playwright |
@@ -147,7 +147,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-11 | Muss | Tests | Diese Liste | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Frauen und Männer | 1× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-14 | Muss | Balken-Grafik | 9× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-14 | Muss | Balken-Grafik | 8× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-15 | Muss | Anmeldeseite | 1× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |

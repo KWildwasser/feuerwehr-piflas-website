@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-08.12.2026 · Korbinian · Version 1.30 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+08.12.2026 · Korbinian · Version 1.31 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -211,7 +211,7 @@ Gestaltung: Jubiläums-Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“ u
 | ID | Anforderung | Prio |
 | --- | --- | --- |
 | J-01 | Im System-Bereich: Jubiläum an/aus und Enddatum (Standard: Ankündigung ab Oktober 2026, Ende 31.12.2027). | Muss |
-| J-02 | Auf der Startseite ein Bereich mit Siegel „125 Jahre“ und Countdown zum nächsten Fest, dazu ein Hinweis in der Bühne. | Muss |
+| J-02 | Auf der Startseite ein Jubiläumsband über die volle Bildschirmbreite (Zierband im Urkunden-Stil: heller Goldton, goldene Doppellinie oben und unten, ohne Rand an den Seiten): Jahreszahlen „1902 – 2027“ linksbündig zwischen zwei Goldlinien mit Abstand nach unten, Überschrift, kurzer Text, jede Veranstaltung mit Datum in einer einzigen Zeile (am Handy ohne Wochentag) und Countdown zum nächsten Fest. Der Balken „Alle Veranstaltungen“ steht unter dem Band, am Rechner rechtsbündig. Dazu ein Hinweis in der Bühne. | Muss |
 | J-03 | Eigene Seite mit dem Festjahr als Zeitleiste: Rückblick bei vergangenen Festen, „Vormerken“ bei kommenden. Dazu die Flyer des Vereins zum Festjahr (Save-the-Date, Piflaser-Kuppel-Cup), groß zu öffnen, mit Bildbeschreibung. | Muss |
 | J-04 | Die Termine kommen aus DIVERA (Kategorie „Jubiläum“). | Muss |
 | J-05 | Nach jedem Fest wird ein Rückblick-Entwurf angelegt. | Soll |
@@ -465,7 +465,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.30 |
+| Lastenheft | Version 1.31 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -612,3 +612,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.28 | 05.12.2026 | N-14: Balken wechseln von oben nach unten ab (Fransen links, Fransen rechts …); bei Platzmangel laufen die Fransen links bzw. rechts über den Bildschirmrand, der Text bleibt ganz sichtbar; Stil „Balken rechts“ entfällt. Demo v17, 742 + 68 Prüfungen, Handbuch 1.20. |
 | 1.29 | 05.12.2026 | Neu N-15: Anmeldeseite im Vereinsdesign (Foto vom Gerätehaus, Balken „Mitgliederbereich“ rot bis über den Rand, ohne Sprachauswahl); Website Theme 0.1.10 und Demo. Demo v17, 746 + 68 Prüfungen, Handbuch 1.20. |
 | 1.30 | 08.12.2026 | Neu B-24: Platzhalter für leere Bereiche, Markierung „Beim offiziellen Start behalten“, Bereinigung vor dem Start; E-04: nur offizielle Fachbegriffe aus Feuerwehr und Rettungsdienst, Beispielthemen und Skizzen entsprechend überarbeitet. Demo v17, 746 + 68 Prüfungen, Handbuch 1.20. |
+| 1.31 | 08.12.2026 | J-02: Jubiläum auf der Startseite als Band über die volle Breite (goldene Doppellinie, Jahreszahlen mit goldener Umrandung, jede Veranstaltung in einer Zeile, Countdown), „Alle Veranstaltungen“ darunter rechtsbündig. Demo v17, 747 + 68 Prüfungen, Handbuch 1.20. |

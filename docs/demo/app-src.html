@@ -164,6 +164,19 @@ body.mopen .drawer{transform:none}
 .balken.rv{transform:rotate(180deg)}
 .jub{background:#FFF4E0;border-top:4px solid #C99A2E;border-bottom:4px solid #C99A2E}
 .jubg{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.jubband{margin-top:44px;padding:46px 0 40px;background:#FFFBF2;box-shadow:inset 0 2px 0 #C99A2E,inset 0 7px 0 #FFFBF2,inset 0 8px 0 #C99A2E,inset 0 -2px 0 #C99A2E,inset 0 -7px 0 #FFFBF2,inset 0 -8px 0 #C99A2E,0 14px 26px -18px rgba(107,74,0,.45)}
+.jubband>.wrap,.jubmehr{max-width:900px}
+.jubband .stack{gap:0}
+.jubband .jahre-rahmen{align-self:flex-start;margin-bottom:22px;padding:6px 4px;border-top:2px solid #C99A2E;border-bottom:2px solid #C99A2E;color:#6B4A00;font-weight:800;letter-spacing:.2em;font-size:17px;line-height:1.2}
+.jubband h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px}
+.jubband p{margin:0 0 22px}
+.jubband .feste{list-style:none;margin:0;padding:0;border-top:1px solid #E9D6A6}
+.jubband .feste li{display:flex;align-items:baseline;gap:18px;white-space:nowrap;padding:12px 2px;border-bottom:1px solid #E9D6A6;min-width:0}
+.jubband .feste b{font-size:18px;overflow:hidden;text-overflow:ellipsis}
+.jubband .fd{min-width:132px;color:#8A6510;font-weight:700;font-variant-numeric:tabular-nums}
+.jubband .cd{margin-top:18px}
+.jubmehr{display:flex;justify-content:flex-end;margin-top:26px;margin-bottom:8px}
+@media(max-width:600px){.jubband{padding:38px 0 32px}.jubband .feste li{gap:12px}.jubband .fd{min-width:0;font-size:15px}.jubband .feste b{font-size:16px}.jubband .wt{display:none}.jubmehr{justify-content:flex-start}}
 .jubg .stack{flex:1 1 280px}
 .cd{background:#fff;border:1px solid #EAD9AE;border-radius:14px;padding:12px 14px;font-size:17px}
 .cd b.big{font:700 40px/1 FwCond,sans-serif;color:var(--rot);margin-right:6px}
@@ -912,10 +925,12 @@ const IGF = [
 ];
 /* Gestaltungselement „Balken“ aus der Grafik des Vereins (balken-design-ff-piflas.svg), Farbe über currentColor */
 const BALKEN = `<span class="balken" aria-hidden="true"></span>`;
-const jubBand = () => { const n = jubNext(); return `<section class="band jub" id="jub-band"><div class="wrap jubg"><div class="seal" aria-hidden="true">125<small>Jahre</small></div><div class="stack"><span class="tag hl jahre">${JUB.founded} – ${JUB.founded + 125}</span><h2>125 Jahre Feuerwehr Piflas – feier mit uns!</h2>
+/* Jubiläum auf der Startseite als Band über die volle Breite (Zierband im Urkunden-Stil, J-02); „Alle Veranstaltungen“ darunter */
+const jubBand = () => { const n = jubNext(); return `<section class="jubband" id="jub-band"><div class="wrap stack"><span class="jahre-rahmen">${JUB.founded} – ${JUB.founded + 125}</span><h2>125 Jahre Feuerwehr Piflas – feier mit uns!</h2>
   <p>Ein ganzes Jahr voller Veranstaltungen: Fischgrillen, Piflaser-Kuppel-Cup, Piflaser Blaulichttag und traditionelles Dorffest.</p>
-  ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}
-  <a class="btn wl" href="#jubilaeum" style="align-self:flex-start">Alle Veranstaltungen</a></div></div></section>`; };
+  <ul class="feste">${JUB.events.map(e => `<li><span class="fd"><span class="wt">${WT[tDate(e).getDay()]}, </span>${dmy(e)}</span> <b>${esc(e.t)}</b></li>`).join('')}</ul>
+  ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}</div></section>
+<div class="wrap jubmehr"><a class="btn wl" href="#jubilaeum">Alle Veranstaltungen</a></div>`; };
 const nextUebung = () => pubT().find(t => t.k === 'Übung');
 const tile = n => `<button data-act="article" data-id="${n.id}" aria-label="Artikel lesen: ${esc(n.t)}">${n.img ? `<img src="${IMG[n.img]}" alt="${esc(n.alt || n.t)}">` : `<span class="phx">Foto folgt</span>`}<span class="ov"><span class="tag ${n.cat === '125 Jahre' ? 't-jub' : 't-news'}">${esc(n.cat || 'Verein')}</span><b>${esc(n.t)}</b></span></button>`;
 V.start = () => {

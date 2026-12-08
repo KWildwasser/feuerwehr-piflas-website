@@ -910,7 +910,10 @@ async def main():
             rec('125 Jahre' in await pg.text_content('#mnav'), 'Jubiläum: Menüpunkt vorhanden')
             cd = await pg.inner_text('#jub-band .cd')
             rec('Tage bis' in cd and 'Fischgrillen' in cd and '21.03.2027' in cd, 'Jubiläum: Countdown zum nächsten Fest', cd)
-            rec((await pg.inner_text('#jub-band .tag.hl.jahre')).strip() == '1902 – 2027', 'Jubiläum: Jahreszahlen weiß im Balken aus der Vereinsgrafik (N-14)')
+            jb = await pg.evaluate("""(() => { const b = document.querySelector('#jub-band'), j = b.querySelector('.jahre-rahmen'), m = document.querySelector('.jubmehr');
+                return {jahre: j.innerText.trim(), gold: getComputedStyle(j).borderTopColor, breit: Math.round(b.getBoundingClientRect().width) === document.documentElement.clientWidth,
+                        zeilen: [...b.querySelectorAll('.feste li')].map(l => Math.round(l.getBoundingClientRect().height)), unter: m.getBoundingClientRect().top >= b.getBoundingClientRect().bottom}; })()""")
+            rec(jb['jahre'] == '1902 – 2027' and jb['gold'] == 'rgb(201, 154, 46)' and jb['breit'] and len(jb['zeilen']) == 4 and max(jb['zeilen']) <= 60 and jb['unter'], 'Jubiläum: Band über die volle Breite, Jahreszahlen mit goldener Umrandung, Feste je eine Zeile, „Alle Veranstaltungen“ darunter (J-02)', str(jb))
             await pg.evaluate("location.hash='termine'"); await pg.wait_for_timeout(100)
             await pg.click('button.chip[data-k="Jubiläum"]'); await pg.wait_for_timeout(60)
             rec(await pg.locator('main .list .li').count() == 4, 'Termine: Filter Jubiläum zeigt 4 Feste')
