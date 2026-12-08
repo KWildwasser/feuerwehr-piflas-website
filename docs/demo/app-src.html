@@ -219,6 +219,9 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .sh a{font-weight:600;font-size:16px}
 .list{border-top:1px solid var(--linie)}
+/* Startseite: Leerraum zwischen „Nächste Termine“ und „Letzte Einsätze“, gleiche Zeilenhöhe – Trennlinien klar getrennt und auf einer Höhe */
+@media (min-width:782px){#kurz{column-gap:72px}}
+#kurz .list > *{box-sizing:border-box;min-height:86px}
 .li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linie);color:var(--ink);text-decoration:none;align-items:flex-start;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
 .li:hover{background:#FAFAF8}
 .li .dt{width:56px;flex:none;font-weight:700}

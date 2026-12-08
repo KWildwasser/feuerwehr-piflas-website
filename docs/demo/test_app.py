@@ -914,6 +914,10 @@ async def main():
                 return {jahre: j.innerText.trim(), gold: getComputedStyle(j).borderTopColor, breit: Math.round(b.getBoundingClientRect().width) === document.documentElement.clientWidth,
                         zeilen: [...b.querySelectorAll('.feste li')].map(l => Math.round(l.getBoundingClientRect().height)), unter: m.getBoundingClientRect().top >= b.getBoundingClientRect().bottom}; })()""")
             rec(jb['jahre'] == '1902 – 2027' and jb['gold'] == 'rgb(201, 154, 46)' and jb['breit'] and len(jb['zeilen']) == 4 and max(jb['zeilen']) <= 60 and jb['unter'], 'Jubiläum: Band über die volle Breite, Jahreszahlen mit goldener Umrandung, Feste je eine Zeile, „Alle Veranstaltungen“ darunter (J-02)', str(jb))
+            te = await pg.evaluate("""(() => { const c = document.querySelector('#kurz'), k = [...c.children].map(x => x.getBoundingClientRect());
+                const h = i => [...c.children[i].querySelectorAll('.list > *')].map(l => Math.round(l.getBoundingClientRect().height));
+                return {abstand: Math.round(k[1].left - k[0].right), nebeneinander: Math.abs(k[1].top - k[0].top) < 2, t: h(0), e: h(1)}; })()""")
+            rec((not te['nebeneinander'] or (te['abstand'] >= 48 and len(set(te['t'] + te['e'])) == 1)), 'Startseite: Leerraum zwischen Terminen und Einsätzen, gleiche Zeilenhöhe (F-01)', str(te))
             await pg.evaluate("location.hash='termine'"); await pg.wait_for_timeout(100)
             await pg.click('button.chip[data-k="Jubiläum"]'); await pg.wait_for_timeout(60)
             rec(await pg.locator('main .list .li').count() == 4, 'Termine: Filter Jubiläum zeigt 4 Feste')
