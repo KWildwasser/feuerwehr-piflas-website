@@ -511,6 +511,8 @@ h3{letter-spacing:-.005em}
 .btn.wl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
 /* N-14: Balken nie schmaler als ihr Inhalt (auch Formular-Buttons) – fehlt der Platz, laufen die Fransen über den Rand, der Text bleibt sichtbar */
 .btn.wl:not(.fb){width:max-content;max-width:none}
+/* Bühne: „Mitmachen“ größer, damit der Aufruf ins Auge sticht */
+.hero .hrow .btn.wl{font-size:22px}@media(max-width:600px){.hero .hrow .btn.wl{font-size:19px}}
 /* N-14 (1.37): Text direkt nach den Fransen */
 .btn.wl:not(.fb){box-sizing:border-box;justify-content:flex-start}
 .btn.wl.rv::before{left:auto;right:0;transform:rotate(180deg)}
@@ -984,7 +986,7 @@ ${sec(`<div class="sh"><h2>Aus dem Vereinsleben</h2><a href="#aktuelles">Alle Be
   <div class="opts">
     <a href="#mitmachen"><b>Aktiv im Einsatzdienst</b><span>Helfen, wenn es darauf ankommt</span></a>
     <a href="#jugend"><b>Jugendfeuerwehr</b><span>Technik, Teamgeist und Spaß</span></a>
-    <a href="#foerdern"><b>Fördermitglied</b><span>Unterstützen ohne Einsatzdienst – Beitrittserklärung als PDF</span></a>
+    <a href="#foerdern"><b>Fördermitglied</b><span>Unterstützen ohne Einsatzdienst.</span></a>
   </div>
   <form class="card" id="f-quick" novalidate style="max-width:640px"><h3>In 30 Sekunden melden – wir rufen dich an</h3>
     ${f('Dein Name', '<input name="name" required autocomplete="name" maxlength="80">')}

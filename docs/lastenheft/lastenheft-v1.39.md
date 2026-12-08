@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-08.12.2026 · Korbinian · Version 1.38 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+08.12.2026 · Korbinian · Version 1.39 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -55,7 +55,7 @@ Priorität: **Muss** = zum Go-live, **Soll** = kurz danach, **Kann** = später. 
 | F-03 | Einsätze | Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über eine Auswahl; filterbar nach Einsatzart; je 20 Einsätze, weitere mit „Weitere Einsätze anzeigen“. Detail mit Einsatzart, Ort (Ortsteil bzw. bei überörtlichen Einsätzen die Gemeinde), gerundeter Uhrzeit, Fahrzeugen, Kurzbericht und Fotos. Jahresstatistik (D-07). | Muss |
 | F-04 | Termine | Nicht-private DIVERA-Termine (D-05) mit Kategorien. Jubiläumstermine gekennzeichnet. „Vormerken“ je Termin als Kalenderdatei (.ics) und Kalender-Abo. | Muss |
 | F-05 | Fahrzeuge & Technik | Neuestes Fahrzeug hervorgehoben. Je Fahrzeug eine Karte mit Foto, Funkrufname, Typ und Kurzbeschreibung. Dazu Geräte mit Fotos. Alle Angaben und Fotos im Backend pflegbar (B-21). | Muss |
-| F-06 | Mitmachen | Formular ganz oben (Name, Telefon oder E-Mail, Interesse, Datenschutz-Häkchen) mit Hinweis für unter 16-Jährige. Kurzform des Formulars auf der Startseite. Dazu der nächste Übungsabend und Wege zu Jugendfeuerwehr und Fördermitgliedschaft. Anfragen gehen per E-Mail an eine im System-Bereich hinterlegte Adresse. Die Website speichert sie nicht dauerhaft. Spamschutz ohne Drittanbieter (kein reCAPTCHA). | Muss |
+| F-06 | Mitmachen | Formular ganz oben (Name, Telefon oder E-Mail, Interesse, Datenschutz-Häkchen) mit Hinweis für unter 16-Jährige. Kurzform des Formulars auf der Startseite. Dazu der nächste Übungsabend und Wege zu Jugendfeuerwehr und Fördermitgliedschaft. Anfragen gehen per E-Mail an eine im System-Bereich hinterlegte Adresse (Werkzeuge → Feuerwehr Piflas; ohne Eintrag die Admin-Adresse, die Prüfliste erinnert daran). Die Website speichert sie nicht dauerhaft. Spamschutz ohne Drittanbieter (kein reCAPTCHA): verstecktes Feld, mindestens 3 Sekunden zwischen Laden und Absenden, höchstens 5 Anfragen pro Stunde je Anschluss. Auf „Mitmachen“ zusätzlich die Auswahl „Brandschutzerziehung für Kita oder Schule“ (C-05). | Muss |
 | F-07 | Jugendfeuerwehr | Vorstellung, Gruppenstunde, Ansprechperson, Button „Schnuppern kommen“. Fotos nur mit Einwilligung der Eltern. | Muss |
 | F-08 | Verein & Chronik | Vorstandschaft, Mitgliedschaft und Chronik ab Gründung. Das Festjahr 2027 bleibt nach dem Jubiläum in der Chronik (J-06). Verweis auf die Partnerfeuerwehren. Einleitung, Vorstandschaft und Chronik im Backend pflegbar (B-21). Die Vorstandschaft zeigt die Ämter laut Satzung § 8: Vorsitz, stellvertretender Vorsitz, Kommandant, stellvertretende Kommandanten, Schriftführung, Kasse; als Beisitz Jugendwart, zwei Vertretungen der Mannschaft und zwei Vertretungen der Löschmeister. Namen nur nach Freigabe durch die Gewählten, bis dahin [Name]. | Muss |
 | F-09 | Partnerfeuerwehren | Eigene Seite. Je Wehr (Ergolding, Oberglaim) eine Karte mit Kurzbeschreibung und Button „Zur Website“. Reine Links mit neuem Tab und rel=noopener, nichts eingebettet. Die Adressen pflegen die Admins im System-Bereich. | Muss |
@@ -161,7 +161,7 @@ Voraussetzung: @feuerwehrpiflas ist ein professionelles Konto (Business). Eine F
 | C-02 | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link zu den Isar-Pegeln. | Muss |
 | C-03 | Rauchmelderpflicht und Brandschutz im Haushalt. | Muss |
 | C-04 | Der Bürgertipp wechselt automatisch mit der Jahreszeit, aus einem pflegbaren Tipp-Kalender. Beispiele: Advent, Asche, Rauchmelder, Grillen, Unwetter, Trockenheit und Waldbrand, Herbststürme, Heizsaison. Dazu kommt ein Sonderhinweis für aktuelle Lagen: an/aus, Text und optionales Enddatum, rot hervorgehoben. Die Tipp-Texte gibt der Kommandant frei. | Muss |
-| C-05 | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular. | Soll |
+| C-05 | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular (Interesse „Brandschutzerziehung für Kita oder Schule“, F-06). | Soll |
 | C-06 | Amtliche Warnungen für Ergolding, vom Server abgerufen, ohne Einbettung. | Kann |
 | C-07 | Probealarm Bayern (2. Donnerstag im März) und Bundesweiter Warntag (2. Donnerstag im September), jeweils 11 Uhr, werden automatisch berechnet. Ab 14 Tage vorher steht ein Hinweis auf der Startseite. Die Bürgerinfos zeigen immer die nächsten Termine und die Bedeutung der Signale. Der Hinweis ist abschaltbar. | Muss |
 
@@ -465,7 +465,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.38 |
+| Lastenheft | Version 1.39 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -620,3 +620,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.36 | 08.12.2026 | N-14: alle Balken reichen gleich weit nach links wie „Alle Veranstaltungen“ (Fransen auf einer Linie), dazwischen rot bis zum Text. Demo v17, Handbuch 1.20. |
 | 1.37 | 08.12.2026 | N-14: Balken reichen etwa drei Viertel der Inhaltsbreite nach links (Fransen bei einem Viertel), Text direkt nach den Fransen, rot bis zum rechten Rand. J-02: Balken „Alle Veranstaltungen“ entfällt, stattdessen Link im Jubiläumsband. Demo v17, Handbuch 1.20. |
 | 1.38 | 08.12.2026 | J-02: Veranstaltungen im Jubiläumsband sauber in zwei Spalten (Datum, Titel) und als Links zu je einem Beitrag in der Rubrik „125 Jahre“ (Beim offiziellen Start behalten). Demo v17, Handbuch 1.20. |
+| 1.39 | 08.12.2026 | F-06/C-05: Formular „In 30 Sekunden melden“ auf der Website umgesetzt – Empfängeradresse unter Werkzeuge → Feuerwehr Piflas, Spamschutz (verstecktes Feld, Mindestzeit 3 Sekunden, 5 Anfragen pro Stunde je Anschluss), Auswahl Brandschutzerziehung. Demo v17, Handbuch 1.20. |

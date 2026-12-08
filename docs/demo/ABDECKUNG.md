@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 08.12.2026 · Lastenheft 1.38 · Demo v17 · `test_app.py` (747 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 08.12.2026 · Lastenheft 1.39 · Demo v17 · `test_app.py` (747 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -46,7 +46,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-04 | Muss | Der Bürgertipp wechselt automatisch mit der Jahreszeit, aus einem pfle… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
-| C-05 | Soll | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular. | – (Soll) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
+| C-05 | Soll | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular … | – (Soll) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-06 | Kann | Amtliche Warnungen für Ergolding, vom Server abgerufen, ohne Einbettun… | – (Kann) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-07 | Muss | Probealarm Bayern (2. Donnerstag im März) und Bundesweiter Warntag (2.… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | D-01 | Muss | Neue Alarme werden alle 15 Minuten abgerufen und als Entwurf „Ausstehe… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
