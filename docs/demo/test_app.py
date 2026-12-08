@@ -116,14 +116,16 @@ async def main():
             rec(all(v for k, v in lg.items() if k != 'tx'), f'[{vname}] N-15: Anmeldeseite mit Foto, Balken „Mitgliederbereich“ (rot bis an den Rand, nicht über dem Foto), ohne seitliches Scrollen', str(lg))
             # N-08/N-14: Buttons als schräger Balken; Balken-Grafik nie gestaucht oder abgeschnitten, einheitliche Höhe
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(250)
-            bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), d = e.classList.contains('balken'), b = getComputedStyle(e, d ? null : '::before'), rv = e.classList.contains('rv'), g = 48 * 6.7579 - 48 * .7;
-              return {fb: e.classList.contains('fb'), rv: rv, deko: d, h: Math.round(r.height), w: d ? r.width : parseFloat(b.width), bh: d ? r.height : parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
-                      textL: d ? 0 : (e.classList.contains('fb') || rv ? r.left : r.left + g), textR: d ? 0 : (e.classList.contains('fb') || !rv ? r.right : r.right - g)}; })""")
+            bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), d = e.classList.contains('balken'), b = getComputedStyle(e, d ? null : '::before'), rv = e.classList.contains('rv'), g = 48 * 6.7579 - 48 * .7, rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
+              return {txt: e.textContent.trim().slice(0, 22), rand: !!e.closest('.jubmehr, .hero .hrow'), fb: e.classList.contains('fb'), rv: rv, deko: d, h: Math.round(r.height), w: d ? r.width : parseFloat(b.width), bh: d ? r.height : parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
+                      textL: d ? 0 : tb.left, textR: d ? 0 : tb.right}; })""")
             vw = await pg.evaluate('document.documentElement.clientWidth')
             rec(len(bl) >= 2 and len({x['h'] for x in bl}) == 1 and bl[0]['h'] == 48, f'[{vname}] N-14: alle Balken-Elemente einer Seite gleich hoch (48 px)', str([x['h'] for x in bl]))
             rec(all(x['fb'] or (x['svg'] and abs(x['w'] / x['bh'] - 298.7 / 44.2) < 0.03) for x in bl), f'[{vname}] N-14: Balken-Grafik nie gestaucht oder abgeschnitten (298,7 : 44,2)', str(bl)[:200])
             rec(all((not x['fb']) or x['tr'].startswith('matrix') for x in bl), f'[{vname}] N-14: wo der Platz fehlt, das einfache Parallelogramm')
-            rec(all(x['rv'] == (i % 2 == 1) for i, x in enumerate(bl) if not x['fb']), f'[{vname}] N-14: Balken wechseln von oben nach unten ab (Fransen links, rechts, links …)', str([x['rv'] for x in bl]))
+            wb = [x for x in bl if not x['rand']]
+            rec(all(x['rv'] == (i % 2 == 1) for i, x in enumerate(wb) if not x['fb']), f'[{vname}] N-14: Balken wechseln von oben nach unten ab (Fransen links, rechts, links …)', str([(x['txt'], x['rv']) for x in wb]))
+            rec(all(not x['rv'] for x in bl if x['rand']), f'[{vname}] N-14: Balken bis zum Rand immer mit Fransen links', str([x['rv'] for x in bl if x['rand']]))
             rec(all(x['deko'] or (x['textL'] >= -1 and x['textR'] <= vw + 1) for x in bl), f'[{vname}] N-14: Text im Balken immer ganz sichtbar, über den Rand nur die Fransen', str([(round(x['textL']), round(x['textR'])) for x in bl]))
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
             if vname in ('360', '390'):
@@ -133,11 +135,12 @@ async def main():
             if vname == '1280':
                 lay = await pg.evaluate("""(() => { const b = [...document.querySelectorAll('.hero .hrow .btn')].map(e => e.getBoundingClientRect()), f = document.querySelector('.hero figure').getBoundingClientRect();
                     const tr = document.querySelector('.top .tr').getBoundingClientRect(), a = document.querySelector('.top .hanm').getBoundingClientRect();
-                    return {zeile: b.length == 2 && Math.abs(b[0].top - b[1].top) < 2, unter: b[0].top >= f.bottom - 30, rechts: a.width > 0 && a.right >= tr.right - 1, hyph: getComputedStyle(document.querySelector('.hero h1')).hyphens}; })()""")
-                rec(lay['zeile'] and lay['unter'], '[1280] F-01: Buttons nebeneinander unter Bild und Text', str(lay))
+                    const l = document.querySelector('.hero .hrow .btn.wl'), af = getComputedStyle(l, '::after');
+                    return {nur: b.length == 1, rand: l.getBoundingClientRect().right - parseFloat(af.right) >= document.documentElement.clientWidth, links: !l.classList.contains('rv'), unter: b[0].top >= f.bottom - 30, rechts: a.width > 0 && a.right >= tr.right - 1, hyph: getComputedStyle(document.querySelector('.hero h1')).hyphens}; })()""")
+                rec(lay['nur'] and lay['rand'] and lay['links'] and lay['unter'], '[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, Fransen links, rot bis zum rechten Bildschirmrand', str(lay))
                 rec(lay['rechts'], '[1280] F-11: Anmelden am Rechner ganz rechts im Kopf', str(lay))
             rec((await pg.evaluate("getComputedStyle(document.querySelector('.hero h1')).hyphens")) == 'manual', f'[{vname}] F-01: Überschrift der Bühne ohne Worttrennung')
-            tr = await pg.evaluate("getComputedStyle(document.querySelector('.hero .btn.o'), '::before').transform")
+            tr = await pg.evaluate("getComputedStyle(document.querySelector('#mitmach .btn:not(.wl), main .btn.o, .btn.o'), '::before').transform")
             rec(tr.startswith('matrix'), f'[{vname}] N-08: Buttons als schräger Balken (balken-schraeg, 20,6°)', tr)
             await pg.evaluate("location.hash='fahrzeuge'"); await pg.wait_for_timeout(200)
             n = await pg.evaluate("[...document.querySelectorAll('main img')].filter(i => i.complete && i.naturalWidth > 0).length")
@@ -311,7 +314,7 @@ async def main():
             await pg.click('[data-doc="Beitrittserklärung"]'); rec('Beitrittserklärung' in await toast(), 'Beitrittserklärung-PDF verlinkt')
             await pg.click('[data-doc="Spendenformular"]'); rec('Spendenformular' in await toast(), 'Spendenformular-PDF verlinkt')
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(80)
-            rec(await pg.locator('.hero a[href="#foerdern"]').count() == 1 and await pg.locator('#mitmach a[href="#foerdern"]').count() == 1, 'Fördermitglied: Knopf oben im Bild und Weg im Mitmach-Bereich')
+            rec(await pg.locator('.hero a[href="#foerdern"]').count() == 0 and await pg.locator('#mitmach a[href="#foerdern"]').count() == 1, 'Fördermitglied: nicht mehr in der Bühne, Weg im Mitmach-Bereich')
             # Termine: private Termine nicht sichtbar
             st = await pg.inner_text('main')
             rec('Besprechung Führungskräfte' not in st and 'Übung Technische Hilfeleistung' in st, 'Startseite: nicht-private Termine sichtbar, private nicht')

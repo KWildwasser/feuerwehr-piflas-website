@@ -177,6 +177,10 @@ body.mopen .drawer{transform:none}
 .jubband .fd{min-width:132px;color:#8A6510;font-weight:700;font-variant-numeric:tabular-nums}
 .jubband .cd{margin-top:18px}
 .jubmehr{display:flex;justify-content:flex-end;margin-top:26px;margin-bottom:8px}
+/* Balken bis zum Bildschirmrand (N-14, wie „Mitgliederbereich“ auf der Anmeldeseite): Fransen links, rot durchgehend bis über den rechten Rand */
+.jubmehr .btn.wl::after,.hero .hrow .btn.wl::after{right:-100vw;transform:none;left:calc(var(--uz) - var(--uh) * .7 - 6px)}
+.hero .hrow{justify-content:flex-end}
+@media(max-width:600px){.jubmehr .btn.wl,.hero .hrow .btn.wl{padding-left:calc(var(--uz) - 36px)}}
 @media(max-width:600px){.jubband{padding:38px 0 32px}.jubband .feste li{gap:12px}.jubband .fd{min-width:0;font-size:15px}.jubband .feste b{font-size:16px}.jubband .wt{display:none}.jubmehr{justify-content:flex-start}}
 .jubg .stack{flex:1 1 280px}
 .cd{background:#fff;border:1px solid #EAD9AE;border-radius:14px;padding:12px 14px;font-size:17px}
@@ -498,6 +502,8 @@ h3{letter-spacing:-.005em}
 .btn.wl.fb::after,.jubchip.fb::after,.tag.hl.fb::after{display:none}
 /* N-14 (1.26): passt die Grafik links nicht, steht sie um 180° gedreht rechts am Text und darf über den rechten Bildschirmrand laufen */
 .btn.wl.rv,.jubchip.rv,.tag.hl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
+/* N-14: Balken nie schmaler als ihr Inhalt (auch Formular-Buttons) – fehlt der Platz, laufen die Fransen über den Rand, der Text bleibt sichtbar */
+.btn.wl:not(.fb){width:max-content;max-width:none}
 .btn.wl.rv::before,.jubchip.rv::before,.tag.hl.rv::before{left:auto;right:0;transform:rotate(180deg)}
 .btn.wl.rv::after,.jubchip.rv::after,.tag.hl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
@@ -949,7 +955,7 @@ V.start = () => {
   <div class="stack">${jubActive() ? `<a class="jubchip" href="#jubilaeum">125 Jahre · Festjahr 2027</a>` : ''}<span class="k">Ortsfeuerwehr des Marktes Ergolding</span>
   <h1>Für Piflas im Einsatz. Ehrenamtlich, rund um die Uhr.</h1>
   <p class="l">Brände, Unfälle, Hochwasser: Wir sind da, wenn du uns brauchst. Und wir suchen Verstärkung – vielleicht dich?</p></div>
-  <div class="row2 hrow"><a class="btn wl" href="#mitmachen">Mitmachen</a><a class="btn o" href="#foerdern">Fördermitglied werden</a></div>
+  <div class="row2 hrow"><a class="btn wl" href="#mitmachen">Mitmachen</a></div>
 </div></section>
 ${sec(`<div class="k112"><a href="tel:112" aria-label="Notruf 112 anrufen">112</a><span><b>Im Notfall immer 112 wählen.</b> Die Integrierte Leitstelle alarmiert uns direkt. Das Gerätehaus ist nicht ständig besetzt.</span></div>`)}
 ${warnBand()}
@@ -2406,16 +2412,22 @@ render();
    um 180° gedreht), Fransen links … Fehlt der Platz (am Handy), laufen die Fransen auf ihrer Seite über den
    Bildschirmrand hinaus, der Text bleibt ganz sichtbar; das einfache Parallelogramm (.fb) nur, wenn nicht einmal der
    Text Platz hat. */
-const fitBalken = () => [...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).forEach((el, i) => {
+let balkenN = 0;
+const fitBalken = () => { balkenN = 0; [...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).forEach(el => {
   el.classList.remove('fb', 'rv'); el.style.removeProperty('margin-left');
-  const rechts = i % 2 === 1; if (rechts) el.classList.add('rv');
+  // Balken bis zum Bildschirmrand (wie „Mitgliederbereich“ auf der Anmeldeseite): immer Fransen links, zählt beim Abwechseln nicht mit
+  const rand = !!el.closest('.jubmehr, .hero .hrow');
+  const rechts = !rand && balkenN++ % 2 === 1; if (rechts) el.classList.add('rv');
   const p = el.parentElement, cs = getComputedStyle(p);
   const frei = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = el.offsetWidth;
   const grafik = el.classList.contains('balken') ? w : 48 * 6.7579 - 48 * .7;
   if (w - grafik > frei + .5) { el.classList.remove('rv'); el.classList.add('fb'); return; }
   if (w <= frei + .5) return;
+  // Balken bis zum Rand: so weit nach rechts, dass der Text 16 px vor dem Bildschirmrand endet – links sind mehr Fransen zu sehen
+  if (rand) { const pr = parseFloat(getComputedStyle(el).paddingRight) || 0, links = p.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    el.style.setProperty('margin-left', Math.round(Math.max(frei - w, document.documentElement.clientWidth - 16 - links - (w - pr))) + 'px', 'important'); return; }
   if (!rechts) el.style.setProperty('margin-left', Math.round(frei - w) + 'px', 'important');
-});
+}); };
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));
 requestAnimationFrame(fitBalken);
