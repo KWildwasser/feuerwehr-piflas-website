@@ -217,7 +217,8 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 
 
 .k112{position:relative;overflow:hidden;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center;background:var(--rot);color:#fff;box-shadow:0 8px 24px -10px rgba(197,14,31,.6)}
-.k112::after{content:"";position:absolute;right:-40px;top:0;width:calc(56px * 6.7579);height:56px;background:var(--ul) center / 100% 100% no-repeat;filter:brightness(0) invert(1);opacity:.16;transform:rotate(180deg);pointer-events:none}
+/* Hintergrund mit Balken-Textur um 180° um die Mitte gedreht: Wasserzeichen unten links – die Schrift bleibt */
+.k112::after{content:"";position:absolute;left:-40px;bottom:0;width:calc(56px * 6.7579);height:56px;background:var(--ul) center / 100% 100% no-repeat;filter:brightness(0) invert(1);opacity:.16;transform:none;pointer-events:none}
 .k112>a{position:relative;z-index:1;font:700 76px/1 FwCond,sans-serif;color:#fff;text-decoration:none}
 .k112>a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .k112>span{position:relative;z-index:1;font-size:18px}
