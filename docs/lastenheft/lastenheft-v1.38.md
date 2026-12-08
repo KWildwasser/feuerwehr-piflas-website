@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-08.12.2026 · Korbinian · Version 1.37 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+08.12.2026 · Korbinian · Version 1.38 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -211,7 +211,7 @@ Gestaltung: Jubiläums-Schriftzug „125 Jahre Freiwillige Feuerwehr Piflas“, 
 | ID | Anforderung | Prio |
 | --- | --- | --- |
 | J-01 | Im System-Bereich: Jubiläum an/aus und Enddatum (Standard: Ankündigung ab Oktober 2026, Ende 31.12.2027). | Muss |
-| J-02 | Auf der Startseite ein Jubiläumsband über die volle Bildschirmbreite (Zierband im Urkunden-Stil: heller Goldton, goldene Doppellinie oben und unten, ohne Rand an den Seiten): Jahreszahlen „1902 – 2027“ linksbündig zwischen zwei Goldlinien mit Abstand nach unten, Überschrift, kurzer Text, jede Veranstaltung mit Datum in einer einzigen Zeile (am Handy ohne Wochentag) und Countdown zum nächsten Fest. Im Band ein Link „Alle Veranstaltungen im Jubiläumsjahr“ zur Seite 125 Jahre (kein Balken). Dazu ein Hinweis in der Bühne. | Muss |
+| J-02 | Auf der Startseite ein Jubiläumsband über die volle Bildschirmbreite (Zierband im Urkunden-Stil: heller Goldton, goldene Doppellinie oben und unten, ohne Rand an den Seiten): Jahreszahlen „1902 – 2027“ linksbündig zwischen zwei Goldlinien mit Abstand nach unten, Überschrift, kurzer Text, jede Veranstaltung mit Datum in einer einzigen Zeile (Datumsspalte gleich breit, Titel auf einer Linie, am Handy ohne Wochentag), jede Zeile ein Link zum Beitrag der Veranstaltung (Rubrik „125 Jahre“, je ein Beitrag mit Datum, Ort, Text und Flyer) und Countdown zum nächsten Fest. Im Band ein Link „Alle Veranstaltungen im Jubiläumsjahr“ zur Seite 125 Jahre (kein Balken). Dazu ein Hinweis in der Bühne. | Muss |
 | J-03 | Eigene Seite mit dem Festjahr als Zeitleiste: Rückblick bei vergangenen Festen, „Vormerken“ bei kommenden. Dazu die Flyer des Vereins zum Festjahr (Save-the-Date, Piflaser-Kuppel-Cup), groß zu öffnen, mit Bildbeschreibung. | Muss |
 | J-04 | Die Termine kommen aus DIVERA (Kategorie „Jubiläum“). | Muss |
 | J-05 | Nach jedem Fest wird ein Rückblick-Entwurf angelegt. | Soll |
@@ -465,7 +465,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.37 |
+| Lastenheft | Version 1.38 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -619,3 +619,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.35 | 08.12.2026 | N-14: „nach links gleich breit“ heißt: links vom Text immer genau die Grafik wie bei „Alle Veranstaltungen“, kein zusätzliches rotes Stück (z. B. bei „Mitmachen“). Demo v17, Handbuch 1.20. |
 | 1.36 | 08.12.2026 | N-14: alle Balken reichen gleich weit nach links wie „Alle Veranstaltungen“ (Fransen auf einer Linie), dazwischen rot bis zum Text. Demo v17, Handbuch 1.20. |
 | 1.37 | 08.12.2026 | N-14: Balken reichen etwa drei Viertel der Inhaltsbreite nach links (Fransen bei einem Viertel), Text direkt nach den Fransen, rot bis zum rechten Rand. J-02: Balken „Alle Veranstaltungen“ entfällt, stattdessen Link im Jubiläumsband. Demo v17, Handbuch 1.20. |
+| 1.38 | 08.12.2026 | J-02: Veranstaltungen im Jubiläumsband sauber in zwei Spalten (Datum, Titel) und als Links zu je einem Beitrag in der Rubrik „125 Jahre“ (Beim offiziellen Start behalten). Demo v17, Handbuch 1.20. |
