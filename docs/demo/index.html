@@ -507,7 +507,8 @@ h3{letter-spacing:-.005em}
 .btn.wl.rv{padding:0 calc(var(--uz) + 4px) 0 30px}
 /* N-14: Balken nie schmaler als ihr Inhalt (auch Formular-Buttons) – fehlt der Platz, laufen die Fransen über den Rand, der Text bleibt sichtbar */
 .btn.wl:not(.fb){width:max-content;max-width:none}
-/* N-14 Zusatz: nach links gleich breit wie „Alle Veranstaltungen“ – links vom Text immer genau die Grafik */
+/* N-14 (1.36): alle Balken beginnen links auf derselben Linie wie „Alle Veranstaltungen“, Text rechts */
+.btn.wl:not(.fb){box-sizing:border-box;justify-content:flex-end}
 .btn.wl.rv::before{left:auto;right:0;transform:rotate(180deg)}
 .btn.wl.rv::after{left:calc(var(--uh) * .19);right:calc(var(--uz) - var(--uh) * .7)}
 .chip{border:0;background:var(--hell);box-shadow:inset 0 0 0 1px var(--linie);transition:background .15s}
@@ -2415,14 +2416,19 @@ render();
 /* N-14 (bis 1.32): Abwechseln der Fransen-Seiten – ersetzt durch die Grundregel unten. */
 /* N-14 Grundregel (Lastenheft 1.33): alle roten Balken mit Fransen links, rot bis zum rechten Bildschirmrand (CSS);
    der Text endet rechtsbündig mit dem übrigen Text des Abschnitts. Fehlt der Platz, laufen die Fransen links über den Rand. */
+/* Linke Kante von „Alle Veranstaltungen“ unter dem Jubiläumsband (Text 166 px) – alle Balken beginnen auf dieser Linie (Lastenheft 1.36) */
+const balkenLinie = el => { const vw = document.documentElement.clientWidth; return Math.min(vw - 20, vw / 2 + 430) - parseFloat(getComputedStyle(el).paddingLeft) - 166.4; };
 const fitBalken = () => [...document.querySelectorAll('.btn.wl')].forEach(el => {
-  el.classList.remove('fb', 'rv'); el.style.removeProperty('translate'); el.style.removeProperty('margin-left');
+  el.classList.remove('fb', 'rv'); el.style.removeProperty('translate'); el.style.removeProperty('margin-left'); el.style.removeProperty('min-width');
   if (!el.getClientRects().length) return;
   const p = el.parentElement, r = p.getBoundingClientRect(), cs = getComputedStyle(p);
   const rechts = r.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
   const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect();
   if (t.width > rechts - 8) { el.classList.add('fb'); return; }
-  el.style.setProperty('translate', Math.round(rechts - t.right) + 'px 0');
+  const soll = rechts + parseFloat(getComputedStyle(el).paddingRight) - balkenLinie(el);
+  if (soll > el.offsetWidth) el.style.setProperty('min-width', Math.round(soll) + 'px');
+  const t2 = rg.getBoundingClientRect();
+  el.style.setProperty('translate', Math.round(rechts - t2.right) + 'px 0');
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));

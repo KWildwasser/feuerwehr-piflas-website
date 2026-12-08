@@ -119,7 +119,7 @@ async def main():
             bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), b = getComputedStyle(e, '::before'), af = getComputedStyle(e, '::after'), rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
               const p = e.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p), inhalt = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
               return {txt: e.textContent.trim().slice(0, 22), fb: e.classList.contains('fb'), links: !e.classList.contains('rv') && (e.classList.contains('fb') || (b.left === '0px' && b.transform === 'none')), h: Math.round(r.height), w: parseFloat(b.width), bh: parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
-                      links: tb.left - r.left, rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
+                      links: r.left, linie: Math.min(document.documentElement.clientWidth - 20, document.documentElement.clientWidth / 2 + 430) - parseFloat(getComputedStyle(e).paddingLeft) - 166.4, gestreckt: e.style.minWidth !== '', rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
             vw = await pg.evaluate('document.documentElement.clientWidth')
             rec(len(bl) >= 2 and len({x['h'] for x in bl}) == 1 and bl[0]['h'] == 48, f'[{vname}] N-14: alle Balken-Elemente einer Seite gleich hoch (48 px)', str([x['h'] for x in bl]))
             rec(all(x['fb'] or (x['svg'] and abs(x['w'] / x['bh'] - 298.7 / 44.2) < 0.03) for x in bl), f'[{vname}] N-14: Balken-Grafik nie gestaucht oder abgeschnitten (298,7 : 44,2)', str(bl)[:200])
@@ -129,7 +129,7 @@ async def main():
             rec(all(x['textL'] >= -1 and x['textR'] <= vw + 1 for x in bl), f'[{vname}] N-14: Text im Balken immer ganz sichtbar, über den Rand nur die Fransen', str([(round(x['textL']), round(x['textR'])) for x in bl]))
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
             nf = [x for x in bl if not x['fb']]
-            rec(nf and max(x['links'] for x in nf) - min(x['links'] for x in nf) <= 2, f'[{vname}] N-14: alle Balken nach links gleich breit – links vom Text genau die Grafik (wie „Alle Veranstaltungen“)', str([(x['txt'], round(x['links'])) for x in nf]))
+            rec(nf and all(abs(x['links'] - x['linie']) <= 2 or (x['links'] < x['linie'] and not x['gestreckt']) for x in nf), f'[{vname}] N-14: alle Balken reichen gleich weit nach links wie „Alle Veranstaltungen“', str([(x['txt'], round(x['links']), round(x['linie'])) for x in nf]))
             nb = await pg.evaluate("[...document.querySelectorAll('.jubchip, .tag.hl, .jahre-rahmen')].filter(e => getComputedStyle(e, '::before').backgroundImage.includes('svg')).length")
             rec(nb == 0, f'[{vname}] N-14: Balken nur für Buttons (Festjahr, Jahreszahlen, Etiketten ohne Balken)', nb)
             if vname in ('360', '390'):
