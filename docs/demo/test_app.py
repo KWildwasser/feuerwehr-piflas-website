@@ -116,20 +116,24 @@ async def main():
             rec(all(v for k, v in lg.items() if k != 'tx'), f'[{vname}] N-15: Anmeldeseite mit Foto, Balken „Mitgliederbereich“ (rot bis an den Rand, nicht über dem Foto), ohne seitliches Scrollen', str(lg))
             # N-08/N-14: Buttons als schräger Balken; Balken-Grafik nie gestaucht oder abgeschnitten, einheitliche Höhe
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(250)
-            bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl,.jubchip,.tag.hl,.balken')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), d = e.classList.contains('balken'), b = getComputedStyle(e, d ? null : '::before'), rv = e.classList.contains('rv'), g = 48 * 6.7579 - 48 * .7, rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
-              return {txt: e.textContent.trim().slice(0, 22), rand: !!e.closest('.jubmehr, .hero .hrow'), fb: e.classList.contains('fb'), rv: rv, deko: d, h: Math.round(r.height), w: d ? r.width : parseFloat(b.width), bh: d ? r.height : parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
-                      textL: d ? 0 : tb.left, textR: d ? 0 : tb.right}; })""")
+            bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), b = getComputedStyle(e, '::before'), af = getComputedStyle(e, '::after'), rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
+              const p = e.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p), inhalt = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+              return {txt: e.textContent.trim().slice(0, 22), fb: e.classList.contains('fb'), links: !e.classList.contains('rv') && (e.classList.contains('fb') || (b.left === '0px' && b.transform === 'none')), h: Math.round(r.height), w: parseFloat(b.width), bh: parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
+                      laenge: tb.right - r.left, rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
             vw = await pg.evaluate('document.documentElement.clientWidth')
             rec(len(bl) >= 2 and len({x['h'] for x in bl}) == 1 and bl[0]['h'] == 48, f'[{vname}] N-14: alle Balken-Elemente einer Seite gleich hoch (48 px)', str([x['h'] for x in bl]))
             rec(all(x['fb'] or (x['svg'] and abs(x['w'] / x['bh'] - 298.7 / 44.2) < 0.03) for x in bl), f'[{vname}] N-14: Balken-Grafik nie gestaucht oder abgeschnitten (298,7 : 44,2)', str(bl)[:200])
             rec(all((not x['fb']) or x['tr'].startswith('matrix') for x in bl), f'[{vname}] N-14: wo der Platz fehlt, das einfache Parallelogramm')
-            wb = [x for x in bl if not x['rand']]
-            rec(all(x['rv'] == (i % 2 == 1) for i, x in enumerate(wb) if not x['fb']), f'[{vname}] N-14: Balken wechseln von oben nach unten ab (Fransen links, rechts, links …)', str([(x['txt'], x['rv']) for x in wb]))
-            rec(all(not x['rv'] for x in bl if x['rand']), f'[{vname}] N-14: Balken bis zum Rand immer mit Fransen links', str([x['rv'] for x in bl if x['rand']]))
-            rec(all(x['deko'] or (x['textL'] >= -1 and x['textR'] <= vw + 1) for x in bl), f'[{vname}] N-14: Text im Balken immer ganz sichtbar, über den Rand nur die Fransen', str([(round(x['textL']), round(x['textR'])) for x in bl]))
+            rec(all(x['links'] and (x['fb'] or x['rot_bis'] >= x['vw'] - 1) for x in bl), f'[{vname}] N-14: alle Balken mit Fransen links, rot bis zum rechten Bildschirmrand', str([(x['txt'], x['links'], round(x['rot_bis'])) for x in bl]))
+            rec(all(x['fb'] or abs(x['textR'] - x['inhalt']) <= 2 for x in bl), f'[{vname}] N-14: Text rechtsbündig mit dem übrigen Text', str([(x['txt'], round(x['textR']), round(x['inhalt'])) for x in bl]))
+            rec(all(x['textL'] >= -1 and x['textR'] <= vw + 1 for x in bl), f'[{vname}] N-14: Text im Balken immer ganz sichtbar, über den Rand nur die Fransen', str([(round(x['textL']), round(x['textR'])) for x in bl]))
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
+            nf = [x for x in bl if not x['fb'] and x['txt'] != 'Beitrittserklärung (PDF)']
+            rec(nf and max(x['laenge'] for x in nf) - min(x['laenge'] for x in nf) <= 2, f'[{vname}] N-14: alle Balken nach links gleich lang (wie „Alle Veranstaltungen“)', str([(x['txt'], round(x['laenge'])) for x in nf]))
+            nb = await pg.evaluate("[...document.querySelectorAll('.jubchip, .tag.hl, .jahre-rahmen')].filter(e => getComputedStyle(e, '::before').backgroundImage.includes('svg')).length")
+            rec(nb == 0, f'[{vname}] N-14: Balken nur für Buttons (Festjahr, Jahreszahlen, Etiketten ohne Balken)', nb)
             if vname in ('360', '390'):
-                rec(not any(x['fb'] for x in bl), f'[{vname}] N-14: am Handy überall die Balken-Grafik statt einfachem Parallelogramm', str([(x['rv'], x['fb']) for x in bl]))
+                rec(not any(x['fb'] for x in bl), f'[{vname}] N-14: am Handy überall die Balken-Grafik statt einfachem Parallelogramm', str([(x['txt'], x['fb']) for x in bl]))
             if vname == '1280':
                 rec(any(not x['fb'] for x in bl), '[1280] N-14: am Rechner zeigt der Haupt-Button die ganze Balken-Grafik')
             if vname == '1280':
