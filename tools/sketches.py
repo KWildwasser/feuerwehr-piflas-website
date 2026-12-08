@@ -59,8 +59,8 @@ def check(x, y):
 S = {}
 
 # 1 Verkehrsabsicherung – Abstände
-b = kicker('Erste Warnung · Faustwerte')
-b += pill(196, 74, 'ca. 200 m', 'Landstraße') + pill(396, 74, 'ca. 100 m', 'innerorts')
+b = kicker('Vorwarnung · Richtwerte')
+b += pill(196, 74, 'ca. 200 m', 'außerorts') + pill(396, 74, 'ca. 100 m', 'innerorts')
 b += f'<path d="M196 136v52M396 136v52" stroke="{G2}" stroke-width="2" stroke-dasharray="4 5"/>'
 b += f'<rect x="0" y="236" width="{W}" height="92" fill="#D9D7D2"/><rect x="0" y="236" width="{W}" height="3" fill="#fff"/><rect x="0" y="325" width="{W}" height="3" fill="#fff"/>'
 b += f'<path d="M0 282H{W}" stroke="#fff" stroke-width="3" stroke-dasharray="24 18"/>'
@@ -70,20 +70,20 @@ for cx in (452, 478, 504):
     b += f'<path d="M{cx - 8} 318l6-24h4l6 24z" fill="#E8590C"/><path d="M{cx - 5} 306h10" stroke="#fff" stroke-width="3"/>'
 b += truck(532, 276)
 b += t(32, 372, 'Vor Kurven und Kuppen weiter vorziehen · Autobahn: 400 / 600 / 800 m', 18, 600, G1)
-S['sk-vk-strecke'] = (svg(b), 'Skizze: Straße mit Fahrzeug der Feuerwehr an der Einsatzstelle rechts. Warndreiecke stehen innerorts etwa 100 Meter, auf der Landstraße etwa 200 Meter davor. Vor Kurven und Kuppen weiter vorziehen; auf der Autobahn bei etwa 400, 600 und 800 Metern warnen.')
+S['sk-vk-strecke'] = (svg(b), 'Skizze: Straße mit Fahrzeug der Feuerwehr an der Einsatzstelle rechts. Warndreiecke stehen innerorts etwa 100 Meter, außerorts etwa 200 Meter davor. Vor Kurven und Kuppen weiter vorziehen; auf der Autobahn bei etwa 400, 600 und 800 Metern warnen.')
 
-# 2 Warnkleidung
+# 2 Warnschutzkleidung
 b = kicker('Sehen und gesehen werden')
 b += f'<circle cx="170" cy="200" r="132" fill="#fff"/>'
 b += f'<circle cx="170" cy="118" r="26" fill="#E7CDB3"/><path d="M140 112a30 22 0 0 1 60 0z" fill="{RED}"/><rect x="136" y="108" width="68" height="8" rx="4" fill="{INK}"/>'
 b += f'<path d="M120 156q50-14 100 0l14 112h-128z" fill="#F2D33C"/>'
 b += f'<path d="M110 214h120M108 238h124" stroke="#C7CBD1" stroke-width="10"/><path d="M146 150v64M194 150v64" stroke="#C7CBD1" stroke-width="10"/>'
 b += f'<path d="M134 268h72v46h-72z" fill="#2D3B52"/>'
-rows = [('EN ISO 20471', 'Warnkleidung nach Norm'), ('Mindestens Klasse 2', 'Weste oder Jacke'), ('Auch bei Tag', 'immer im Verkehrsraum')]
+rows = [('DIN EN ISO 20471', 'Warnschutzkleidung'), ('Mindestens Klasse 2', 'Weste oder Jacke'), ('Auch bei Tag', 'immer im Verkehrsraum')]
 for i, (a, c) in enumerate(rows):
     y = 126 + i * 84
     b += check(352, y - 8) + t(380, y, a, 26, 800) + t(380, y + 28, c, 19, 500, G1)
-S['sk-vk-weste'] = (svg(b), 'Skizze: Einsatzkraft mit gelber Warnweste und grauen Reflexstreifen. Daneben: Warnkleidung nach EN ISO 20471, mindestens Klasse 2, auch bei Tag.')
+S['sk-vk-weste'] = (svg(b), 'Skizze: Einsatzkraft mit gelber Warnweste und grauen Reflexstreifen. Daneben: Warnschutzkleidung nach DIN EN ISO 20471, mindestens Klasse 2, auch bei Tag.')
 
 # 3 Erste Hilfe – Ablauf
 b = kicker('In drei Schritten')
@@ -92,14 +92,14 @@ phone = f'<rect x="-15" y="-26" width="30" height="52" rx="7" fill="none" stroke
 hands = (f'<ellipse cx="0" cy="4" rx="24" ry="12" fill="#F3DCC6" stroke="{INK}" stroke-width="3"/>'
          f'<ellipse cx="0" cy="-6" rx="20" ry="10" fill="#F3DCC6" stroke="{INK}" stroke-width="3"/>'
          f'<path d="M0 22v12m-7-6 7 7 7-7" fill="none" stroke="{RED}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
-steps = [('Prüfen', 'ansprechen,', 'Atmung max. 10 s', eye), ('Rufen', 'Notruf 112,', 'AED holen lassen', phone), ('Drücken', '30 × drücken,', '2 × beatmen', hands)]
+steps = [('Prüfen', 'ansprechen,', 'Atmung max. 10 s', eye), ('Rufen', 'Notruf 112,', 'AED holen lassen', phone), ('Drücken', '30 Kompressionen,', '2 Beatmungen', hands)]
 b += f'<path d="M140 168H500" stroke="{G3}" stroke-width="3"/>'
 for i, (ti, l1, l2, ic) in enumerate(steps):
     cx = 120 + i * 200
     b += (f'<circle cx="{cx}" cy="168" r="62" fill="#fff" stroke="{G3}" stroke-width="2"/><g transform="translate({cx} 168)">{ic}</g>'
           f'<circle cx="{cx + 44}" cy="122" r="16" fill="{RED}"/>' + t(cx + 44, 129, str(i + 1), 18, 800, '#fff', 'middle')
           + t(cx, 274, ti, 28, 800, INK, 'middle') + t(cx, 306, l1, 20, 500, G1, 'middle') + t(cx, 332, l2, 20, 500, G1, 'middle'))
-S['sk-eh-ablauf'] = (svg(b), 'Skizze in drei Schritten: 1. Prüfen – ansprechen, Atmung höchstens 10 Sekunden prüfen. 2. Rufen – Notruf 112, AED holen lassen. 3. Drücken – 30-mal drücken, 2-mal beatmen.')
+S['sk-eh-ablauf'] = (svg(b), 'Skizze in drei Schritten: 1. Prüfen – ansprechen, Atmung höchstens 10 Sekunden prüfen. 2. Rufen – Notruf 112, AED holen lassen. 3. Drücken – Herzdruckmassage, 30 Kompressionen und 2 Beatmungen.')
 
 # 4 Herzdruckmassage
 b = kicker('Herzdruckmassage · Erwachsene')
@@ -107,12 +107,12 @@ b += f'<path d="M60 400V226q0-46 46-58l34-8h88l34 8q46 12 46 58v174z" fill="#F3D
 b += f'<path d="M184 170v170" stroke="#D9B596" stroke-width="3" stroke-dasharray="6 7"/>'
 b += f'<circle cx="184" cy="236" r="46" fill="none" stroke="{RED}" stroke-width="2" stroke-dasharray="5 6"/>'
 b += f'<ellipse cx="184" cy="242" rx="34" ry="16" fill="#fff" stroke="{INK}" stroke-width="3"/><ellipse cx="184" cy="232" rx="28" ry="13" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-stats = [('Mitte', 'des Brustkorbs'), ('5–6 cm', 'tief drücken, ganz entlasten'), ('100–120', 'mal pro Minute'), ('30 : 2', 'drücken : beatmen')]
+stats = [('Mitte', 'des Brustkorbs'), ('5–6 cm', 'Drucktiefe, ganz entlasten'), ('100–120', 'Kompressionen pro Minute'), ('30 : 2', 'Kompressionen : Beatmungen')]
 for i, (a, c) in enumerate(stats):
     y = 112 + i * 72
     b += t(366, y, a, 30, 800, RED if i == 0 else INK) + t(366, y + 26, c, 19, 500, G1)
     if i < 3: b += f'<path d="M366 {y + 44}H604" stroke="{G3}" stroke-width="2"/>'
-S['sk-eh-druck'] = (svg(b), 'Skizze: Oberkörper von vorn, zwei übereinandergelegte Hände in der Mitte des Brustkorbs. Daneben: 5 bis 6 Zentimeter tief drücken, 100- bis 120-mal pro Minute, 30-mal drücken und 2-mal beatmen.')
+S['sk-eh-druck'] = (svg(b), 'Skizze: Oberkörper von vorn, zwei übereinandergelegte Hände in der Mitte des Brustkorbs. Daneben: Drucktiefe 5 bis 6 Zentimeter, Frequenz 100 bis 120 pro Minute, 30 Kompressionen und 2 Beatmungen.')
 
 # 5 Gefahrenschema
 b = kicker('Gefahren erkennen · AAAA-C-EEEE')

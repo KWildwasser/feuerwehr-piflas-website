@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-05.12.2026 · Korbinian · Version 1.29 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
+08.12.2026 · Korbinian · Version 1.30 (WordPress) · Referenz: Demo v17 und Handbuch 1.20
 
 ## 0. Auf einen Blick
 
@@ -132,6 +132,7 @@ Voraussetzung: @feuerwehrpiflas ist ein professionelles Konto (Business). Eine F
 | B-21 | Seiten pflegen (Bereich „Seiten“): Verein (Einleitung, Vorstandschaft als Zeilen Amt – Name), Chronik (Jahr, Titel, Text; automatisch nach Jahr sortiert), Fahrzeuge (Name, Kurzname für Einsatzberichte, Beschreibung, Foto, Bildbeschreibung, Hervorhebung „Neu im Fuhrpark“ mit Vorstellungstext) und Ausrüstung (Bezeichnung, Foto, Bildbeschreibung). Alle Rollen bearbeiten und legen neue Fahrzeuge und Geräte an; die Redaktion über die Freigabe (W-08). Entfernen dürfen Kommandant und Admins (Nachfrage, 30 Tage wiederherstellbar). Neue Fahrzeuge stehen sofort im Formular „Einsatz von Hand“ zur Auswahl. Die zentrale Fotoverwaltung (B-12) ist von hier aus verlinkt. | Muss |
 | B-22 | Zähler an den Bereichen: Ist etwas zu tun, zeigt das Symbol in der unteren Leiste eine rote Zahl – Freigabe: offene Einreichungen; Inhalte (Redaktion): „Zurück an dich“; Lernen: das Thema des Monats ist noch nicht bestanden, für Kommandanten zusätzlich je fehlendem Thema für diesen oder nächsten Monat; System: Hinweise der Schnittstellen. Ist alles erledigt, verschwindet die Zahl. Vorlesesoftware liest die Zahl mit Klartext vor (z. B. „Freigabe, 4 warten auf Freigabe“). | Muss |
 | B-23 | Angemeldet bleiben auf der öffentlichen Seite: Wer angemeldet ist, sieht auch die öffentlichen Seiten mit dem Kopf des Mitgliederbereichs (Logo, Menü der öffentlichen Seiten, Handbuch, „Abmelden“, Name und Rolle) und der unteren Leiste mit den eigenen Bereichen und Zählern (B-22). Im Menü steht statt „Anmelden“ „Zum Mitgliederbereich“. Niemand fällt beim Ansehen eines Beitrags aus dem Mitgliederbereich heraus. | Muss |
+| B-24 | Testphase und offizieller Start: Leere Bereiche werden mit Platzhaltern gefüllt (Lorem ipsum und ein Platzhalter-Foto, je Rubrik mindestens drei Beiträge, Fotos bei Fahrzeugen und Ausrüstung), die die Redaktion im Mitgliederbereich bearbeitet. Beispiele und Platzhalter sind gekennzeichnet („wird vor dem Start gelöscht“). Die Redaktion markiert bei jedem Beispiel oder Platzhalter „Beim offiziellen Start behalten“ – erst möglich, wenn kein Lorem ipsum und kein Platzhalter-Foto mehr enthalten ist. Vor dem Start löscht ein Admin im System-Bereich alle übrigen Beispiele und Platzhalter mit einem Klick (nach Nachfrage, mit Anzeige, was gelöscht wird und was bleibt); markierte Einträge bleiben als normale Inhalte. Die Prüfliste warnt, solange Beispiele, Platzhalter oder „Lorem ipsum“ vorhanden sind. | Muss |
 
 **Rollen** (je Konto genau eine, B-01; geplante Besetzung: 3 Kommandanten, 2 Admins, mehrere Personen in der Redaktion, alle übrigen Aktiven als Mitglied)
 
@@ -247,7 +248,7 @@ Anforderung des 1. Kommandanten (23.11.2026): Die Website dient zusätzlich als 
 | E-01 | Rolle „Mitglied“: nur lesen und lernen. Die untere Leiste zeigt nur „Lernen“. Keine Schreib- oder Bearbeitungsrechte, keine Freigabe, kein Zugriff auf andere Bereiche – serverseitig geprüft. Einladung wie bei B-01 durch einen Admin, mit dem Häkchen „Gehört zur Einsatzabteilung“ (E-10). Alle anderen Rollen sehen „Lernen“ ebenfalls und können mitlernen. | Muss |
 | E-02 | Ein Thema besteht aus Titel, Monat, Symbol, Einleitung, Abschnitten (Überschrift, Text und optional ein Bild, E-29), „Das Wichtigste“ als Merksätze, Links zum Weiterlernen, Quelle mit Stand, „Fachlich geprüft: Name“, Sicherheitshinweis (E-12) und Test (E-06). Ablauf für Mitglieder: E-17. | Muss |
 | E-03 | Ein Thema je Monat. Am Monatsersten wird das geplante Thema automatisch „Thema des Monats“, vorher ist es für Mitglieder unsichtbar. Frühere Themen bleiben mit Test abrufbar. Fehlt für den laufenden oder nächsten Monat ein veröffentlichtes Thema, sehen die Kommandanten einen Hinweis. | Muss |
-| E-04 | Material der Staatlichen Feuerwehrschulen Bayern (Feuerwehr-Lernbar, Merkblätter der Feuerwehrschulen), der DGUV und anderer Stellen wird in eigenen Worten zusammengefasst und verlinkt, nicht kopiert und nicht eingebettet (N-01, L-14). Links nur mit https://, sie öffnen sich in einem neuen Fenster. Die Quelle mit Stand ist Pflicht. | Muss |
+| E-04 | Material der Staatlichen Feuerwehrschulen Bayern (Feuerwehr-Lernbar, Merkblätter der Feuerwehrschulen), der DGUV und anderer Stellen wird in eigenen Worten zusammengefasst und verlinkt, nicht kopiert und nicht eingebettet (N-01, L-14). Links nur mit https://, sie öffnen sich in einem neuen Fenster. Die Quelle mit Stand ist Pflicht. Lerninhalte verwenden nur offizielle Fachbegriffe aus Feuerwehr und Rettungsdienst (z. B. Warnschutzkleidung nach DIN EN ISO 20471, Vorwarnung, Herzdruckmassage, Kennleuchten für blaues Blinklicht). | Muss |
 | E-05 | Themen anlegen, bearbeiten, kopieren und ausblenden: nur Kommandanten, im Themenplan (E-26) mit den Hilfen aus E-27, ohne Programmieren (A-01). „Als Entwurf speichern“ oder „Veröffentlichen“ (für einen späteren Monat: geplant). Veröffentlichen nur mit vollständigen Pflichtangaben und dem Pflicht-Häkchen „Ich habe den Inhalt fachlich geprüft. Quellen sind angegeben, fremde Texte und Bilder sind nicht ohne Erlaubnis kopiert.“ Je Monat ein veröffentlichtes Thema. Ausblenden statt Löschen, die Ergebnisse bleiben bis zur Löschfrist (E-11); Löschen nur durch Admins (B-16). Verlauf (B-07) und Rückgängig (B-17). | Muss |
 | E-06 | Test: genau 5 Fragen mit je 2 bis 4 Antworten, genau eine richtig, jede mit kurzer Erklärung. Bestanden ab 4 von 5 richtigen Antworten. Beliebig oft wiederholbar, ohne Zeitlimit. Ablauf und Rückmeldung: E-18, E-19. Die Vorschau eines Entwurfs speichert kein Ergebnis. | Muss |
 | E-07 | Eigener Lernstand: Jede Person sieht nur ihre eigenen Ergebnisse – je Thema „geschafft“, „noch nicht geschafft“ oder „offen“ (Darstellung E-20, E-22). Ein Testversuch lässt sich nicht rückgängig machen (Ausnahme von B-17). | Muss |
@@ -464,7 +465,7 @@ Empfehlung: A, oder B, wenn sich keine zwei Admins finden.
 | Übergangsseite | Fertig zum Hochladen |
 | Demo v17 + Testsuite (738 + 68 Prüfungen) | Fertig, auf GitHub Pages |
 | Handbuch | Version 1.20 fertig |
-| Lastenheft | Version 1.29 |
+| Lastenheft | Version 1.30 |
 | Backup-Paket | Wird mit jeder Version aktualisiert |
 
 **Sofort:** Übergangsseite hochladen. Vorher Joomla komplett sichern und die Speicherdauer der Logfiles in datenschutz.html eintragen.
@@ -610,3 +611,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.27 | 05.12.2026 | N-08: Vereinsfarben Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D; Website, Demo, Handbuch, Übergangsseite und Skizzen auf das Vereinsrot umgestellt; Jubiläum: Jahreszahlen weiß im Balken (N-14). Demo v17, 738 + 68 Prüfungen, Handbuch 1.20. |
 | 1.28 | 05.12.2026 | N-14: Balken wechseln von oben nach unten ab (Fransen links, Fransen rechts …); bei Platzmangel laufen die Fransen links bzw. rechts über den Bildschirmrand, der Text bleibt ganz sichtbar; Stil „Balken rechts“ entfällt. Demo v17, 742 + 68 Prüfungen, Handbuch 1.20. |
 | 1.29 | 05.12.2026 | Neu N-15: Anmeldeseite im Vereinsdesign (Foto vom Gerätehaus, Balken „Mitgliederbereich“ rot bis über den Rand, ohne Sprachauswahl); Website Theme 0.1.10 und Demo. Demo v17, 746 + 68 Prüfungen, Handbuch 1.20. |
+| 1.30 | 08.12.2026 | Neu B-24: Platzhalter für leere Bereiche, Markierung „Beim offiziellen Start behalten“, Bereinigung vor dem Start; E-04: nur offizielle Fachbegriffe aus Feuerwehr und Rettungsdienst, Beispielthemen und Skizzen entsprechend überarbeitet. Demo v17, 746 + 68 Prüfungen, Handbuch 1.20. |
