@@ -644,6 +644,18 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
 .ld h2{font-size:24px;margin:14px 0 4px}.ld .lfig{max-width:420px}.ldq{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}.ldq ul{margin:4px 0;padding-left:18px}.ldok{font-weight:700;color:#1E6B35}
 .ltart{border:1.5px solid #E3A008;border-radius:16px;padding:12px;margin:0;display:flex;flex-direction:column;gap:8px;background:#FFF6DB}.ltart legend{font-weight:700;padding:0 4px}
 @media print{#chrome,.btabs,.ldk,#toast,.undo,#footer,.fab{display:none!important}body,body.bk{background:#fff!important}.ld{box-shadow:none}}
+
+.lirow{position:relative}
+.liinfo{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;color:var(--g2)}
+.liinfo>div{grid-column:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.liinfo .lig{flex-direction:row}.liinfo .lig .mini{display:inline;font-size:14px}.liinfo .lig .mini::before{content:"· "}
+.liinfo .liv b{color:var(--ink)}.liinfo .litn:has(.liohne){display:none}
+.liakt{grid-column:1/-1;flex-wrap:nowrap}.liakt .btn.sm{flex:1 1 0;min-width:0;padding-left:14px;padding-right:14px}
+.liakt .limehr{flex:none;position:static}.liakt .limenu{left:12px;right:12px;top:auto;min-width:0;margin-top:6px}
+@media(min-width:1000px){.liinfo{display:contents}.liinfo .lig{flex-direction:column}.liinfo .lig .mini::before{content:none}.liinfo .litn:has(.liohne){display:flex}
+  .liakt{grid-column:auto}.liakt .btn.sm{flex:none;padding-left:24px;padding-right:24px}.liakt .limehr{position:relative}.liakt .limenu{left:auto;right:0;top:calc(100% + 6px);min-width:250px;margin-top:0}}
+@media(max-width:999px){#li-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}#li-f .chip{flex:none}.likopf .mini{display:none}}
+.limehr:not([open]) .limenu{display:none}
 </style>
 </head>
 <body>
@@ -1983,10 +1995,10 @@ const ltAlt = t => { const j = (String(t.src || '').match(/\b(?:19|20)\d{2}\b/g)
 const liAns = a => `<div class="lians" role="group" aria-label="Ansicht"><a href="#linhalte"${a === 'liste' ? ' aria-current="page"' : ''}>Liste</a><a href="#lplan"${a === 'plan' ? ' aria-current="page"' : ''}>12 Monate</a></div>`;
 const liRow = t => { const k = ltKat(t), v = ltVers(t), last = v[v.length - 1], st = LI_ST[k], act = lActive(), tn = k === 'aktuell' || k === 'vergangen' ? act.filter(m => myRes(m.n, t.id).length).length : -1;
   return `<li class="card lirow${t.pend ? ' lihl' : ''}" data-tid="${t.id}">${lIcon(t)}<div class="lit"><b>${esc(t.t || '[ohne Titel]')}</b><span class="mini">${mLab(t.m)} · ${t.secs.length} Abschnitte · ${t.qs.length} Fragen${t.bsp ? ' · Beispiel' : ''}</span>${ltAlt(t) ? '<span class="liwarn">Quelle älter als 2 Jahre – prüfen</span>' : ''}</div>
-    <div class="list"><span class="tag ${st[1]}">${st[0]}</span>${t.pend ? '<span class="tag t-brand">Änderung im Entwurf</span>' : ''}</div>
+    <div class="liinfo"><div class="list"><span class="tag ${st[1]}">${st[0]}</span>${t.pend ? '<span class="tag t-brand">Änderung im Entwurf</span>' : ''}</div>
     <div class="liv"><b>v${t.st === 'aktiv' && t.live ? t.live : last.nr}</b>${t.pend ? `<span class="mini">Entwurf v${t.pend.nr}</span>` : ''}</div>
     <div class="lig"><span>${zText(last.at)}</span><span class="mini">${esc(last.by)}</span></div>
-    <div class="litn">${tn >= 0 ? `<span class="lbar" aria-hidden="true"><i style="width:${pct(tn, act.length)}%"></i></span><span class="mini">${tn}/${act.length} Teilnahme</span>` : '<span class="mini">–</span>'}</div>
+    <div class="litn">${tn >= 0 ? `<span class="lbar" aria-hidden="true"><i style="width:${pct(tn, act.length)}%"></i></span><span class="mini">${tn}/${act.length} Teilnahme</span>` : '<span class="mini liohne">–</span>'}</div></div>
     <div class="liakt">${k === 'ausgeblendet' ? `<button class="btn o sm" data-act="lt-show" data-id="${t.id}" style="color:var(--ink)">Einblenden</button>` : `<button class="btn sm" data-act="lt-edit" data-id="${t.id}">Bearbeiten</button>`}<button class="btn o sm" data-act="lv-open" data-id="${t.id}" style="color:var(--ink)">Versionen</button>
       <details class="limehr"><summary aria-label="Weitere Aktionen für „${esc(t.t)}“">⋯</summary><div class="limenu">
         <button type="button" data-act="l-open" data-id="${t.id}">Ansehen wie Mitglieder</button><button type="button" data-act="lt-copy" data-id="${t.id}">Kopieren</button><button type="button" data-act="li-move" data-id="${t.id}">In anderen Monat verschieben</button>${k === 'ausgeblendet' ? '' : `<button type="button" data-act="lt-hide" data-id="${t.id}">Ausblenden</button>`}${tn >= 0 ? `<button type="button" data-act="li-stand" data-id="${t.id}">Lernstand</button>` : ''}<button type="button" data-act="ld-open" data-id="${t.id}">Druckansicht / als PDF</button></div></details></div></li>`; };
