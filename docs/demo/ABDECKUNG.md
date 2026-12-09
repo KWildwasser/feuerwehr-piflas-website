@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.43 · Demo v20 · `test_app.py` (801 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.44 · Demo v20 · `test_app.py` (801 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -18,6 +18,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-10 | Muss | Schnittstellen austauschbar gebaut: Je Schnittstelle (DIVERA, Instagra… | 1× direkt, z. B. „A-10: DIV-FMT – bei geänderter Antwort wird nichts über“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-11 | Muss | Diagnose und Notbetrieb im System-Bereich: je Schnittstelle Status, Fe… | 2× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-12 | Muss | Reparatur-Anleitung „Schnittstellen reparieren“ (docs/betrieb/schnitts… | Bereich „Schnittstellen“ | Reparatur-Probe nach der Anleitung (unter 2 Stunden) |
+| A-13 | Muss | Umzug auf www.feuerwehr-piflas.de (Go-live): Die Testseite wird zur ec… | – | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin (Name, E-Mail, Rolle). Der … | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-02 | Muss | Admins sehen den Status jedes Kontos, senden Einladungen erneut oder z… | 6× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -42,6 +43,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-22 | Muss | Zähler an den Bereichen: Ist etwas zu tun, zeigt das Symbol in der unt… | 4× direkt, z. B. „B-22: Lernen-Tab zeigt Zähler, solange das Monatsthema “ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-23 | Muss | Angemeldet bleiben auf der öffentlichen Seite: Wer angemeldet ist, sie… | 2× direkt, z. B. „B-23: auf der öffentlichen Seite angemeldet bleiben – K“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-24 | Muss | Testphase und offizieller Start: Leere Bereiche werden mit Platzhalter… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-25 | Muss | Sicherung vor dem Löschen: Das Löschen nach B-24 geht erst, wenn (1) e… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -170,7 +172,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen, Seiten, Fahrzeugen, Ausrüstung … | Bereich „Seiten pflegen“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 163 Anforderungen. 139 prüft die Demo, 24 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 165 Anforderungen. 139 prüft die Demo, 26 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
