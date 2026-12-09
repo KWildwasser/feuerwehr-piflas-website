@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.45 · Demo v21 · `test_app.py` (805 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.46 · Demo v22 · `test_app.py` (810 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -25,7 +25,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und den Kommandanten und für… | 2× direkt, z. B. „B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail, Link einmalig 1 Stunde gültig. Die Antw… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | Bereich „Seitenrundgang in 360/390/430/1280 px“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | Bereich „Verlauf und Spam-Schutz“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-08 | Muss | Bei Austritt deaktiviert ein Admin das Konto nach Nachfrage, statt es … | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-09 | Muss | Ein Beitrag besteht aus Titel, Kategorie (Verein, Übung, Jugendfeuerwe… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-10 | Muss | Nach dem Speichern oder Veröffentlichen bleibt man angemeldet in der b… | 4× direkt, z. B. „B-10: nach dem Veröffentlichen bleibt man in „Inhalte“,“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
