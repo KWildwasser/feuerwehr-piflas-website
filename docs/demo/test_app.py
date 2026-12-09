@@ -1114,6 +1114,18 @@ async def main():
             await pg.select_option('#f-role [name=r]', 'Freigeber'); await pg.click('#f-role button[type=submit]'); await pg.wait_for_timeout(120)
             rec('2FA beim nächsten Anmelden Pflicht' in await pg.inner_text('#mlist .card:has-text("Mia Muster")') and '4 Kommandanten' in await pg.inner_text('#rollen'), 'B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA')
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
+            # B-26: Einladungsmail je Rolle
+            await pg.click('#mlist .card:has-text("Lena Probe") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
+            im = await pg.inner_text('#imail')
+            rec('Servus Lena!' in im and 'eingeladen.' in im and 'Passwort festlegen' in im and '48 Stunden' in im and 'Du kannst' in im and 'Beiträge mit Fotos schreiben' in im and 'Empfohlen.' in im and 'lena' in im, 'B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „Du kannst“ für die Redaktion', im[:120].replace(chr(10), ' '))
+            rec(await pg.locator('#imail .btn.wl').count() == 1 and await pg.locator('#imail img').count() == 0, 'B-26: Knopf im Standard-Design mit Balken-Grafik, nichts nachgeladen')
+            await pg.fill('#f-invite [name=n]', 'Tom Neu'); await pg.fill('#f-invite [name=m]', 'tom@beispiel.de'); await pg.select_option('#f-invite [name=r]', 'Mitglied')
+            await pg.click('#f-invite [type=submit]'); await pg.wait_for_timeout(150)
+            await pg.click('#mlist .card:has-text("Tom Neu") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
+            im = await pg.inner_text('#imail')
+            rec('Servus Tom!' in im and '2-Faktor' not in im and 'Lernthema' in im and im.count('Loslegen') == 1, 'B-26/B-04: Mitglied – ohne 2-Faktor-Schritt, Lernen im Mittelpunkt', im[:120].replace(chr(10), ' '))
+            await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
+            rec(await pg.evaluate("!window.__demo.state().members.some(m => m.n === 'Tom Neu')"), 'B-17: Einladung rückgängig')
             rec(await pg.locator('.btabs a[href="#system"] .badge').count() == 1, 'B-22: System-Tab zeigt Zähler bei Schnittstellen-Hinweis')
             await lo()
             # Kommandant: Lernstand

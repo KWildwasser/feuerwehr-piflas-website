@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.44 · Demo v20 · `test_app.py` (801 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.45 · Demo v21 · `test_app.py` (805 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -22,7 +22,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-01 | Muss | Konten nur per Einladung durch einen Admin (Name, E-Mail, Rolle). Der … | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-02 | Muss | Admins sehen den Status jedes Kontos, senden Einladungen erneut oder z… | 6× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und den Kommandanten, für al… | 1× direkt, z. B. „B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und den Kommandanten und für… | 2× direkt, z. B. „B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail, Link einmalig 1 Stunde gültig. Die Antw… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | Bereich „Seitenrundgang in 360/390/430/1280 px“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | Bereich „Verlauf und Spam-Schutz“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -35,7 +35,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-14 | Muss | Bearbeiten im Editor (B-19): Beiträge (Titel, Kategorie, Text, Fotos, … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-16 | Muss | Löschen: nur Admins, für Beiträge und Einsätze, immer erst nach einer … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 3× direkt, z. B. „B-17: Rollenänderung rückgängig“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 4× direkt, z. B. „B-17: Rollenänderung rückgängig“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-18 | Muss | Übersicht „Inhalte“ für Beiträge und Einsatzberichte, ausgelegt auf me… | Bereich „Inhalte-Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite mit Formular, … | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-20 | Muss | Grenzen gegen Missbrauch: Höchstlängen für alle Textfelder ohne Ausnah… | 1× direkt, z. B. „B-20: jedes Textfeld hat eine Höchstlänge“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -44,6 +44,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-23 | Muss | Angemeldet bleiben auf der öffentlichen Seite: Wer angemeldet ist, sie… | 2× direkt, z. B. „B-23: auf der öffentlichen Seite angemeldet bleiben – K“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-24 | Muss | Testphase und offizieller Start: Leere Bereiche werden mit Platzhalter… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-25 | Muss | Sicherung vor dem Löschen: Das Löschen nach B-24 geht erst, wenn (1) e… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-26 | Muss | Einladungsmail im Design der Website (B-01): rotes Kopfband mit Logo u… | 3× direkt, z. B. „B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -172,7 +173,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen, Seiten, Fahrzeugen, Ausrüstung … | Bereich „Seiten pflegen“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 165 Anforderungen. 139 prüft die Demo, 26 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 166 Anforderungen. 140 prüft die Demo, 26 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
