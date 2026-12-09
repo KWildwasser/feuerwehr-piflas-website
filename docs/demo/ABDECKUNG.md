@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.41 · Demo v18 · `test_app.py` (777 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.42 · Demo v19 · `test_app.py` (800 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -62,7 +62,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-02 | Muss | Ein Thema besteht aus Titel, Monat, Symbol, Einleitung, Abschnitten (Ü… | 1× direkt, z. B. „E-02: „Das Wichtigste“ als eigene Seite“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-03 | Muss | Ein Thema je Monat. Am Monatsersten wird das geplante Thema automatisc… | 6× direkt, z. B. „E-03: Thema des Monats steht oben, Status „offen““ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-04 | Muss | Material der Staatlichen Feuerwehrschulen Bayern (Feuerwehr-Lernbar, M… | 8× direkt, z. B. „E-04: Lernbar nur als Link, kein Einbetten“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-05 | Muss | Themen anlegen, bearbeiten, kopieren und ausblenden: nur Kommandanten,… | 7× direkt, z. B. „E-05: Entwürfe und Verwaltung für Mitglieder unsichtbar“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-05 | Muss | Themen anlegen, jederzeit bearbeiten (auch nach der Veröffentlichung, … | 7× direkt, z. B. „E-05: Entwürfe und Verwaltung für Mitglieder unsichtbar“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-06 | Muss | Test: genau 5 Fragen mit je 2 bis 4 Antworten, genau eine richtig, jed… | 6× direkt, z. B. „E-06: ohne Antwort keine Auswertung“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-07 | Muss | Eigener Lernstand: Jede Person sieht nur ihre eigenen Ergebnisse – je … | 5× direkt, z. B. „E-07: Mitglied sieht den eigenen Lernstand“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-08 | Muss | Lernstand (nur Kommandanten): je Thema Teilnahme (x von y, in %), Zahl… | 5× direkt, z. B. „E-08/E-09: Lernstand mit Datenschutz-Hinweis“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
@@ -88,6 +88,8 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-28 | Muss | Abnahme mit Laien (wie A-09): Drei Mitglieder ohne Einweisung schaffen… | – (Laientest) | Laientest mit drei Mitgliedern und einem Kommandanten |
 | E-29 | Muss | Bilder und Skizzen: Je Abschnitt ein Bild, am besten eine einfache Ski… | 4× direkt, z. B. „E-29: Überblick zeigt die erste Skizze mit Bildbeschrei“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-30 | Muss | Themen-Assistent für Kommandanten: Anlegen und Bearbeiten in 7 Schritt… | 18× direkt, z. B. „E-30: Assistent mit 7 Schritten, nur der aktuelle Schri“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-31 | Muss | Übersicht „Lerninhalte“ für Kommandanten: alle Themen an einem Ort mit… | 8× direkt, z. B. „E-26/E-31: Abbrechen führt zurück zu den Lerninhalten“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-32 | Muss | Versionen und Bearbeitungshistorie: Jedes Speichern ergibt eine Versio… | 14× direkt, z. B. „E-32: Hinweis „veröffentlicht“ und Versionsnummer im Ed“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | F-01 | Muss | Startseite: Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mi… | 3× direkt, z. B. „[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-02 | Muss | Aktuelles: Beiträge als Liste mit Foto, filterbar nach Kategorie; zuer… | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-03 | Muss | Einsätze: Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über … | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -168,7 +170,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen, Seiten, Fahrzeugen, Ausrüstung … | Bereich „Seiten pflegen“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 161 Anforderungen. 137 prüft die Demo, 24 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 163 Anforderungen. 139 prüft die Demo, 24 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

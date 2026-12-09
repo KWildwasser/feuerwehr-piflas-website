@@ -112,5 +112,8 @@ async def main():
         await pg.fill('#f-lthema [name=qq0]', 'Wie weit warnst du innerorts vor?'); await pg.fill('#f-lthema [name=qo0_0]', 'ca. 20 m'); await pg.fill('#f-lthema [name=qo0_1]', 'ca. 100 m'); await pg.fill('#f-lthema [name=qo0_2]', 'ca. 400 m')
         await pg.check('#f-lthema [name=qc0][value="1"]'); await pg.fill('#f-lthema [name=qx0]', 'Innerorts gilt als Faustwert etwa 100 m.')
         await el('#f-lthema [data-q="0"]', '26-frage-anlegen.png')
+        await go('linhalte'); await pg.wait_for_timeout(200); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'30-lerninhalte.png'))
+        await pg.evaluate("document.querySelector('#li-list .lirow [data-act=lv-open]').click()"); await pg.wait_for_timeout(250)
+        await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'31-versionen.png'))
         await b.close()
 asyncio.run(main())
