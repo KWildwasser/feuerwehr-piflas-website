@@ -1674,11 +1674,11 @@ V.mitglieder = () => sec(`<h1 style="font-size:40px">Mitglieder</h1>
   <form class="card" id="f-invite" novalidate><h2 style="font-size:26px">Neues Mitglied einladen</h2>
     ${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}
     ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
-    <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Gehört zur Einsatzabteilung – zählt im Lernstand</span></label>
+    <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label>
     <p class="err" id="e-invite"></p><button class="btn" type="submit">Einladung senden</button><span class="mini">Link 48 Std. gültig; das Mitglied legt sein Passwort selbst fest.</span></form>
   ${invBox()}
   <h2 style="font-size:26px">Alle Konten <span class="mini">(Beispiel)</span></h2>
-  <div class="stack" id="mlist">${S.members.map((m, i) => `<div class="card" style="gap:6px${m.inv ? ';border-style:dashed' : ''}"><div class="sh"><b>${esc(m.n)}</b><span class="tag t-bma">${esc(RL[m.r] || m.r)}</span></div><span class="${m.inv ? 'st-wait' : 'st-ok'}" style="font-size:15px">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht in der Einsatzabteilung – zählt nicht im Lernstand</span>' : ''}${m.inv ? `<div class="row2"><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button><button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--ink)">Zurückziehen</button></div>` : m.off ? `<div class="row2"><button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button></div>` : roleEd(m, i) + offEd(m, i)}</div>`).join('')}</div>`);
+  <div class="stack" id="mlist">${S.members.map((m, i) => `<div class="card" style="gap:6px${m.inv ? ';border-style:dashed' : ''}"><div class="sh"><b>${esc(m.n)}</b><span class="tag t-bma">${esc(RL[m.r] || m.r)}</span></div><span class="${m.inv ? 'st-wait' : 'st-ok'}" style="font-size:15px">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : ''}${m.inv ? `<div class="row2"><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button><button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--ink)">Zurückziehen</button></div>` : m.off ? `<div class="row2"><button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button></div>` : roleEd(m, i) + offEd(m, i)}</div>`).join('')}</div>`);
 /* Austritt (B-08): Konto deaktivieren statt löschen – Beiträge bleiben, Anmelden geht nicht mehr; nie unter zwei Admins (A-08) */
 const offEd = (m, i) => m.n === S.user.name || S.rch === i || (m.r === 'Administrator' && !isAdm()) ? '' : S.moff !== i ? `<div class="row2"><button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--ink)">Deaktivieren (Austritt)</button></div>`
   : `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
@@ -1689,7 +1689,7 @@ const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene 
   : m.r === 'Administrator' ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>'
   : S.rch !== i ? `<div class="row2"><button class="btn o sm" data-act="r-edit" data-i="${i}" style="color:var(--ink)">Rolle ändern</button></div>`
   : `<form id="f-role" class="stack" style="gap:8px" novalidate>${f('Neue Rolle für ' + esc(m.n), `<select name="r">${ROPT.map(([v, l]) => `<option value="${v}"${m.r === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
-    <label class="chk"><input type="checkbox" name="akt"${m.akt !== false ? ' checked' : ''}><span class="ct">Gehört zur Einsatzabteilung – zählt im Lernstand</span></label>
+    <label class="chk"><input type="checkbox" name="akt"${m.akt !== false ? ' checked' : ''}><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label>
     <p class="err" id="e-role"></p><span class="mini">Gilt sofort. Für Admin und Kommandant ist die 2-Faktor-Anmeldung Pflicht. Lernergebnisse bleiben erhalten.</span>
     <div class="row2"><button class="btn sm" type="submit">Speichern</button><button class="btn o sm" type="button" data-act="r-no" style="color:var(--ink)">Abbrechen</button></div></form>`;
 
@@ -1802,7 +1802,7 @@ V.lernen = () => {
         <span class="lbar" aria-hidden="true"><i style="width:${pct(done, vis.length)}%"></i></span></div>
       <div class="stat" id="l-streak">${streak >= 2 ? `<span class="lnum">${streak}</span><span>Monate in Folge dabei – weiter so!</span>` : `<span class="lnum">${streak}</span><span>${streak === 1 ? 'Monat geschafft – nächsten Monat wird’s eine Serie.' : 'Starte deine Serie mit dem Thema des Monats.'}</span>`}</div>
     </div>
-    ${cur && okN ? `<div class="stat" id="l-team" style="font-size:15px"><b>Gemeinsam:</b> ${okN} von ${act.length} aus der Einsatzabteilung haben das ${MONL[+cur.m.split('-')[1] - 1]}-Thema schon geschafft.</div>` : ''}
+    ${cur && okN ? `<div class="stat" id="l-team" style="font-size:15px"><b>Gemeinsam:</b> ${okN} von ${act.length} aus dem aktiven Feuerwehrdienst haben das ${MONL[+cur.m.split('-')[1] - 1]}-Thema schon geschafft.</div>` : ''}
     ${vis.length > 1 ? `<h2 style="font-size:26px;margin-bottom:0">${open.length ? 'Zum Nachholen' : 'Frühere Themen'}</h2>${open.length ? `<span class="mini">${open.length === 1 ? 'Ein Thema ist' : open.length + ' Themen sind'} noch offen – jedes dauert nur ein paar Minuten.</span>` : ''}
       <div class="lgrid" id="l-arch">${open.concat(vis.slice(1).filter(t => lState(me, t.id) === 'ok')).map(card).join('')}</div>` : ''}
     ${lNote}
@@ -2145,7 +2145,7 @@ V.lernstand = () => {
     <h2 style="font-size:26px">Übersicht pro Person</h2>
     <div class="tscroll"><table class="ltab" id="ls-tab"><thead><tr><th scope="col">Name</th>${cols.map(x => `<th scope="col" title="${esc(x.t)}">${MON[+x.m.split('-')[1] - 1]}</th>`).join('')}</tr></thead>
       <tbody>${act.map(m => `<tr><th scope="row">${esc(m.n)}</th>${cols.map(x => `<td>${stIcon(lState(m.n, x.id))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="mini">✓ bestanden · ✗ versucht, noch nicht bestanden · – offen. Gezählt werden alle ${n} Konten der Einsatzabteilung (Häkchen unter „Mitglieder“).</p>`);
+    <p class="mini">✓ bestanden · ✗ versucht, noch nicht bestanden · – offen. Gezählt werden alle ${n} Konten im aktiven Feuerwehrdienst (Häkchen unter „Mitglieder“).</p>`);
 };
 
 
@@ -2712,7 +2712,7 @@ document.addEventListener('submit', e => {
       if (r === m.r && akt === (m.akt !== false)) { S.rch = null; render({keep:true}); break; }
       const u = snapAll(), was = RL[m.r]; m.r = r; m.akt = akt; const d = today();
       m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (r === 'Administrator' || r === 'Freigeber' ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
-      S.rch = null; done(was === RL[r] ? 'Einsatzabteilung für ' + m.n + ' geändert' : 'Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
+      S.rch = null; done(was === RL[r] ? 'Aktiver Feuerwehrdienst für ' + m.n + ' geändert' : 'Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
     case 'f-invite': {
       if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
       S.members.push({n: val(fm,'n'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});

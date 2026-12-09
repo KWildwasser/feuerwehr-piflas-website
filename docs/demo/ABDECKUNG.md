@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.49 · Demo v25 · `test_app.py` (808 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.50 · Demo v26 · `test_app.py` (808 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -70,10 +70,10 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-07 | Muss | Eigener Lernstand: Jede Person sieht nur ihre eigenen Ergebnisse – je … | 5× direkt, z. B. „E-07: Mitglied sieht den eigenen Lernstand“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-08 | Muss | Lernstand (nur Kommandanten): je Thema Teilnahme (x von y, in %), Zahl… | 5× direkt, z. B. „E-08/E-09: Lernstand mit Datenschutz-Hinweis“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-09 | Muss | Sichtbarkeit: Einzelergebnisse sehen nur die Person selbst und die Kom… | 4× direkt, z. B. „E-09: Mitglied sieht keine Ergebnisse oder Namen andere“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-10 | Muss | Wer zählt: alle Konten mit dem Häkchen „Gehört zur Einsatzabteilung“. … | 2× direkt, z. B. „E-10: Konten außerhalb der Einsatzabteilung gekennzeich“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-10 | Muss | Wer zählt: alle Konten mit dem Häkchen „Aktiver Feuerwehrdienst“. Der … | 2× direkt, z. B. „E-10: Konten außerhalb des aktiven Feuerwehrdienstes ge“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-11 | Muss | Datensparsam: gespeichert werden nur Konto, Thema, Zeitpunkt, gegebene… | 2× direkt, z. B. „E-11/E-12: Hinweis zu Freiwilligkeit, Sichtbarkeit, Lös“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-12 | Muss | Hinweise: Auf „Lernen“ ein aufklappbarer Hinweis „Wer sieht meine Erge… | 3× direkt, z. B. „E-11/E-12: Hinweis zu Freiwilligkeit, Sichtbarkeit, Lös“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-13 | Soll | E-Mail am Monatsersten an alle Konten der Einsatzabteilung: nur Titel … | – (Mail) | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-13 | Soll | E-Mail am Monatsersten an alle Konten im aktiven Feuerwehrdienst: nur … | – (Mail) | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-14 | Muss | Barrierefrei nach N-02: Tastatur und Vorlesesoftware, ab 360 px ohne s… | Bereich „Lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-15 | Muss | Messbare Ziele: vom Anmelden bis zum ersten Lerninhalt höchstens 2 Tip… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-16 | Muss | Startseite „Lernen“: persönliche Begrüßung („Servus, Anna!“) und ein S… | 3× direkt, z. B. „E-16: persönliche Begrüßung, Dauer des Themas genannt“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
@@ -81,7 +81,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-18 | Muss | Test: eine Frage pro Bildschirm mit großen Antwortflächen. Nach „Antwo… | 3× direkt, z. B. „E-18: eine Frage pro Bildschirm“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-19 | Muss | Ergebnis: „Geschafft!“ mit kurzer Erfolgs-Animation (entfällt bei der … | 4× direkt, z. B. „E-06/E-19: 3 von 5 – nicht bestanden, ermutigend formul“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-20 | Muss | Persönlicher Fortschritt: „x von y Themen geschafft“ mit Balken und di… | 3× direkt, z. B. „E-20: Serie „2 Monate in Folge“ nur für die Person selb“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-21 | Soll | Gemeinsames Ziel: „x von y aus der Einsatzabteilung haben das Thema sc… | 1× direkt, z. B. „E-21: gemeinsames Ziel als anonyme Zahl“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-21 | Soll | Gemeinsames Ziel: „x von y aus dem aktiven Feuerwehrdienst haben das T… | 1× direkt, z. B. „E-21: gemeinsames Ziel als anonyme Zahl“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-22 | Muss | Nachholen: offene frühere Themen stehen oben als Karten „Zum Nachholen… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-23 | Muss | Jedes Thema hat ein Symbol mit Farbe (Auswahl: Verkehr, Erste Hilfe, G… | 2× direkt, z. B. „E-16/E-23: Thema des Monats als große Karte mit Symbol,“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-24 | Soll | Erinnern ohne zu nerven: höchstens eine freundliche Erinnerung zur Mon… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
