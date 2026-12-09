@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.48 · Demo v24 · `test_app.py` (808 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.49 · Demo v25 · `test_app.py` (808 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -44,7 +44,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-23 | Muss | Angemeldet bleiben auf der öffentlichen Seite: Wer angemeldet ist, sie… | 2× direkt, z. B. „B-23: auf der öffentlichen Seite angemeldet bleiben – K“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-24 | Muss | Testphase und offizieller Start: Leere Bereiche werden mit Platzhalter… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-25 | Muss | Sicherung vor dem Löschen: Das Löschen nach B-24 geht erst, wenn (1) e… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-26 | Muss | Einladungsmail im Design der Website (B-01): rotes Kopfband mit Logo u… | 3× direkt, z. B. „B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-26 | Muss | Einladungsmail im Design der Website (B-01): Absender „Feuerwehr Pifla… | 3× direkt, z. B. „B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
