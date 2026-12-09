@@ -16,7 +16,7 @@ Arbeitspakete: docs/start/ARBEITSPAKETE.md. Handbuch: docs/handbuch/ (A-06).
 - WordPress Coding Standards, PHP >= 8.2, kein Page-Builder.
 - Inhalte in die Datenbank, nie ins Repo. Alles Veränderliche als
   Einstellung im Backend (A-01).
-- Rollen (Admin, Kommandant · Freigabe, Redaktion, Bereichsredaktion, Mitglied)
+- Rollen (Admin, Kommandant · Freigabe, Redaktion, Mitglied)
   nur in src/Roles.php, DIVERA-Daten nur über src/Divera/Anonymizer.php,
   jeweils mit Tests.
 - Jede schreibende Aktion: Nonce prüfen und current_user_can() mit eigener

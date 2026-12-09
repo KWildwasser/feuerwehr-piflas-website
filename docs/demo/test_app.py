@@ -1102,6 +1102,8 @@ async def main():
             ben = await pg.inner_text('#mlist .card:has-text("Ben Muster")')
             rec('Redaktion' in ben and 'Rolle geändert' in ben and 'Erika Musterfrau' in ben and 'Mitglied → Redaktion' in await toast(), 'B-02: Admin ändert die Rolle eines Mitglieds, mit Datum und Person', ben.replace('\n', ' ')[:120])
             rec(await pg.evaluate("window.__demo.state().members.find(m => m.n === 'Ben Muster').r") == 'Autor', 'B-02: neue Rolle gilt sofort')
+            opts = await pg.evaluate("[...document.querySelectorAll('#f-invite [name=r] option')].map(o => o.textContent.trim())")
+            rec(len(opts) == 4 and not any('Jugend' in o or 'Bereich' in o for o in opts), 'B-02: vier Rollen zur Auswahl, keine Bereichsredaktion (Lastenheft 1.43)', ', '.join(opts))
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
             rec(await pg.evaluate("window.__demo.state().members.find(m => m.n === 'Ben Muster').r") == 'Mitglied', 'B-17: Rollenänderung rückgängig')
             await pg.click('#mlist .card:has-text("Felix Probst") [data-act=r-edit]'); await pg.wait_for_timeout(120)

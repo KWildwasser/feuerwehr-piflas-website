@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.42 · Demo v19 · `test_app.py` (800 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.43 · Demo v20 · `test_app.py` (801 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -19,7 +19,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-11 | Muss | Diagnose und Notbetrieb im System-Bereich: je Schnittstelle Status, Fe… | 2× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-12 | Muss | Reparatur-Anleitung „Schnittstellen reparieren“ (docs/betrieb/schnitts… | Bereich „Schnittstellen“ | Reparatur-Probe nach der Anleitung (unter 2 Stunden) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin (Name, E-Mail, Rolle). Der … | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-02 | Muss | Admins sehen den Status jedes Kontos, senden Einladungen erneut oder z… | 5× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-02 | Muss | Admins sehen den Status jedes Kontos, senden Einladungen erneut oder z… | 6× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und den Kommandanten, für al… | 1× direkt, z. B. „B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail, Link einmalig 1 Stunde gültig. Die Antw… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |

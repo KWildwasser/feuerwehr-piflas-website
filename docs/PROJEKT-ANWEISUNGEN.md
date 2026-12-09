@@ -14,7 +14,7 @@ GRUNDLAGEN
 FESTE ENTSCHEIDUNGEN (nur auf ausdrücklichen Wunsch ändern)
 - WordPress auf dem bestehenden Hosting, eigenes Theme „ff-piflas“ und Plugin „ff-piflas-connect“. GitHub nur für den Code. Eine VM nur als Werkbank und Testserver, nie mit echten Daten.
 - Konten nur per Einladung durch einen Admin, keine Selbstregistrierung. Immer mindestens zwei Admins.
-- Rollen: Admin, Kommandant · Freigabe, Redaktion, Bereichsredaktion, Mitglied (nur Lernen). Die Redaktion reicht ein, der Kommandant gibt frei.
+- Rollen: Admin, Kommandant · Freigabe, Redaktion, Mitglied (nur Lernen). Die Redaktion reicht ein, der Kommandant gibt frei.
 - Bearbeiten und Ausblenden je nach Rolle; die Redaktion nur eigene Beiträge, Änderungen gehen zur Freigabe. Löschen nur durch Admins, nach Nachfrage, mit 30 Tagen Papierkorb (B-14 bis B-16).
 - Keine Spenden über die Website (Festlegung des Projekts, vom Vorstand noch zu bestätigen; die Satzung erlaubt Spenden, § 12), nur Werbung für die Fördermitgliedschaft mit PDF-Formularen. Keine Kontodaten.
 - Einsätze aus DIVERA nur datensparsam (Einsatzart, Ortsteil, Uhrzeit gerundet, Fahrzeuge). Veröffentlichung nur nach Freigabe durch den Kommandanten, mit Pflicht-Häkchen, frühestens 2 Stunden nach dem Alarm.

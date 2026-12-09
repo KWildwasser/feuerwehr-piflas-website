@@ -851,7 +851,7 @@ const ACC = [
   {n:'Clara Probe', m:'clara@beispiel.de', r:'Mitglied'},
   {n:'David Beispiel', m:'david@beispiel.de', r:'Mitglied'},
   {n:'Emil Muster', m:'emil@beispiel.de', r:'Mitglied'},
-  {n:'Lena Probe', m:'lena@beispiel.de', r:'Bereich Jugend', inv:true}
+  {n:'Lena Probe', m:'lena@beispiel.de', r:'Autor', inv:true}
 ];
 /* Archiv-Beispiele (fiktiv, mit festem Zufall): zeigen, dass Suche, Filter und Seitenweise-Laden auch bei
    mehreren hundert Einträgen übersichtlich bleiben (B-18). Werden NICHT in die echte Website übernommen. */
@@ -969,11 +969,10 @@ const ROLES = {
   'Freigeber': {label:'Kommandant · Freigabe', tabs:['redaktion','beitraege','seiten','lernen']},
   'Administrator': {label:'Admin', tabs:['redaktion','beitraege','seiten','lernen','mitglieder','system']},
   'Autor': {label:'Redaktion', tabs:['beitraege','seiten','lernen']},
-  'Bereich Jugend': {label:'Redaktion Jugend', tabs:['beitraege','seiten','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
 };
-const RL = {Administrator:'Admin', Freigeber:'Kommandant · Freigabe', Autor:'Redaktion', 'Bereich Jugend':'Redaktion Jugend', Mitglied:'Mitglied'};
+const RL = {Administrator:'Admin', Freigeber:'Kommandant · Freigabe', Autor:'Redaktion', Mitglied:'Mitglied'};
 const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren']];
 const MENU = [['Aktuell', ['aktuelles','einsaetze','termine']], ['Mitmachen', ['mitmachen','jugend','foerdern']], ['Ratgeber', ['buerger']], ['Über uns', ['verein','fahrzeuge','partner']]];
 const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
@@ -1240,7 +1239,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
-const isRed = () => !!S.user && (S.user.role === 'Autor' || S.user.role === 'Bereich Jugend');
+const isRed = () => !!S.user && S.user.role === 'Autor';
 const canEdit = n => !!S.user && (!isRed() || n.by === S.user.name);
 const nImgs = n => n.imgs && n.imgs.length ? n.imgs : (n.img ? [n.img] : []);
 const fmtTs = ts => { const d = new Date(ts); return `${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}, ${p2(d.getHours())}:${p2(d.getMinutes())} Uhr`; };
@@ -1637,10 +1636,10 @@ V.system = () => {
 };
 const cntR = r => S.members.filter(m => m.r === r && !m.inv && !m.off).length;
 V.mitglieder = () => sec(`<h1 style="font-size:40px">Mitglieder</h1>
-  <div class="stat" style="font-size:15px" id="rollen"><b>Jedes Konto hat genau eine Rolle.</b> Aktiv: ${cntR('Freigeber')} Kommandanten · ${cntR('Administrator')} Admins · ${cntR('Autor') + cntR('Bereich Jugend')} Redaktion · ${cntR('Mitglied')} Mitglieder (nur Lernen). Es gibt immer mindestens zwei Admins.</div>
+  <div class="stat" style="font-size:15px" id="rollen"><b>Jedes Konto hat genau eine Rolle.</b> Aktiv: ${cntR('Freigeber')} Kommandanten · ${cntR('Administrator')} Admins · ${cntR('Autor')} Redaktion · ${cntR('Mitglied')} Mitglieder (nur Lernen). Es gibt immer mindestens zwei Admins.</div>
   <form class="card" id="f-invite" novalidate><h2 style="font-size:26px">Neues Mitglied einladen</h2>
     ${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}
-    ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant · Freigabe</option><option value="Bereich Jugend">Redaktion Jugend</option><option value="Administrator">Admin</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
+    ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant · Freigabe</option><option value="Administrator">Admin</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
     <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Gehört zur Einsatzabteilung – zählt im Lernstand</span></label>
     <p class="err" id="e-invite"></p><button class="btn" type="submit">Einladung senden</button><span class="mini">Link 48 Std. gültig; das Mitglied legt sein Passwort selbst fest.</span></form>
   <h2 style="font-size:26px">Alle Konten <span class="mini">(Beispiel)</span></h2>
@@ -1649,7 +1648,7 @@ V.mitglieder = () => sec(`<h1 style="font-size:40px">Mitglieder</h1>
 const offEd = (m, i) => m.n === S.user.name || S.rch === i ? '' : S.moff !== i ? `<div class="row2"><button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--ink)">Deaktivieren (Austritt)</button></div>`
   : `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
 /* Rolle ändern (B-02): nur Admins, nie die eigene Rolle, immer mindestens zwei Admins (A-08) */
-const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Bereich Jugend','Redaktion Jugend'],['Freigeber','Kommandant · Freigabe'],['Administrator','Admin']];
+const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Freigeber','Kommandant · Freigabe'],['Administrator','Admin']];
 const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene Rolle ändert ein anderer Admin.</span>'
   : S.rch !== i ? `<div class="row2"><button class="btn o sm" data-act="r-edit" data-i="${i}" style="color:var(--ink)">Rolle ändern</button></div>`
   : `<form id="f-role" class="stack" style="gap:8px" novalidate>${f('Neue Rolle für ' + esc(m.n), `<select name="r">${ROPT.map(([v, l]) => `<option value="${v}"${m.r === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
