@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.46 · Demo v22 · `test_app.py` (810 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.47 · Demo v23 · `test_app.py` (810 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -34,7 +34,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-13 | Muss | Handbuch: Das PDF „Handbuch Mitgliederbereich“ ist nach dem Anmelden i… | Bereich „System“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-14 | Muss | Bearbeiten im Editor (B-19): Beiträge (Titel, Kategorie, Text, Fotos, … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-16 | Muss | Löschen: nur Admins, für Beiträge und Einsätze, immer erst nach einer … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 2× direkt, z. B. „Kommandant: alle Beiträge und Einsätze in der Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 4× direkt, z. B. „B-17: Rollenänderung rückgängig“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-18 | Muss | Übersicht „Inhalte“ für Beiträge und Einsatzberichte, ausgelegt auf me… | Bereich „Inhalte-Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite mit Formular, … | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |

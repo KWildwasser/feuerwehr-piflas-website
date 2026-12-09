@@ -38,7 +38,7 @@ ALLOWED = {
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
     'publish':'frei', 'drop':'frei', 'q-restore':'frei', 'm-del-ok':'adm', 'revoke':'adm', 'resend':'adm', 'm-off-ok':'adm', 'm-on':'adm',
-    'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'adm', 'lt-new':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt',
+    'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'frei', 'lt-new':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt',
     'edit':'schreib', 'new':'schreib', 'hide':'schreib', 'h-restore':'schreib', 's-new':'schreib', 's-del-ok':'frei',
 }
 FORMS = {'f-einsatz':'frei', 'f-invite':'adm', 'f-role':'adm', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}

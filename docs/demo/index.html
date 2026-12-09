@@ -1467,14 +1467,14 @@ V.beitraege = () => {
       ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}
     </div>
     <div class="stack" id="ires" style="gap:10px">${resHtml()}</div>
-    <p class="mini" style="margin:0">${red ? 'Du siehst alle Beiträge. Deine Änderungen gehen zur Freigabe. Tippe auf einen Eintrag zum Bearbeiten oder für den Verlauf.' : isAdm() ? 'Tippe auf einen Eintrag: bearbeiten, ausblenden, Verlauf ansehen oder nach Nachfrage löschen.' : 'Tippe auf einen Eintrag: bearbeiten, ausblenden oder Verlauf ansehen. Löschen können nur die Admins.'}</p>
-    ${isAdm() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`);
+    <p class="mini" style="margin:0">${red ? 'Du siehst alle Beiträge. Deine Änderungen gehen zur Freigabe. Tippe auf einen Eintrag zum Bearbeiten oder für den Verlauf.' : 'Tippe auf einen Eintrag: bearbeiten, ausblenden, Verlauf ansehen oder nach Nachfrage löschen (30 Tage im Papierkorb).'}</p>
+    ${isAdm() || isKdt() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`);
 };
 
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
 const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
   return `<div class="card" id="aktionen"><h2 style="font-size:22px">Weitere Aktionen</h2>
-    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${o.hid ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
+    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${o.hid ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
     <span class="mini">Ausgeblendet = nicht mehr öffentlich, bleibt aber erhalten. Jede Aktion lässt sich rückgängig machen.</span></div>
     ${histHtml(k, o)}`; };
 const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div>
@@ -2117,7 +2117,7 @@ V.lplan = () => {
       return `<section class="lpm${k === curM() ? ' now' : ''}" id="lpm-${k}"><h2>${mLab(k)}${k === curM() ? ' <span class="tag t-ok">jetzt</span>' : ''}</h2>
         ${ts.length ? ts.map(tcard).join('') : `<div class="lpempty"><span>Noch kein Thema</span><button class="btn o sm" data-act="lt-new" data-m="${k}" style="color:var(--ink)">+ Thema für ${MONL[+k.split('-')[1] - 1]}</button></div>`}</section>`; }).join('')}</div>
     ${older.length ? `<details class="help"><summary>Ältere Themen (${older.length})</summary><div class="stack" style="margin-top:10px">${older.map(tcard).join('')}</div></details>` : ''}
-    <p class="mini">Löschen können nur Admins (mit Papierkorb). Ein Thema, das niemand mehr sehen soll, blendest du aus – die Ergebnisse bleiben.</p>`);
+    <p class="mini">Ein Thema, das niemand mehr sehen soll, blendest du aus – die Ergebnisse bleiben. Löschen können Kommandanten und Admins: 30 Tage lang lässt es sich aus dem Papierkorb wiederherstellen.</p>`);
 };
 
 /* Lernstand – nur Kommandanten (E-08 bis E-10) */
@@ -2337,7 +2337,7 @@ function saveOrSubmit(k, o, vals, note) {
 const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
 const NEED = {publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
   'm-del':'adm', 'm-del-ok':'adm', resend:'adm', 'inv-mail':'adm', revoke:'adm', 'r-edit':'adm', 'm-off':'adm', 'm-off-ok':'adm', 'm-on':'adm',
-  'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'adm', 'c-del-ok':'adm',
+  'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
 const NEEDF = {'f-einsatz':'frei', 'f-invite':'adm', 'f-role':'adm', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt',
@@ -2453,15 +2453,15 @@ document.addEventListener('click', e => {
     case 'hide': { const k = b.dataset.k, c = getC(k, id); if (!c || (k === 'n' ? !canEdit(c) : isRed())) break; const u = snapAll();
       c.hid = !c.hid; hEv(k, c, c.hid ? 'Ausgeblendet' : 'Wieder eingeblendet');
       done(c.hid ? 'Ausgeblendet – nicht mehr öffentlich sichtbar' : 'Wieder eingeblendet – jetzt öffentlich', u, [k, c.id]); render({keep:true}); break; }
-    case 'c-del': if (!isAdm()) break; S.cdel = b.dataset.k + id; render({keep:true}); break;
+    case 'c-del': if (!(isAdm() || isKdt())) break; S.cdel = b.dataset.k + id; render({keep:true}); break;
     case 'c-del-no': S.cdel = null; render({keep:true}); break;
-    case 'c-del-ok': { if (!isAdm()) break; const k = b.dataset.k, c = getC(k, id); S.cdel = null; if (!c) break; const u = snapAll();
+    case 'c-del-ok': { if (!(isAdm() || isKdt())) break; const k = b.dataset.k, c = getC(k, id); S.cdel = null; if (!c) break; const u = snapAll();
       const i = (k === 'e' ? S.einsaetze : S.news).indexOf(c);
       hEv(k, c, 'Gelöscht (Papierkorb, 30 Tage)');
       if (k === 'e') S.einsaetze = S.einsaetze.filter(x => x !== c); else { S.news = S.news.filter(x => x !== c); S.queue = S.queue.filter(q => q.of !== c.id); }
       S.trash.unshift({k, item:c, i}); S.ed = null; S.draft = [];
       done('Gelöscht – 30 Tage im Papierkorb', u, [k, c.id]); go('beitraege'); break; }
-    case 'restore': { const x = S.trash.find(t => t.k + t.item.id === id); if (!x || !(isAdm() || (isKdt() && (x.k === 'fz' || x.k === 'g')))) break; const u = snapAll();
+    case 'restore': { const x = S.trash.find(t => t.k + t.item.id === id); if (!x || !(isAdm() || isKdt())) break; const u = snapAll();
       S.trash = S.trash.filter(t => t !== x);
       const L = {e:S.einsaetze, n:S.news, fz:S.fz, g:S.ger}[x.k]; L.splice(Math.min(x.i, L.length), 0, x.item); hEv(x.k, x.item, 'Wiederhergestellt');
       done('Wiederhergestellt', u, [x.k, x.item.id]); render({keep:true}); break; }
