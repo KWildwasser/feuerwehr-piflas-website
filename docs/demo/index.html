@@ -658,6 +658,7 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
 .limehr:not([open]) .limenu{display:none}
 .invmail{gap:0;padding:0;overflow:hidden}.invmail .mhead{padding:14px 18px 10px}.invmail .imk{background:#C50E1F;color:#fff;padding:20px 24px 26px;display:flex;flex-direction:column;gap:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),0 100%);position:relative;overflow:hidden}.invmail .imk::after{content:"";position:absolute;right:-60px;bottom:12px;width:calc(56px * 6.7579);height:56px;background:var(--ul) center/100% 100% no-repeat;filter:brightness(0) invert(1);opacity:.16;pointer-events:none}.invmail .imk .logo{width:220px;height:22px}.invmail .imk span:last-child{font-size:14px}.invmail .imb{padding:18px 24px 20px;display:flex;flex-direction:column;gap:10px}.invmail .imb h2{font-size:28px;margin:0}.invmail .imknopf{container-type:inline-size;margin-top:8px;display:flex;overflow:hidden}.invmail .imknopf .btn.wl{flex:none;margin:0!important;translate:none!important;padding-left:calc(var(--uz) + 8px)!important;--uh:min(64px,calc((100cqw - 34px) / 10));font-size:calc(var(--uh) * .6)}.invmail .imknopf .btn.wl::after{right:0!important}.invmail .imknopf .btn.wl{--uh:min(48px,calc((100cqw - 34px) / 11));font-size:calc(var(--uh) * .44);white-space:nowrap}.ims{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}.ims li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:0 10px;padding:12px 0;border-top:1px solid var(--linie)}.ims li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#C50E1F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.ims li span{color:var(--g2);font-size:15px}.imkann{background:var(--hell);border-radius:12px;padding:14px 18px}.imkann h3{margin:0 0 6px;font-size:20px}.imkann ul{margin:0;padding:0;list-style:none}.imkann li{padding:4px 0 4px 26px;position:relative}.imkann li::before{content:"✓";position:absolute;left:0;color:#C50E1F;font-weight:700}.imf{border-top:1px solid var(--linie);padding-top:12px}
 .hfremd{background:#FDECEC;color:#A51214;font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:4px}.lastch{color:var(--g2)}
+.dkarte{display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;border:1px solid var(--linie);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}.dknr{width:40px;height:40px;border-radius:10px;background:#FDECEC;color:#C50E1F;font-weight:700;display:flex;align-items:center;justify-content:center}.dktx b{display:block}.dkpf{color:#C50E1F;font-size:24px;font-weight:700}.dliste{margin:0;padding-left:20px}.dfeld{display:grid;grid-template-columns:40% 1fr;gap:4px 10px;margin:0}.dfeld dt{color:var(--g2)}.dfeld dd{margin:0}.mailart{border-top:1px solid var(--linie);padding:12px 0;display:flex;flex-direction:column;gap:8px}.mailart .mini{display:block}.er-kopf{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.er-stufe{display:grid;grid-template-columns:30px 1fr auto;gap:8px 12px;align-items:start;border:1px solid var(--linie);border-radius:12px;padding:12px 14px}.er-nr{width:28px;height:28px;border-radius:50%;background:#C50E1F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.er-felder{display:flex;flex-wrap:wrap;gap:4px 14px}.er-felder .f{flex:1 1 140px;min-width:0}.er-felder .mini{flex-basis:100%}.erlog{list-style:none;margin:0;padding:0}.erlog li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linie);padding:8px 0}
 </style>
 </head>
 <body>
@@ -957,7 +958,7 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
     {kind:'change', id:'c2', k:'v', tid:'verein', vals:{chronik:null}, note:'Meilenstein ergänzt', von:'Jonas Beispiel (Redaktion)', by:'Jonas Beispiel'}
   ],
   topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, lprog: {}, quiz: null,
-  dropped: [], hist: {}, seedH: true, rl: {}, t0, mails: [], mailed: [], mview: null,
+  er: {an: true, stufen: [{art:'neu', tag:1}], uhr: '18:00', nach: 2, log: []}, erv: false, erj: false, mtx: {}, mav: null, mae: null, dropped: [], hist: {}, seedH: true, rl: {}, t0, mails: [], mailed: [], mview: null,
   user: null, pending2fa: null, next: null, draft: [], uid: 1, mdel: null, gone: {}, cdel: null, trash: [], year: 2026, etyp: 'alle', pe: 20, ncat: 'Alle', pn: 6, tf: 'Alle', detail: null, neu: null, alarmNr: 0, step: 1, nid: 100,
   ed: null, flt: {q:'', typ:'alle', y:'alle', st:'alle', n:20}, sp: 'verein', sed: null, sdraft: undefined, tmp: {}, keyForm: null,
   members: ACC.map(a => ({...a, s: a.inv ? 'Eingeladen · läuft in 31 Std. ab' : (a.r === 'Autor' || a.r === 'Mitglied' ? 'Aktiv' : 'Aktiv · 2FA eingerichtet'), inv: !!a.inv})),
@@ -988,8 +989,8 @@ const menuHtml = r => { const pl = Object.fromEntries(pubList()); const a = k =>
 const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.slice(1)] : PUB;
 const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
-const TABOF = {editor:'beitraege', fotos:'seiten', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen'};
-const TITLE = {editor:'Bearbeiten', fotos:'Fotos', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht'};
+const TABOF = {editor:'beitraege', fotos:'seiten', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
+const TITLE = {editor:'Bearbeiten', fotos:'Fotos', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
 
 /* ---------- Bausteine ---------- */
 const route = () => (location.hash || '#start').slice(1);
@@ -1625,6 +1626,7 @@ V.system = () => {
   <h2 style="font-size:26px" id="diag-head">Schnittstellen</h2>
   <p class="mini" style="margin:0">Fällt eine Schnittstelle aus, läuft die Website weiter. Die Ampel zeigt, was zu tun ist; der Diagnosebericht hilft der Technik (ohne Zugangsdaten).</p>
   ${diagHtml('div')}${diagHtml('ig')}
+  ${mailsCard()}
   <form class="card" id="f-settings" novalidate><h2 style="font-size:26px">Inhalte ändern – ohne Programmieren</h2>
     <div class="f">Bürgertipp<span class="mini">Wechselt automatisch mit der Jahreszeit. Jetzt angezeigt: <b id="tip-auto">${esc(tipNow().t)}</b></span></div>
     <label class="chk"><input type="checkbox" name="sonderOn" ${S.settings.sonderOn ? 'checked' : ''}><span class="ct">Aktuellen Sonderhinweis zeigen (z. B. Waldbrandgefahr, Unwetter, Hochwasser)</span></label>
@@ -2035,10 +2037,65 @@ const liRow = t => { const k = ltKat(t), v = ltVers(t), last = v[v.length - 1], 
         <button type="button" data-act="l-open" data-id="${t.id}">Ansehen wie Mitglieder</button><button type="button" data-act="lt-copy" data-id="${t.id}">Kopieren</button><button type="button" data-act="li-move" data-id="${t.id}">In anderen Monat verschieben</button>${k === 'ausgeblendet' ? '' : `<button type="button" data-act="lt-hide" data-id="${t.id}">Ausblenden</button>`}${tn >= 0 ? `<button type="button" data-act="li-stand" data-id="${t.id}">Lernstand</button>` : ''}<button type="button" data-act="ld-open" data-id="${t.id}">Druckansicht / als PDF</button></div></details></div></li>`; };
 const liList = () => { const w = S.li.q.trim().toLowerCase().split(/\s+/).filter(Boolean), l = S.topics.slice().sort((a, b) => b.m.localeCompare(a.m)).filter(t => (S.li.f === 'alle' || ltKat(t) === S.li.f) && w.every(x => ltSuch(t).includes(x)));
   return l.length ? `<ul class="lilist">${l.map(liRow).join('')}</ul><p class="mini" id="li-n">${l.length} von ${S.topics.length} Themen</p>` : `<p class="stat" id="li-leer">${w.length ? 'Nichts gefunden für „' + esc(S.li.q) + '“.' : 'Keine Themen in dieser Auswahl.'}</p>`; };
+/* ---------- E-Mails im einheitlichen Design (B-27, B-28) und Erinnerungen an Lernthemen (E-33) ---------- */
+const H_L = 'Ein kurzer Test mit fünf Fragen, ab vier richtigen hast du bestanden. Deine Ergebnisse sehen nur du und die Kommandanten.';
+const MAILART = {
+  einladung: {n:'Einladung', f:'Neue Konten (Admins und Kommandanten laden ein)', b:'Einladung zum Mitgliederbereich der Feuerwehr Piflas', e:'Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.', h:'Der Link gilt 48 Stunden und nur einmal.', k:'Anmelden', p:['vorname','rolle']},
+  lernen_neu: {n:'Lernen: neues Thema', f:'Alle im aktiven Feuerwehrdienst (Plan unter „Lerninhalte“)', b:'Neues Lernthema: {titel}', e:'Das Lernthema für {monat} ist da – dauert etwa zehn Minuten, gern auch am Handy. Tippe auf das Thema und leg los.', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat']},
+  lernen_erinnerung: {n:'Lernen: Erinnerung', f:'Wer ein Thema noch offen hat', b:'Kleine Erinnerung: {titel}', e:'Für dich steht noch etwas zum Lernen an – tippe auf ein Thema und leg los. Dauert jeweils etwa zehn Minuten.', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat']},
+  lernen_letzte: {n:'Lernen: letzte Erinnerung', f:'Wer das Thema kurz vor Monatsende noch offen hat', b:'Nur noch {tage} Tage: {titel}', e:'Das Thema für {monat} läuft nur noch {tage} Tage. Für dich steht noch an:', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat','tage']},
+  freigabe_neu: {n:'Freigabe: neue Einreichung', f:'Alle Kommandanten', b:'Zur Freigabe: {art} von {von}', e:'{von} hat etwas zur Freigabe eingereicht: {art}.', h:'Aus Datenschutzgründen steht der Inhalt nicht in der Mail – du siehst ihn nach dem Anmelden. Es reicht, wenn eine Person freigibt.', k:'Zur Freigabe', p:['vorname','art','von']},
+  freigabe_erinnerung: {n:'Freigabe: tägliche Erinnerung', f:'Alle Kommandanten, solange etwas offen ist', b:'Erinnerung: {anzahl} offen zur Freigabe', e:'Auf der Website wartet noch etwas auf deine Freigabe:', h:'Aus Datenschutzgründen stehen die Inhalte nicht in der Mail. Ist schon alles erledigt, sagt dir das die Website.', k:'Zur Freigabe', p:['vorname','anzahl']},
+  testmail: {n:'Test-Mail (Mail-Versand prüfen)', f:'Admins, unter „System“', b:'Test-Mail der Website Feuerwehr Piflas', e:'Diese Test-Mail kommt von {website}. Wenn du sie liest, funktioniert der Mail-Versand – Voraussetzung für Einladungen, Erinnerungen und Freigabe-Hinweise.', h:'Gesendet am {zeit}.', k:'Zum Mitgliederbereich', p:['vorname','website','zeit']},
+  anfrage: {n:'Mitmach-Anfrage', f:'Empfängeradresse des Vereins', b:'Mitmach-Anfrage: {interesse} – {name}', e:'Neue Anfrage über die Website (Formular „In 30 Sekunden melden“):', h:'Die Website speichert die Anfrage nicht. Bitte zeitnah melden und die Angaben spätestens sechs Monate nach Abschluss löschen (Datenschutzhinweise, Abschnitt 3).', k:'', p:['name','interesse']}
+};
+const mtx = a => { const o = S.mtx[a] || {}, M = MAILART[a]; return {b: o.b || M.b, e: o.e || M.e, h: o.h || M.h}; };
+const ph = (s, v) => s.replace(/\{([a-z_]+)\}/g, (m0, k) => k in v ? String(v[k]) : m0);
+const demoMail = (a, v) => { const t = mtx(a), M = MAILART[a];
+  return `<article class="card mail invmail dmail"><div class="mhead"><span><b>Von:</b> Feuerwehr Piflas &lt;noreply@feuerwehr-piflas.de&gt;</span><span><b>An:</b> ${esc(v.an || '')}</span><span><b>Betreff:</b> ${esc(ph(t.b, v))}</span></div>
+    <div class="imk"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span><span>Mitgliederbereich</span></div>
+    <div class="imb"><h2>Servus${v.vorname ? ' ' + esc(v.vorname) : ''}!</h2><p>${esc(ph(t.e, v))}</p>
+    ${(v.karten || []).map(c => `<a class="dkarte" href="#lernen"><span class="dknr">${esc(c[2])}</span><span class="dktx"><b>${esc(c[0])}</b><span class="mini">${esc(c[1])}</span></span><span class="dkpf" aria-hidden="true">›</span></a>`).join('')}
+    ${v.liste ? `<ul class="dliste">${v.liste.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${v.felder ? `<dl class="dfeld">${v.felder.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>` : ''}
+    ${M.k ? `<div class="imknopf"><a class="btn wl big" href="#lernen" data-act="inv-demo">${esc(M.k)}</a></div>` : ''}
+    <span class="mini">${esc(ph(t.h, v))}</span>
+    <p class="mini imf">${esc(v.fuss || '')}${v.fuss ? '<br><br>' : ''}<b>Feuerwehr Piflas e.V.</b></p></div></article>`; };
+const mBsp = a => { const cur = lVisible().find(t => t.m === curM()) || lVisible()[0], me = S.user ? S.user.name.split(' ')[0] : 'Anna', mon = cur ? mLab(cur.m) : 'Dezember';
+  const karten = lVisible().slice(0, 2).map(t => [t.t, 'Thema im ' + mLab(t.m) + (t.m === curM() ? '' : ' · zum Nachholen'), String(+t.m.split('-')[1])]);
+  const base = {vorname: me, an: S.user ? S.user.name : 'Anna Beispiel', fuss: 'Das ist eine Vorschau – so sieht diese Mail-Art aus.'};
+  if (a.startsWith('lernen')) return {...base, titel: cur ? cur.t : 'Verkehrsabsicherung', monat: mon, tage: 3, karten};
+  if (a === 'freigabe_neu') return {...base, art: 'Neuer Beitrag', von: 'Jonas Beispiel'};
+  if (a === 'freigabe_erinnerung') return {...base, anzahl: 2, liste: ['Neuer Beitrag von Jonas Beispiel', 'Änderung an einer Seite von Mia Muster']};
+  if (a === 'testmail') return {...base, website: 'https://www.feuerwehr-piflas.de/', zeit: fmtTs(Date.now())};
+  if (a === 'anfrage') return {...base, vorname: '', name: 'Max Beispiel', interesse: 'Aktiver Feuerwehrdienst', felder: [['Name', 'Max Beispiel'], ['Telefon oder E-Mail', '0871 000000'], ['Interesse', 'Aktiver Feuerwehrdienst']]};
+  return {...base, rolle: 'Redaktion'}; };
+const mailsCard = () => `<div class="card" id="mails"><h2 style="font-size:26px">E-Mails</h2><p class="mini" style="font-size:15px">Alle Mails der Website haben dasselbe Design. Hier siehst du jede Mail-Art, schickst dir eine Test-Mail und änderst Betreff und Texte.</p>
+  ${Object.entries(MAILART).map(([a, M]) => `<div class="mailart" data-art="${a}"><b>${esc(M.n)}</b>${S.mtx[a] ? ' <span class="tag t-bma">angepasst</span>' : ''}<span class="mini">${esc(M.f)} · Betreff: ${esc(mtx(a).b)}</span>
+    <div class="row2"><button class="btn o sm" data-act="ma-vorschau" data-art="${a}" style="color:var(--ink)">Vorschau</button><button class="btn o sm" data-act="ma-test" data-art="${a}" style="color:var(--ink)">Test-Mail an mich</button><button class="btn o sm" data-act="ma-edit" data-art="${a}" style="color:var(--ink)">Texte bearbeiten</button></div>
+    ${S.mav === a ? demoMail(a, mBsp(a)) : ''}
+    ${S.mae === a ? `<form class="stack" id="f-mtx" data-art="${a}" novalidate style="gap:8px">${f('Betreff', `<input name="b" maxlength="150" value="${esc(mtx(a).b)}">`)}${f('Einleitung', `<textarea name="e" rows="3" maxlength="600">${esc(mtx(a).e)}</textarea>`)}${f('Hinweis unter dem Knopf', `<textarea name="h" rows="3" maxlength="600">${esc(mtx(a).h)}</textarea>`)}
+      <span class="mini">Platzhalter: ${M.p.map(x => '{' + x + '}').join(', ')}. Anrede, Karten, Knopf und Fußzeile setzt die Website selbst.</span><p class="err" id="e-mtx"></p><div class="row2"><button class="btn sm" type="submit">Speichern</button><button type="button" class="btn o sm" data-act="ma-std" data-art="${a}" style="color:var(--ink)">Standardtexte</button></div></form>` : ''}</div>`).join('')}</div>`;
+const ERART = {neu:'Neues Thema', erinnerung:'Erinnerung', letzte:'Letzte Erinnerung'};
+const erRead = () => { const fm = $('#f-erinn'); if (!fm) return; S.er.an = fm.elements.an.checked; S.er.uhr = fm.elements.uhr.value; S.er.nach = +fm.elements.nach.value;
+  S.er.stufen = [...document.querySelectorAll('#er-stufen .er-stufe')].map(x => ({art: x.querySelector('.er-art').value, tag: +x.querySelector('.er-tag').value || 1})); };
+V.lerinnerungen = () => { const E = S.er, cur = lVisible().find(t => t.m === curM()), act = lActive(), off = cur ? act.filter(m => lState(m.n, cur.id) !== 'ok').length : 0;
+  const stufe = (s, i) => `<div class="er-stufe" data-i="${i}"><span class="er-nr">${i + 1}</span><div class="er-felder"><label class="f">Art<select class="er-art">${Object.entries(ERART).map(([k, l]) => `<option value="${k}"${k === s.art ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f">${s.art === 'letzte' ? 'Tage vor Monatsende' : 'Tag im Monat'}<input class="er-tag" type="number" min="1" max="${s.art === 'letzte' ? 10 : 28}" value="${s.tag}"></label><span class="mini">${s.art === 'neu' ? 'An alle im aktiven Feuerwehrdienst, die noch etwas offen haben.' : 'Nur an alle, die ein Thema noch nicht geschafft haben.'}</span></div>
+    <button type="button" class="lnk" data-act="er-weg" data-i="${i}">Entfernen</button></div>`;
+  return sec(`<a class="btn o sm" href="#linhalte" style="color:var(--ink);align-self:flex-start">← Lerninhalte</a><h1 style="font-size:40px">Erinnerungen</h1>
+    <form class="card" id="f-erinn" novalidate><div class="er-kopf"><div><h2 style="font-size:24px">Erinnerungen per E-Mail</h2><p class="mini" style="font-size:15px">An alle im aktiven Feuerwehrdienst, die ein Thema noch nicht geschafft haben. Jede Mail zeigt die offenen Themen als Karten mit Link direkt zum Thema. Ohne Ergebnisse, abbestellbar.</p></div><label class="chk"><input type="checkbox" name="an"${E.an ? ' checked' : ''}><span class="ct">An</span></label></div>
+      <div id="er-stufen">${E.stufen.map(stufe).join('')}</div>${E.stufen.length < 4 ? '<button type="button" class="lnk" data-act="er-plus" style="align-self:flex-start">+ Erinnerung hinzufügen</button>' : ''}
+      <div class="fsel">${f('Uhrzeit', `<input name="uhr" type="time" value="${esc(E.uhr)}">`)}${f('Nachholen', `<select name="nach">${[0, 1, 2, 3].map(n => `<option value="${n}"${n === E.nach ? ' selected' : ''}>${n ? 'Offene Themen der letzten ' + (n === 1 ? 'Monats' : n + ' Monate') + ' mit erwähnen' : 'Nur das aktuelle Thema'}</option>`).join('')}</select>`)}</div>
+      <p class="err" id="e-erinn"></p><div class="row2"><button class="btn" type="submit">Speichern</button><button type="button" class="btn o" data-act="er-vorschau" style="color:var(--ink)">Vorschau</button><button type="button" class="btn o" data-act="er-test" style="color:var(--ink)">Test-Mail an mich</button></div>
+      ${S.erv ? demoMail(E.stufen.length && E.stufen[0].art !== 'neu' ? (E.stufen[0].art === 'letzte' ? 'lernen_letzte' : 'lernen_erinnerung') : 'lernen_neu', mBsp('lernen_neu')) : ''}</form>
+    <div class="card" id="er-jetzt"><h2 style="font-size:24px">Jetzt erinnern</h2>${cur ? `<p class="mini" style="font-size:15px">Thema ${esc(cur.t)}: ${off} von ${act.length} haben es noch nicht geschafft.</p>
+      ${S.erj ? `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="er-jetzt-box"><span><b>Jetzt alle erinnern, die noch etwas offen haben?</b> Sie bekommen die Mail „Erinnerung“.</span><div class="row2"><button class="btn sm" data-act="er-jetzt">Ja, jetzt erinnern</button><button class="btn o sm" data-act="er-jetzt-nein" style="color:var(--ink)">Abbrechen</button></div></div>` : '<div class="row2"><button class="btn o" data-act="er-jetzt-frage" style="color:var(--ink)">Jetzt erinnern</button></div>'}` : '<p class="mini">In diesem Monat ist noch kein Thema veröffentlicht.</p>'}</div>
+    <div class="card" id="er-log"><h2 style="font-size:24px">Zuletzt verschickt</h2>${E.log.length ? `<ul class="erlog">${E.log.map(x => `<li><span>${fmtTs(x.z)} · ${esc(x.a)}</span><b>${x.n} ${x.n === 1 ? 'Person' : 'Personen'}</b></li>`).join('')}</ul>` : '<p class="mini">Noch nichts verschickt.</p>'}<p class="mini">Nur Anzahlen, keine Namen – wer was gemacht hat, steht im Lernstand.</p></div>`, 'lta-band'); };
 V.linhalte = () => { S.li = S.li || {q:'', f:'alle'}; S.topics.forEach(ltVers);
   const z = k => k === 'alle' ? S.topics.length : S.topics.filter(t => ltKat(t) === k).length;
   return sec(`<a class="btn o sm" href="#lernen" style="color:var(--ink);align-self:flex-start">← Lernen</a>
-    <div class="likopf"><div><h1 style="font-size:40px">Lerninhalte</h1><p class="mini" style="font-size:15px">Alle Themen an einem Ort – finden, ändern, neu anlegen. Auch veröffentlichte Themen lassen sich jederzeit bearbeiten.</p></div><div class="row2">${liAns('liste')}<button class="btn" data-act="lt-new" id="li-neu">+ Neues Thema</button></div></div>
+    <div class="likopf"><div><h1 style="font-size:40px">Lerninhalte</h1><p class="mini" style="font-size:15px">Alle Themen an einem Ort – finden, ändern, neu anlegen. Auch veröffentlichte Themen lassen sich jederzeit bearbeiten.</p></div><div class="row2">${liAns('liste')}<a class="btn o sm" href="#lerinnerungen" id="li-erinnerungen" style="color:var(--ink)">Erinnerungen</a><button class="btn" data-act="lt-new" id="li-neu">+ Neues Thema</button></div></div>
     <div class="lileiste"><label class="lisuch"><span class="sr">Suchen</span><input type="search" id="li-q" placeholder="Suchen in Titel, Text, Fragen, Quelle" value="${esc(S.li.q)}"></label>
       <div class="chips" role="group" aria-label="Filter" id="li-f">${LI_F.map(([k, l]) => `<button class="chip" data-act="li-f" data-f="${k}" aria-pressed="${S.li.f === k}">${l} <b>${z(k)}</b></button>`).join('')}</div></div>
     <div id="li-list">${liList()}</div>`, 'lta-band'); };
@@ -2150,9 +2207,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['redaktion','beitraege','editor','seiten','fotos','planung','mitglieder','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck'];
+const BACKR = ['redaktion','beitraege','editor','seiten','fotos','planung','mitglieder','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => ROLES[S.user.role].tabs.includes(TABOF[r] || r) && (r !== 'fotos' || isAdm()) && (r !== 'editor' || !!S.ed) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck'].includes(r) || isKdt());
+const mayRoute = r => ROLES[S.user.role].tabs.includes(TABOF[r] || r) && (r !== 'fotos' || isAdm()) && (r !== 'editor' || !!S.ed) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2342,7 +2399,7 @@ const NEED = {publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei'
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
-const NEEDF = {'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt',
+const NEEDF = {'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
@@ -2392,6 +2449,18 @@ document.addEventListener('click', e => {
       if (!prev) S.results.push({u: S.user.name, tid: t.id, at: Date.now(), r, sc, n: t.qs.length, ok});
       S.qres = {tid: t.id, r, sc, n: t.qs.length, ok, prev}; S.quiz = null; S.lprog[lk(t.id)] = ok ? 0 : lQuizAt(t);
       toast(ok ? 'Geschafft – ' + sc + ' von ' + t.qs.length + ' richtig' : sc + ' von ' + t.qs.length + ' richtig – gleich nochmal?'); render(); window.scrollTo(0, 0); break; }
+    case 'er-plus': erRead(); S.er.stufen.push({art:'erinnerung', tag:15}); render({keep:true}); break;
+    case 'er-weg': erRead(); S.er.stufen.splice(+b.dataset.i, 1); render({keep:true}); break;
+    case 'er-vorschau': erRead(); S.erv = !S.erv; render({keep:true}); break;
+    case 'er-test': toast('Test-Mail an dich übergeben (Demo)'); break;
+    case 'er-jetzt-frage': S.erj = true; render({keep:true}); break;
+    case 'er-jetzt-nein': S.erj = false; render({keep:true}); break;
+    case 'er-jetzt': { const cur = lVisible().find(t => t.m === curM()), n = cur ? lActive().filter(m => lState(m.n, cur.id) !== 'ok').length : 0;
+      S.erj = false; S.er.log.unshift({z: Date.now(), a: 'Von Hand erinnert', n}); toast(n === 1 ? '1 Person erinnert (Demo)' : n + ' Personen erinnert (Demo)'); render({keep:true}); break; }
+    case 'ma-vorschau': S.mav = S.mav === b.dataset.art ? null : b.dataset.art; render({keep:true}); break;
+    case 'ma-edit': S.mae = S.mae === b.dataset.art ? null : b.dataset.art; render({keep:true}); break;
+    case 'ma-test': toast('Test-Mail „' + MAILART[b.dataset.art].n + '“ an dich übergeben (Demo)'); break;
+    case 'ma-std': delete S.mtx[b.dataset.art]; S.mae = null; toast('Es gelten wieder die Standardtexte'); render({keep:true}); break;
     case 'lt-new': S.ted = ltNew(b.dataset.m); go('lthema'); break;
     case 'lt-edit': { const t = topic(id); ltVers(t); S.ted = ltCopy(t.pend ? {...t, ...t.pend.data} : t); S.ted.aend = t.pend ? t.pend.nr : 0; go('lthema'); break; }
     case 'li-f': S.li.f = b.dataset.f; [...document.querySelectorAll('#li-f [data-act=li-f]')].forEach(c => c.setAttribute('aria-pressed', String(c === b))); $('#li-list').innerHTML = liList(); break;
@@ -2667,6 +2736,12 @@ document.addEventListener('submit', e => {
       else toast('Schlüssel gespeichert' + (S.iface.div.st === 'bad' ? ' – die Störung hat aber eine andere Ursache' : ''));
       render({keep:true}); break;
     }
+    case 'f-erinn': { erRead(); const bad = S.er.stufen.find(x => x.art === 'letzte' ? (x.tag < 1 || x.tag > 10) : (x.tag < 1 || x.tag > 28));
+      if (bad) { $('#e-erinn').textContent = bad.art === 'letzte' ? 'Bitte 1 bis 10 Tage vor Monatsende wählen.' : 'Bitte einen Tag zwischen 1 und 28 wählen.'; return; }
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(S.er.uhr)) { $('#e-erinn').textContent = 'Bitte eine Uhrzeit wie 18:00 angeben.'; return; }
+      toast('Erinnerungen gespeichert'); render({keep:true}); break; }
+    case 'f-mtx': { const a = fm.dataset.art, M = MAILART[a], o = {}; [['b', 150], ['e', 600], ['h', 600]].forEach(([k]) => { const v = val(fm, k).trim(); if (v && v !== M[k]) o[k] = v; });
+      if (Object.keys(o).length) S.mtx[a] = o; else delete S.mtx[a]; S.mae = null; toast(Object.keys(o).length ? 'Texte gespeichert' : 'Es gelten wieder die Standardtexte'); render({keep:true}); break; }
     case 'f-settings': {
       if (!check(fm, 'e-settings')) return;
       if (['pE', 'pO'].some(k => val(fm, k) && !SAFE_URL.test(val(fm, k)))) { $('#e-settings').textContent = 'Links müssen mit https:// beginnen.'; return; }
@@ -2728,6 +2803,7 @@ $('#scrim').addEventListener('click', closeAll);
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.flt.q = e.target.value; S.flt.n = 20; updRes(); } if (e.target.id === 'li-q') { S.li.q = e.target.value; $('#li-list').innerHTML = liList(); } });
 document.addEventListener('change', async e => {
   const id = e.target.id;
+  if (e.target.classList && e.target.classList.contains('er-art')) { erRead(); render({keep:true}); return; }
   if (id === 'fy' || id === 'fs') { S.flt[id === 'fy' ? 'y' : 'st'] = e.target.value; S.flt.n = 20; render({keep:true}); const el = $('#' + id); if (el) el.focus({preventScroll:true}); return; }
   if (id === 'lv-cmp') { S.lv.b = +e.target.value; S.lv.view = false; render({keep:true}); return; }
   if (id === 'ey') { if (e.target.value) { S.year = +e.target.value; S.pe = 20; render({keep:true}); } return; }
