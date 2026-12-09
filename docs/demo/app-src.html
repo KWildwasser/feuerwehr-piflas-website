@@ -968,13 +968,13 @@ S = fresh();
 const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) delete IMG[k]; }); Object.assign(IMG, IMG0); };
 
 const ROLES = {
-  'Freigeber': {label:'Kommandant · Freigabe', tabs:['redaktion','beitraege','seiten','lernen']},
+  'Freigeber': {label:'Kommandant', tabs:['redaktion','beitraege','seiten','lernen','mitglieder']},
   'Administrator': {label:'Admin', tabs:['redaktion','beitraege','seiten','lernen','mitglieder','system']},
   'Autor': {label:'Redaktion', tabs:['beitraege','seiten','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
 };
-const RL = {Administrator:'Admin', Freigeber:'Kommandant · Freigabe', Autor:'Redaktion', Mitglied:'Mitglied'};
+const RL = {Administrator:'Admin', Freigeber:'Kommandant', Autor:'Redaktion', Mitglied:'Mitglied'};
 const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren']];
 const MENU = [['Aktuell', ['aktuelles','einsaetze','termine']], ['Mitmachen', ['mitmachen','jugend','foerdern']], ['Ratgeber', ['buerger']], ['Über uns', ['verein','fahrzeuge','partner']]];
 const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
@@ -1185,8 +1185,6 @@ V.fahrzeuge = () => { const ft = S.fz.find(f => f.neu && !f.hid), rest = S.fz.fi
   return sec(`<h1>Fahrzeuge & Technik</h1><p>Unsere Fahrzeuge und Anhänger bringen Mannschaft und Ausrüstung schnell zum Einsatzort. Jeden Mittwoch zeigen wir auf Instagram einen Geräteraum – hier eine Auswahl.</p>
   ${ft ? `<div class="feat">${pic(ft.hero || ft.img, ft.alt)}<div class="b"><span class="tag hl" style="align-self:flex-start">Neu im Fuhrpark</span><h2>${esc(ft.n.replace(/ \(.*\)$/, ''))}</h2><p style="color:#E3E4E6">${esc(ft.lang || ft.d)}</p></div></div>` : ''}
   <div class="fz">${rest.map(f => `<div class="card">${pic(f.img, f.alt)}<div class="b"><h3>${esc(f.n)}</h3><span>${esc(f.d)}</span></div></div>`).join('')}</div>
-  <h2 style="margin-top:12px">Ausrüstung</h2>
-  <div class="gal">${S.ger.filter(g => !g.hid).map(g => `<figure>${g.img && IMG[g.img] ? `<img src="${IMG[g.img]}" alt="${esc(g.alt)}">` : '<div class="ph" style="aspect-ratio:1;min-height:0">Foto folgt</div>'}<figcaption>${esc(g.n)}</figcaption></figure>`).join('')}</div>
   <span class="mini">Fotos: Feuerwehr Piflas (Instagram, Name der Fotografin bzw. des Fotografen folgt). Fahrzeugtypen und Funkrufnamen in eckigen Klammern bitte prüfen.</span>`); };
 V.partner = () => sec(`<h1>Partnerfeuerwehren</h1><p>Gemeinsam für den Markt Ergolding: Bei Einsätzen, Übungen und Festen arbeiten wir eng mit unseren Nachbarwehren zusammen.</p>
   <div class="grid partner">${PARTNER().map(([n,u]) => `<div class="card"><h2 style="font-size:24px">${esc(n)}</h2><p>[Kurzbeschreibung, z. B. gemeinsame Übungen, Einsatzgebiet]</p>${u ? `<a class="btn o sm" href="${esc(u)}" rel="noopener" target="_blank" style="color:var(--ink);align-self:flex-start">Zur Website</a><small class="mini">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} – öffnet eine externe Seite</small>` : '<p class="mini">Link folgt</p>'}</div>`).join('')}</div>
@@ -1354,7 +1352,7 @@ const viewOf = (ref, vw) => { if (vw) return vw; if (!ref) return null;
 const viewBtn = (vw, cls) => `<button type="button" class="${cls}" data-act="view" data-k="${vw[0]}" data-id="${esc(vw[1])}"${cls === 'tb' ? '' : ' style="color:var(--ink)"'}>${vw[0] === 'q' ? 'Vorschau ansehen' : vw[0] === 'e' ? 'Bericht ansehen' : 'Beitrag ansehen'}</button>`;
 const done = (msg, u, ref, vw) => { const v = viewOf(ref, vw); UNDO = {u, ref, msg, at:Date.now(), view:v}; toast(msg, true, v); };
 /* Die letzte Aktion bleibt 5 Minuten oben sichtbar – auch nach dem Veröffentlichen auf der Beitrags- oder Einsatzseite */
-const UNDO_MS = 5 * 60e3;
+const UNDO_MS = 30e3;
 const undoBar = () => S.user && UNDO && Date.now() - UNDO.at < UNDO_MS ? `<div class="wrap"><div class="undobar" id="undo-bar" role="status"><span><b>Zuletzt:</b> ${esc(UNDO.msg)}</span><span class="row2" style="gap:8px">${UNDO.view && !(UNDO.view[0] === 'n' && S.article === UNDO.view[1] && route() === 'aktuelles') && !(UNDO.view[0] === 'e' && S.detail === UNDO.view[1] && route() === 'einsaetze') ? viewBtn(UNDO.view, 'btn o sm') : ''}<button type="button" class="btn o sm" data-act="undo" style="color:var(--ink)">Rückgängig</button></span></div></div>` : '';
 function undo() {
   if (!UNDO) return; const {u, ref} = UNDO; UNDO = null;
@@ -1417,7 +1415,7 @@ V.redaktion = () => {
   const cnt = {}; S.queue.forEach(q => { const l = qKind(q)[0].split(' · ')[0]; cnt[l] = (cnt[l] || 0) + 1; });
   return sec(`<h1 style="font-size:40px">Zur Freigabe${S.queue.length ? ` <span style="color:var(--rot)">${S.queue.length}</span>` : ''}</h1>
     ${S.queue.length ? `<p class="qsumm" id="qsumm">${Object.entries(cnt).map(([l, c]) => `<span class="tag">${c}× ${esc(l)}</span>`).join(' ')}</p>${legend}` : ''}
-    <p class="mini" id="mailinfo" style="margin:0">Bei jeder neuen Einreichung bekommen alle ${S.members.filter(m => m.r === 'Freigeber' && !m.inv).length} Kommandanten eine E-Mail mit Link hierher.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''}</p>
+    <p class="mini" id="mailinfo" style="margin:0">Bei jeder neuen Einreichung bekommen alle Kommandanten eine E-Mail mit Link hierher.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''}</p>
     ${ivBanner()}${S.queue.map(card).join('') || '<p class="leer">Nichts zur Freigabe.<br>Neue Einsätze aus DIVERA erscheinen hier automatisch.</p>'}
     <h2 style="font-size:24px" id="dropped-head">Verworfen und zurückgegeben</h2><div class="list" id="dropped">${dr || '<p class="leer">Nichts verworfen.</p>'}</div>`);
 };
@@ -1449,7 +1447,7 @@ V.beitraege = () => {
   const ret = S.dropped.map((d, i) => [d, i]).filter(([d]) => d.q.by === S.user.name && d.q.kind !== 'einsatz');
   const trash = S.trash.filter(x => x.k === 'n' || x.k === 'e');
   return sec(`<h1 style="font-size:40px">Inhalte</h1>
-    <div class="row2"><button class="btn" data-act="new" data-k="n">+ Neuer Beitrag</button>${red ? '' : '<button class="btn o" data-act="new" data-k="e" style="color:var(--ink)">+ Einsatz von Hand</button>'}</div>
+    <div class="row2"><button class="btn" data-act="new" data-k="n">+ Neuer Beitrag</button>${red ? '' : '<button class="btn o" data-act="new" data-k="e" style="color:var(--ink)">+ Neuer Einsatz</button>'}</div>
     <a class="btn o sm" href="#planung" id="to-plan" style="color:var(--ink);align-self:flex-start">Redaktionsplan</a>
     ${red ? '' : ivBanner()}
     ${ret.length ? `<div class="card" id="returned" style="border-color:#E3A008"><h2 style="font-size:22px">Zurück an dich</h2>${ret.map(([d, i]) => `<div class="li" style="flex-direction:column;gap:6px"><b>${esc(d.q.t || KINDS[d.q.k || 'n'].l)}</b><span class="mini">${d.note ? 'Hinweis von ' + esc(d.by) + ': „' + esc(d.note) + '“' : 'Zurückgegeben von ' + esc(d.by)}</span>${d.q.kind === 'news' ? `<button class="btn o sm" data-act="re-edit" data-i="${i}" style="color:var(--ink);align-self:flex-start">Überarbeiten und neu einreichen</button>` : `<a class="btn o sm" href="#seiten" style="color:var(--ink);align-self:flex-start">Unter „Seiten“ neu bearbeiten</a>`}</div>`).join('')}</div>` : ''}
@@ -1496,7 +1494,7 @@ const isoOf = e => e ? `${e.y}-${e.d.slice(3, 5)}-${e.d.slice(0, 2)}` : '';
 const einsatzForm = ed => { const sw = ed ? ed.t.split(', ')[0] : '', ort = ed ? ed.t.split(', ').slice(1).join(', ') : '';
   const fzs = [...new Set(S.fz.filter(z => !z.hid).map(z => z.kurz || z.n).concat(ed ? ed.fz.split(', ').filter(Boolean) : []))], on = ed ? ed.fz.split(', ') : [];
   const orte = ORTE.filter(o => !o.startsWith('[')).concat(ort && !ORTE.includes(ort) ? [ort] : []);
-  return `<form class="card${ed ? ' editing' : ''}" id="f-einsatz" novalidate><h1 style="font-size:30px">${ed ? 'Einsatzbericht bearbeiten' : 'Einsatz von Hand anlegen'}</h1>
+  return `<form class="card${ed ? ' editing' : ''}" id="f-einsatz" novalidate><h1 style="font-size:30px">${ed ? 'Einsatzbericht bearbeiten' : 'Neuer Einsatz'}</h1>
     ${ed ? `<span class="mini">Quelle: ${ed.hand ? 'von Hand angelegt (' + esc(ed.hand) + ')' : 'DIVERA 24/7 (automatisch)'}</span>` : '<span class="mini">Für Einsätze, die nicht aus DIVERA kommen – etwa bei einer Störung. Nur datensparsame Angaben (D-03).</span>'}
     ${f('Stichwort', `<input name="sw" required maxlength="60" list="sw-list" value="${esc(sw)}" placeholder="z. B. Verkehrsunfall"><datalist id="sw-list">${['Verkehrsunfall','Ölspur','Kaminbrand','Mülltonnenbrand','Brandmeldeanlage','Baum auf Fahrbahn','Wasser im Keller','Unterstützung Rettungsdienst'].map(x => `<option value="${x}">`).join('')}</datalist>`)}
     ${f('Einsatzart', `<select name="typ">${Object.keys(ART).map(k => `<option value="${k}"${ed && ed.typ === k ? ' selected' : ''}>${ART[k][1]}</option>`).join('')}</select>`)}
@@ -1518,7 +1516,8 @@ V.editor = () => { const E = S.ed, o = E.id ? getC(E.k, E.id) : null, pre = E.re
     ${E.k === 'e' ? einsatzForm(o) : newsForm(o, pre)}${o ? actBox(E.k, o) : ''}`); };
 
 /* ---------- Seiten: Verein, Chronik, Fahrzeuge, Ausrüstung (C-…, F-05, F-08) ---------- */
-const SP = [['verein','Verein'], ['chronik','Chronik'], ['fz','Fahrzeuge'], ['g','Ausrüstung']];
+/* Ausrüstung zurzeit deaktiviert (Lastenheft 1.48) – Daten bleiben erhalten */
+const SP = [['verein','Verein'], ['chronik','Chronik'], ['fz','Fahrzeuge']];
 const rowsOf = (fid, base) => S.tmp[fid] || base;
 const sBtn = () => isRed() ? 'Zur Freigabe einreichen' : 'Speichern';
 const sHint = () => isRed() ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Änderungen sind sofort online und lassen sich rückgängig machen.';
@@ -1560,7 +1559,7 @@ V.seiten = () => { const sp = S.sp, red = isRed();
       ${S.sed === sp + ':new' ? itemForm(sp, null) : ''}
       <div class="stack" id="slist">${(sp === 'fz' ? S.fz : S.ger).map(o => itemCard(sp, o)).join('')}</div>
       ${red ? '' : `<h2 style="font-size:22px" id="s-trash-head">Entfernt (30 Tage wiederherstellbar)</h2><div class="list" id="s-trash">${tr.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.n)}</b></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Nichts entfernt.</p>'}</div>`}`;
-  return sec(`<h1 style="font-size:40px">Seiten</h1><p style="color:var(--grau)">Texte, Chronik, Fahrzeuge und Ausrüstung pflegen – ohne Programmieren.${red ? ' Deine Änderungen gehen zur Freigabe an den Kommandanten.' : ''}</p>
+  return sec(`<h1 style="font-size:40px">Seiten</h1><p style="color:var(--grau)">Texte, Chronik und Fahrzeuge pflegen – ohne Programmieren.${red ? ' Deine Änderungen gehen zur Freigabe an den Kommandanten.' : ''}</p>
     <div class="chips" id="spchips" role="group" aria-label="Bereich">${SP.map(([k, l]) => `<button class="chip" data-act="sp" data-v="${k}" aria-pressed="${sp === k}">${l}</button>`).join('')}</div>
     ${body}
     ${isAdm() ? '<a class="card plink" href="#fotos"><b>Alle Fotos der Website</b><span>Fotos zentral ersetzen oder entfernen</span></a>' : ''}`); };
@@ -1569,7 +1568,7 @@ const mediaGroups = () => {
   const add = (i, k, w) => { if (!k || !(k in IMG)) return; if (seen[k]) { seen[k].w.push(w); return; } seen[k] = {k, w:[w]}; g[i][1].push(seen[k]); };
   S.news.forEach(n => (n.imgs && n.imgs.length ? n.imgs : [n.img]).forEach(k => add(0, k, 'Beitrag: ' + n.t)));
   add(1, 'halle', 'Startseite: Titelbild'); add(1, 'thl', 'Mitmachen-Seite'); add(1, 'thl', 'Einsätze: Symbolfoto');
-  S.fz.forEach(z => { add(2, z.hero, 'Fahrzeuge: Titelbild'); add(2, z.img, 'Fahrzeug: ' + z.n); }); S.ger.forEach(x => add(2, x.img, 'Gerät: ' + x.n)); S.einsaetze.forEach(e => (e.imgs || []).forEach(k => add(0, k, 'Einsatz: ' + e.t)));
+  S.fz.forEach(z => { add(2, z.hero, 'Fahrzeuge: Titelbild'); add(2, z.img, 'Fahrzeug: ' + z.n); }); S.einsaetze.forEach(e => (e.imgs || []).forEach(k => add(0, k, 'Einsatz: ' + e.t)));
   IGF.forEach(([k, al]) => add(3, k, 'Instagram: ' + al));
   return g.filter(x => x[1].length);
 };
@@ -1577,7 +1576,7 @@ V.fotos = () => sec(`<h1 style="font-size:40px">Fotos</h1><p style="color:var(--
   ${mediaGroups().map(([gt, it], gi) => `<h2 style="font-size:24px">${gt}</h2>${gi === 3 ? '<p class="mini">Entfernen blendet das Bild nur auf der Website aus – auf Instagram bleibt es.</p>' : ''}<div class="mgrid">${it.map(m => `<div class="card mi" data-k="${m.k}">
     <img src="${IMG[m.k]}" alt="">
     <div class="b"><small>${m.w.map(esc).join('<br>')}</small>${S.gone[m.k] ? '<b class="mini" style="color:var(--rot-d)">Entfernt – Platzhalter sichtbar</b>' : ''}
-    ${S.mdel === m.k ? `<div class="stat" style="font-size:15px;padding:10px 12px"><b>Foto endgültig entfernen?</b> Es verschwindet überall, wo es verwendet wird.</div><div class="row2"><button class="btn sm" data-act="m-del-ok" data-k="${m.k}">Ja, entfernen</button><button class="btn o sm" data-act="m-del-no" style="color:var(--ink)">Abbrechen</button></div>`
+    ${S.mdel === m.k ? `<div class="stat" style="font-size:15px;padding:10px 12px"><b>Foto entfernen?</b> Mit Platzhalter: An jeder Stelle erscheint ein Platzhalter. Ganz entfernen: Das Foto verschwindet aus Beiträgen und Einsatzberichten, Fahrzeuge zeigen „Foto folgt“.</div><div class="row2"><button class="btn sm" data-act="m-del-ok" data-k="${m.k}">Mit Platzhalter</button><button class="btn sm" data-act="m-del-ok" data-wie="ohne" data-k="${m.k}">Ganz entfernen, ohne Foto</button><button class="btn o sm" data-act="m-del-no" style="color:var(--ink)">Abbrechen</button></div>`
       : `<div class="row2">${gi === 3 ? '' : `<label class="btn o sm upl" style="color:var(--ink)">Ersetzen<input class="vh" type="file" accept="image/*" data-up="rep" data-k="${m.k}" aria-label="Foto ersetzen: ${esc(m.w[0])}"></label>`}${S.gone[m.k] ? '' : `<button class="btn o sm" data-act="m-del" data-k="${m.k}" style="color:var(--rot-d)">Entfernen</button>`}</div>`}</div></div>`).join('')}</div>`).join('')}`);
 V.planung = () => sec(`<a class="btn o sm" href="#beitraege" style="color:var(--ink);align-self:flex-start">← Inhalte</a><h1 style="font-size:40px">Redaktionsplan</h1><div class="stat" style="font-size:15px"><b>Ziel: 1 Beitrag pro Woche.</b> Erinnerung geht 3 Tage vor dem Termin an die zuständige Person.</div>
   <div class="list">${S.plan.map(p => `<div class="li"><span class="dt">${p.d}</span><span><b>${esc(p.t)}</b><span class="mini" style="font-size:15px">${esc(p.w)} · ${esc(p.s)}</span></span></div>`).join('')}</div>
@@ -1635,7 +1634,7 @@ V.system = () => {
     ${f('Link Partnerfeuerwehr Ergolding', `<input name="pE" type="url" maxlength="200" placeholder="https://…" value="${esc(S.settings.pE)}">`)}
     ${f('Link Partnerfeuerwehr Oberglaim', `<input name="pO" type="url" maxlength="200" placeholder="https://…" value="${esc(S.settings.pO)}">`)}
     <p class="err" id="e-settings"></p><button class="btn" type="submit">Speichern</button>
-    <span class="mini">Änderungen sind sofort online. Texte von Verein, Chronik, Fahrzeugen und Ausrüstung pflegst du unter „Seiten“ – Layout und Farben bleiben dabei geschützt.</span></form>
+    <span class="mini">Änderungen sind sofort online. Texte von Verein, Chronik und Fahrzeugen pflegst du unter „Seiten“ – Layout und Farben bleiben dabei geschützt.</span></form>
   <h2 style="font-size:26px">Hilfe</h2>
   <details class="help" open><summary>Handbuch und Erklärvideos</summary><ul><li><a href="handbuch.pdf" target="_blank" rel="noopener">Handbuch Mitgliederbereich (PDF, bebildert)</a> – für alle Rollen; auch oben über „Handbuch“ erreichbar</li><li>Kurzvideos: Beitrag schreiben · Einsatz freigeben · Mitglied einladen · Foto tauschen</li><li>Jede Seite im Backend hat ein „?“ mit Erklärung</li></ul></details>
   <details class="help"><summary>Checkliste: Admin-Wechsel</summary><ol><li>Neue Person als Admin einladen, bisherige erst nach Übergabe entfernen (immer mindestens zwei Admins)</li><li>Passwort-Tresor des Vereins übergeben (Hosting, Domain, DIVERA, Instagram)</li><li>2-Faktor-Anmeldung bei der neuen Person einrichten</li><li>Gemeinsam eine Wiederherstellung aus der Datensicherung testen</li><li>Kontakte im Impressum und hier unter „Notfall“ aktualisieren</li></ol></details>
@@ -1646,7 +1645,7 @@ V.system = () => {
    Echte Website: HTML mit Textfassung, Logo, Schräge und Knopf als eingebettete Bilder, kein Tracking. */
 const INV = {
   Mitglied: {zfa:'', los:'Öffne das aktuelle Monatsthema und mach den kurzen Test.', kann:['jeden Monat ein neues Lernthema anschauen – in etwa zehn Minuten, gern auch am Handy.', 'dein Wissen mit fünf kurzen Fragen testen. Ab vier richtigen hast du bestanden.', 'jederzeit sehen, welche Themen du schon gemacht hast. Deine Ergebnisse sehen nur du und die Kommandanten.']},
-  Autor: {zfa:'empfohlen', los:'Schreib deinen ersten Beitrag, zum Beispiel über die letzte Übung.', kann:['Beiträge mit Fotos schreiben – über Übungen, Feste oder Lehrgänge. Ein Kommandant schaut drüber und stellt sie online.', 'Änderungen an Fahrzeugen, Ausrüstung, Chronik und Verein vorschlagen.', 'bei den monatlichen Lernthemen mitmachen.']},
+  Autor: {zfa:'empfohlen', los:'Schreib deinen ersten Beitrag, zum Beispiel über die letzte Übung.', kann:['Beiträge mit Fotos schreiben – über Übungen, Feste oder Lehrgänge. Ein Kommandant schaut drüber und stellt sie online.', 'Änderungen an Fahrzeugen, Chronik und Verein vorschlagen.', 'bei den monatlichen Lernthemen mitmachen.']},
   Freigeber: {zfa:'pflicht', los:'Schau in die Freigabe – dort wartet, was die Redaktion eingereicht hat.', kann:['Beiträge, Einsatzberichte und Änderungen freigeben. Wartet etwas, bekommst du eine kurze Mail.', 'selbst schreiben, Einsätze von Hand anlegen und alle Seiten pflegen.', 'Lernthemen mit dem Assistenten anlegen und im Lernstand sehen, welche Themen sich für den Übungsabend lohnen.']},
   Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen sowie Fotos verwalten.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
 const invLogin = m => m.m.split('@')[0].toLowerCase();
@@ -1668,18 +1667,20 @@ V.mitglieder = () => sec(`<h1 style="font-size:40px">Mitglieder</h1>
   <div class="stat" style="font-size:15px" id="rollen"><b>Jedes Konto hat genau eine Rolle.</b> Aktiv: ${cntR('Freigeber')} Kommandanten · ${cntR('Administrator')} Admins · ${cntR('Autor')} Redaktion · ${cntR('Mitglied')} Mitglieder (nur Lernen). Es gibt immer mindestens zwei Admins.</div>
   <form class="card" id="f-invite" novalidate><h2 style="font-size:26px">Neues Mitglied einladen</h2>
     ${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}
-    ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant · Freigabe</option><option value="Administrator">Admin</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
+    ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
     <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Gehört zur Einsatzabteilung – zählt im Lernstand</span></label>
     <p class="err" id="e-invite"></p><button class="btn" type="submit">Einladung senden</button><span class="mini">Link 48 Std. gültig; das Mitglied legt sein Passwort selbst fest.</span></form>
   ${invBox()}
   <h2 style="font-size:26px">Alle Konten <span class="mini">(Beispiel)</span></h2>
   <div class="stack" id="mlist">${S.members.map((m, i) => `<div class="card" style="gap:6px${m.inv ? ';border-style:dashed' : ''}"><div class="sh"><b>${esc(m.n)}</b><span class="tag t-bma">${esc(RL[m.r] || m.r)}</span></div><span class="${m.inv ? 'st-wait' : 'st-ok'}" style="font-size:15px">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht in der Einsatzabteilung – zählt nicht im Lernstand</span>' : ''}${m.inv ? `<div class="row2"><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button><button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--ink)">Zurückziehen</button></div>` : m.off ? `<div class="row2"><button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button></div>` : roleEd(m, i) + offEd(m, i)}</div>`).join('')}</div>`);
 /* Austritt (B-08): Konto deaktivieren statt löschen – Beiträge bleiben, Anmelden geht nicht mehr; nie unter zwei Admins (A-08) */
-const offEd = (m, i) => m.n === S.user.name || S.rch === i ? '' : S.moff !== i ? `<div class="row2"><button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--ink)">Deaktivieren (Austritt)</button></div>`
+const offEd = (m, i) => m.n === S.user.name || S.rch === i || (m.r === 'Administrator' && !isAdm()) ? '' : S.moff !== i ? `<div class="row2"><button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--ink)">Deaktivieren (Austritt)</button></div>`
   : `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
 /* Rolle ändern (B-02): nur Admins, nie die eigene Rolle, immer mindestens zwei Admins (A-08) */
-const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Freigeber','Kommandant · Freigabe'],['Administrator','Admin']];
-const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene Rolle ändert ein anderer Admin.</span>'
+/* Die Rolle Admin wird nur im WordPress-Backend vergeben (Lastenheft 1.48) */
+const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Freigeber','Kommandant']];
+const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene Rolle ändert jemand anderes.</span>'
+  : m.r === 'Administrator' ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>'
   : S.rch !== i ? `<div class="row2"><button class="btn o sm" data-act="r-edit" data-i="${i}" style="color:var(--ink)">Rolle ändern</button></div>`
   : `<form id="f-role" class="stack" style="gap:8px" novalidate>${f('Neue Rolle für ' + esc(m.n), `<select name="r">${ROPT.map(([v, l]) => `<option value="${v}"${m.r === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
     <label class="chk"><input type="checkbox" name="akt"${m.akt !== false ? ' checked' : ''}><span class="ct">Gehört zur Einsatzabteilung – zählt im Lernstand</span></label>
@@ -1706,7 +1707,7 @@ V.postfach = () => {
       <p>${m.typ === 'neu' ? 'auf der Website wartet etwas Neues auf deine Freigabe:' : 'auf der Website ' + (m.qs.length === 1 ? 'wartet noch eine Einreichung' : 'warten noch ' + m.qs.length + ' Einreichungen') + ' auf Freigabe:'}</p>
       <ul class="mlist">${m.qs.map(q => `<li>${esc(qWhat(q))}</li>`).join('')}</ul>
       ${open.length ? '<a class="btn" href="#redaktion" id="mail-link" style="align-self:flex-start">Zur Freigabe</a>' : '<p class="mini" id="mail-done" style="margin:0"><b>Schon erledigt.</b> Inzwischen hat jemand freigegeben oder zurückgegeben.</p>'}
-      <p class="mini">Aus Datenschutzgründen steht der Inhalt nicht in der Mail – du siehst ihn nach dem Anmelden. Du bekommst diese Mail, weil du die Rolle „Kommandant · Freigabe“ hast. Es reicht, wenn eine Person freigibt.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''} Ohne Tracking.</p></article>`); }
+      <p class="mini">Aus Datenschutzgründen steht der Inhalt nicht in der Mail – du siehst ihn nach dem Anmelden. Du bekommst diese Mail, weil du die Rolle „Kommandant“ hast. Es reicht, wenn eine Person freigibt.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''} Ohne Tracking.</p></article>`); }
   return sec(`${hd}<h1 style="font-size:34px">Postfach</h1><div class="list" id="inbox">${S.mails.map(x => `<button class="li" data-act="mail-open" data-id="${x.id}"><span class="dt">${p2(new Date(x.at).getHours())}:${p2(new Date(x.at).getMinutes())}</span><span style="flex:1;min-width:0"><span class="mini">${x.typ === 'neu' ? 'Neue Einreichung' : 'Tägliche Erinnerung'}</span><b>${esc(mSubj(x))}</b></span></button>`).join('') || '<p class="leer">Keine E-Mails.</p>'}</div>`);
 };
 
@@ -2197,7 +2198,7 @@ function renderSteps() {
     box('A', 'Anmelden als …', 'Jedes Konto hat genau eine Rolle. Wechsle die Sicht:', `<div class="chips" role="group" aria-label="Anmelden als">${[['Freigeber','Kommandant'],['Administrator','Admin'],['Autor','Redaktion'],['Mitglied','Mitglied']].map(([r, l]) => `<button class="chip" data-act="quick-login" data-role="${r}" aria-pressed="${!!S.user && S.user.role === r}">${l}</button>`).join('')}</div>`) +
     box('F', 'Freigabe-Beispiele', `In der Freigabe ${S.queue.length === 1 ? 'wartet 1 Einreichung' : 'warten ' + S.queue.length + ' Einreichungen'} – Beiträge, eine Fahrzeug-Änderung und ein Chronik-Eintrag.`, '<button class="btn sm" data-act="demo-freigabe">Freigabe öffnen</button>') +
     box('R', 'Redaktion reicht ein', 'Mia Muster (Redaktion) reicht einen Beitrag ein. Danach prüfst du ihn als Kommandant.', '<button class="btn sm" data-act="demo-submit">Beitrag einreichen</button>') +
-    box('H', 'Einsatz von Hand anlegen', 'Für Einsätze, die nicht aus DIVERA kommen – etwa bei einer Störung.', '<button class="btn sm" data-act="demo-manual">Formular öffnen</button>') +
+    box('H', 'Neuer Einsatz', 'Für Einsätze, die nicht aus DIVERA kommen – etwa bei einer Störung.', '<button class="btn sm" data-act="demo-manual">Formular öffnen</button>') +
     box('M', 'E-Mail an die Kommandanten', 'Jede Einreichung löst eine kurze Mail mit Link zur Freigabe aus, dazu täglich eine Erinnerung. Der Inhalt steht aus Datenschutzgründen nicht in der Mail.', '<div class="row2"><button class="btn sm" data-act="demo-mail">Postfach öffnen</button><button class="btn o sm" data-act="demo-remind" style="color:var(--ink)">Erinnerung simulieren</button></div>') +
     box('L', 'Lernen', 'Jeden Monat ein Thema mit kurzem Test. Mitglieder lernen, die Kommandanten sehen den Lernstand.', '<div class="row2"><button class="btn sm" data-act="demo-lern" data-v="m">Als Mitglied lernen</button><button class="btn o sm" data-act="demo-lern" data-v="k" style="color:var(--ink)">Lernstand ansehen</button></div>') +
     box('V', 'Verlauf und Rückgängig', 'Jede Änderung ist mit Name und Zeit nachvollziehbar und lässt sich rückgängig machen.', '<button class="btn sm" data-act="demo-verlauf">Verlauf ansehen</button>') +
@@ -2331,11 +2332,11 @@ function saveOrSubmit(k, o, vals, note) {
    Die echte Website prüft genauso auf dem Server (Capability je Aktion); die Demo-Steuerung meldet sich selbst passend an. */
 const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
 const NEED = {publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
-  'm-del':'adm', 'm-del-ok':'adm', resend:'adm', 'inv-mail':'adm', revoke:'adm', 'r-edit':'adm', 'm-off':'adm', 'm-off-ok':'adm', 'm-on':'adm',
+  'm-del':'adm', 'm-del-ok':'adm', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
-const NEEDF = {'f-einsatz':'frei', 'f-invite':'adm', 'f-role':'adm', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt',
+const NEEDF = {'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
@@ -2486,10 +2487,13 @@ document.addEventListener('click', e => {
     case 'm-del': S.mdel = b.dataset.k; render({keep:true}); break;
     case 'm-del-no': S.mdel = null; render({keep:true}); break;
     case 'm-del-ok': { const k = b.dataset.k, u = snapAll(); S.mdel = null;
-      const nw = S.news.filter(n => n.img === k || (n.imgs || []).includes(k));
-      if (nw.length) nw.forEach(n => { n.imgs = (n.imgs || [n.img]).filter(x => x !== k); n.img = n.imgs[0] || null; });
-      else { IMG[k] = PH_DEL; S.gone[k] = true; }
-      done('Foto entfernt', u); render({keep:true}); break; }
+      if (b.dataset.wie === 'ohne') {
+        S.news.filter(n => n.img === k || (n.imgs || []).includes(k)).forEach(n => { n.imgs = (n.imgs || [n.img]).filter(x => x !== k); n.img = n.imgs[0] || null; });
+        S.einsaetze.forEach(e => { if ((e.imgs || []).includes(k)) e.imgs = e.imgs.filter(x => x !== k); });
+        S.fz.forEach(z => { if (z.img === k) z.img = null; if (z.hero === k) z.hero = null; });
+        done('Foto ganz entfernt – ohne Platzhalter', u);
+      } else { IMG[k] = PH_DEL; S.gone[k] = true; done('Foto entfernt – Platzhalter sichtbar', u); }
+      render({keep:true}); break; }
     /* Mitglieder */
     case 'r-edit': S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
     case 'r-no': S.rch = null; render({keep:true}); break;

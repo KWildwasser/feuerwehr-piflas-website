@@ -32,16 +32,16 @@ BACKR = ['redaktion','beitraege','seiten','fotos','planung','mitglieder','system
 ALLOWED = {
     'Mitglied': {'lernen'},
     'Autor': {'beitraege','seiten','planung','lernen'},
-    'Freigeber': {'redaktion','beitraege','seiten','planung','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck'},
+    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck'},
     'Administrator': {'redaktion','beitraege','seiten','fotos','planung','mitglieder','system','lernen'},
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
-    'publish':'frei', 'drop':'frei', 'q-restore':'frei', 'm-del-ok':'adm', 'revoke':'adm', 'resend':'adm', 'm-off-ok':'adm', 'm-on':'adm',
+    'publish':'frei', 'drop':'frei', 'q-restore':'frei', 'm-del-ok':'adm', 'revoke':'frei', 'resend':'frei', 'm-off-ok':'frei', 'm-on':'frei',
     'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'frei', 'lt-new':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt',
     'edit':'schreib', 'new':'schreib', 'hide':'schreib', 'h-restore':'schreib', 's-new':'schreib', 's-del-ok':'frei',
 }
-FORMS = {'f-einsatz':'frei', 'f-invite':'adm', 'f-role':'adm', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
+FORMS = {'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
 def may(role, need):
     return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied'}[need]
 

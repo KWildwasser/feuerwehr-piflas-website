@@ -116,7 +116,7 @@ Für die eigentliche Umsetzung mit Claude Code: neues Repository anlegen, `laste
 - Ruhig und hochwertig: weiße Karten mit weichem Schatten statt Rahmen, helle Filter-Knöpfe, dünne Kopflinie mit rotem Akzent, leichtere Platzhalter und Jubiläumsband (Demo v17). Rot #C50E1F und Roboto bleiben; Kontrast und 44-px-Tippziele werden in der Testsuite geprüft. Im Theme als zentrale Stil-Datei umsetzen, nicht je Seite.
 
 **Konten und Rechte**
-- Nur per **Einladung**, **eine Rolle je Konto**, immer **zwei Admins**. Rollen: Admin, Kommandant · Freigabe, Redaktion, Mitglied (nur Lernen). Admins ändern Rollen am Konto (B-02).
+- Nur per **Einladung**, **eine Rolle je Konto**, immer **zwei Admins**. Rollen: Admin, Kommandant, Redaktion, Mitglied (nur Lernen). Admins ändern Rollen am Konto (B-02).
 - **Bearbeiten und Ausblenden** gemäß Rolle, **Löschen** nur Admins mit 30 Tagen Papierkorb (B-14 bis B-16). **Rückgängig** überall, **Verlauf** je Inhalt (B-07, B-17).
 - **Angemeldet bleiben:** nach dem Speichern in der Ansicht, auch öffentliche Seiten mit Kopf und unterer Leiste; rote Zähler zeigen, wo etwas zu tun ist (B-10, B-22, B-23).
 

@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.47 · Demo v23 · `test_app.py` (810 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 09.12.2026 · Lastenheft 1.48 · Demo v24 · `test_app.py` (808 Prüfungen) und `test_security.py` (68 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -13,24 +13,24 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-05 | Muss | WordPress-Standard und wenige bekannte, kostenlose Plugins statt Eigen… | – | Plugin-Liste in docs/plugins.md prüfen |
 | A-06 | Muss | Das Handbuch (PDF, bebildert, Du-Form) ist Teil der Lieferung. Es erkl… | „Handbuch: für eingeloggte Benutzer im Kopf verlinkt“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-07 | Muss | Konten und Verträge laufen auf den Verein (Domain, Hosting, DIVERA, Me… | – | Checkliste: Verträge und Tresor |
-| A-08 | Muss | Immer mindestens zwei Admins. Jährlich eine Übergabe-Übung mit Test de… | 3× direkt, z. B. „A-08: letzter zweiter Admin kann nicht herabgestuft wer“ | Übergabe-Übung mit Wiederherstellung |
+| A-08 | Muss | Immer mindestens zwei Admins. Jährlich eine Übergabe-Übung mit Test de… | 3× direkt, z. B. „B-02/A-08: Admin-Konten lassen sich im Mitgliederbereic“ | Übergabe-Übung mit Wiederherstellung |
 | A-09 | Muss | Laientest als Abnahme: Ein Mitglied ohne IT-Kenntnisse erledigt zehn t… | – | Laientest mit drei Mitgliedern (Phase 7) |
 | A-10 | Muss | Schnittstellen austauschbar gebaut: Je Schnittstelle (DIVERA, Instagra… | 1× direkt, z. B. „A-10: DIV-FMT – bei geänderter Antwort wird nichts über“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-11 | Muss | Diagnose und Notbetrieb im System-Bereich: je Schnittstelle Status, Fe… | 2× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-12 | Muss | Reparatur-Anleitung „Schnittstellen reparieren“ (docs/betrieb/schnitts… | Bereich „Schnittstellen“ | Reparatur-Probe nach der Anleitung (unter 2 Stunden) |
 | A-13 | Muss | Umzug auf www.feuerwehr-piflas.de (Go-live): Die Testseite wird zur ec… | – | Abnahme von Hand bzw. Checkliste (Phase 7) |
-| B-01 | Muss | Konten nur per Einladung durch einen Admin (Name, E-Mail, Rolle). Der … | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-02 | Muss | Admins sehen den Status jedes Kontos, senden Einladungen erneut oder z… | 6× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Name, E-… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-02 | Muss | Admins und Kommandanten sehen den Status jedes Kontos, senden Einladun… | 7× direkt, z. B. „B-02: eigene Rolle nicht änderbar“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und den Kommandanten und für… | 2× direkt, z. B. „B-02/B-04: Hochstufen zum Kommandanten, Hinweis auf 2FA“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail, Link einmalig 1 Stunde gültig. Die Antw… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | Bereich „Seitenrundgang in 360/390/430/1280 px“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-08 | Muss | Bei Austritt deaktiviert ein Admin das Konto nach Nachfrage, statt es … | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-08 | Muss | Bei Austritt deaktiviert ein Admin oder Kommandant das Konto nach Nach… | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-09 | Muss | Ein Beitrag besteht aus Titel, Kategorie (Verein, Übung, Jugendfeuerwe… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-10 | Muss | Nach dem Speichern oder Veröffentlichen bleibt man angemeldet in der b… | 4× direkt, z. B. „B-10: nach dem Veröffentlichen bleibt man in „Inhalte“,“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-11 | Muss | Fotos (alle Rollen): mehrere aus Kamera oder Galerie, vor dem Absenden… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-12 | Muss | Fotoverwaltung (nur Admins): alle Fotos an einem Ort, jeweils mit Anga… | Bereich „Fotoverwaltung“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-12 | Muss | Fotoverwaltung (Admins): alle Fotos an einem Ort, jeweils mit Angabe, … | 2× direkt, z. B. „Fotos: Entfernen fragt nach – mit Platzhalter oder ganz“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-13 | Muss | Handbuch: Das PDF „Handbuch Mitgliederbereich“ ist nach dem Anmelden i… | Bereich „System“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-14 | Muss | Bearbeiten im Editor (B-19): Beiträge (Titel, Kategorie, Text, Fotos, … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
