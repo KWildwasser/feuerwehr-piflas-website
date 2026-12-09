@@ -182,7 +182,7 @@ body.mopen .drawer{transform:none}
 .jubband .jublink{margin:4px 0 0;font-weight:700}.jubband .jublink a{color:var(--rot);text-underline-offset:3px}.jubband .jublink a::after{content:" →"}
 /* Balken bis zum Bildschirmrand (N-14, wie „Mitgliederbereich“ auf der Anmeldeseite): Fransen links, rot durchgehend bis über den rechten Rand */
 /* N-14 Grundregel: rot bis zum rechten Bildschirmrand, Fransen links; am Handy Text auf dem glatten Ende der Grafik */
-.btn.wl::after{right:-100vw!important;transform:none!important;left:calc(var(--uz) - var(--uh) * .7 - 6px)!important}
+.btn.wl::after{right:calc(-1 * var(--b-ende, 100vw))!important;transform:none!important;left:calc(var(--uz) - var(--uh) * .7 - 6px)!important}
 .btn.wl:not(.fb)::before{left:0!important;right:auto!important;transform:none!important}
 .hero .hrow{justify-content:flex-start}
 .card:has(.btn.wl){overflow:visible}
@@ -2554,7 +2554,7 @@ render();
 /* N-14 Grundregel (Lastenheft 1.37): Fransen bei einem Viertel der Inhaltsbreite, Text direkt danach, rot bis zum rechten Rand;
    fehlt der Platz, rückt der Balken nach links, bis der Text 16 px vor dem Rand endet */
 const fitBalken = () => [...document.querySelectorAll('.btn.wl')].forEach(el => {
-  el.classList.remove('fb', 'rv'); el.style.removeProperty('translate'); el.style.removeProperty('margin-left'); el.style.removeProperty('min-width');
+  el.classList.remove('fb', 'rv'); el.style.removeProperty('translate'); el.style.removeProperty('margin-left'); el.style.removeProperty('min-width'); el.style.removeProperty('--b-ende');
   if (!el.getClientRects().length) return;
   const vw = document.documentElement.clientWidth, p = el.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p);
   const links = pr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), rechts = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
@@ -2563,6 +2563,8 @@ const fitBalken = () => [...document.querySelectorAll('.btn.wl')].forEach(el => 
   let dx = links + (rechts - links) / 4 - r.left;
   if (t.right + dx > vw - 16) dx -= t.right + dx - (vw - 16);
   el.style.setProperty('translate', Math.round(dx) + 'px 0');
+  /* In einer Formularkarte reicht der Balken nur ein kleines Stück (24 px) über den rechten Kartenrand (N-14). */
+  const k = el.closest('form.card'); if (k) el.style.setProperty('--b-ende', Math.round(Math.min(vw, k.getBoundingClientRect().right + 24) - (r.right + dx)) + 'px');
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));
