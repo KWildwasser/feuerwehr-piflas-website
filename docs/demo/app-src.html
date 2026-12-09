@@ -576,6 +576,40 @@ h3{letter-spacing:-.005em}
 .fab{border-width:2px;box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
 @media (max-width:480px){.btop .logo{width:96px;height:27px}}
 @media(min-width:760px){h1{hyphens:manual}}
+/* Themen-Assistent (E-30) */
+.lta-band .wrap{max-width:1320px}
+.lta{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.lta-nav{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lta-nav ol{position:relative;list-style:none;margin:0;padding:2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.lta-nav li{flex:none}
+.lta-nav ol button{display:flex;align-items:center;gap:8px;min-height:44px;width:100%;padding:0 14px 0 8px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--linie);font:600 15px FwText,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;text-align:left}
+.lta-nav .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--hell);font-size:13px;font-weight:700;flex:none}
+.lta-nav button.ok .n{background:#1E6B35;color:#fff}
+.lta-nav button[aria-current=step]{background:var(--ink);color:#fff;box-shadow:none}
+.lta-nav button[aria-current=step] .n{background:#fff;color:var(--ink)}
+.lta-fort{display:flex;flex-direction:column;gap:4px}
+.lta-keys{font-size:14px}.lta-keys ul{margin:0 0 10px;padding-left:18px}
+kbd{font:600 12px FwText,sans-serif;border:1px solid #C9C7C1;border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#fff}
+.lta-form{gap:14px;min-width:0}
+.lta-s{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lta-s[hidden]{display:none}
+.lta-h{font-size:26px;margin:0;outline:0}
+.lta-s .ltopt[hidden]{display:none}
+.lta-s .stat ul,.lta-offen{margin:0;padding-left:18px}
+.lta-offen .lnk{min-height:32px}
+.chip.sm{min-height:36px;padding:0 12px;font-size:14px}
+.lta-bar{position:sticky;bottom:calc(60px + var(--sab));z-index:5;display:flex;gap:8px;background:#fff;padding:10px 0 6px;border-top:1px solid var(--linie);margin-top:4px}
+.lta-bar .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
+.lta-prev{display:none;flex-direction:column;gap:8px}
+.lta-ph{font-size:14px}
+.lta-handy{border:10px solid var(--ink);border-radius:34px;background:#fff;height:540px;overflow:hidden;box-shadow:var(--sh2)}
+.lta-scr{height:100%;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
+.lta-scr h2{font-size:22px;margin:0}.lta-scr p{margin:0}.lta-scr .opt{min-height:40px;font-size:14px;cursor:default}
+.lta-scr .lfig{margin:0}.lta-scr .lfig img{width:100%;border-radius:10px}.lta-scr .lkeys li{font-size:14px}
+.lta-kurz{display:none}
+@media(max-width:719px){.lta-kurz{display:inline}.lta-lang,.lta-keys{display:none}.lta-nav ol button:not([aria-current]) .l{display:none}.lta-nav ol button:not([aria-current]){padding:0 8px}}
+@media(min-width:1100px){.lta{grid-template-columns:230px minmax(0,1fr) 300px}.lta-nav,.lta-prev{position:sticky;top:84px}.lta-prev{display:flex}
+  .lta-nav ol{flex-direction:column;overflow:visible}.lta-nav ol button{border-radius:12px}.lta-bar{bottom:calc(60px + var(--sab))}}
 </style>
 </head>
 <body>
@@ -1757,14 +1791,7 @@ function ltRead(fm) { const d = S.ted, v = n => (fm.elements[n] ? fm.elements[n]
   d.links = d.links.map((l, i) => ({l:v('ll' + i), u:v('lu' + i)}));
   d.qs = d.qs.map((q, i) => ({q:v('qq' + i), o:[0, 1, 2, 3].map(j => v('qo' + i + '_' + j)), c:+((fm.querySelector(`input[name="qc${i}"]:checked`) || {}).value || 0), x:v('qx' + i)})); }
 /* „Was fehlt noch?“ – alle Lücken auf einmal nennen (E-27) */
-function ltMissing(d) { const m = [];
-  if (!d.intro) m.push('Einleitung');
-  if (!d.secs.some(s => s.x.trim())) m.push('Text in einem Abschnitt');
-  const eq = d.qs.map((q, i) => q.q ? 0 : i + 1).filter(Boolean); if (eq.length) m.push('Frage ' + eq.join(', '));
-  d.qs.forEach((q, i) => { if (q.q && q.o.filter(Boolean).length < 2) m.push(`mindestens 2 Antworten bei Frage ${i + 1}`); else if (q.q && !q.o[q.c]) m.push(`richtige Antwort bei Frage ${i + 1} markieren`); });
-  d.secs.forEach((s, i) => { if (s.img && !(s.alt || '').trim()) m.push(`Bildbeschreibung zu Abschnitt ${i + 1}`); });
-  if (!d.src) m.push('Quelle mit Stand');
-  return m; }
+function ltMissing(d) { return ltMissingS(d).filter(x => !['Titel', 'Monat', 'Links mit https://', 'Häkchen „fachlich geprüft“'].includes(x[0])).map(x => x[0]); }
 function ltCheck(d, pub) {
   if (!d.t) return 'Bitte gib einen Titel ein.';
   if (!/^\d{4}-\d{2}$/.test(d.m)) return 'Bitte wähle den Monat.';
@@ -1775,42 +1802,130 @@ function ltCheck(d, pub) {
   if (dup) return `Für ${mLab(d.m)} gibt es schon ein Thema: „${dup.t}“. Blende es erst aus oder wähle einen anderen Monat.`;
   if (!d.chk) return 'Bitte bestätige, dass du den Inhalt fachlich geprüft hast.';
   return ''; }
+/* Themen-Assistent (E-30): 7 Schritte, Live-Vorschau, Vorlagen je Themenart, Zwischensicherung, Tastenkürzel */
+const LT_STEPS = ['Thema & Vorlage', 'Worum geht’s?', 'Schritt für Schritt', 'Das Wichtigste', 'Prüfung', 'Quelle & Prüfvermerk', 'Vorschau & Freigabe'];
+const LT_VORL = {geraet:['Gerätekunde', ['Einsatzzweck', 'Aufbau und Bestandteile', 'Bedienung Schritt für Schritt', 'Sicherheit und Eigenschutz', 'Pflege und Prüfung']],
+  taktik:['Einsatztaktik', ['Lage und Erkundung', 'Gefahren an der Einsatzstelle', 'Vorgehen', 'Typische Fehler vermeiden']],
+  gefahr:['Gefahren und Eigenschutz', ['Welche Gefahr droht?', 'Gefahr erkennen', 'Schutzmaßnahmen', 'Verhalten im Ernstfall']],
+  frei:['Frei', []]};
+const ltVorlage = (d, k) => { (LT_VORL[k] || ['', []])[1].forEach((h, i) => { const s = d.secs[i]; if (!s) d.secs.push({h, x:''}); else if (!s.h && !s.x.trim()) s.h = h; }); d.vorl = k; };
+const ltRF = q => q.o[0] === 'Richtig' && q.o[1] === 'Falsch' && !q.o[2] && !q.o[3];
+/* Was fehlt noch – mit Schritt, damit man direkt hinspringen kann */
+function ltMissingS(d) { const m = [];
+  if (!d.t) m.push(['Titel', 0]); if (!/^\d{4}-\d{2}$/.test(d.m)) m.push(['Monat', 0]);
+  if (!d.intro) m.push(['Einleitung', 1]);
+  if (!d.secs.some(s => s.x.trim())) m.push(['Text in einem Abschnitt', 2]);
+  d.secs.forEach((s, i) => { if (s.img && !(s.alt || '').trim()) m.push([`Bildbeschreibung zu Abschnitt ${i + 1}`, 2]); });
+  if (!d.keys.trim()) m.push(['mindestens ein Merksatz', 3]);
+  if (d.links.some(l => l.u && !SAFE_URL.test(l.u))) m.push(['Links mit https://', 3]);
+  const eq = d.qs.map((q, i) => q.q ? 0 : i + 1).filter(Boolean); if (eq.length) m.push(['Frage ' + eq.join(', '), 4]);
+  d.qs.forEach((q, i) => { if (q.q && q.o.filter(Boolean).length < 2) m.push([`mindestens 2 Antworten bei Frage ${i + 1}`, 4]); else if (q.q && !q.o[q.c]) m.push([`richtige Antwort bei Frage ${i + 1} markieren`, 4]); });
+  if (!d.src) m.push(['Quelle mit Stand', 5]);
+  if (!d.chk) m.push(['Häkchen „fachlich geprüft“', 5]);
+  return m; }
+const ltDone = d => { const m = ltMissingS(d), r = [0, 1, 2, 3, 4, 5].map(s => !m.some(x => x[1] === s)); r.push(r.every(Boolean)); return r; };
+/* Hinweise zur Fragenqualität – Hinweis, keine Sperre */
+function ltHints(d) { const h = [];
+  d.qs.forEach((q, i) => { if (!q.q) return; const o = q.o.map(x => x.trim()).filter(Boolean), r = (q.o[q.c] || '').trim(), rest = o.filter(x => x !== r);
+    if (r && rest.length && r.length >= 20 && r.length > 1.6 * Math.max(...rest.map(x => x.length))) h.push(`Frage ${i + 1}: Die richtige Antwort ist auffällig länger als die anderen – das verrät sie.`);
+    if (new Set(o.map(x => x.toLowerCase())).size < o.length) h.push(`Frage ${i + 1}: Zwei Antworten sind gleich.`);
+    if (!q.x) h.push(`Frage ${i + 1}: Eine kurze Erklärung hilft beim Lernen – sie erscheint gleich nach der Antwort.`); });
+  const voll = d.qs.filter(q => q.q && q.o.filter(Boolean).length > 2);
+  if (voll.length >= 3 && voll.every(q => q.c === voll[0].c)) h.push(`Die richtige Antwort steht immer an Stelle ${voll[0].c + 1} – besser abwechseln.`);
+  return h; }
+/* Live-Vorschau: so sehen es die Mitglieder am Handy */
+function ltPrev(d, s) { const F = S.ltFok || {}, ml = /^\d{4}-\d{2}$/.test(d.m) ? mLab(d.m) : ''; let b;
+  if (s === 2) { const i = Math.max(0, Math.min(F.sec || 0, d.secs.length - 1)), x = d.secs[i] || {h:'', x:''};
+    b = `<span class="lkick">${esc(d.t || 'Titel')} · Seite ${i + 2} von ${d.secs.length + 3}</span><h2>${esc(x.h || 'Überschrift')}</h2>${lFig(x)}${paras(x.x) || '<p class="mini">Hier erscheint der Text des Abschnitts.</p>'}`; }
+  else if (s === 3) { const k = d.keys.split('\n').map(x => x.trim()).filter(Boolean);
+    b = `<span class="lkick">${esc(d.t || 'Titel')}</span><h2>Das Wichtigste</h2>${k.length ? `<ul class="lkeys">${k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="mini">Hier erscheinen die Merksätze.</p>'}${d.links.filter(l => l.u && SAFE_URL.test(l.u)).map(l => `<span class="xl">${esc(l.l || l.u)} ↗</span>`).join('')}`; }
+  else if (s === 4) { const i = Math.max(0, Math.min(F.q || 0, L_Q - 1)), q = d.qs[i];
+    b = `<span class="lkick">Frage ${i + 1} von ${L_Q}</span><b class="lta-pq">${esc(q.q || 'Hier erscheint die Frage.')}</b>${q.o.map((o, j) => o ? `<span class="opt${j === q.c ? ' right' : ''}">${esc(o)}</span>` : '').join('')}${q.x ? `<span class="lfb ok"><span>${esc(q.x)}</span></span>` : ''}`; }
+  else if (s === 5) b = `<span class="lkick">${esc(d.t || 'Titel')}</span><p class="mini"><b>Quelle:</b> ${esc(d.src || '[Quelle mit Stand]')}${d.chk ? ' · Fachlich geprüft: ' + esc(S.user.name) : ''}</p><div class="tip" style="background:#E8EEF7"><span style="font-size:14px"><b>Sicherheit geht vor:</b> Diese Lerneinheit ersetzt keine Ausbildung, keine Übung und keine Unterweisung.</span></div>`;
+  else b = `${lIcon(d, true)}<span class="lkick">${ml}${ml ? ' · ' : ''}Thema des Monats</span><h2>${esc(d.t || 'Titel des Themas')}</h2><p>${esc(d.intro || 'Hier erscheint die Einleitung.')}</p><span class="mini">ca. ${lMin({intro:d.intro, secs:d.secs, keys:d.keys.split('\n')})} Min. · ${L_Q} Fragen</span><span class="btn sm" style="align-self:flex-start">Los geht’s</span>`;
+  return `<b class="lta-ph">Live-Vorschau</b><div class="lta-handy" aria-hidden="true"><div class="lta-scr">${b}</div></div><span class="mini">So sehen es die Mitglieder am Handy${s === 4 ? ' – die richtige Antwort ist hier grün markiert' : ''}.</span>`; }
+const ltNorm = d => JSON.stringify({...d, step:0, dirty:0});
+const ltKey = d => 'ffp-lt-' + (d.id || 'neu');
+const ltStore = d => { try { localStorage.setItem(ltKey(d), JSON.stringify({at:Date.now(), d})); } catch (_) {} };
+const ltStored = d => { try { return JSON.parse(localStorage.getItem(ltKey(d)) || 'null'); } catch (_) { return null; } };
+const ltForget = d => { clearTimeout(ltT); try { localStorage.removeItem(ltKey(d)); } catch (_) {} };
+const ltNav = (d, st) => { const dn = ltDone(d);
+  return LT_STEPS.map((x, i) => `<li><button type="button" data-act="lt-step" data-s="${i}" class="${dn[i] ? 'ok' : ''}"${i === st ? ' aria-current="step"' : ''}><span class="n">${dn[i] ? '✓' : i + 1}</span><span class="l">${x}</span><span class="sr">${dn[i] ? ' – erledigt' : ''}</span></button></li>`).join(''); };
+const ltPct = d => Math.round(ltDone(d).slice(0, 6).filter(Boolean).length / 6 * 100);
+const ltStatus = d => { const m = ltMissingS(d);
+  return m.length ? `<b>Noch offen zum Veröffentlichen:</b><ul class="lta-offen">${m.map(([x, s]) => `<li><button type="button" class="lnk" data-act="lt-step" data-s="${s}">${esc(x)}</button> <span class="mini">Schritt ${s + 1}</span></li>`).join('')}</ul>` : '<b>✓ Alles da.</b> Du kannst veröffentlichen.'; };
+const ltHintHtml = d => { const h = ltHints(d); return h.length ? `<b>Tipps zu den Fragen</b><ul>${h.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<b>✓ Die Fragen sehen gut aus.</b>'; };
 V.lthema = () => {
   if (!S.ted) S.ted = ltNew();
-  const d = S.ted, n = d.id ? S.results.filter(r => r.tid === d.id).length : 0, miss = ltMissing(d);
+  const d = S.ted, st = d.step || 0, n = d.id ? S.results.filter(r => r.tid === d.id).length : 0, sv = !d.dirty && ltStored(d), sec_ = (i, h, inner) => `<section class="lta-s" data-s="${i}"${i !== st ? ' hidden' : ''}><h2 class="lta-h" tabindex="-1">${h}</h2>${inner}</section>`;
+  const restore = sv && ltNorm(sv.d) !== ltNorm(d) ? `<div class="stat warnbox" id="lt-restore" style="font-size:15px"><b>Ungespeicherter Zwischenstand vom ${new Date(sv.at).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})} Uhr gefunden.</b><div class="row2"><button class="btn sm" data-act="lt-restore">Wiederherstellen</button><button class="btn o sm" data-act="lt-discard" style="color:var(--ink)">Verwerfen</button></div></div>` : '';
   return sec(`<button class="btn o sm" data-act="lt-cancel" style="align-self:flex-start;color:var(--ink)">← Zum Themenplan</button>
-    <h1 style="font-size:36px">${d.id ? 'Thema bearbeiten' : d.from ? 'Kopie von „' + esc(d.from) + '“' : 'Neues Thema'}</h1>
-    ${!d.id && !d.t ? `<div class="card" id="lt-ideas"><b>Ideen – antippen, um zu starten</b><div class="chips">${LIDEAS.map(([x, ic], i) => `<button type="button" class="chip" data-act="lt-idea" data-i="${i}">${esc(x)}</button>`).join('')}</div><span class="mini">Mehr Anregungen: Lexikon der <a href="https://www.feuerwehr-lernbar.bayern/" target="_blank" rel="noopener">Feuerwehr-Lernbar</a>.</span></div>` : ''}
-    <details class="help"><summary>Tipps für ein gutes Thema</summary><ul><li>Ein Thema, das in 10 Minuten zu schaffen ist: 2 bis 4 kurze Abschnitte, jeder passt auf einen Handybildschirm.</li><li>Schreib in eigenen Worten und verlinke Merkblätter und die Lernbar, statt Texte oder Bilder zu kopieren.</li><li>Gib die Quelle mit Stand an und prüfe, ob es eine neuere Fassung gibt.</li><li>Genau 5 Fragen aus dem Alltag („Was machst du, wenn …?“), jede mit einer kurzen Erklärung. Bestanden ist ab 4 richtigen.</li><li>Keine Fotos von Einsätzen, Personen oder Kennzeichen.</li></ul></details>
+    <h1 style="font-size:36px">${d.id ? 'Thema bearbeiten' : d.from ? 'Kopie von „' + esc(d.from) + '“' : 'Neues Thema'}</h1>${restore}
     ${n ? `<div class="stat warnbox" style="font-size:15px"><b>Schon ${n} Testergebnisse.</b> Ändere Fragen nur, wenn ein Fehler drin ist – sonst passen die Ergebnisse nicht mehr zusammen.</div>` : ''}
-    <div class="stat" id="lt-status" style="font-size:15px">${miss.length ? `<b>Noch offen zum Veröffentlichen:</b> ${esc(miss.join(' · '))}` : '<b>✓ Alles da.</b> Häkchen „fachlich geprüft“ setzen und veröffentlichen.'}<span class="mini">Lesezeit für Mitglieder: ca. ${lMin({intro:d.intro, secs:d.secs, keys:d.keys.split('\n')})} Min.</span></div>
-    <form class="card" id="f-lthema" novalidate>
-      ${f('Titel', `<input name="t" maxlength="80" value="${esc(d.t)}">`)}
-      ${f('Monat', `<input name="m" type="month" value="${esc(d.m)}">`)}
-      <fieldset class="f"><legend>Symbol</legend><div class="licpick">${Object.entries(LIC).map(([k, c]) => `<label class="licp"><input type="radio" name="ic" value="${k}"${(d.ic || 'buch') === k ? ' checked' : ''}><span class="lic" style="background:${c[1]}">${c[2]}</span><span>${c[0]}</span></label>`).join('')}</div></fieldset>
-      ${f('Einleitung (1–2 Sätze, macht Lust aufs Thema)', `<textarea name="intro" rows="2" maxlength="300">${esc(d.intro)}</textarea>`)}
-      <h2 style="font-size:22px;margin:8px 0 0">Inhalt</h2><span class="mini">Jeder Abschnitt wird eine eigene Seite am Handy.</span>
-      ${d.secs.map((s, i) => `<fieldset class="ltf"><legend>Abschnitt ${i + 1}</legend>${f('Überschrift', `<input name="sh${i}" maxlength="80" value="${esc(s.h)}">`)}${f('Text (Leerzeile = neuer Absatz)', `<textarea name="sx${i}" rows="4" maxlength="3000">${esc(s.x)}</textarea>`)}
-        <div class="f">Bild oder Skizze (optional)<div class="thumbs">${s.img && IMG[s.img] ? `<span class="th"><img src="${IMG[s.img]}" alt="Bild zu Abschnitt ${i + 1}"><button type="button" class="ib sm" data-act="lt-img-rm" data-i="${i}" aria-label="Bild entfernen">×</button></span>` : ''}</div>
-          <label class="btn o sm upl" style="color:var(--ink);align-self:flex-start">${I.img}${s.img ? 'Bild ersetzen' : 'Bild hinzufügen'}<input class="vh" type="file" accept="image/*" data-up="lsec" data-i="${i}"></label></div>
-        ${s.img ? f('Bildbeschreibung (für Vorlesesoftware, Pflicht)', `<input name="sa${i}" maxlength="250" value="${esc(lAlt(s))}">`) : ''}
-        ${d.secs.length > 1 ? `<button type="button" class="btn o sm" data-act="lt-del" data-w="secs" data-i="${i}" style="color:var(--ink);align-self:flex-start">Abschnitt entfernen</button>` : ''}</fieldset>`).join('')}
-      <button type="button" class="btn o sm" data-act="lt-add" data-w="secs" style="color:var(--ink);align-self:flex-start">+ Abschnitt</button>
-      ${f('Das Wichtigste (eine Zeile pro Merksatz)', `<textarea name="keys" rows="3" maxlength="1000">${esc(d.keys)}</textarea>`)}
-      <h2 style="font-size:22px;margin:8px 0 0">Links zum Weiterlernen</h2>
-      ${d.links.map((l, i) => `<fieldset class="ltf"><legend>Link ${i + 1}</legend>${f('Text', `<input name="ll${i}" maxlength="100" value="${esc(l.l)}">`)}${f('Adresse', `<input name="lu${i}" type="url" inputmode="url" maxlength="300" placeholder="https://" value="${esc(l.u)}">`)}${d.links.length > 1 ? `<button type="button" class="btn o sm" data-act="lt-del" data-w="links" data-i="${i}" style="color:var(--ink);align-self:flex-start">Link entfernen</button>` : ''}</fieldset>`).join('')}
-      <button type="button" class="btn o sm" data-act="lt-add" data-w="links" style="color:var(--ink);align-self:flex-start">+ Link</button>
-      <h2 style="font-size:22px;margin:8px 0 0">Testfragen</h2><span class="mini">Genau ${L_Q} Fragen. Markiere bei jeder Frage die richtige Antwort. Bestanden ist ab ${L_MIN} richtigen.</span>
-      ${d.qs.map((q, i) => `<fieldset class="ltf" data-q="${i}"><legend>Frage ${i + 1}</legend>${f('Frage', `<input name="qq${i}" maxlength="200" value="${esc(q.q)}">`)}
-        ${q.o.map((o, j) => `<div class="ltopt"><label class="opt rad"><input type="radio" name="qc${i}" value="${j}"${q.c === j ? ' checked' : ''}><span class="sr">Antwort ${j + 1} ist richtig</span></label><input name="qo${i}_${j}" maxlength="150" aria-label="Frage ${i + 1}, Antwort ${j + 1}" placeholder="Antwort ${j + 1}${j > 1 ? ' (optional)' : ''}" value="${esc(o)}"></div>`).join('')}
-        ${f('Erklärung (wird gleich nach der Antwort gezeigt)', `<input name="qx${i}" maxlength="300" value="${esc(q.x)}">`)}
-        </fieldset>`).join('')}
-      ${f('Quelle mit Stand', `<input name="src" maxlength="250" value="${esc(d.src)}" placeholder="z. B. Merkblatt 6.003, SFS Würzburg, Stand 05/2023">`)}
-      <label class="chk"><input type="checkbox" name="mail"${d.mail ? ' checked' : ''}><span class="ct">Am Monatsersten alle Mitglieder per E-Mail auf das neue Thema hinweisen (nur Hinweis mit Link)</span></label>
-      <label class="chk"><input type="checkbox" name="chk"${d.chk ? ' checked' : ''}><span class="ct">Ich habe den Inhalt fachlich geprüft. Quellen sind angegeben, fremde Texte und Bilder sind nicht ohne Erlaubnis kopiert.</span></label>
-      <p class="err" id="e-lthema"></p>
-      <div class="row2"><button class="btn" type="submit" value="pub">Veröffentlichen</button><button class="btn o" type="submit" value="draft" style="color:var(--ink)">Als Entwurf speichern</button></div></form>`);
+    <div class="lta" id="lt-assi">
+    <nav class="lta-nav" aria-label="Schritte des Assistenten"><ol id="lt-schritte">${ltNav(d, st)}</ol>
+      <div class="lta-fort"><span class="lbar"><i id="lt-bar" style="width:${ltPct(d)}%"></i></span><span class="mini" id="lt-pct">${ltPct(d)} % erledigt</span></div>
+      <span class="mini" id="lt-auto">Zwischenstand wird bei jeder Eingabe auf diesem Gerät gesichert.</span>
+      <details class="help lta-keys"><summary>Tastenkürzel</summary><ul><li><kbd>Strg</kbd>+<kbd>Enter</kbd> nächster Schritt</li><li><kbd>Alt</kbd>+<kbd>N</kbd> neuer Abschnitt bzw. Link</li><li><kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>4</kbd> richtige Antwort der Frage</li></ul></details></nav>
+    <form class="card lta-form" id="f-lthema" novalidate>
+      <span class="lkick" id="lt-pos">Schritt ${st + 1} von ${LT_STEPS.length}</span>
+      ${sec_(0, 'Thema und Vorlage', `${!d.id && !d.t ? `<div id="lt-ideas" class="stack" style="gap:8px"><b>Ideen – antippen, um zu starten</b><div class="chips">${LIDEAS.map(([x, ic], i) => `<button type="button" class="chip" data-act="lt-idea" data-i="${i}">${esc(x)}</button>`).join('')}</div><span class="mini">Mehr Anregungen: Lexikon der <a href="https://www.feuerwehr-lernbar.bayern/" target="_blank" rel="noopener">Feuerwehr-Lernbar</a>.</span></div>` : ''}
+        ${f('Titel', `<input name="t" maxlength="80" value="${esc(d.t)}">`)}
+        ${f('Monat', `<input name="m" type="month" value="${esc(d.m)}">`)}
+        <fieldset class="f"><legend>Symbol</legend><div class="licpick">${Object.entries(LIC).map(([k, c]) => `<label class="licp"><input type="radio" name="ic" value="${k}"${(d.ic || 'buch') === k ? ' checked' : ''}><span class="lic" style="background:${c[1]}">${c[2]}</span><span>${c[0]}</span></label>`).join('')}</div></fieldset>
+        <div class="f" id="lt-vorlagen"><b>Vorlage – schlägt die Abschnitte vor</b><div class="chips">${Object.entries(LT_VORL).map(([k, v]) => `<button type="button" class="chip" data-act="lt-vorl" data-k="${k}" aria-pressed="${d.vorl === k}">${v[0]}</button>`).join('')}</div><span class="mini">Vorhandene Eingaben bleiben erhalten.</span></div>`)}
+      ${sec_(1, 'Worum geht’s?', `${f('Einleitung (1–2 Sätze, macht Lust aufs Thema)', `<textarea name="intro" rows="3" maxlength="300">${esc(d.intro)}</textarea>`)}
+        <details class="help"><summary>Tipps für ein gutes Thema</summary><ul><li>Ein Thema, das in 10 Minuten zu schaffen ist: 2 bis 4 kurze Abschnitte, jeder passt auf einen Handybildschirm.</li><li>Schreib in eigenen Worten und verlinke Merkblätter und die Lernbar, statt Texte oder Bilder zu kopieren.</li><li>Keine Fotos von Einsätzen, Personen oder Kennzeichen.</li></ul></details>`)}
+      ${sec_(2, 'Schritt für Schritt', `<span class="mini">Jeder Abschnitt wird eine eigene Seite am Handy.</span>
+        ${d.secs.map((s, i) => `<fieldset class="ltf" data-sec="${i}"><legend>Abschnitt ${i + 1}</legend>${f('Überschrift', `<input name="sh${i}" maxlength="80" value="${esc(s.h)}">`)}${f('Text (Leerzeile = neuer Absatz)', `<textarea name="sx${i}" rows="4" maxlength="3000">${esc(s.x)}</textarea>`)}
+          <div class="f">Bild oder Skizze (optional)<div class="thumbs">${s.img && IMG[s.img] ? `<span class="th"><img src="${IMG[s.img]}" alt="Bild zu Abschnitt ${i + 1}"><button type="button" class="ib sm" data-act="lt-img-rm" data-i="${i}" aria-label="Bild entfernen">×</button></span>` : ''}</div>
+            <label class="btn o sm upl" style="color:var(--ink);align-self:flex-start">${I.img}${s.img ? 'Bild ersetzen' : 'Bild hinzufügen'}<input class="vh" type="file" accept="image/*" data-up="lsec" data-i="${i}"></label></div>
+          ${s.img ? f('Bildbeschreibung (für Vorlesesoftware, Pflicht)', `<input name="sa${i}" maxlength="250" value="${esc(lAlt(s))}">`) : ''}
+          ${d.secs.length > 1 ? `<button type="button" class="btn o sm" data-act="lt-del" data-w="secs" data-i="${i}" style="color:var(--ink);align-self:flex-start">Abschnitt entfernen</button>` : ''}</fieldset>`).join('')}
+        <button type="button" class="btn o sm" data-act="lt-add" data-w="secs" style="color:var(--ink);align-self:flex-start">+ Abschnitt</button>`)}
+      ${sec_(3, 'Das Wichtigste', `${f('Merksätze (eine Zeile pro Merksatz)', `<textarea name="keys" rows="4" maxlength="1000">${esc(d.keys)}</textarea>`)}
+        <h3 style="font-size:19px;margin:4px 0 0">Links zum Weiterlernen</h3>
+        ${d.links.map((l, i) => `<fieldset class="ltf"><legend>Link ${i + 1}</legend>${f('Text', `<input name="ll${i}" maxlength="100" value="${esc(l.l)}">`)}${f('Adresse', `<input name="lu${i}" type="url" inputmode="url" maxlength="300" placeholder="https://" value="${esc(l.u)}">`)}${d.links.length > 1 ? `<button type="button" class="btn o sm" data-act="lt-del" data-w="links" data-i="${i}" style="color:var(--ink);align-self:flex-start">Link entfernen</button>` : ''}</fieldset>`).join('')}
+        <button type="button" class="btn o sm" data-act="lt-add" data-w="links" style="color:var(--ink);align-self:flex-start">+ Link</button>`)}
+      ${sec_(4, 'Prüfung', `<span class="mini">Genau ${L_Q} Fragen. Kreis antippen = richtige Antwort. Bestanden ist ab ${L_MIN} von ${L_Q} richtigen.</span>
+        ${d.qs.map((q, i) => { const rf = ltRF(q); return `<fieldset class="ltf" data-q="${i}"><legend>Frage ${i + 1} von ${L_Q}</legend>
+          <div class="chips lt-typ" role="group" aria-label="Fragentyp"><button type="button" class="chip sm" data-act="lt-typ" data-i="${i}" data-t="wahl" aria-pressed="${!rf}">Auswahl</button><button type="button" class="chip sm" data-act="lt-typ" data-i="${i}" data-t="rf" aria-pressed="${rf}">Richtig / Falsch</button></div>
+          ${f(rf ? 'Aussage' : 'Frage', `<input name="qq${i}" maxlength="200" value="${esc(q.q)}">`)}
+          ${q.o.map((o, j) => `<div class="ltopt"${rf && j > 1 ? ' hidden' : ''}><label class="opt rad"><input type="radio" name="qc${i}" value="${j}"${q.c === j ? ' checked' : ''}><span class="sr">Antwort ${j + 1} ist richtig</span></label><input name="qo${i}_${j}" maxlength="150" aria-label="Frage ${i + 1}, Antwort ${j + 1}" placeholder="Antwort ${j + 1}${j > 1 ? ' (optional)' : ''}" value="${esc(o)}"${rf ? ' readonly' : ''}></div>`).join('')}
+          ${f('Erklärung (wird gleich nach der Antwort gezeigt)', `<input name="qx${i}" maxlength="300" value="${esc(q.x)}">`)}
+          </fieldset>`; }).join('')}
+        <div class="stat warnbox" id="lt-hints" style="font-size:15px">${ltHintHtml(d)}</div>
+        <div class="stat" id="lt-auswertung" style="font-size:15px"><b>Das läuft automatisch</b><ul><li>Punkte zählen – bestanden ab ${L_MIN} von ${L_Q}</li><li>Erklärung gleich nach jeder Antwort</li><li>Lernstand pro Person (nur für Kommandanten)</li><li>Schwere Fragen erkennen (Anteil falscher Antworten im ersten Versuch)</li><li>Erinnerung zur Monatsmitte an alle, die noch fehlen</li></ul></div>`)}
+      ${sec_(5, 'Quelle und Prüfvermerk', `${f('Quelle mit Stand', `<input name="src" maxlength="250" value="${esc(d.src)}" placeholder="z. B. Merkblatt 6.003, SFS Würzburg, Stand 05/2023">`)}
+        <span class="mini">Prüfe, ob es eine neuere Fassung der Quelle gibt.</span>
+        <label class="chk"><input type="checkbox" name="chk"${d.chk ? ' checked' : ''}><span class="ct">Ich habe den Inhalt fachlich geprüft. Quellen sind angegeben, fremde Texte und Bilder sind nicht ohne Erlaubnis kopiert.</span></label>`)}
+      ${sec_(6, 'Vorschau und Freigabe', `<div class="stat" id="lt-status" style="font-size:15px">${ltStatus(d)}<span class="mini">Lesezeit für Mitglieder: ca. ${lMin({intro:d.intro, secs:d.secs, keys:d.keys.split('\n')})} Min.</span></div>
+        <label class="chk"><input type="checkbox" name="mail"${d.mail ? ' checked' : ''}><span class="ct">Am Monatsersten alle Mitglieder per E-Mail auf das neue Thema hinweisen (nur Hinweis mit Link)</span></label>`)}
+      <p class="err" id="e-lthema" role="alert"></p>
+      <div class="lta-bar"><button type="button" class="btn o" data-act="lt-step" data-s="${st - 1}" style="color:var(--ink)"${st === 0 ? ' disabled' : ''}>Zurück</button><button class="btn o" type="submit" value="draft" style="color:var(--ink)"><span class="lta-lang">Entwurf speichern</span><span class="lta-kurz">Speichern</span></button>${st < 6 ? `<button type="button" class="btn" data-act="lt-step" data-s="${st + 1}" id="lt-weiter">Weiter</button>` : '<button class="btn" type="submit" value="pub">Veröffentlichen</button>'}</div></form>
+    <aside class="lta-prev" id="lt-prev" aria-label="Live-Vorschau">${ltPrev(d, st)}</aside></div>`, 'lta-band');
 };
+/* Nach jeder Eingabe: Häkchen, Fortschritt, Vorschau, Hinweise und Zwischenstand aktualisieren – ohne neu aufzubauen */
+let ltT = 0;
+function ltLive() { const fm = $('#f-lthema'); if (!fm || !S.ted) return; ltRead(fm); const d = S.ted, st = d.step || 0; d.dirty = true;
+  $('#lt-schritte').innerHTML = ltNav(d, st); $('#lt-bar').style.width = ltPct(d) + '%'; $('#lt-pct').textContent = ltPct(d) + ' % erledigt';
+  $('#lt-prev').innerHTML = ltPrev(d, st); $('#lt-hints').innerHTML = ltHintHtml(d);
+  const ls = $('#lt-status'); if (ls) ls.innerHTML = ltStatus(d) + `<span class="mini">Lesezeit für Mitglieder: ca. ${lMin({intro:d.intro, secs:d.secs, keys:d.keys.split('\n')})} Min.</span>`;
+  const r = $('#lt-restore'); if (r) r.remove();
+  clearTimeout(ltT); ltT = setTimeout(() => { ltStore(d); const a = $('#lt-auto'); if (a) a.textContent = 'Automatisch gesichert · ' + new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'}) + ' Uhr'; }, 300); }
+function ltGo(s) { const fm = $('#f-lthema'); if (fm) ltRead(fm); S.ted.step = Math.max(0, Math.min(LT_STEPS.length - 1, s)); render({keep:true});
+  const a = $('#lt-assi'); if (a && a.getBoundingClientRect().top < 0) a.scrollIntoView({block:'start'});
+  const h = $('.lta-s:not([hidden]) .lta-h'); if (h) h.focus({preventScroll:true}); }
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#f-lthema')) ltLive(); });
+document.addEventListener('focusin', e => { const t = e.target; if (!t.closest || !t.closest('#f-lthema') || !S.ted) return;
+  const a = t.closest('[data-sec]'), q = t.closest('[data-q]'); S.ltFok = S.ltFok || {};
+  if (a) S.ltFok.sec = +a.dataset.sec; if (q) S.ltFok.q = +q.dataset.q; if (a || q) { const p = $('#lt-prev'); if (p) p.innerHTML = ltPrev(S.ted, S.ted.step || 0); } });
+document.addEventListener('keydown', e => { const fm = e.target.closest && e.target.closest('#f-lthema'); if (!fm || !S.ted) return; const st = S.ted.step || 0;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); if (st < LT_STEPS.length - 1) ltGo(st + 1); return; }
+  if (e.altKey && e.code === 'KeyN' && (st === 2 || st === 3)) { e.preventDefault(); ltRead(fm); const w = st === 2 ? 'secs' : 'links'; S.ted[w].push(w === 'secs' ? {h:'', x:''} : {l:'', u:''}); render({keep:true});
+    const x = $(`#f-lthema [name=${st === 2 ? 'sh' : 'll'}${S.ted[w].length - 1}]`); if (x) x.focus(); return; }
+  if (e.altKey && /^Digit[1-4]$/.test(e.code)) { const q = e.target.closest('[data-q]'); if (!q) return; e.preventDefault();
+    const r = q.querySelector(`input[type=radio][value="${+e.code.slice(5) - 1}"]`); if (r && !r.closest('[hidden]')) { r.checked = true; ltLive(); } } });
 
 /* Themenplan – nur Kommandanten (E-26): 12 Monate auf einen Blick */
 V.lplan = () => {
@@ -2104,6 +2219,13 @@ document.addEventListener('click', e => {
       S.ted = {...ltCopy(t), id: null, m, from: t.t}; toast('Kopie angelegt – Monat und Inhalt prüfen, dann speichern'); go('lthema'); break; }
     case 'lt-idea': { ltRead($('#f-lthema')); const [x, ic] = LIDEAS[+b.dataset.i]; S.ted.t = x; S.ted.ic = ic; render({keep:true}); break; }
     case 'lt-cancel': S.ted = null; go('lplan'); break;
+    case 'lt-step': ltGo(+b.dataset.s); break;
+    case 'lt-vorl': { ltRead($('#f-lthema')); ltVorlage(S.ted, b.dataset.k); S.ted.dirty = true; render({keep:true}); toast('Vorlage „' + LT_VORL[b.dataset.k][0] + '“ – Abschnitte sind vorbereitet'); break; }
+    case 'lt-typ': { ltRead($('#f-lthema')); const q = S.ted.qs[+b.dataset.i];
+      if (b.dataset.t === 'rf') { q.o = ['Richtig', 'Falsch', '', '']; if (q.c > 1) q.c = 0; } else if (ltRF(q)) q.o = ['', '', '', ''];
+      S.ted.dirty = true; render({keep:true}); const x = $(`#f-lthema [name=qq${b.dataset.i}]`); if (x) x.focus({preventScroll:true}); break; }
+    case 'lt-restore': { const sv = ltStored(S.ted); if (sv) S.ted = {...sv.d, dirty:true}; render({keep:true}); toast('Zwischenstand wiederhergestellt'); break; }
+    case 'lt-discard': ltForget(S.ted); S.ted.dirty = true; render({keep:true}); break;
     case 'lt-img-rm': { ltRead($('#f-lthema')); const sc = S.ted.secs[+b.dataset.i]; delete sc.img; delete sc.alt; render({keep:true}); toast('Bild entfernt'); break; }
     case 'lt-add': case 'lt-del': { ltRead($('#f-lthema')); const w = b.dataset.w, L = S.ted[w];
       if (act === 'lt-add') L.push(w === 'qs' ? blankQ() : w === 'secs' ? {h:'', x:''} : {l:'', u:''}); else L.splice(+b.dataset.i, 1);
@@ -2362,7 +2484,8 @@ document.addEventListener('submit', e => {
       if (!v) { $('#e-quiz').textContent = 'Bitte wähle eine Antwort.'; return; }
       Q.r[Q.i] = +v.value; Q.fb = true; render({keep:true}); setTimeout(() => { const x = $('#q-next'); if (x) x.focus({preventScroll:true}); const fbx = $('#q-fb'); if (fbx) fbx.scrollIntoView({block:'nearest'}); }, 30); break; }
     case 'f-lthema': { ltRead(fm); const d = S.ted, pub = !!(e.submitter && e.submitter.value === 'pub'), err = ltCheck(d, pub);
-      if (err) { $('#e-lthema').textContent = err; return; }
+      if (err) { if ((!d.t || !/^\d{4}-\d{2}$/.test(d.m)) && (d.step || 0) !== 0) { d.step = 0; render({keep:true}); } $('#e-lthema').textContent = err; return; }
+      ltForget(d);
       const u = snapAll(), o = {id: d.id || 'l' + (S.nid++), m: d.m, t: d.t, intro: d.intro, secs: d.secs.filter(x => x.h || x.x.trim()).map(x => x.img ? x : {h:x.h, x:x.x}), keys: d.keys.split('\n').map(x => x.trim()).filter(Boolean),
         links: d.links.filter(l => l.u), src: d.src, mail: d.mail, ic: d.ic || 'buch', qs: d.qs.filter(q => q.q).map(q => ({q: q.q, o: q.o.filter(Boolean), c: q.o.filter(Boolean).indexOf(q.o[q.c]), x: q.x})),
         st: pub ? 'aktiv' : 'entwurf', chk: pub ? {by: S.user.name, at: Date.now()} : null, bsp: false};

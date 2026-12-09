@@ -179,7 +179,10 @@ async def main():
         await fresh(); await login('Freigeber'); await go('lplan'); await pg.click('[data-act=lt-new] >> nth=0'); await pg.wait_for_timeout(150)
         lin = pg.locator('#f-lthema input[name^="lu"], #f-lthema input[name*="url"], #f-lthema input[type=url]')
         if await lin.count():
-            await pg.fill('#f-lthema [name=t]', 'Linktest'); await lin.first.fill('javascript:window.__x=1'); await pg.click('#f-lthema button[value=pub]') if await pg.locator('#f-lthema button[value=pub]').count() else None
+            # Themen-Assistent (E-30): Titel in Schritt 1, Link in Schritt 4, Veröffentlichen in Schritt 7
+            await pg.fill('#f-lthema [name=t]', 'Linktest')
+            await pg.click('#lt-schritte [data-s="3"]'); await pg.wait_for_timeout(100); await lin.first.fill('javascript:window.__x=1')
+            await pg.click('#lt-schritte [data-s="6"]'); await pg.wait_for_timeout(100); await pg.click('#f-lthema button[value=pub]')
             await pg.wait_for_timeout(150)
             bad_l = await pg.evaluate("window.__demo.state().topics.some(x => x.links.some(l => /^javascript:/i.test(l.u)))")
             rec(not bad_l and 'https://' in await pg.inner_text('#e-lthema'), 'E-04/N-05: „javascript:“-Link im Lernthema wird abgewiesen')
