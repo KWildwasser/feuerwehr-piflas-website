@@ -81,8 +81,8 @@ async def main():
                     rec(sw <= vp['width'] and not hard and not soft, f'[{vname}] Mitgliederbereich {label}: kein Überlauf, Barrierefreiheit, Tippziele', f'sw={sw} ' + '; '.join(hard + soft)[:300])
                 for r in ['redaktion', 'beitraege', 'seiten', 'planung', 'mitglieder', 'einladen', 'system']:
                     await pg.evaluate(f"location.hash='{r}'"); await pg.wait_for_timeout(150); await bcheck('#' + r)
-                hb = await pg.evaluate("(() => { const l = document.querySelector('.btop .logo').getBoundingClientRect(), t = document.querySelector('.btop .tr').getBoundingClientRect(), w = document.querySelector('#who'); return [l.right <= t.left, w.getBoundingClientRect().height < 24, w.getBoundingClientRect().top >= t.bottom - 6, getComputedStyle(w).textOverflow === 'ellipsis']; })()")
-                rec(all(hb), f'[{vname}] Kopf im Mitgliederbereich: nichts überlappt, Name und Rolle in eigener Zeile', str(hb))
+                hb = await pg.evaluate("(() => { const q = s => document.querySelector(s), l = q('.mtop .logo').getBoundingClientRect(), m = q('.mtop .hbm').getBoundingClientRect(), w = q('.mtop .wrap').getBoundingClientRect(); return [l.right <= m.left, Math.abs(m.right - (w.right - parseFloat(getComputedStyle(q('.mtop .wrap')).paddingRight))) <= 1, getComputedStyle(q('#who')).display === 'none', getComputedStyle(q('.mtop .mab')).display === 'none', getComputedStyle(q('#hb-link')).display === 'none']; })()")
+                rec(all(hb), f'[{vname}] Kopf (1.60): am Handy Logo links, ☰ ganz rechts, Name, Abmelden und Handbuch im Menü', str(hb))
                 for sp in ['chronik', 'fz']:
                     await pg.evaluate("location.hash='seiten'"); await pg.wait_for_timeout(100); await pg.click(f'[data-act=sp][data-v={sp}]'); await pg.wait_for_timeout(100); await bcheck('Seiten/' + sp)
                 await pg.click('[data-act=s-edit] >> nth=0'); await pg.wait_for_timeout(100); await bcheck('Seiten/Bearbeiten')
@@ -91,7 +91,7 @@ async def main():
                 await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(100); await pg.click('#ilist .orow >> nth=0'); await pg.wait_for_timeout(150); await bcheck('Editor mit Verlauf')
                 if vname == '390': await pg.screenshot(path=str(SHOTS / 'app-390-editor.png'), full_page=True)
                 await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(100)
-                await pg.click('[data-act=logout]'); await pg.wait_for_timeout(120)
+                await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(120)
                 # Lernen (E-Bereich): als Kommandant alle Seiten, als Mitglied die Lernseite
                 await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(120)
                 await pg.click('#quick [data-role=Freigeber]'); await pg.wait_for_timeout(150)
@@ -106,7 +106,7 @@ async def main():
                 if vname == '390': await pg.screenshot(path=str(SHOTS / 'app-390-thema.png'), full_page=True)
                 await pg.evaluate("location.hash='lplan'"); await pg.wait_for_timeout(100); await pg.click('[data-act=lt-new] >> nth=0'); await pg.wait_for_timeout(150); await bcheck('Thema anlegen')
                 await pg.click('[data-act=lt-cancel]'); await pg.wait_for_timeout(100)
-                await pg.click('[data-act=logout]'); await pg.wait_for_timeout(120)
+                await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(120)
             # N-15: Anmeldeseite mit Foto vom Gerätehaus und Balken „Mitgliederbereich“, Text sichtbar, kein seitliches Scrollen
             await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(200)
             lg = await pg.evaluate("""(() => { const i = document.querySelector('.lgfoto img'), b = document.querySelector('.lgb'), r = b.getBoundingClientRect(), cs = getComputedStyle(b), vw = document.documentElement.clientWidth;
@@ -344,7 +344,7 @@ async def main():
             rec('Code' in await pg.inner_text('#e-2fa'), '2FA: falscher Code abgelehnt')
             await pg.fill('#f-2fa input', '123456'); await pg.click('#f-2fa button[type=submit]'); await pg.wait_for_timeout(150)
             rec(await hash() == '#mitglieder', 'Nach Login zurück zur gewünschten Seite (Mitglieder)', await hash())
-            rec('Erika Musterfrau · Admin' in await pg.inner_text('.btop'), 'Login: Rolle Admin aus dem Konto übernommen')
+            rec('Erika Musterfrau Admin' in ' '.join((await pg.text_content('#who')).split()), 'Login: Rolle Admin aus dem Konto übernommen')
             kp = await pg.inner_text('#m-kpi')
             gr = await pg.eval_on_selector_all('#konten .mgr > summary', 'els => els.map(e => e.innerText.replace(/\s+/g, " ").trim())')
             rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and 'Admins (2)' in gr, 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
@@ -520,9 +520,9 @@ async def main():
             rec(await hash() == '#beitraege' and 'Beitrag ansehen' in await toast() and await pg.locator('.btabs a[aria-current=page][href="#beitraege"]').count() == 1, 'B-10: nach dem Veröffentlichen bleibt man in „Inhalte“, Meldung mit Link zum Beitrag', await hash())
             await pg.click('#toast [data-act=view]'); await pg.wait_for_timeout(250)
             rec(await hash() == '#aktuelles' and await pg.locator('main h1').inner_text() == 'Neuer Testbeitrag', 'B-10: „Beitrag ansehen“ öffnet den Beitrag', await hash())
-            rec(await pg.locator('#who').count() == 1 and await pg.locator('.btabs').count() == 1 and await pg.locator('.btabs a[aria-current=page]').count() == 0 and await pg.locator('header.top').count() == 0, 'B-23: auf der öffentlichen Seite angemeldet bleiben – Kopf mit Name und untere Leiste')
-            await pg.click('.btop .hbm'); await pg.wait_for_timeout(200)
-            rec(await pg.evaluate("document.body.classList.contains('mopen')") and await pg.inner_text('#dr-login') == 'Zum Mitgliederbereich', 'B-23: Menü für die öffentlichen Seiten auch im angemeldeten Kopf')
+            rec(await pg.locator('#who').count() == 1 and await pg.locator('.btabs').count() == 1 and await pg.locator('.btabs a[aria-current=page]').count() == 0 and await pg.locator('header.mtop').count() == 1, 'B-23 (1.60): auf der öffentlichen Seite angemeldet bleiben – derselbe Kopf mit Name und untere Leiste')
+            await pg.click('.mtop .hbm'); await pg.wait_for_timeout(200)
+            rec(await pg.evaluate("document.body.classList.contains('mopen')") and (await pg.inner_text('#dr-login')).strip() == 'Abmelden' and 'Erika Musterfrau' in await pg.inner_text('#dr-wer') and await pg.locator('#dr-hb').is_visible(), 'B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, darunter Handbuch und Name')
             await pg.click('[data-act=menu-close]'); await pg.wait_for_timeout(150)
             rec('Veröffentlicht' in await pg.inner_text('#undo-bar'), 'Veröffentlichen: „Rückgängig“ auch auf der Beitragsseite')
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(150)
@@ -538,22 +538,36 @@ async def main():
             # Handbuch im Kopf; die Seite „Fotos“ gibt es nicht mehr (B-12, Lastenheft 1.55)
             await pg.click('.btabs a[href="#seiten"]'); await pg.wait_for_timeout(120)
             hb = pg.locator('#hb-link')
-            rec(await hb.count() == 1 and await hb.get_attribute('href') == 'handbuch.pdf' and await hb.is_visible(), 'Handbuch: für eingeloggte Benutzer im Kopf verlinkt')
+            if not await hb.is_visible():
+                await pg.click('.mtop .hbm'); await pg.wait_for_timeout(200); hb = pg.locator('#dr-hb')
+            rec(await hb.count() == 1 and await hb.get_attribute('href') == 'handbuch.pdf' and await hb.is_visible(), 'Handbuch: für eingeloggte Benutzer im Kopf bzw. im Menü verlinkt')
             rec(os.path.getsize(HERE / 'handbuch.pdf') > 100000, 'Handbuch: PDF liegt neben der Demo')
             bb = await hb.bounding_box(); rec(bb and bb['width'] >= 44 and bb['height'] >= 44, 'Handbuch: Tippziel mindestens 44 px', str(bb))
+            await pg.evaluate("document.body.classList.contains('mopen') && document.querySelector('[data-act=menu-close]').click()"); await pg.wait_for_timeout(150)
+            # B-06 (1.60): am Rechner Logo · Name · Menü · Abmelden · Handbuch, Handbuch so hoch wie der Knopf
+            vw2, vh2 = await pg.evaluate('[innerWidth, innerHeight]')
+            await pg.set_viewport_size({'width': 1280, 'height': 900}); await pg.wait_for_timeout(200)
+            kk = await pg.evaluate("""(() => { const q = s => document.querySelector(s).getBoundingClientRect(), l = q('.mtop .logo'), w = q('#who'), n = q('.mtop .dnav'), a = q('.mtop .mab'), b = q('#hb-link'), i = document.querySelector('.mtop .wrap');
+              return {reihe: l.right <= w.left && w.right < n.left && n.right <= a.left && a.right <= b.left, hoehe: Math.round(b.height) === Math.round(a.height), mitte: Math.abs((b.top + b.height / 2) - (a.top + a.height / 2)) <= 1, zeilen: document.querySelectorAll('#who > *').length, burger: getComputedStyle(document.querySelector('.mtop .hbm')).display, eng: i.scrollWidth > i.clientWidth}; })()""")
+            rec(kk['reihe'] and kk['hoehe'] and kk['mitte'] and kk['zeilen'] == 3 and kk['burger'] == 'none' and not kk['eng'], 'B-06 (1.60): Kopf am Rechner – Logo, Name (Vorname, Nachname, Rolle), Menü, Abmelden, Handbuch in Knopfhöhe, nichts abgeschnitten', str(kk))
+            await pg.set_viewport_size({'width': 1100, 'height': 900}); await pg.wait_for_timeout(200)
+            rec(not await pg.evaluate("(() => { const i = document.querySelector('.mtop .wrap'); return i.scrollWidth > i.clientWidth; })()") and await pg.locator('#who').is_visible(), 'B-06 (1.60): bei 1100 px passt noch alles in eine Zeile')
+            await pg.set_viewport_size({'width': 1099, 'height': 900}); await pg.wait_for_timeout(200)
+            rec(await pg.locator('.mtop .hbm').is_visible() and not await pg.locator('#who').is_visible(), 'B-06 (1.60): unter 1100 px Logo und ☰')
+            await pg.set_viewport_size({'width': vw2, 'height': vh2}); await pg.wait_for_timeout(200)
             rec(await pg.locator('main a[href="#fotos"]').count() == 0, 'B-12 (1.55): kein Link mehr auf eine Seite „Fotos“')
             await pg.evaluate("location.hash='fotos'"); await pg.wait_for_timeout(150)
             rec(await pg.locator('#f-photo, [data-act=fo-del], main h1:has-text("Fotos verwalten")').count() == 0, 'B-12 (1.55): die Seite „Fotos“ gibt es nicht mehr – #fotos zeigt die Startseite')
             await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(150)
             # Abmelden, Redaktion
-            await pg.click('[data-act=logout]'); await pg.wait_for_timeout(100)
+            await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(100)
             rec(await hash() == '#start' and not await pg.evaluate("document.body.classList.contains('bk')"), 'Abmelden')
             rec('Neuer Testbeitrag' in await pg.inner_text('main'), 'Veröffentlichter Beitrag steht auf der Startseite')
             await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(80)
             await pg.fill('#f-login [name=mail]', 'jonas@beispiel.de'); await pg.fill('#f-login [name=pw]', 'x'); await pg.click('#f-login button[type=submit]'); await pg.wait_for_timeout(60)
             await pg.fill('#f-2fa input', '654321'); await pg.click('#f-2fa button[type=submit]'); await pg.wait_for_timeout(120)
             tabs = await pg.eval_on_selector_all('.btabs a', 'els => els.map(e => e.getAttribute("href"))')
-            rec(tabs == ['#beitraege', '#lernen'] and 'Jonas Beispiel · Redaktion' in await pg.inner_text('.btop'), 'Redaktion: Rolle kommt aus dem Konto, sieht Inhalte und Lernen – keine Seiten (1.55)', str(tabs))
+            rec(tabs == ['#beitraege', '#lernen'] and 'Jonas Beispiel Redaktion' in ' '.join((await pg.text_content('#who')).split()), 'Redaktion: Rolle kommt aus dem Konto, sieht Inhalte und Lernen – keine Seiten (1.55)', str(tabs))
             await pg.evaluate("location.hash='system'"); await pg.wait_for_timeout(120)
             rec(await hash() != '#system', 'Wartbarkeit: System-Bereich nur für Administratoren', await hash())
             await pg.evaluate("location.hash='redaktion'"); await pg.wait_for_timeout(120)
@@ -574,7 +588,7 @@ async def main():
             await pg.evaluate("location.hash='seiten'"); await pg.wait_for_timeout(150)
             rec(await hash() != '#seiten', 'B-21 (1.55): Redaktion kommt nicht in „Seiten“', await hash())
             await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(150)
-            await pg.click('[data-act=logout]'); await pg.wait_for_timeout(80)
+            await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(80)
             rec('Autor-Beitrag' not in await pg.inner_text('main'), 'Eingereichter Beitrag ist noch nicht öffentlich')
             for role, first, lab in [('Administrator','#redaktion','Admin'),('Autor','#beitraege','Redaktion'),('Vorstand','#mtermine','Vorstand'),('Freigeber','#redaktion','Kommandant'),('Mitglied','#lernen','Mitglied')]:
                 await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(100)
@@ -582,7 +596,7 @@ async def main():
                 tb = await pg.eval_on_selector_all('.btabs a', 'els => els.map(e => e.getAttribute("href"))')
                 ok = await hash() == first and ((role == 'Administrator' and '#seiten' in tb and '#system' in tb and '#mitglieder' in tb) or (role == 'Autor' and tb == ['#beitraege','#lernen']) or (role == 'Vorstand' and tb == ['#mtermine','#seiten','#lernen','#rundmail']) or (role == 'Freigeber' and '#system' not in tb and '#redaktion' in tb and '#seiten' in tb and '#lernen' in tb) or (role == 'Mitglied' and tb == ['#lernen']))
                 rec(ok and lab in await toast(), f'Schnell-Login als {lab}', str(tb))
-                await pg.click('[data-act=logout]'); await pg.wait_for_timeout(100)
+                await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(100)
             # ---------- Bearbeiten, Ausblenden, Löschen (B-14 bis B-16), Verlauf (B-07), Rückgängig (B-17) ----------
             async def ql(role):
                 await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(100)
@@ -591,7 +605,7 @@ async def main():
             async def lo():
                 if await pg.locator('[data-act=logout]').count() == 0:
                     await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(120)
-                await pg.click('[data-act=logout]'); await pg.wait_for_timeout(100)
+                await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(100)
             async def opn(key):
                 await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(120)
                 await pg.evaluate("(() => { const d = window.__demo; d.state().flt = {q:'', typ:'alle', y:'alle', st:'alle', n:1000}; d.render(); })()"); await pg.wait_for_timeout(100)
@@ -1014,13 +1028,13 @@ async def main():
             rec('Erinnerung' in rt and 'noch' in rt and await pg.locator('#mail .mlist li').count() == nq, 'Tägliche Erinnerung nennt alle offenen Einreichungen', str(await pg.locator('#mail .mlist li').count()))
             # ---------- Demo-Szenarien ----------
             await sheet_click('#steps [data-act=demo-submit]')
-            rec(await hash() == '#redaktion' and 'Mia Muster' in await pg.inner_text('main') and 'Kommandant' in await pg.inner_text('.btop'), 'Szenario: Redaktion reicht ein, Kommandant prüft')
+            rec(await hash() == '#redaktion' and 'Mia Muster' in await pg.inner_text('main') and 'Kommandant' in await pg.text_content('#who'), 'Szenario: Redaktion reicht ein, Kommandant prüft')
             await sheet_click('#steps [data-act=demo-manual]')
             rec(await hash() == '#editor' and await pg.locator('#f-einsatz').count() == 1, 'Szenario: Einsatz von Hand')
             await sheet_click('#steps [data-act=demo-verlauf]')
             rec(await hash() == '#editor' and await pg.evaluate("document.querySelector('.vl').open"), 'Szenario: Verlauf ansehen')
             await sheet_click('#steps [data-act=quick-login][data-role=Administrator]')
-            rec(await hash() == '#redaktion' and 'Admin' in await pg.inner_text('.btop'), 'Szenario: Anmelden als Admin über die Demo-Steuerung')
+            rec(await hash() == '#redaktion' and 'Admin' in await pg.text_content('#who'), 'Szenario: Anmelden als Admin über die Demo-Steuerung')
             await lo()
             # ---------- Demo-Ablauf (nach Zurücksetzen) ----------
             await sheet_click('#sheet [data-act=reset]')
@@ -1160,7 +1174,7 @@ async def main():
             await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(100)
             await pg.click('#quick [data-role=Mitglied]'); await pg.wait_for_timeout(150)
             tb = await pg.eval_on_selector_all('.btabs a', 'els => els.map(e => e.getAttribute("href"))')
-            rec(await hash() == '#lernen' and tb == ['#lernen'] and 'Anna Beispiel · Mitglied' in await pg.inner_text('.btop'), 'E-01: Mitglied landet in „Lernen“ und sieht nur diesen Bereich', str(tb))
+            rec(await hash() == '#lernen' and tb == ['#lernen'] and 'Anna Beispiel Mitglied' in ' '.join((await pg.text_content('#who')).split()), 'E-01: Mitglied landet in „Lernen“ und sieht nur diesen Bereich', str(tb))
             for r in ['beitraege', 'redaktion', 'seiten', 'planung', 'mitglieder', 'system', 'editor', 'lernstand', 'lthema', 'lplan']:
                 await pg.evaluate(f"location.hash='{r}'"); await pg.wait_for_timeout(100)
                 rec(await hash() == '#lernen', f'E-01: Mitglied hat keinen Zugriff auf #{r} (keine Schreib- oder Bearbeitungsrechte)', await hash())

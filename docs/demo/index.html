@@ -287,6 +287,16 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .foot .mini{color:#A9ADB2}
 
 /* Backend */
+/* B-06/B-23 (1.60): Kopf für Angemeldete */
+.mtop .wrap{justify-content:flex-start;gap:18px}
+.mtop .mwer{display:none;flex-direction:column;line-height:1.2;font-size:15px;white-space:nowrap;color:var(--ink)}.mtop .mwer b{font-weight:700}.mtop .mwer span{color:var(--g2)}
+.mtop .dnav{display:none;margin-left:auto;gap:4px 24px}
+.mtop .tr{margin-left:auto;gap:18px}
+.mtop .mab,.mtop .mhb{display:none}.mtop .mab{--bf:#3A3F45;min-height:44px}
+.mtop .mhb{color:var(--ink);align-items:center;justify-content:center;min-width:44px;height:44px;text-decoration:none}.mtop .mhb svg{width:38px;height:44px}
+@media(min-width:1100px){.mtop .mwer,.mtop .dnav{display:flex}.mtop .tr{margin-left:0}.mtop .mab,.mtop .mhb{display:inline-flex}.mtop .hbm{display:none}}
+.drawer .dlogin:has(.dwer){flex-direction:column;align-items:stretch;gap:12px}
+.dwer{display:flex;align-items:center;gap:10px;font-size:16px}.dwer a{color:var(--ink);display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}.dwer svg{width:28px;height:30px}
 body.bk{background:var(--hell)}
 .btop{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;padding-top:var(--sat)}
 .btop .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
@@ -1168,9 +1178,12 @@ const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo 
   <span>Feuerwehr Piflas e.V.<br>Gartenstraße 2, 84030 Ergolding / Piflas<br>info@feuerwehr-piflas.de · 0871 1433372 (nicht ständig besetzt)</span>
   <nav aria-label="Fußzeile"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="https://www.instagram.com/feuerwehrpiflas/">Instagram</a><a href="https://www.facebook.com/feuerwehrpiflas">Facebook</a><a href="#partner">Partnerfeuerwehren</a><a href="#login">Anmelden für Mitglieder</a></nav>
   <span class="mini">© 2026 Feuerwehr Piflas e.V. · Demo-Version mit Beispielinhalten · Fotos: Feuerwehr Piflas</span></div></footer>`;
-const backHead = () => `<header class="btop"><div class="wrap"><a href="#start" aria-label="Zur öffentlichen Website"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span></a>
-  <div class="tr"><button class="ib hbm" data-act="menu-open" aria-label="Öffentliche Seiten: Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button><a class="hb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}<span>Handbuch</span></a><button data-act="logout">Abmelden</button></div></div>
-  <div class="wrap who" id="who">Angemeldet als <b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</div></header>`;
+/* B-06/B-23 (Lastenheft 1.60): Kopf für Angemeldete wie die öffentliche Seite – Logo, Name, Menü, „Abmelden“, Handbuch; unter 1100 px Logo und ☰ */
+const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.role].label;
+  return `<header class="top mtop"><div class="wrap"><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
+  <div class="mwer" id="who"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></div>
+  <nav class="dnav" aria-label="Hauptmenü">${pubList().slice(1,6).map(([k,l]) => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${l}</a>`).join('')}</nav>
+  <div class="tr"><button class="btn dk sm mab" data-act="logout">Abmelden</button><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}</a><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
 const tabOf = r => r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
 const backTabs = r => `<nav class="btabs" aria-label="Redaktion">${ROLES[S.user.role].tabs.map(k => `<a href="#${k}"${tabOf(r)===k?' aria-current="page"':''}>${BACK[k][1]}${BACK[k][0]}${todoB(k)}</a>`).join('')}</nav>`;
 /* Zähler an den Tabs (B-22): zeigt, wo etwas zu tun ist – für Vorlesesoftware mit Klartext */
@@ -2674,12 +2687,13 @@ function render(opts = {}) {
   const bk = BACKR.includes(r), lin = !!S.user && !bk;
   document.body.classList.toggle('bk', bk); document.body.classList.toggle('lin', lin);
   /* B-23: Angemeldet bleibt der Kopf mit Name und Rolle und die untere Leiste auch auf den öffentlichen Seiten */
-  $('#chrome').innerHTML = S.user ? backHead() : pubHead(r);
+  $('#chrome').innerHTML = S.user ? backHead(r) : pubHead(r);
   $('#main').className = bk ? 'bm' : '';
   { const sl = document.querySelector('#slide'); if (sl) sl.remove(); }
   $('#main').innerHTML = undoBar() + V[r]() + (S.user ? backTabs(r) : '');
   pbAlle();
-  const dl = $('#dr-login'); if (dl) { dl.querySelector('span').textContent = S.user ? 'Zum Mitgliederbereich' : 'Anmelden'; dl.setAttribute('href', S.user ? '#' + ROLES[S.user.role].tabs[0] : '#login'); }
+  { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) { if (!window.DL0) window.DL0 = dlb.innerHTML;
+    dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : window.DL0; } }
   $('#footer').innerHTML = bk ? '' : pubFoot();
   $('#mnav').innerHTML = menuHtml(r);
   document.title = (r === 'start' ? '' : (pubList().find(p => p[0]===r)?.[1] || TITLE[r] || BACK[r]?.[0] || r.charAt(0).toUpperCase()+r.slice(1)) + ' – ') + 'Feuerwehr Piflas';
@@ -2946,7 +2960,7 @@ document.addEventListener('click', e => {
       const u = snapAll(); t.st = on ? 'aktiv' : 'aus'; done(on ? 'Wieder eingeblendet' : 'Ausgeblendet – Mitglieder sehen das Thema nicht mehr, Ergebnisse bleiben', u); render({keep:true}); break; }
     case 'ls-sel': S.lsel = id; render({keep:true}); break;
     case 'demo-lern': loginAs(b.dataset.v === 'm' ? 'Mitglied' : 'Freigeber'); sheet(false); toast('Angemeldet als ' + S.user.name + ' · ' + ROLES[S.user.role].label + ' (Demo)'); go(b.dataset.v === 'm' ? 'lernen' : 'lernstand'); break;
-    case 'logout': UNDO = null; S.user = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
+    case 'logout': closeAll(); UNDO = null; S.user = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
     case 'undo': undo(); break;
     case 'view': { const k = b.dataset.k, v = b.dataset.id; $('#toast').classList.remove('on');
       if (k === 'e') { const e = S.einsaetze.find(x => x.id === +v); if (e) { S.year = e.y; S.detail = e.id; } go('einsaetze'); }

@@ -131,7 +131,7 @@ async def main():
         rec(not leak, 'E-09: Admin sieht nirgends Lernergebnisse', ', '.join(leak))
         # Abmelden schützt den Mitgliederbereich, auch über „Zurück“
         await go('mitglieder'); await go('beitraege')
-        await pg.click('[data-act=logout]'); await pg.wait_for_timeout(150)
+        await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(150)
         await pg.go_back(); await pg.wait_for_timeout(200)
         rec(await h() in ('login', 'start', '') and await pg.locator('.btabs').count() == 0, 'Abmelden: „Zurück“ führt nicht wieder in den Mitgliederbereich', await h())
 

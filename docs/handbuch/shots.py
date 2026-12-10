@@ -15,7 +15,7 @@ async def main():
         pg.on('console', lambda m: print('CONSOLE', m.type, m.text) if m.type in ('error','warning') else None); pg.on('pageerror', lambda e: print('PAGEERR', e))
         async def go(h): await pg.evaluate(f"location.hash='{h}'"); await pg.wait_for_timeout(250); await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(100)
         async def el(sel, name):
-            await pg.add_style_tag(content='#fab,.btabs{display:none!important}.toast,#toast{opacity:0!important}.btop,header{position:static!important}')
+            await pg.add_style_tag(content='#fab,.btabs{display:none!important}.toast,#toast{opacity:0!important}.btop,.mtop,header{position:static!important}')
             await pg.locator(sel).first.scroll_into_view_if_needed(); await pg.wait_for_timeout(100); await pg.locator(sel).first.screenshot(path=str(O/name))
             await pg.evaluate("document.querySelectorAll('style').forEach(s=>{ if (s.textContent.startsWith('#fab,.btabs')) s.remove(); })")
         async def login(role):
@@ -65,7 +65,7 @@ async def main():
         await el('#diag-div','22-diagnose.png')
         await pg.evaluate("(() => { const s = window.__demo.state(); s.iface.div = {st:'ok', code:'', man:false}; window.__demo.render(); })()"); await pg.wait_for_timeout(200); await el('#f-settings','11-einstellungen.png')
         await go('planung'); await el('#f-plan','12-plan.png')
-        await pg.click('[data-act=logout]'); await pg.wait_for_timeout(200)
+        await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         # Autor Vorschau
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Autor]').click()"); await pg.wait_for_timeout(300)
         await go('beitraege'); await pg.click('[data-act=new][data-k=n]'); await pg.wait_for_timeout(250); await pg.fill('#f-post [name=t]','Jugendfeuerwehr beim Wissenstest'); await pg.fill('#f-post [name=txt]','Alle haben bestanden.')
@@ -75,7 +75,7 @@ async def main():
         await pg.evaluate('window.scrollTo(0,0)')
         await pg.evaluate("document.querySelectorAll('.toast').forEach(t=>t.style.opacity=0)")
         await pg.screenshot(path=str(O/'05-vorschau.png'))
-        await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(200); await pg.click('[data-act=logout]'); await pg.wait_for_timeout(200)
+        await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(200); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         # Freigeber: Alarm
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Freigeber]').click()"); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('[data-act=alarm]').click()"); await pg.wait_for_timeout(600)
@@ -84,7 +84,7 @@ async def main():
         await el('article.card','13-freigabe-einsatz.png')
         await el('article.card >> nth=1','14-freigabe-beitrag.png') if await pg.locator('article.card').count()>1 else None
         # Lernen (Kapitel 12 und 13)
-        await go('redaktion'); await pg.click('[data-act=logout]'); await pg.wait_for_timeout(200)
+        await go('redaktion'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Mitglied]').click()"); await pg.wait_for_timeout(300)
         await go('lernen'); await pg.add_style_tag(content='#fab{display:none!important}.toast,#toast{opacity:0!important}*{animation:none!important;transition:none!important}'); await pg.wait_for_timeout(100)
         await pg.screenshot(path=str(O/'22-lernen.png'))
@@ -102,7 +102,7 @@ async def main():
             await pg.check(f'#f-quiz input[value="{v}"]'); await pg.evaluate("document.getElementById('f-quiz').requestSubmit()"); await pg.wait_for_timeout(200)
         await pg.evaluate("document.querySelector('#q-next').click()"); await pg.wait_for_timeout(300)
         await el('#q-result', '23-ergebnis.png')
-        await go('lernen'); await pg.click('[data-act=logout]'); await pg.wait_for_timeout(200)
+        await go('lernen'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Freigeber]').click()"); await pg.wait_for_timeout(300)
         await go('lplan'); await pg.wait_for_timeout(100); await pg.screenshot(path=str(O/'28-themenplan.png'))
         await go('lernstand'); await pg.wait_for_timeout(100); await pg.screenshot(path=str(O/'24-lernstand.png'))
@@ -119,7 +119,7 @@ async def main():
         await pg.evaluate("document.querySelector('#li-list .lirow [data-act=lv-open]').click()"); await pg.wait_for_timeout(250)
         await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'31-versionen.png'))
         # Rundmails (Handbuch 8.4)
-        await go('lernen'); await pg.click('[data-act=logout]'); await pg.wait_for_timeout(200)
+        await go('lernen'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Vorstand]').click()"); await pg.wait_for_timeout(300)
         await go('rundmail'); await pg.evaluate("document.querySelector('#rm-vorlagen [data-act=rm-tpl]').click()"); await pg.wait_for_timeout(300)
         await pg.fill('#f-rm [name=s]', 'Einladung zur Monatsübung im Januar')
