@@ -463,6 +463,7 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 
 .sgh{font-size:14px;margin:6px 0 -2px;color:var(--g2);text-transform:uppercase;letter-spacing:.05em}
 @media(prefers-reduced-motion:reduce){.drawer,.sheet,.push,.toast,.scrim,.fab{transition:none}.neu{animation:none}}
+/* Demo v28: B-29/B-30 */
 /* ===== Feinschliff (Demo v16): ruhige Flächen, weiche Schatten statt Rahmen, einheitliche Abstände ===== */
 :root{--hell:#F6F5F2;--linie:#E9E7E2;--r:18px;--sh1:0 0 0 1px rgba(31,35,40,.06),0 1px 2px rgba(31,35,40,.05);--sh2:0 0 0 1px rgba(31,35,40,.05),0 2px 4px rgba(31,35,40,.04),0 12px 28px -14px rgba(31,35,40,.18)}
 body{letter-spacing:.003em}
@@ -658,6 +659,19 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
 .invmail{gap:0;padding:0;overflow:hidden}.invmail .mhead{padding:14px 18px 10px}.invmail .imk{background:#C50E1F;color:#fff;padding:20px 24px 26px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}.invmail .imk::after{content:"";position:absolute;right:-60px;bottom:0;width:calc(56px * 6.7579);height:56px;background:var(--ul) center/100% 100% no-repeat;filter:brightness(0) invert(1);opacity:.16;pointer-events:none}.invmail .imk .logo{width:220px;height:22px}.invmail .imk span:last-child{font-size:14px}.invmail .imb{padding:18px 24px 20px;display:flex;flex-direction:column;gap:10px}.invmail .imb h2{font-size:28px;margin:0}.invmail .imknopf{container-type:inline-size;margin-top:8px;display:flex;overflow:hidden}.invmail .imknopf .btn.wl{flex:none;margin:0!important;translate:none!important;padding-left:calc(var(--uz) + 8px)!important;--uh:min(64px,calc((100cqw - 34px) / 10));font-size:calc(var(--uh) * .6)}.invmail .imknopf .btn.wl::after{right:0!important}.invmail .imknopf .btn.wl{--uh:min(48px,calc((100cqw - 34px) / 11));font-size:calc(var(--uh) * .44);white-space:nowrap}.ims{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}.ims li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:0 10px;padding:12px 0;border-top:1px solid var(--linie)}.ims li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#C50E1F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.ims li span{color:var(--g2);font-size:15px}.imkann{background:var(--hell);border-radius:12px;padding:14px 18px}.imkann h3{margin:0 0 6px;font-size:20px}.imkann ul{margin:0;padding:0;list-style:none}.imkann li{padding:4px 0 4px 26px;position:relative}.imkann li::before{content:"✓";position:absolute;left:0;color:#C50E1F;font-weight:700}.imf{border-top:1px solid var(--linie);padding-top:12px}
 .hfremd{background:#FDECEC;color:#A51214;font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:4px}.lastch{color:var(--g2)}
 .dkarte{display:grid;grid-template-columns:44px 1fr 20px;gap:12px;align-items:center;border:1px solid var(--linie);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}.dknr{width:40px;height:40px;border-radius:10px;background:#FDECEC;color:#C50E1F;font-weight:700;display:flex;align-items:center;justify-content:center}.dktx b{display:block}.dkpf{color:#C50E1F;font-size:24px;font-weight:700}.dliste{margin:0;padding-left:20px}.dfeld{display:grid;grid-template-columns:40% 1fr;gap:4px 10px;margin:0}.dfeld dt{color:var(--g2)}.dfeld dd{margin:0}.mailart{border-top:1px solid var(--linie);padding:12px 0;display:flex;flex-direction:column;gap:8px}.mailart .mini{display:block}.er-kopf{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.er-stufe{display:grid;grid-template-columns:30px 1fr auto;gap:8px 12px;align-items:start;border:1px solid var(--linie);border-radius:12px;padding:12px 14px}.er-nr{width:28px;height:28px;border-radius:50%;background:#C50E1F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.er-felder{display:flex;flex-wrap:wrap;gap:4px 14px}.er-felder .f{flex:1 1 140px;min-width:0}.er-felder .mini{flex-basis:100%}.erlog{list-style:none;margin:0;padding:0}.erlog li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linie);padding:8px 0}
+/* B-30: hervorgehobener Beitrag als Banner über die volle Breite (Variante B) */
+.hervor{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:420px;background:#1d1f22;color:#fff;overflow:hidden}
+.hervor .hv-bild{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hervor::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,20,22,.9) 0%,rgba(20,20,22,.62) 50%,rgba(20,20,22,.15) 100%)}
+.hervor .wrap{width:100%;padding-top:48px;padding-bottom:48px;gap:14px}
+.hv-marke{align-self:flex-start;background:#C50E1F;color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.hervor h2{margin:0;max-width:680px;color:#fff;font-size:clamp(30px,4.6vw,46px);line-height:1.05}
+.hervor p{margin:0;max-width:560px;color:#fff}
+@media(max-width:700px){.hervor{min-height:480px}.hervor::before{background:linear-gradient(0deg,rgba(20,20,22,.94) 0%,rgba(20,20,22,.8) 55%,rgba(20,20,22,.3) 100%)}.hervor .wrap{padding-top:140px;padding-bottom:32px}}
+/* B-29: Erscheint am */
+.plan{border:1px solid var(--linie,#e3e0da);border-radius:12px;padding:12px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.plan legend{font-weight:700;padding:0 6px}
+.plan-info{background:#FFF6D6;border-radius:8px;padding:8px 10px;margin:0}
 </style>
 </head>
 <body>
@@ -807,7 +821,14 @@ const jubNext = () => JUB.events.find(e => tDate(e) >= today());
 const daysTo = t => Math.max(0, Math.ceil((new Date(t.y, t.m, t.d) - new Date(today().getFullYear(), today().getMonth(), today().getDate())) / 864e5));
 const dmy = t => `${String(t.d).padStart(2,'0')}.${String(t.m+1).padStart(2,'0')}.${t.y}`;
 const jubReports = () => JUB.events.filter(e => tDate(e) < today()).reverse().map(e => ({id:'r' + e.id, cat:'125 Jahre', d:`${String(e.d).padStart(2,'0')}.${String(e.m+1).padStart(2,'0')}.`, t:'Rückblick: ' + e.t, ph:'Fotos folgen nach der Veranstaltung', txt:'So war unser ' + e.t + ' im Jubiläumsjahr.', body:['[Bericht und Fotos werden nach der Veranstaltung ergänzt.]']}));
-const allNews = () => jubReports().concat(S.news.filter(n => !n.hid));
+/* B-29: Entwürfe und geplante Beiträge sind nicht öffentlich – geplante erscheinen zum Termin von selbst */
+const nLive = n => !n.hid && !n.entw && !(n.ab && n.ab > Date.now());
+const allNews = () => jubReports().concat(S.news.filter(nLive));
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dmyIso = s => s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : '';
+/* B-30: nur ein Platz – der zuletzt erschienene hervorgehobene Beitrag, solange „bis“ nicht vorbei ist */
+const hvOn = n => !!n.hv && n.hv >= isoDay(new Date());
+const hervorNews = () => S.news.filter(n => nLive(n) && hvOn(n)).sort((a, b) => (b.pub || b.ab || 0) - (a.pub || a.ab || 0))[0];
 const pubE = () => S.einsaetze.filter(e => !e.hid && !(e.ab && e.ab > Date.now()));
 const pubT = () => S.termine.filter(t => !t.priv && tDate(t) >= today() && (!t.jub || jubActive())).sort((a, b) => tKey(a) - tKey(b));
 const ALARME = [
@@ -1038,6 +1059,11 @@ const jubBand = () => { const n = jubNext(); return `<section class="jubband" id
   <ul class="feste">${JUB.events.map(e => `<li><a class="fest" href="#aktuelles" data-act="article" data-id="${e.id}"><span class="fd"><span class="wt">${WT[tDate(e).getDay()]}, </span>${dmy(e)}</span><b>${esc(e.t)}</b></a></li>`).join('')}</ul>
   ${n ? `<div class="cd"><b class="big">${daysTo(n)}</b> Tage bis <b>${esc(n.t)}</b> am ${dmy(n)}</div>` : ''}
   <p class="jublink"><a href="#jubilaeum">Alle Veranstaltungen im Jubiläumsjahr</a></p></div></section>`; };
+const hervorBand = () => { const n = hervorNews(); if (!n) return ''; const im = nImgs(n)[0], txt = ((n.body || [n.txt])[0] || '').split(/\s+/);
+  const neu = Date.now() - (n.pub || n.ab || 0) < 14 * 864e5;
+  return `<section class="hervor" id="hervor" aria-labelledby="hv-t">${im && IMG[im] ? `<img class="hv-bild" src="${IMG[im]}" alt="">` : ''}<div class="wrap stack"><span class="hv-marke">${esc((neu ? 'Neu · ' : '') + (n.cat || 'Verein'))}</span>
+  <h2 id="hv-t">${esc(n.t)}</h2>${txt.join('') ? `<p>${esc(txt.slice(0, 32).join(' ') + (txt.length > 32 ? ' …' : ''))}</p>` : ''}
+  <div class="row2"><button class="btn wl" data-act="article" data-id="${esc(n.id)}">Zum Beitrag</button></div></div></section>`; };
 const nextUebung = () => pubT().find(t => t.k === 'Übung');
 const tile = n => `<button data-act="article" data-id="${n.id}" aria-label="Artikel lesen: ${esc(n.t)}">${n.img ? `<img src="${IMG[n.img]}" alt="${esc(n.alt || n.t)}">` : `<span class="phx">Foto folgt</span>`}<span class="ov"><span class="tag ${n.cat === '125 Jahre' ? 't-jub' : 't-news'}">${esc(n.cat || 'Verein')}</span><b>${esc(n.t)}</b></span></button>`;
 V.start = () => {
@@ -1053,6 +1079,7 @@ V.start = () => {
 ${sec(`<div class="k112"><a href="tel:112" aria-label="Notruf 112 anrufen">112</a><span><b>Im Notfall immer 112 wählen.</b> Die Integrierte Leitstelle alarmiert uns direkt. Das Gerätehaus ist nicht ständig besetzt.</span></div>`)}
 ${warnBand()}
 ${jubActive() ? jubBand() : ''}
+${hervorBand()}
 <div class="wrap grid" id="kurz" style="padding-top:12px;padding-bottom:8px">
   <div class="stack"><div class="sh"><h2>Nächste Termine</h2><a href="#termine">Alle Termine</a></div><div class="list">${pubT().slice(0,3).map(tRow).join('')}</div></div>
   <div class="stack"><div class="sh"><h2>Letzte Einsätze</h2><a href="#einsaetze">Alle Einsätze</a></div><div class="list">${pubE().slice(0,3).map(eRow).join('')}</div></div>
@@ -1347,7 +1374,7 @@ let UNDO = null;
 const snapAll = () => ({j: JSON.stringify(UK.map(k => S[k])), img: {...IMG}, gone: {...S.gone}});
 /* B-10: nach dem Speichern bleibt man in der Ansicht; die Meldung bietet „Ansehen“ (Beitrag, Einsatzbericht oder Vorschau) */
 const viewOf = (ref, vw) => { if (vw) return vw; if (!ref) return null;
-  if (ref[0] === 'n') { const n = S.news.find(x => x.id === ref[1]); return n && !n.hid ? ['n', n.id] : null; }
+  if (ref[0] === 'n') { const n = S.news.find(x => x.id === ref[1]); return n && nLive(n) ? ['n', n.id] : null; }
   if (ref[0] === 'e') { const e = S.einsaetze.find(x => x.id === ref[1]); return e && !e.hid && !e.ab ? ['e', e.id] : null; }
   return null; };
 const viewBtn = (vw, cls) => `<button type="button" class="${cls}" data-act="view" data-k="${vw[0]}" data-id="${esc(vw[1])}"${cls === 'tb' ? '' : ' style="color:var(--ink)"'}>${vw[0] === 'q' ? 'Vorschau ansehen' : vw[0] === 'e' ? 'Bericht ansehen' : 'Beitrag ansehen'}</button>`;
@@ -1370,7 +1397,7 @@ const thumbs = () => S.draft.map((k, i) => `<span class="th"><img src="${IMG[k]}
 const qThumbs = q => (q.imgs || []).map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Einsatzfoto ${i + 1}"><button type="button" class="ib sm" data-act="q-img-rm" data-id="${q.id}" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
 const delBox = (k, id, what) => `<div class="stat" style="font-size:15px;padding:10px 12px" id="del-box"><b>${what} wirklich löschen?</b> Er verschwindet sofort von der Website. 30 Tage lang kannst du ihn im Papierkorb wiederherstellen. Ein Instagram-Post bleibt bestehen – den bitte in Instagram löschen.</div><div class="row2"><button class="btn sm" data-act="c-del-ok" data-k="${k}" data-id="${esc(id)}">Ja, löschen</button><button class="btn o sm" data-act="c-del-no" style="color:var(--ink)">Abbrechen</button></div>`;
 const pending = (k, o) => S.queue.some(q => (k === 'n' && q.of === o.id) || (q.kind === 'change' && q.k === k && String(q.tid) === String(o.id)));
-const stOf = (k, o) => o.hid ? ['Ausgeblendet', 'off'] : (o.ab && o.ab > Date.now()) ? ['Geplant · erscheint ' + fmtTs(o.ab), 'plan'] : pending(k, o) ? ['Online · Änderung wartet auf Freigabe', 'wait'] : ['Online', 'on'];
+const stOf = (k, o) => o.entw ? ['Entwurf', 'draft'] : o.hid ? ['Ausgeblendet', 'off'] : (o.ab && o.ab > Date.now()) ? ['Geplant · erscheint ' + fmtTs(o.ab), 'plan'] : pending(k, o) ? ['Online · Änderung wartet auf Freigabe', 'wait'] : ['Online', 'on'];
 const ivBanner = () => { const d = S.iface.div; if (d.st !== 'bad' && !d.man) return '';
   return `<div class="tip" id="div-warn" style="background:#FBEAEA"><span><b style="display:block">${d.man ? 'Notbetrieb: DIVERA-Import ist angehalten' : 'DIVERA ist gestört (' + esc(d.code) + ')'}</b>Neue Einsätze kommen gerade nicht automatisch. Lege sie bei Bedarf von Hand an – die Website läuft normal weiter.<span class="row2" style="margin-top:8px"><button class="btn sm" data-act="new" data-k="e">Einsatz von Hand anlegen</button>${isAdm() ? '<a class="btn o sm" href="#system" style="color:var(--ink)">Zur Diagnose</a>' : ''}</span></span></div>`; };
 
@@ -1402,9 +1429,9 @@ V.redaktion = () => {
       ${acts(q)}</article>`;
     let body, title;
     if (q.kind === 'news' && q.of) { const n = getC('n', q.of); if (!n) return ''; title = n.t;
-      body = `<p class="qsum">Was sich ändert:</p>${diffHtml('n', n, {...n, ...editVals(q, n)})}<p class="mini" style="margin:0">Bis zur Freigabe bleibt die bisherige Fassung online.</p>`; }
+      body = `<p class="qsum">Was sich ändert:</p>${diffHtml('n', n, {...n, ...editVals(q, n)})}${planInfo(q)}<p class="mini" style="margin:0">Bis zur Freigabe bleibt die bisherige Fassung online.</p>`; }
     else if (q.kind === 'news') { title = q.t;
-      body = `<div class="qprev"><span class="mini">${esc(q.cat || 'Verein')}</span><p>${esc(q.txt)}</p>${(q.imgs || []).length ? `<div class="thumbs">${q.imgs.map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Eingereichtes Foto ${i + 1}"></span>`).join('')}</div>` : ''}</div>`; }
+      body = `<div class="qprev"><span class="mini">${esc(q.cat || 'Verein')}</span><p>${esc(q.txt)}</p>${(q.imgs || []).length ? `<div class="thumbs">${q.imgs.map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Eingereichtes Foto ${i + 1}"></span>`).join('')}</div>` : ''}</div>${planInfo(q)}`; }
     else if (q.add) { title = q.vals.n;
       body = `<div class="qprev">${q.vals.img && IMG[q.vals.img] ? `<img src="${IMG[q.vals.img]}" alt="" style="width:140px;border-radius:10px">` : ''}${Object.keys(q.vals).filter(x => x !== 'img' && nz(q.vals[x]) !== null).map(x => `<p style="margin:0"><span class="mini">${esc(FLAB[x] || x)}:</span> ${esc(fval(x, q.vals[x]))}</p>`).join('')}</div>`; }
     else { const o = getC(q.k, q.tid); if (!o) return ''; title = o.n || o.t || 'Verein & Chronik';
@@ -1434,7 +1461,7 @@ const rowMatch = r => { const F = S.flt, o = r.o, q = F.q.trim().toLowerCase();
   if (F.st !== 'alle' && stOf(r.k, o)[1] !== F.st) return false;
   return !q || [o.t, o.txt, (o.body || []).join(' '), o.by, o.cat, o.fz, o.d, r.y].join(' ').toLowerCase().includes(q); };
 const oRow = r => { const o = r.o, [st, sc] = stOf(r.k, o), ni = r.k === 'n' ? nImgs(o).length : (o.imgs || []).length;
-  return `<button class="li orow" data-act="open" data-k="${r.k}" data-id="${esc(o.id)}" data-key="${r.k}:${esc(o.id)}"><span class="dt">${esc(o.d)}<small>${r.y}</small></span><span style="flex:1;min-width:0"><span class="mini">${esc(r.lab)}</span><b>${esc(o.t)}</b><span class="mini st-${sc}" style="display:block">${esc(st)}${o.by ? ' · von ' + esc(o.by) : ''}${r.k === 'e' && o.hand ? ' · von Hand' : ''}${ni ? ' · ' + ni + ' Foto' + (ni > 1 ? 's' : '') : ''}</span>${lastCh(r.k, o) ? `<span class="mini lastch" style="display:block">Zuletzt geändert ${fmtTs(lastCh(r.k, o).ts)} von ${lastCh(r.k, o).by === S.user.name ? 'dir' : esc(lastCh(r.k, o).by)}</span>` : ''}${fremd(r.k, o) ? `<span class="tag hfremd">Von ${esc(fremd(r.k, o).by)} geändert</span>` : ''}</span></button>`; };
+  return `<button class="li orow" data-act="open" data-k="${r.k}" data-id="${esc(o.id)}" data-key="${r.k}:${esc(o.id)}"><span class="dt">${esc(o.d)}<small>${r.y}</small></span><span style="flex:1;min-width:0"><span class="mini">${esc(r.lab)}</span><b>${esc(o.t)}</b><span class="mini st-${sc}" style="display:block">${esc(st)}${r.k === 'n' && hvOn(o) && !o.hid ? ' · Startseite bis ' + dmyIso(o.hv).slice(0, 6) : ''}${o.by ? ' · von ' + esc(o.by) : ''}${r.k === 'e' && o.hand ? ' · von Hand' : ''}${ni ? ' · ' + ni + ' Foto' + (ni > 1 ? 's' : '') : ''}</span>${lastCh(r.k, o) ? `<span class="mini lastch" style="display:block">Zuletzt geändert ${fmtTs(lastCh(r.k, o).ts)} von ${lastCh(r.k, o).by === S.user.name ? 'dir' : esc(lastCh(r.k, o).by)}</span>` : ''}${fremd(r.k, o) ? `<span class="tag hfremd">Von ${esc(fremd(r.k, o).by)} geändert</span>` : ''}</span></button>`; };
 /* B-07: letzte echte Änderung und „von anderen geändert“ (eigener Beitrag, noch nicht angesehen) */
 const lastCh = (k, o) => { const h = S.hist[hk(k, o.id)]; if (!h) return null; const l = h[h.length - 1]; return l.act === 'Ausgangsfassung' ? null : l; };
 const fremd = (k, o) => { if (k !== 'n' || !S.user || o.by !== S.user.name) return null; const l = lastCh(k, o); return l && l.by !== S.user.name && !((S.seen || {})[hk(k, o.id)] >= l.ts) ? l : null; };
@@ -1457,7 +1484,7 @@ V.beitraege = () => {
       <label class="f">Suchen<input type="search" id="q" value="${esc(F.q)}" placeholder="Titel, Text, Ort, Fahrzeug oder Name" autocomplete="off" maxlength="80"></label>
       <div class="chips" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}</div>
       <div class="fsel"><label class="f">Jahr<select id="fy"><option value="alle">Alle Jahre</option>${years.map(y => `<option${F.y === String(y) ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
-      <label class="f">Status<select id="fs">${[['alle','Alle'],['on','Online'],['off','Ausgeblendet'],['wait','Änderung wartet'],['plan','Geplant']].map(([k, l]) => `<option value="${k}"${F.st === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+      <label class="f">Status<select id="fs">${[['alle','Alle'],['on','Online'],['off','Ausgeblendet'],['wait','Änderung wartet'],['plan','Geplant'],['draft','Entwurf']].map(([k, l]) => `<option value="${k}"${F.st === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
       ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}
     </div>
     <div class="stack" id="ires" style="gap:10px">${resHtml()}</div>
@@ -1468,27 +1495,50 @@ V.beitraege = () => {
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
 const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
   return `<div class="card" id="aktionen"><h2 style="font-size:22px">Weitere Aktionen</h2>
-    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${o.hid ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
+    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${o.hid || o.entw || (o.ab && o.ab > Date.now()) ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
     <span class="mini">Ausgeblendet = nicht mehr öffentlich, bleibt aber erhalten. Jede Aktion lässt sich rückgängig machen.</span></div>
     ${histHtml(k, o)}`; };
 const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div>
     <label class="btn o sm upl" style="color:var(--ink)">${I.img}Fotos hinzufügen<input class="vh" type="file" accept="image/*" multiple data-up="post"></label>
     <span class="mini">Das erste Foto ist das Titelbild – „Titelbild“ tippen, um ein anderes nach vorn zu holen. Fotos werden verkleinert, Standortdaten automatisch entfernt.</span></div>`;
-const newsForm = (ed, pre) => { const red = isRed(), src = ed || pre;
+/* B-29/B-30: „Erscheint am“ und „Auf der Startseite hervorheben“ */
+const planBox = src => { const nw = new Date(), on = !!(src && src.hv), fut = src && src.ab && src.ab > Date.now(), at = fut ? new Date(src.ab) : nw;
+  const online = src && src.id && !src.entw && !fut && !src.kind;
+  return `<fieldset class="f plan" id="plan"><legend>Erscheint am</legend>
+    ${online ? `<p class="mini" id="online-seit" style="margin:0">Online seit ${esc(src.d)}${src.y || ''}</p>` : `<label class="chk"><input type="radio" name="pw" value="sofort"${fut ? '' : ' checked'}><span class="ct"><b>Sofort veröffentlichen</b><span class="mini" style="display:block">Direkt nach der Freigabe bzw. beim Veröffentlichen.</span></span></label>
+    <label class="chk"><input type="radio" name="pw" value="termin"${fut ? ' checked' : ''}><span class="ct"><b>Zu einem Termin</b></span></label>
+    <div id="termin"${fut ? '' : ' hidden'}><div class="fsel">${f('Datum', `<input name="pd" type="date" value="${isoDay(at)}">`)}${f('Uhrzeit', `<input name="pz" type="time" value="${p2(at.getHours())}:${p2(at.getMinutes())}">`)}</div>
+    <span class="mini">Der Beitrag erscheint zu diesem Zeitpunkt automatisch – bis dahin ist er nicht öffentlich und ihr könnt ihn gemeinsam bearbeiten.</span></div>`}
+    <label class="chk"><input type="checkbox" name="hv"${on ? ' checked' : ''}><span class="ct"><b>Auf der Startseite hervorheben</b> (großes Banner über „Termine und Einsätze“)</span></label>
+    <div id="hv-bis"${on ? '' : ' hidden'}>${f('Hervorheben bis', `<input name="hb" type="date" value="${on ? esc(src.hv) : ''}">`)}<span class="mini">Standard: 14 Tage ab dem Erscheinen, höchstens 60. Es gibt nur einen Platz – sind mehrere Beiträge hervorgehoben, steht der zuletzt erschienene dort.</span></div></fieldset>`; };
+/* Prüft Termin und Hervorhebung wie die echte Website (B-29, B-30) */
+const planVals = fm => { let ab = 0; const now = Date.now();
+  if (fm.elements.pw && fm.elements.pw.value === 'termin' && fm.elements.pd.value) { const d = new Date(fm.elements.pd.value + 'T' + (fm.elements.pz.value || '00:00') + ':00');
+    if (isNaN(d)) return {err: 'Bitte bei „Erscheint am“ ein gültiges Datum und eine gültige Uhrzeit eingeben.'};
+    ab = d.getTime(); if (ab > now + 366 * 864e5) return {err: '„Erscheint am“ darf höchstens ein Jahr in der Zukunft liegen.'};
+    if (ab <= now + 60e3) ab = 0; }
+  let hv = '';
+  if (fm.elements.hv.checked) { const base = ab || now; hv = fm.elements.hb.value || isoDay(new Date(base + 14 * 864e5));
+    if (hv < isoDay(new Date(base))) return {err: '„Hervorheben bis“ liegt vor dem Erscheinen. Bitte ein späteres Datum wählen.'};
+    if (hv > isoDay(new Date(base + 60 * 864e5))) return {err: 'Hervorheben geht höchstens 60 Tage ab dem Erscheinen.'}; }
+  return {ab, hv}; };
+const planInfo = q => (q.ab && q.ab > Date.now()) || q.hv ? `<p class="mini plan-info">${q.ab && q.ab > Date.now() ? `<b>Erscheint am ${fmtTs(q.ab)}</b> – bis dahin nicht öffentlich.` : ''}${q.hv ? ` Auf der Startseite hervorgehoben bis ${dmyIso(q.hv)}.` : ''}</p>` : '';
+const newsForm = (ed, pre) => { const red = isRed(), src = ed || pre, entw = !!(ed && ed.entw); if (entw) { pre = ed; ed = null; }
   const cats = ['Verein','Übung','Ausbildung','Jugendfeuerwehr','Bürgertipp']; if (src && src.cat && !cats.includes(src.cat)) cats.unshift(src.cat);
   const btn = ed ? (red ? 'Änderung zur Freigabe einreichen' : 'Änderungen speichern') : (red ? 'Zur Freigabe einreichen' : 'Veröffentlichen');
-  const hint = ed ? (red ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Deine Änderungen sind sofort online. Instagram wird nicht erneut gepostet.') : (red ? 'Du reichst Beiträge ein; der Kommandant gibt sie frei.' : 'Du darfst freigeben und veröffentlichst direkt.');
-  return `<form class="card${ed ? ' editing' : ''}" id="f-post" novalidate><h1 style="font-size:30px">${ed ? 'Beitrag bearbeiten' : pre ? 'Beitrag überarbeiten' : 'Neuer Beitrag'}</h1>
-      <input type="hidden" name="of" value="${ed ? esc(ed.id) : ''}">
+  const hint = ed ? (red ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Deine Änderungen sind sofort online. Instagram wird nicht erneut gepostet.') : (red ? 'Du reichst Beiträge ein; der Kommandant gibt sie frei. Mit „Entwurf speichern“ bereitet ihr den Beitrag vorher gemeinsam vor.' : 'Du darfst freigeben und veröffentlichst direkt. Mit „Entwurf speichern“ bereitet ihr den Beitrag erst gemeinsam vor.');
+  return `<form class="card${ed ? ' editing' : ''}" id="f-post" novalidate><h1 style="font-size:30px">${ed ? 'Beitrag bearbeiten' : entw ? 'Entwurf bearbeiten' : pre ? 'Beitrag überarbeiten' : 'Neuer Beitrag'}</h1>
+      <input type="hidden" name="of" value="${ed ? esc(ed.id) : entw ? esc(pre.id) : ''}">
       ${f('Titel', `<input name="t" required maxlength="120" value="${src ? esc(src.t) : ''}">`)}
       ${f('Kategorie', `<select name="k">${cats.map(c => `<option${src && src.cat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`)}
+      ${planBox(src)}
       ${f('Text', `<textarea name="txt" required maxlength="8000">${src ? esc((src.body || [src.txt]).join('\n\n')) : ''}</textarea>`)}
       ${photoBox()}
       ${f('Bildbeschreibung (für blinde Menschen, optional)', `<input name="alt" maxlength="200" placeholder="z. B. Gruppe bei der Leistungsprüfung vor dem Gerätehaus" value="${src && src.alt && src.alt !== src.t ? esc(src.alt) : ''}">`)}
       ${ed ? f('Was hast du geändert? (optional, erscheint im Verlauf)', '<input name="note" maxlength="200" placeholder="z. B. Tippfehler korrigiert">') : '<label class="chk"><input type="checkbox" name="ig" checked><span class="ct">Auch auf Instagram posten</span></label>'}
       <label class="chk"><input type="checkbox" name="ok" required><span class="ct">Geprüft: Bildrechte geklärt, Abgebildete informiert bzw. einverstanden (bei Kindern die Eltern).</span></label>
       <p class="err" id="e-post"></p>
-      <button class="btn" type="submit">${btn}</button>
+      <button class="btn" type="submit">${btn}</button>${ed ? '' : '\n      <button class="btn o" type="button" data-act="post-draft" style="color:var(--ink)">Entwurf speichern</button>'}
       <button class="btn o" type="button" data-act="edit-cancel" style="color:var(--ink)">Abbrechen</button>
       <span class="mini">${hint}</span></form>`; };
 const isoOf = e => e ? `${e.y}-${e.d.slice(3, 5)}-${e.d.slice(0, 2)}` : '';
@@ -2342,14 +2392,15 @@ function publish(id, force, quiet, u0) {
     done(ig ? 'Veröffentlicht und auf Instagram gepostet' : 'Veröffentlicht', u, ['e', e.id]);
   } else if (q.of) {
     const n = getC('n', q.of);
-    if (n) saveC('n', n, editVals(q, n), {by:q.by, ok:me, note:q.note, noRate:true});
+    if (n) { saveC('n', n, editVals(q, n), {by:q.by, ok:me, note:q.note, noRate:true}); if ('hv' in q) n.hv = q.hv; if (n.ab && n.ab > Date.now()) { n.ab = q.ab || undefined; if (!n.ab) n.pub = Date.now(); } }
     done('Änderung freigegeben – jetzt online', u, n ? ['n', n.id] : null); if (!quiet) render({keep:true}); return;
   } else {
-    const d = new Date(), v = editVals(q);
-    const n = {id:q.id, y:d.getFullYear(), by:q.by, cat:q.cat || 'Verein', d:`${p2(d.getDate())}.${p2(d.getMonth()+1)}.`, ph:'Foto folgt', ...v};
-    S.news.unshift(n); hNew('n', n, 'Erstellt', {by:q.by, ok: q.by !== me ? me : ''}); S.neu = q.t;
-    if (ig) S.posts.unshift('News');
-    done(ig ? 'Veröffentlicht und auf Instagram gepostet' : 'Veröffentlicht', u, ['n', n.id]);
+    const plan = q.ab && q.ab > Date.now(), d = plan ? new Date(q.ab) : new Date(), v = editVals(q);
+    const n = {id:q.id, y:d.getFullYear(), by:q.by, cat:q.cat || 'Verein', d:`${p2(d.getDate())}.${p2(d.getMonth()+1)}.`, ph:'Foto folgt', ...v, pub: plan ? q.ab : Date.now()};
+    if (plan) n.ab = q.ab; if (q.hv) n.hv = q.hv;
+    S.news.unshift(n); hNew('n', n, plan ? 'Erstellt · erscheint am ' + fmtTs(q.ab) : 'Erstellt', {by:q.by, ok: q.by !== me ? me : ''}); S.neu = q.t;
+    if (ig && !plan) S.posts.unshift('News');
+    done(plan ? 'Geplant – erscheint am ' + fmtTs(q.ab) : ig ? 'Veröffentlicht und auf Instagram gepostet' : 'Veröffentlicht', u, ['n', n.id]);
   }
   if (!quiet) render({keep:true});
   setTimeout(() => { S.neu = null; }, 2600);
@@ -2499,6 +2550,16 @@ document.addEventListener('click', e => {
       else { S.article = v; if (route() === 'aktuelles') { render(); window.scrollTo(0, 0); } else go('aktuelles'); } break; }
     /* Freigabe */
     case 'publish': publish(id); break;
+    case 'post-draft': { const fm = $('#f-post'), err = $('#e-post'); if (!fm || !S.user) break; err.textContent = '';
+      const t = val(fm, 't'); if (!t) { err.textContent = 'Bitte einen Titel eingeben.'; fm.elements.t.focus(); break; }
+      const pv = planVals(fm); if (pv.err) { err.textContent = pv.err; break; }
+      const u = snapAll(), of = val(fm, 'of'), v = {cat: val(fm, 'k'), t, txt: fm.elements.txt.value.trim(), imgs: S.draft.slice(), alt: val(fm, 'alt')};
+      let n = of ? getC('n', of) : null;
+      if (n && !n.entw) break;
+      if (n) { Object.assign(n, editVals(v, n), {cat: v.cat, ab: pv.ab || undefined, hv: pv.hv}); hEv('n', n, 'Entwurf bearbeitet'); }
+      else { const d = new Date(); n = {id: 'n' + (S.nid++), y: d.getFullYear(), d: `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.`, by: S.user.name, cat: v.cat, entw: true, ph: 'Foto folgt', ...editVals(v), ab: pv.ab || undefined, hv: pv.hv};
+        S.news.unshift(n); hNew('n', n, 'Als Entwurf gespeichert'); }
+      S.draft = []; S.ed = null; done('Entwurf gespeichert – alle in der Redaktion können ihn weiter bearbeiten', u, null); go('beitraege'); window.scrollTo(0, 0); break; }
     case 'drop': { syncQ(); const nt = $('#note-' + id); dropQ(id, nt ? nt.value.trim() : ''); render({keep:true}); break; }
     case 'q-restore': { const i = +b.dataset.i, d = S.dropped[i]; if (!d) break; const u = snapAll(); S.dropped.splice(i, 1);
       if (d.q.kind === 'einsatz') { S.queue.unshift(d.q); S.step = 2; } else S.queue.push(d.q);
@@ -2653,26 +2714,31 @@ document.addEventListener('submit', e => {
     case 'f-quick': if (!check(fm, 'e-quick')) return; fm.reset(); toast('Super! Wir melden uns in den nächsten Tagen bei dir (Demo)'); break;
     case 'f-post': {
       if (!check(fm, 'e-post')) return;
-      const of = val(fm,'of'), note = val(fm, 'note');
-      const v = {cat: val(fm,'k'), t: val(fm,'t'), txt: fm.elements.txt.value.trim(), imgs: S.draft.slice(), alt: val(fm,'alt')};
+      const pv = planVals(fm); if (pv.err) { $('#e-post').textContent = pv.err; return; }
+      let of = val(fm,'of'); const note = val(fm, 'note');
+      const v = {cat: val(fm,'k'), t: val(fm,'t'), txt: fm.elements.txt.value.trim(), imgs: S.draft.slice(), alt: val(fm,'alt'), hv: pv.hv, ab: pv.ab || undefined};
+      const dn = of ? getC('n', of) : null;
+      if (dn && dn.entw) { S.news = S.news.filter(x => x !== dn); of = ''; } // B-29: Entwurf wird eingereicht bzw. veröffentlicht
       if (of) {
         const n = getC('n', of); if (!n || !canEdit(n)) return;
-        if (sj('n', n) === sj('n', {...n, ...editVals(v, n)})) { toast('Keine Änderung – nichts gespeichert'); return; }
+        const fut = n.ab && n.ab > Date.now(), planNeu = (n.hv || '') !== pv.hv || (fut && (n.ab || 0) !== (pv.ab || 0));
+        if (sj('n', n) === sj('n', {...n, ...editVals(v, n)}) && !planNeu) { toast('Keine Änderung – nichts gespeichert'); return; }
         if (!rateOk()) return;
         const u = snapAll();
         if (isRed()) {
           const item = {kind:'news', id:'n' + (S.nid++), of, ...v, note, von: von(), by: S.user.name, ig:false};
           S.queue = S.queue.filter(q => q.of !== of); S.queue.push(item);
           done('Änderung zur Freigabe eingereicht', u, null, ['q', item.id]);
-        } else { saveC('n', n, editVals(v, n), {note, noRate:true}); done('Änderungen gespeichert – sofort online', u, ['n', n.id]); }
+        } else { saveC('n', n, editVals(v, n), {note, noRate:true}); n.hv = pv.hv; if (fut) { n.ab = pv.ab || undefined; if (!n.ab) n.pub = Date.now(); }
+          done(n.ab && n.ab > Date.now() ? 'Gespeichert – erscheint am ' + fmtTs(n.ab) : 'Änderungen gespeichert – sofort online', u, ['n', n.id]); }
         S.draft = []; S.ed = null; go('beitraege'); window.scrollTo(0, 0); break;
       }
       if (!rateOk()) return;
       const u = snapAll();
-      const item = {kind:'news', id:'n' + (S.nid++), cat: v.cat, t: v.t, txt: v.txt, von: von(), by: S.user.name, ig: fm.elements.ig.checked, imgs: v.imgs, alt: v.alt};
+      const item = {kind:'news', id:'n' + (S.nid++), cat: v.cat, t: v.t, txt: v.txt, von: von(), by: S.user.name, ig: fm.elements.ig.checked, imgs: v.imgs, alt: v.alt, ab: v.ab, hv: v.hv};
       if (S.ed && S.ed.re !== undefined && S.dropped[S.ed.re]) S.dropped.splice(S.ed.re, 1);
       S.draft = []; S.ed = null; S.queue.push(item);
-      if (isRed()) done('Zur Freigabe eingereicht', u, null, ['q', item.id]);
+      if (isRed()) done('Zur Freigabe eingereicht' + (item.ab ? ' – erscheint nach der Freigabe am ' + fmtTs(item.ab) : ''), u, null, ['q', item.id]);
       else { item.ok = true; publish(item.id, true, true, u); }
       go('beitraege'); window.scrollTo(0, 0);
       break;
@@ -2796,6 +2862,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); 
 $('#scrim').addEventListener('click', closeAll);
 /* Suche in „Inhalte“: filtert sofort beim Tippen, ohne die Seite neu aufzubauen */
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.flt.q = e.target.value; S.flt.n = 20; updRes(); } if (e.target.id === 'li-q') { S.li.q = e.target.value; $('#li-list').innerHTML = liList(); } });
+document.addEventListener('change', e => { const fm = e.target.form;
+  if (!fm || fm.id !== 'f-post' || !['hv', 'pd', 'pw'].includes(e.target.name)) return;
+  const tm = fm.elements.pw && fm.elements.pw.value === 'termin', ab = tm && fm.elements.pd.value ? fm.elements.pd.value : isoDay(new Date());
+  if ($('#termin')) $('#termin').hidden = !tm;
+  $('#hv-bis').hidden = !fm.elements.hv.checked;
+  if (fm.elements.hv.checked && (!fm.elements.hb.value || fm.elements.hb.value < ab)) { const d = new Date(ab + 'T12:00:00'); d.setDate(d.getDate() + 14); fm.elements.hb.value = isoDay(d); } });
 document.addEventListener('change', async e => {
   const id = e.target.id;
   if (e.target.classList && e.target.classList.contains('er-art')) { erRead(); render({keep:true}); return; }

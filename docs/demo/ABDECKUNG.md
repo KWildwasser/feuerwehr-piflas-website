@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 09.12.2026 · Lastenheft 1.51 · Demo v27 · `test_app.py` (818 Prüfungen) und `test_security.py` (68 Prüfungen)
+Stand 10.12.2026 · Lastenheft 1.52 · Demo v28 · `test_app.py` (840 Prüfungen) und `test_security.py` (72 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -36,7 +36,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 2× direkt, z. B. „Kommandant: alle Beiträge und Einsätze in der Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 4× direkt, z. B. „B-17: Rollenänderung rückgängig“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-18 | Muss | Übersicht „Inhalte“ für Beiträge und Einsatzberichte, ausgelegt auf me… | Bereich „Inhalte-Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-18 | Muss | Übersicht „Inhalte“ für Beiträge und Einsatzberichte, ausgelegt auf me… | 1× direkt, z. B. „B-18: Statusfilter „Entwurf““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite mit Formular, … | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-20 | Muss | Grenzen gegen Missbrauch: Höchstlängen für alle Textfelder ohne Ausnah… | 1× direkt, z. B. „B-20: jedes Textfeld hat eine Höchstlänge“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-21 | Muss | Seiten pflegen (Bereich „Seiten“): Verein (Einleitung, Vorstandschaft … | Bereich „Seiten pflegen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -47,6 +47,8 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-26 | Muss | Einladungsmail im Design der Website (B-01): Absender „Feuerwehr Pifla… | 3× direkt, z. B. „B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-27 | Muss | Einheitliche E-Mails: Alle Mails der Website – Einladung (B-26), Lerne… | 1× direkt, z. B. „B-27: Vorschau im Design der Einladung, offene Themen a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-28 | Muss | E-Mails verwalten (Admins, Bereich „System“ → „E-Mails“): jede Mail-Ar… | 3× direkt, z. B. „B-28: Karte „E-Mails“ mit allen acht Mail-Arten“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-29 | Muss | Geplant veröffentlichen und gemeinsam vorbereiten: Jeder Beitrag hat „… | 15× direkt, z. B. „B-29: „Sofort veröffentlichen“ ist Standard, dazu „Entw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-30 | Muss | Hervorhebung auf der Startseite: Mit dem Häkchen „Auf der Startseite h… | 8× direkt, z. B. „B-30: Häkchen zeigt „Hervorheben bis“, 14 Tage vorbeleg“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -96,7 +98,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-31 | Muss | Übersicht „Lerninhalte“ für Kommandanten: alle Themen an einem Ort mit… | 8× direkt, z. B. „E-26/E-31: Abbrechen führt zurück zu den Lerninhalten“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-32 | Muss | Versionen und Bearbeitungshistorie: Jedes Speichern ergibt eine Versio… | 14× direkt, z. B. „E-32: Hinweis „veröffentlicht“ und Versionsnummer im Ed“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-33 | Muss | Erinnerungen an offene Lernthemen, verwaltet von den Kommandanten unte… | 5× direkt, z. B. „E-33: Standard ist eine Erinnerung am 1. des Monats“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| F-01 | Muss | Startseite: Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mi… | 3× direkt, z. B. „[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-01 | Muss | Startseite: Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mi… | 4× direkt, z. B. „[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-02 | Muss | Aktuelles: Beiträge als Liste mit Foto, filterbar nach Kategorie; zuer… | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-03 | Muss | Einsätze: Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über … | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-04 | Muss | Termine: Nicht-private DIVERA-Termine (D-05) mit Kategorien. Jubiläums… | 1× direkt, z. B. „F-04: Termine mit „Vormerken“ und Kalender-Abo“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -160,7 +162,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-15 | Muss | Anmeldeseite | 2× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
-| R-03 | Muss | Beiträge zeitgesteuert veröffentlichen, auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
+| R-03 | Muss | Beiträge zeitgesteuert veröffentlichen (B-29), auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-04 | Muss | Erinnerung an die zuständige Person 3 Tage vor dem Termin. Kommt 14 Ta… | – (Mail) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | S-01 | Muss | Seite „Fördermitglied werden“: warum, was der Beitrag bewirkt, Höhe de… | 2× direkt, z. B. „S-01: „Fördermitglied werden“ von Startseite, Mitmachen“ | Playwright |
 | S-02 | Muss | Downloads: „Beitrittserklärung Fördermitglied“ und „Spendenformular“ a… | „Beitrittserklärung-PDF verlinkt“ | Playwright |
@@ -176,7 +178,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen, Seiten, Fahrzeugen, Ausrüstung … | Bereich „Seiten pflegen“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 169 Anforderungen. 143 prüft die Demo, 26 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 171 Anforderungen. 145 prüft die Demo, 26 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
