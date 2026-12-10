@@ -496,15 +496,28 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .mrk input{width:22px;height:22px;margin-top:2px;accent-color:var(--rot);flex:none}
 .mrk b{display:block;font-size:17px}
 @media(max-width:759px){#mi-fab{position:fixed;right:16px;bottom:calc(140px + var(--sab));z-index:40;min-height:54px;padding:0 26px;font-size:17px;box-shadow:0 6px 16px rgba(197,14,31,.35)}}
-/* F-15: Fotos in Beitrag und Einsatzbericht (Variante A) */
-.ftitel{display:block;position:relative;width:100%;max-width:560px;margin:0 auto;padding:10px;border:0;border-radius:14px;background:#F1EEE9;cursor:zoom-in}
-.ftitel img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px}
-.fhint{position:absolute;right:18px;bottom:18px;background:rgba(29,29,27,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px}
-.fkacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fkachel{padding:0;border:0;background:none;cursor:zoom-in;min-height:44px}.fkachel img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
-#gross{position:fixed;inset:0;z-index:300;background:rgba(17,17,17,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 16px}
-#gross img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain}#gross p{color:#fff;margin:0;font-size:15px;text-align:center}
-#gross .gzu{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+/* F-15 (Lastenheft 1.59): Foto-Bühne wie ein Beitrag in sozialen Netzwerken, Slideshow ohne Automatik */
+.pb{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;color:#fff}
+.pb-bild{position:absolute;inset:0;padding:0;border:0;background:#111;cursor:zoom-in;overflow:hidden;width:100%}
+.pb-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pb-bg{position:absolute;inset:-40px;background:center/cover;filter:blur(28px) brightness(.55);display:none}
+.pb-bild.ganz img{object-fit:contain}.pb-bild.ganz .pb-bg{display:block}
+.pb::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,12,14,.85));z-index:2;pointer-events:none}
+.pb-bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:5px;z-index:3;pointer-events:none}.pb-bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}.pb-bars i.an{background:#fff}
+.pb-wer{position:absolute;top:26px;left:16px;display:flex;align-items:center;gap:10px;z-index:3;font-weight:700;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.pb-av{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #C50E1F;display:flex;align-items:center;justify-content:center;overflow:hidden}.pb-av .logo{width:28px;height:14px}
+.pb-unten{position:absolute;left:18px;right:18px;bottom:18px;z-index:3;pointer-events:none}.pb-unten h1{font-size:clamp(30px,4.6vw,56px);line-height:1.02;margin:10px 0 0;color:#fff}
+.pb-kat{display:inline-block;background:#C50E1F;padding:4px 12px;border-radius:6px;font-size:14px;font-weight:700}.pb-wisch{display:none;font-size:14px;opacity:.9;margin-top:6px}
+.pb-pf{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1F2328;font-size:30px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}.pb-pf.l{left:16px}.pb-pf.r{right:16px}
+.pb-zwei{display:grid;gap:22px}.pb-tags{color:#A80C1A;font-weight:700;margin:0}
+.pb-th b{display:block;margin-bottom:10px}.pb-tl{display:flex;flex-wrap:wrap;gap:10px}.pb-t{padding:0;border:0;background:none;border-radius:10px;cursor:pointer;width:84px;height:84px}.pb-t img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}.pb-t.an{outline:3px solid #C50E1F;outline-offset:2px}
+@media(min-width:900px){.pb-zwei{grid-template-columns:minmax(0,1fr) 380px;gap:44px}.pb-t{width:96px;height:96px}}
+@media(max-width:899px){.pb{aspect-ratio:4/5;border-radius:0;margin-inline:calc(50% - 50vw);width:100vw}.pb-pf{display:none}.pb-wisch{display:block}.pb-unten h1{font-size:32px}}
+#slide{position:fixed;inset:0;z-index:300;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:64px 12px 18px;color:#fff}
+#slide img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}#slide p{margin:0;font-size:15px;text-align:center}
+#slide .sz{position:absolute;top:24px;left:24px;font-weight:700}
+#slide .gzu{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+#slide .spf{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:30px;font-weight:700;cursor:pointer}#slide .spf.l{left:16px}#slide .spf.r{right:16px}
 @media(min-width:900px){.ftitel img{max-height:360px}.fkacheln{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Demo v34: B-35 Termine */
 .artl a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);white-space:nowrap}
@@ -1245,13 +1258,34 @@ V.jubilaeum = () => {
   ${sec(`<div class="tip" style="background:#FBEAEA"><span><b style="display:block;font-size:18px">Hilf mit beim Jubiläum!</b>Für unsere Feste brauchen wir viele helfende Hände – an Grill, Kasse und Aufbau. <a href="#mitmachen">Jetzt melden</a> oder <a href="#foerdern">Fördermitglied werden</a>.</span></div><p class="mini" id="foto-hinweis" style="font-size:14px">Hinweis: Bei unseren Veranstaltungen wird fotografiert. Die Bilder können auf dieser Website und auf Instagram erscheinen. Wenn du nicht abgebildet werden möchtest, sprich unser Team an. Mehr dazu im <a href="#datenschutz">Datenschutz</a>.</p><a href="#verein">Zur Chronik des Vereins</a>`)}`;
 };
 
-/* F-15 (Lastenheft 1.56): Titelbild ganz und begrenzt, weitere Fotos als Kacheln, Großansicht beim Antippen */
-const fotoTitel = (k, alt) => `<button type="button" class="ftitel" data-act="foto-gross" data-k="${esc(k)}" data-alt="${esc(alt)}" aria-label="Foto vergrößern: ${esc(alt)}"><img src="${IMG[k]}" alt="${esc(alt)}"><span class="fhint" aria-hidden="true">⤢ Antippen zum Vergrößern</span></button>`;
-const fotoKacheln = (ks, altF) => `<div class="fkacheln">${ks.map((k, i) => `<button type="button" class="fkachel" data-act="foto-gross" data-k="${esc(k)}" data-alt="${esc(altF(i))}" aria-label="Foto vergrößern: ${esc(altF(i))}"><img src="${IMG[k]}" alt="${esc(altF(i))}"></button>`).join('')}</div>`;
-const fotoGross = (k, alt) => { const alt0 = document.querySelector('#gross'); if (alt0) alt0.remove();
-  const g = document.createElement('div'); g.id = 'gross'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Foto in voller Größe');
-  g.innerHTML = `<button type="button" class="gzu" data-act="foto-zu" aria-label="Schließen">✕</button><img src="${IMG[k]}" alt="${esc(alt)}"><p>${esc(alt)}</p>`;
-  document.body.appendChild(g); g.querySelector('.gzu').focus(); };
+/* F-15 (Lastenheft 1.59): Foto-Bühne – Fotos [{k, alt}] der aktuellen Seite in PBF; Slideshow blättert nur von Hand */
+let PBF = [];
+const pbHtml = (fotos, kat, titel, datum) => { PBF = fotos; const n = fotos.length, f = fotos[0];
+  return `<div class="pb" data-i="0"><button type="button" class="pb-bild" data-act="pb-auf" aria-label="Foto groß ansehen: ${esc(f.alt)}"><span class="pb-bg" style="background-image:url(${IMG[f.k]})"></span><img src="${IMG[f.k]}" alt="${esc(f.alt)}"></button>
+    ${n > 1 ? `<div class="pb-bars" aria-hidden="true">${fotos.map((x, i) => `<i${i ? '' : ' class="an"'}></i>`).join('')}</div>` : ''}
+    <div class="pb-wer"><span class="pb-av"><span class="logo" aria-hidden="true"></span></span>Feuerwehr Piflas · ${esc(datum)}</div>
+    ${n > 1 ? '<button type="button" class="pb-pf l" data-act="pb-zur" aria-label="Vorheriges Foto">‹</button><button type="button" class="pb-pf r" data-act="pb-vor" aria-label="Nächstes Foto">›</button>' : ''}
+    <div class="pb-unten"><span class="pb-kat">${esc(kat)}</span><h1>${esc(titel)}</h1>${n > 1 ? '<span class="pb-wisch">Wischen für weitere Fotos →</span>' : ''}</div></div>`; };
+const pbThumbs = fotos => fotos.length > 1 ? `<aside class="pb-th"><b>${fotos.length} Fotos</b><div class="pb-tl">${fotos.map((f, i) => `<button type="button" class="pb-t${i ? '' : ' an'}" data-act="pb-zeig" data-i="${i}" aria-label="Foto ${i + 1} zeigen: ${esc(f.alt)}"><img src="${IMG[f.k]}" alt=""></button>`).join('')}</div><p class="mini" style="margin:8px 0 0">Antippen zeigt das Foto oben; ein Tipp auf das große Foto öffnet die Slideshow.</p></aside>` : '';
+const pbTag = kat => `<p class="pb-tags">#${esc(String(kat).replace(/\s+/g, ''))}</p>`;
+const pbPass = img => { const b = img && img.closest('.pb-bild'); if (!b || !img.naturalWidth) return; const r = (img.naturalWidth / img.naturalHeight) / (b.clientWidth / b.clientHeight); b.classList.toggle('ganz', r > 1.35 || r < 1 / 1.35); };
+const pbAlle = () => document.querySelectorAll('.pb-bild img').forEach(img => { if (img.complete) pbPass(img); else img.addEventListener('load', () => pbPass(img), {once: true}); });
+const pbSetze = i => { const pb = document.querySelector('.pb'), n = PBF.length; if (!pb || !n) return; i = (i + n) % n; const f = PBF[i]; pb.dataset.i = i;
+  const img = pb.querySelector('.pb-bild img'); img.src = IMG[f.k]; img.alt = f.alt; pb.querySelector('.pb-bg').style.backgroundImage = `url(${IMG[f.k]})`; pb.querySelector('.pb-bild').setAttribute('aria-label', 'Foto groß ansehen: ' + f.alt);
+  pb.querySelectorAll('.pb-bars i').forEach((x, k) => x.classList.toggle('an', k === i)); document.querySelectorAll('.pb-t').forEach((x, k) => x.classList.toggle('an', k === i)); pbPass(img); };
+const slideZeig = i => { const g = document.querySelector('#slide'), n = PBF.length; if (!g) return; i = (i + n) % n; g.dataset.i = i; const f = PBF[i];
+  g.querySelector('img').src = IMG[f.k]; g.querySelector('img').alt = f.alt; g.querySelector('p').textContent = f.alt; g.querySelector('.sz').textContent = (i + 1) + ' / ' + n; };
+const slideAuf = i => { const alt0 = document.querySelector('#slide'); if (alt0) alt0.remove(); const n = PBF.length;
+  const g = document.createElement('div'); g.id = 'slide'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Fotos');
+  g.innerHTML = `<span class="sz" aria-live="polite"></span><button type="button" class="gzu" data-act="slide-zu" aria-label="Schließen">✕</button>${n > 1 ? '<button type="button" class="spf l" data-act="slide-zur" aria-label="Vorheriges Foto">‹</button><button type="button" class="spf r" data-act="slide-vor" aria-label="Nächstes Foto">›</button>' : ''}<img alt=""><p></p>`;
+  document.body.appendChild(g); slideZeig(i); g.querySelector('.gzu').focus(); };
+const slideZu = () => { const g = document.querySelector('#slide'); if (!g) return; g.remove(); const b = document.querySelector('.pb-bild'); if (b) b.focus(); };
+let pbX = null;
+document.addEventListener('touchstart', e => { pbX = e.target.closest && (e.target.closest('.pb-bild') || e.target.closest('#slide')) ? e.touches[0].clientX : null; }, {passive: true});
+document.addEventListener('touchend', e => { if (pbX === null) return; const dx = e.changedTouches[0].clientX - pbX; pbX = null; if (Math.abs(dx) < 40) return;
+  const g = document.querySelector('#slide'); if (g) slideZeig(+g.dataset.i + (dx < 0 ? 1 : -1)); else { const pb = document.querySelector('.pb'); if (pb) pbSetze(+pb.dataset.i + (dx < 0 ? 1 : -1)); } });
+window.addEventListener('resize', pbAlle);
+const aFotos = a => (a.imgs && a.imgs.length ? a.imgs : a.img ? [a.img] : []).map((k, i) => ({k, alt: (a.alt || a.t) + (i ? ' – Foto ' + (i + 1) : '')}));
 V.aktuelles = () => {
   let a = S.article && allNews().find(n => n.id === S.article);
   const pq = !a && S.article && S.user && S.queue.find(q => q.id === S.article && q.kind === 'news');
@@ -1260,11 +1294,10 @@ V.aktuelles = () => {
   if (pn) a = {...pn, img: nImgs(pn)[0], preview:true, vtxt: pn.entw ? 'Das ist ein Entwurf – noch nicht eingereicht.' : pn.hid ? 'Der Beitrag ist ausgeblendet.' : 'Geplant: erscheint am ' + fmtTs(pn.ab) + '.'};
   if (a) return sec(`<div class="row2"><button class="btn o sm" data-act="article-close" style="align-self:flex-start">← Alle Berichte</button>${S.user ? '<a class="btn o sm" href="#beitraege" style="color:var(--ink)">Zur Redaktion</a>' : ''}${S.user && !a.preview && S.news.includes(S.news.find(n => n.id === a.id)) && canEdit(a) ? `<button class="btn o sm" data-act="edit" data-id="${a.id}" style="color:var(--ink)">Bearbeiten</button>` : ''}</div>
     ${a.preview ? `<div class="stat" id="vorschau" style="font-size:16px"><b>Vorschau – noch nicht öffentlich.</b> ${a.vtxt ? esc(a.vtxt) : a.of ? 'Deine Änderung wartet auf die Freigabe durch den Kommandanten. Bis dahin bleibt die bisherige Fassung online.' : 'Dein Beitrag wartet auf die Freigabe durch den Kommandanten.'}</div>` : ''}
-    ${a.img ? fotoTitel(a.img, a.alt || a.t) : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>`}
-    <div><span class="tag t-news">${esc(a.cat || 'Verein')}</span> <span class="mini">${esc(a.d)}</span></div><h1 style="font-size:40px">${esc(a.t)}</h1>
-    ${(a.body || [a.txt]).map(p => `<p>${esc(p)}</p>`).join('')}
-    ${(a.imgs || []).length > 1 ? fotoKacheln(a.imgs.slice(1), i => (a.alt || a.t) + ' – Foto ' + (i + 2)) : ''}
-    <div class="tip" style="background:#FBEAEA"><span><b style="display:block">Lust, dabei zu sein?</b>Wir freuen uns über jede helfende Hand. <a href="#mitmachen">Jetzt mitmachen</a></span></div>`);
+    ${aFotos(a).length ? pbHtml(aFotos(a), a.cat || 'Verein', a.t, a.d) : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>
+    <div><span class="tag t-news">${esc(a.cat || 'Verein')}</span> <span class="mini">${esc(a.d)}</span></div><h1 style="font-size:40px">${esc(a.t)}</h1>`}
+    <div class="pb-zwei"><div class="stack">${(a.body || [a.txt]).map(p => `<p style="margin:0">${esc(p)}</p>`).join('')}${pbTag(a.cat || 'Verein')}
+    <div class="tip" style="background:#FBEAEA"><span><b style="display:block">Lust, dabei zu sein?</b>Wir freuen uns über jede helfende Hand. <a href="#mitmachen">Jetzt mitmachen</a></span></div></div>${pbThumbs(aFotos(a))}</div>`);
   const cats = ['Alle', ...new Set(allNews().map(n => n.cat || 'Verein'))];
   const ls = allNews().filter(n => S.ncat === 'Alle' || (n.cat || 'Verein') === S.ncat), more = ls.length - S.pn;
   return sec(`<h1>Aktuelles</h1><p>Berichte aus Übungen, Ausbildung und Vereinsleben.</p>
@@ -1277,10 +1310,10 @@ V.einsaetze = () => {
   if (S.detail) {
     const e = pubE().find(x => x.id === S.detail);
     if (e) return sec(`<button class="btn o sm" data-act="detail-close" style="align-self:flex-start">← Alle Einsätze</button>
-      ${(e.imgs || []).length ? fotoTitel(e.imgs[0], 'Einsatzfoto: ' + e.t) : e.typ === 'thl' ? `<figure style="margin:0"><img class="pic" src="${IMG.thl}" alt="Übungsfahrzeug nach Entfernen von Türen und B-Säule" style="aspect-ratio:16/9"><figcaption class="cap">Symbolfoto aus einer Übung</figcaption></figure>` : `<div class="ph" style="min-height:180px;background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Einsatzfoto (ohne Personen und Kennzeichen)</div>`}
-      <div>${tag(e.typ)}</div><h1 style="font-size:40px">${esc(e.t)}</h1>
-      <div class="kv"><span>Datum</span><b>${e.d}${e.y}</b><span>Alarm</span><b>${e.z} Uhr (gerundet)</b><span>Einsatzart</span><b>${ART[e.typ][1]}</b><span>Fahrzeuge</span><b>${esc(e.fz)}</b></div>
-      <p>${esc(e.txt)}</p>${(e.imgs || []).length > 1 ? fotoKacheln(e.imgs.slice(1), i => 'Einsatzfoto ' + (i + 2) + ': ' + e.t) : ''}<span class="mini">Beispielinhalt</span>`);
+      ${(e.imgs || []).length ? pbHtml(e.imgs.map((k, i) => ({k, alt: 'Einsatzfoto' + (i ? ' ' + (i + 1) : '') + ': ' + e.t})), ART[e.typ][1], e.t, e.d + e.y) : e.typ === 'thl' ? `<figure style="margin:0"><img class="pic" src="${IMG.thl}" alt="Übungsfahrzeug nach Entfernen von Türen und B-Säule" style="aspect-ratio:16/9"><figcaption class="cap">Symbolfoto aus einer Übung</figcaption></figure>` : `<div class="ph" style="min-height:180px;background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Einsatzfoto (ohne Personen und Kennzeichen)</div>`}
+      ${(e.imgs || []).length ? '' : `<div>${tag(e.typ)}</div><h1 style="font-size:40px">${esc(e.t)}</h1>`}
+      <div class="pb-zwei"><div class="stack"><div class="kv"><span>Datum</span><b>${e.d}${e.y}</b><span>Alarm</span><b>${e.z} Uhr (gerundet)</b><span>Einsatzart</span><b>${ART[e.typ][1]}</b><span>Fahrzeuge</span><b>${esc(e.fz)}</b></div>
+      <p style="margin:0">${esc(e.txt)}</p>${pbTag(ART[e.typ][1])}<span class="mini">Beispielinhalt</span></div>${pbThumbs((e.imgs || []).map((k, i) => ({k, alt: 'Einsatzfoto' + (i ? ' ' + (i + 1) : '') + ': ' + e.t})))}</div>`);
   }
   const yl = [...new Set(pubE().map(e => e.y))].sort((a, b) => b - a), recent = yl.slice(0, 3), older = yl.slice(3);
   const list = pubE().filter(e => e.y === S.year), shown = list.filter(e => S.etyp === 'alle' || e.typ === S.etyp);
@@ -2638,7 +2671,9 @@ function render(opts = {}) {
   /* B-23: Angemeldet bleibt der Kopf mit Name und Rolle und die untere Leiste auch auf den öffentlichen Seiten */
   $('#chrome').innerHTML = S.user ? backHead() : pubHead(r);
   $('#main').className = bk ? 'bm' : '';
+  { const sl = document.querySelector('#slide'); if (sl) sl.remove(); }
   $('#main').innerHTML = undoBar() + V[r]() + (S.user ? backTabs(r) : '');
+  pbAlle();
   const dl = $('#dr-login'); if (dl) { dl.querySelector('span').textContent = S.user ? 'Zum Mitgliederbereich' : 'Anmelden'; dl.setAttribute('href', S.user ? '#' + ROLES[S.user.role].tabs[0] : '#login'); }
   $('#footer').innerHTML = bk ? '' : pubFoot();
   $('#mnav').innerHTML = menuHtml(r);
@@ -2824,8 +2859,11 @@ document.addEventListener('click', e => {
     case 'detail': S.detail = +id; if (route() !== 'einsaetze') { go('einsaetze'); } else { render(); } break;
     case 'detail-close': S.detail = null; render(); break;
     case 'article': S.article = id; if (route() !== 'aktuelles') { go('aktuelles'); } else { render(); window.scrollTo(0,0); } break;
-    case 'foto-gross': fotoGross(b.dataset.k, b.dataset.alt || ''); break;
-    case 'foto-zu': { const g = document.querySelector('#gross'); if (g) g.remove(); break; }
+    case 'pb-auf': slideAuf(+(document.querySelector('.pb') || {dataset: {i: 0}}).dataset.i); break;
+    case 'pb-vor': case 'pb-zur': { const pb = document.querySelector('.pb'); if (pb) pbSetze(+pb.dataset.i + (act === 'pb-vor' ? 1 : -1)); break; }
+    case 'pb-zeig': pbSetze(+b.dataset.i); break;
+    case 'slide-zu': slideZu(); break;
+    case 'slide-vor': case 'slide-zur': { const g = document.querySelector('#slide'); if (g) slideZeig(+g.dataset.i + (act === 'slide-vor' ? 1 : -1)); break; }
     case 'article-close': S.article = null; render(); break;
     case 'year': S.year = +b.dataset.y; S.pe = 20; render({keep:true}); break;
     case 'etyp': S.etyp = b.dataset.v; S.pe = 20; render({keep:true}); break;
@@ -3310,7 +3348,9 @@ document.addEventListener('submit', e => {
 });
 let lastY = 0;
 window.addEventListener('scroll', () => { const y = window.scrollY; if (Math.abs(y - lastY) < 8) return; document.body.classList.toggle('fabhide', y > lastY && y > 120); lastY = y; }, {passive:true});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const g = document.querySelector('#gross'); if (g) { g.remove(); return; } closeAll(); } });
+document.addEventListener('keydown', e => { const g = document.querySelector('#slide');
+  if (g && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); slideZeig(+g.dataset.i + (e.key === 'ArrowRight' ? 1 : -1)); return; }
+  if (e.key === 'Escape') { if (g) { slideZu(); return; } closeAll(); } });
 $('#scrim').addEventListener('click', closeAll);
 /* Suche in „Inhalte“: filtert sofort beim Tippen, ohne die Seite neu aufzubauen */
 document.addEventListener('input', e => { if (e.target.id === 'm-q') { const q = e.target.value.trim().toLowerCase(); $$('#konten .mkonto').forEach(z => { z.hidden = !!q && !z.textContent.toLowerCase().includes(q) && !(S.members[+z.dataset.i] || {m: ''}).m.toLowerCase().includes(q); }); } });

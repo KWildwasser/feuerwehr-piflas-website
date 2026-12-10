@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 10.12.2026 · Lastenheft 1.58 · Demo v34 · `test_app.py` (914 Prüfungen) und `test_security.py` (75 Prüfungen)
+Stand 10.12.2026 · Lastenheft 1.59 · Demo v35 · `test_app.py` (918 Prüfungen) und `test_security.py` (75 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -117,7 +117,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-12 | Muss | Fußzeile: Adresse, E-Mail, Telefon (nicht ständig besetzt), Impressum,… | 1× direkt, z. B. „F-12: Telefon mit Hinweis „nicht ständig besetzt““ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-13 | Soll | Archiv: Ausgewählte alte Einsatzberichte aus Joomla übernehmen, alte A… | – (Soll, Joomla-Umzug) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-14 | Kann | Suche: Volltextsuche. | – (Kann) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-15 | Muss | Fotos in Beitrag und Einsatzbericht: Das Titelbild steht ganz sichtbar… | 5× direkt, z. B. „F-15: Titelbild ganz sichtbar (nicht beschnitten) und h“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-15 | Muss | Fotos in Beitrag und Einsatzbericht (Foto-Bühne): Beiträge und Einsatz… | 10× direkt, z. B. „F-15 (1.59): Foto-Bühne mit Balken je Foto, Logo, Datum“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | I-01 | Muss | Vorschau mit den neuesten 9 Beiträgen, die der Server abruft und zwisc… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-02 | Muss | Freigegebene Einsätze und Beiträge mit Häkchen werden als Bild- oder K… | „Instagram-Kachel erscheint“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-03 | Muss | Die Bildunterschrift kommt aus einer Vorlage mit Text, „Link in Bio“ u… | – | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
