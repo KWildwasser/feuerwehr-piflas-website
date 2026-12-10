@@ -507,6 +507,9 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 #gross img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain}#gross p{color:#fff;margin:0;font-size:15px;text-align:center}
 #gross .gzu{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
 @media(min-width:900px){.ftitel img{max-height:360px}.fkacheln{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Demo v34: B-35 Termine */
+.artl a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);white-space:nowrap}
+.tmz .tag{font-size:13px}
 /* Demo v33: B-34 Vorname und Nachname nebeneinander, am Handy untereinander */
 .nmz>.f{flex:1 1 180px;min-width:0}
 /* Demo v32: Rundmails */
@@ -1089,7 +1092,7 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
   news: NEWS.map(n => ({...n})).concat(ARCH.N.map(n => ({...n}))),
   fz: FZ.map(z => ({id: z.id || z.img, ...z})), ger: GER.map(([img, n, alt]) => ({id: img, img, n, alt})),
   verein: {id:'verein', intro:'Der Feuerwehr Piflas e.V. stellt die Einsatzkräfte der Ortsfeuerwehr und pflegt Kameradschaft und Dorfleben.', vorstand:[['Vorsitz','[Name]'], ['Stellvertretender Vorsitz','[Name]'], ['Kommandant','[Name]'], ['Stellvertretende Kommandanten','[Namen]'], ['Schriftführung','[Name]'], ['Kasse','[Name]'], ['Jugendwart (Beisitz)','[Name]'], ['Vertretung der Mannschaft (Beisitz)','[2 Namen]'], ['Vertretung der Löschmeister (Beisitz)','[2 Namen]']], chronik:[{y:String(JUB.founded), t:'Gründung der Freiwilligen Feuerwehr Piflas', x:''}, {y:'[Jahr]', t:'[Weitere Meilensteine folgen: Fahrzeuge, Gerätehaus, Jubiläen]', x:''}]},
-  posts: [], termine: TERMINE.map(t => ({...t})).concat(JUB.events.map(e => ({...e, k:'Jubiläum', priv:false, jub:true}))), synced: false, today: null, settings: {sonderOn:false, sonderT:'Hohe Waldbrandgefahr', sonderX:'Kein Feuer im Freien, nicht rauchen im Wald und Zufahrten für die Feuerwehr freihalten.', sonderBis:'', warnOn:true, jubOn:true, jubEnd:'2027-12-31', pE:'https://www.ff-ergolding.de/', pO:'https://oberglaim.feuerwehren.bayern/', mailOn:true, mailT:'07:00'},
+  posts: [], termine: TERMINE.map((t, i) => ({...t, id: 't' + i})).concat(JUB.events.map((e, i) => ({...e, id: 'tj' + i, k:'Jubiläum', priv:false, jub:true, div:true}))), synced: false, today: null, settings: {sonderOn:false, sonderT:'Hohe Waldbrandgefahr', sonderX:'Kein Feuer im Freien, nicht rauchen im Wald und Zufahrten für die Feuerwehr freihalten.', sonderBis:'', warnOn:true, jubOn:true, jubEnd:'2027-12-31', pE:'https://www.ff-ergolding.de/', pO:'https://oberglaim.feuerwehren.bayern/', mailOn:true, mailT:'07:00'},
   /* Schnittstellen (A-10 bis A-12): st ok|warn|bad, code aus ERR, man = Notbetrieb */
   iface: {div:{st:'ok', code:'', man:false}, ig:{st:'warn', code:'IG-EXP', man:false}},
   /* Freigabe-Beispiele: neuer Beitrag, Jugendbericht, Fahrzeug-Änderung, Chronik-Ergänzung */
@@ -1097,7 +1100,7 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
     {kind:'news', id:'n1', cat:'Übung', t:'Leistungsprüfung erfolgreich abgelegt', txt:'Unsere Gruppe hat die Leistungsprüfung „Die Gruppe im Löscheinsatz“ bestanden. Herzlichen Glückwunsch!', von:'Jonas Beispiel (Redaktion)', by:'Jonas Beispiel', ig:true, imgs:[]},
     {kind:'news', id:'n2', cat:'Jugendfeuerwehr', t:'Jugendfeuerwehr beim Wissenstest', txt:'[Anzahl] Jugendliche haben den Wissenstest bestanden. Fotos nur mit Einwilligung der Eltern.', von:'Mia Muster (Redaktion)', by:'Mia Muster', ig:false, imgs:[]},
   ],
-  topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, nch: null, lprog: {}, quiz: null,
+  topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, nch: null, ttrash: [], tw: 'k', tmx: null, tdel: null, tmed: null, lprog: {}, quiz: null,
   er: {an: true, stufen: [{art:'neu', tag:1}], uhr: '18:00', nach: 2, log: []}, erv: false, erj: false, mtx: {}, mav: null, mae: null, dropped: [], hist: {}, seedH: true, rl: {}, t0, mails: [], mailed: [], mview: null,
   user: null, pending2fa: null, next: null, draft: [], uid: 1, mdel: null, gone: {}, cdel: null, trash: [], year: 2026, etyp: 'alle', pe: 20, ncat: 'Alle', pn: 6, tf: 'Alle', detail: null, neu: null, alarmNr: 0, step: 1, nid: 100,
   ed: null, flt: {q:'', typ:'alle', y:'alle', st:'alle', n:20}, sp: 'verein', sed: null, sdraft: undefined, tmp: {}, keyForm: null,
@@ -1122,7 +1125,7 @@ const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) del
 const ROLES = {
   'Freigeber': {label:'Kommandant', tabs:['redaktion','beitraege','seiten','lernen','mitglieder']},
   'Administrator': {label:'Admin', tabs:['redaktion','beitraege','seiten','lernen','mitglieder','system']},
-  'Vorstand': {label:'Vorstand', tabs:['seiten','lernen','rundmail']},
+  'Vorstand': {label:'Vorstand', tabs:['mtermine','seiten','lernen','rundmail']},
   'Autor': {label:'Redaktion', tabs:['beitraege','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
@@ -1134,10 +1137,10 @@ const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
 const menuHtml = r => { const pl = Object.fromEntries(pubList()); const a = k => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${MLAB[k] || pl[k]}</a>`;
   return `<div class="mtop">${a('start') + (jubActive() ? a('jubilaeum') : '')}</div>` + MENU.map(([g, ks]) => `<div class="mgr"><h3 class="mg">${g}</h3><div class="mgl">${ks.map(a).join('')}</div></div>`).join(''); };
 const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.slice(1)] : PUB;
-const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], system:['System',I.gear]};
+const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
 const TABOF = {editor:'beitraege', einladen:'mitglieder', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
-const TITLE = {editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
+const TITLE = {mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
 
 /* ---------- Bausteine ---------- */
 const route = () => (location.hash || '#start').slice(1);
@@ -1155,7 +1158,7 @@ const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo 
 const backHead = () => `<header class="btop"><div class="wrap"><a href="#start" aria-label="Zur öffentlichen Website"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span></a>
   <div class="tr"><button class="ib hbm" data-act="menu-open" aria-label="Öffentliche Seiten: Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button><a class="hb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}<span>Handbuch</span></a><button data-act="logout">Abmelden</button></div></div>
   <div class="wrap who" id="who">Angemeldet als <b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</div></header>`;
-const tabOf = r => r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
+const tabOf = r => r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
 const backTabs = r => `<nav class="btabs" aria-label="Redaktion">${ROLES[S.user.role].tabs.map(k => `<a href="#${k}"${tabOf(r)===k?' aria-current="page"':''}>${BACK[k][1]}${BACK[k][0]}${todoB(k)}</a>`).join('')}</nav>`;
 /* Zähler an den Tabs (B-22): zeigt, wo etwas zu tun ist – für Vorlesesoftware mit Klartext */
 const todo = k => {
@@ -1511,7 +1514,7 @@ const legend = '<p class="mini legend" style="margin:0"><ins>grün = neu</ins> �
 /* ---------- Rückgängig (B-17) ----------
    Vor jeder Änderung wird der Stand gemerkt (snapAll); done() zeigt die Meldung mit „Rückgängig“. */
 /* Testergebnisse (results) bewusst nicht: Rückgängig darf keinen Testversuch löschen */
-const UK = ['einsaetze','news','queue','trash','dropped','fz','ger','verein','members','plan','settings','posts','iface','topics','rm'];
+const UK = ['termine','ttrash','einsaetze','news','queue','trash','dropped','fz','ger','verein','members','plan','settings','posts','iface','topics','rm'];
 let UNDO = null;
 const snapAll = () => ({j: JSON.stringify(UK.map(k => S[k])), img: {...IMG}, gone: {...S.gone}});
 /* B-10: nach dem Speichern bleibt man in der Ansicht; die Meldung bietet „Ansehen“ (Beitrag, Einsatzbericht oder Vorschau) */
@@ -1637,7 +1640,7 @@ const listeKopf = () => { const red = isRed(), F = S.flt, all = rowsAll(), years
   const types = [['alle','Alle']].concat(red ? [] : [['e','Einsätze']]).concat([['uebung','Übungen'], ['bericht','Berichte']]);
   return `<div class="isuch" role="search"><input type="search" id="q" value="${esc(F.q)}" aria-label="Suchen" placeholder="Suchen: Titel, Text, Ort, Fahrzeug, Name" autocomplete="off" maxlength="80"></div>
     <div class="reiter" id="reiter" role="group" aria-label="Status">${ST_R.map(([k, l]) => `<button class="chip" data-act="flt" data-f="st" data-v="${k}" aria-pressed="${F.st === k}">${l} <b>${z[k] || 0}</b></button>`).join('')}</div>
-    <div class="artl" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}</div>
+    <div class="artl" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}${canTm() ? '<a class="chip" href="#mtermine" id="chip-termine">Termine</a>' : ''}</div>
     <details class="ifilter" id="filter"${S.fltOpen || F.y !== 'alle' || breitD() ? ' open' : ''}><summary data-act="flt-auf">Weitere Filter: Jahr</summary><div class="fsel"><label class="f">Jahr<select id="fy"><option value="alle">Alle Jahre</option>${years.map(y => `<option${F.y === String(y) ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div></details>
     ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}`; };
 const fuerDich = () => { const ret = S.dropped.map((d, i) => [d, i]).filter(([d]) => d.q.by === S.user.name && d.q.kind !== 'einsatz'), fr = S.news.filter(o => fremd('n', o));
@@ -1658,6 +1661,34 @@ V.beitraege = () => {
     ${isAdm() || isKdt() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`;
   return breitD() ? splitHtml(inner, '<div class="card"><h2>Beitrag auswählen</h2><p style="margin:0">Tippe links auf einen Beitrag – oder lege einen neuen an.</p></div>') : sec(inner);
 };
+
+/* ---------- B-35 (Lastenheft 1.58): Termine im Mitgliederbereich pflegen ---------- */
+const TKAT = ['Übung', 'Jugend', 'Verein', 'Jubiläum', 'Intern'], TWT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const canTm = () => isAdm() || isKdt() || isVor();
+const tmIso = t => `${t.y}-${p2(t.m + 1)}-${p2(t.d)}`;
+const tmZO = t => { const m = /^(\d{1,2}:\d{2}) Uhr(?: · (.*))?$/.exec(t.o || ''); return m ? [m[1].padStart(5, '0'), m[2] || ''] : ['', t.o || '']; };
+const tmRow = t => `<div class="li tmz" data-id="${esc(t.id)}" style="flex-wrap:wrap;align-items:center"><span class="cal"><b>${p2(t.d)}</b><span>${MON[t.m]}</span></span>
+  <span style="flex:1;min-width:0"><b>${esc(t.t)}</b><span class="mini" style="display:block">${TWT[new Date(t.y, t.m, t.d).getDay()]} · ${esc(t.o || 'Uhrzeit und Ort folgen')}</span><span class="row2" style="gap:6px;margin-top:4px"><span class="tag">${esc(t.k)}</span>${t.priv ? '<span class="tag">Nur intern</span>' : ''}${t.div ? '<span class="tag">aus DIVERA</span>' : ''}</span></span>
+  ${t.div ? '' : `<button class="btn o sm" data-act="tm-mehr" data-id="${esc(t.id)}" aria-expanded="${S.tmx === t.id}" aria-label="Aktionen für ${esc(t.t)}" style="color:var(--ink)">⋯</button>`}
+  ${S.tmx !== t.id ? '' : S.tdel === t.id ? `<div class="stat stack" style="flex-basis:100%;gap:8px;font-size:15px" id="tm-ask"><span><b>„${esc(t.t)}“ löschen?</b> Der Termin verschwindet sofort von der Website. 30 Tage lang kannst du ihn unter „Gelöscht“ wiederherstellen.</span><div class="row2"><button class="btn sm" data-act="tm-del-ok" data-id="${esc(t.id)}">Ja, löschen</button><button class="btn o sm" data-act="tm-del-no" style="color:var(--ink)">Abbrechen</button></div></div>`
+    : `<div class="row2" style="flex-basis:100%"><button class="btn o sm" data-act="tm-edit" data-id="${esc(t.id)}" style="color:var(--ink)">Bearbeiten</button><button class="btn o sm" data-act="tm-del" data-id="${esc(t.id)}" style="color:var(--rot-d)">Löschen</button></div>`}</div>`;
+V.mtermine = () => { const heute = isoDay(new Date()), past = S.tw === 'v', vor1 = new Date(); vor1.setFullYear(vor1.getFullYear() - 1); const ab = isoDay(vor1);
+  const l = S.termine.filter(t => past ? tmIso(t) < heute && tmIso(t) >= ab : tmIso(t) >= heute).sort((a, b) => past ? tKey(b) - tKey(a) : tKey(a) - tKey(b));
+  return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Termine</h1><button class="btn" data-act="tm-new" id="tm-neu">+ Termin</button></div>
+  ${isVor() ? '' : '<div class="artl" role="group" aria-label="Art"><a class="chip" href="#beitraege" id="chip-inhalte">Beiträge und Einsätze</a><button class="chip" aria-pressed="true" type="button">Termine</button></div>'}
+  <div class="reiter" role="group" aria-label="Zeitraum"><button class="chip" data-act="tm-w" data-v="k" aria-pressed="${!past}">Kommend</button><button class="chip" data-act="tm-w" data-v="v" aria-pressed="${past}">Vergangen</button></div>
+  <div class="list" id="tm-liste">${l.map(tmRow).join('') || `<p class="leer">${past ? 'Keine Termine in den letzten 12 Monaten.' : 'Keine kommenden Termine.'}</p>`}</div>
+  <p class="mini" style="margin:0">Änderungen sind sofort auf der Website. Termine mit „aus DIVERA“ änderst du in DIVERA – sonst überschreibt sie der nächste Abgleich.</p>
+  <h2 style="font-size:26px">Gelöscht</h2><div class="list" id="tm-weg">${S.ttrash.map(t => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(t.t)}</b><span class="mini" style="display:block">${p2(t.d)}.${p2(t.m + 1)}.${t.y} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="tm-restore" data-id="${esc(t.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Nichts gelöscht.</p>'}</div>`); };
+V.mtermin = () => { const t = S.tmed === 'neu' ? null : S.termine.find(x => x.id === S.tmed), [z, o] = t ? tmZO(t) : ['', ''];
+  return sec(`<a class="btn o sm" href="#mtermine" style="align-self:flex-start;color:var(--ink)">← Termine</a>
+  <form class="card" id="f-termin" novalidate><h1 style="font-size:34px">${t ? 'Termin bearbeiten' : 'Neuer Termin'}</h1>
+  ${f('Titel', `<input name="t" required maxlength="120" autocomplete="off" value="${esc(t ? t.t : '')}">`)}
+  <div class="row2 nmz">${f('Datum', `<input name="d" type="date" required value="${t ? tmIso(t) : ''}">`)}${f('Uhrzeit (optional)', `<input name="z" type="time" value="${z}">`)}</div>
+  ${f('Ort', `<input name="o" maxlength="60" autocomplete="off" placeholder="z. B. Gerätehaus" value="${esc(o)}">`)}
+  ${f('Kategorie', `<select name="k">${TKAT.map(k => `<option${(t ? t.k : 'Übung') === k ? ' selected' : ''}>${k}</option>`).join('')}</select>`)}
+  <label class="chk"><input type="checkbox" name="priv"${t && t.priv ? ' checked' : ''}><span class="ct">Nur intern – erscheint nicht auf der Website</span></label>
+  <p class="err" id="e-termin"></p><div class="row2"><button class="btn" type="submit">${t ? 'Speichern' : 'Termin anlegen'}</button><a class="btn o" href="#mtermine" style="color:var(--ink)">Abbrechen</a></div></form>`); };
 
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
 const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
@@ -2584,9 +2615,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['redaktion','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
+const BACKR = ['mtermine','mtermin','redaktion','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => ROLES[S.user.role].tabs.includes(tabOf(r)) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2687,7 +2718,7 @@ function termSync() {
   sheet(false);
   if (S.iface.div.st === 'bad' || S.iface.div.man) { toast('DIVERA ist gestört – Termine bitte von Hand eintragen'); go('start'); return; }
   if (S.synced) { toast('Keine neuen Termine in DIVERA'); go('start'); return; }
-  SYNC.forEach(t => S.termine.push({...t})); S.synced = true; S.neu = 'termin';
+  SYNC.forEach(t => S.termine.push({...t, id: 'ts' + (S.nid++), div:true})); S.synced = true; S.neu = 'termin';
   toast('1 Termin übernommen, 1 privater Termin ignoriert');
   go('start');
   setTimeout(() => { const el = document.querySelector('.li.neu'); if (el) el.scrollIntoView({block:'center'}); }, 80);
@@ -2771,15 +2802,15 @@ function saveOrSubmit(k, o, vals, note) {
 
 /* Rechte je Aktion (B-03, N-05): Jede schreibende Aktion prüft die Rolle selbst – nicht nur, ob der Knopf sichtbar ist.
    Die echte Website prüft genauso auf dem Server (Capability je Aktion); die Demo-Steuerung meldet sich selbst passend an. */
-const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), rm: () => isAdm() || isKdt() || isVor(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
-const NEED = {'rm-new':'rm', 'rm-tpl':'rm', 'rm-open':'rm', 'rm-fmt':'rm', 'rm-weiter':'rm', 'rm-zurueck':'rm', 'rm-prev':'rm', 'rm-test':'rm', 'rm-send-ok':'rm', 'rm-ask-no':'rm', 'rm-att-rm':'rm', 'rm-jetzt':'rm', 'rm-entwurf':'rm', 'rm-stop':'rm', 'rm-copy':'rm', 'rm-tpl-save':'rm', 'rm-del':'rm', 'rm-wieder':'frei', publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
+const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), rm: () => isAdm() || isKdt() || isVor(), tm: () => canTm(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
+const NEED = {'tm-new':'tm', 'tm-edit':'tm', 'tm-mehr':'tm', 'tm-del':'tm', 'tm-del-ok':'tm', 'tm-restore':'tm', 'rm-new':'rm', 'rm-tpl':'rm', 'rm-open':'rm', 'rm-fmt':'rm', 'rm-weiter':'rm', 'rm-zurueck':'rm', 'rm-prev':'rm', 'rm-test':'rm', 'rm-send-ok':'rm', 'rm-ask-no':'rm', 'rm-att-rm':'rm', 'rm-jetzt':'rm', 'rm-entwurf':'rm', 'rm-stop':'rm', 'rm-copy':'rm', 'rm-tpl-save':'rm', 'rm-del':'rm', 'rm-wieder':'frei', publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
   'm-del':'adm', 'm-del-ok':'adm', 'm-drop-ja':'frei', 'ew-weiter':'frei', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'n-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
-const NEEDF = {'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
+const NEEDF = {'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
-const LASTSUB = {}, ONCE = ['f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
+const LASTSUB = {}, ONCE = ['f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
@@ -2988,6 +3019,14 @@ document.addEventListener('click', e => {
       } else { IMG[k] = PH_DEL; S.gone[k] = true; done('Foto entfernt – Platzhalter sichtbar', u); }
       render({keep:true}); break; }
     /* Mitglieder */
+    case 'tm-new': S.tmed = 'neu'; go('mtermin'); break;
+    case 'tm-edit': S.tmed = b.dataset.id; S.tmx = null; go('mtermin'); break;
+    case 'tm-mehr': S.tmx = S.tmx === b.dataset.id ? null : b.dataset.id; S.tdel = null; render({keep:true}); break;
+    case 'tm-w': S.tw = b.dataset.v; S.tmx = null; render({keep:true}); break;
+    case 'tm-del': S.tdel = b.dataset.id; render({keep:true}); break;
+    case 'tm-del-no': S.tdel = null; render({keep:true}); break;
+    case 'tm-del-ok': { const i = S.termine.findIndex(x => x.id === b.dataset.id); if (i < 0 || S.termine[i].div) break; const u = snapAll(), t = S.termine.splice(i, 1)[0]; S.ttrash.unshift(t); S.tdel = null; S.tmx = null; done('„' + t.t + '“ gelöscht – 30 Tage unter „Gelöscht“', u); render({keep:true}); break; }
+    case 'tm-restore': { const i = S.ttrash.findIndex(x => x.id === b.dataset.id); if (i < 0) break; const u = snapAll(), t = S.ttrash.splice(i, 1)[0]; S.termine.push(t); done('„' + t.t + '“ wiederhergestellt', u); render({keep:true}); break; }
     case 'n-edit': S.nch = S.nch === +b.dataset.i ? null : +b.dataset.i; S.rch = null; S.moff = null; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-name [name=vn]'); if (x) x.focus(); }, 30); break;
     case 'n-no': S.nch = null; render({keep:true}); break;
     case 'r-edit': S.nch = null; S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
@@ -3253,6 +3292,15 @@ document.addEventListener('submit', e => {
       const u = snapAll(), was = RL[m.r]; m.r = r; m.akt = akt; const d = today();
       m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (['Administrator', 'Freigeber'].includes(r) ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
       S.rch = null; done(was === RL[r] ? 'Aktiver Feuerwehrdienst für ' + m.n + ' geändert' : 'Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
+    case 'f-termin': { if (!canTm()) return; const tt = val(fm, 't'), d = val(fm, 'd'), z = val(fm, 'z'), o = val(fm, 'o'), k = val(fm, 'k'), priv = fm.elements.priv.checked, e = $('#e-termin'); e.textContent = '';
+      const max = new Date(); max.setFullYear(max.getFullYear() + 2);
+      if (!tt) { e.textContent = 'Bitte einen Titel angeben.'; fm.elements.t.focus(); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { e.textContent = 'Bitte ein Datum angeben.'; fm.elements.d.focus(); return; }
+      if (d > isoDay(max)) { e.textContent = 'Termine gehen höchstens zwei Jahre im Voraus.'; fm.elements.d.focus(); return; }
+      const cur = S.tmed !== 'neu' ? S.termine.find(x => x.id === S.tmed) : null; if (cur && cur.div) return;
+      const u = snapAll(), [y, m, dd] = d.split('-').map(Number), neu = {y, m: m - 1, d: dd, t: tt, o: (z ? z + ' Uhr' : '') + (z && o ? ' · ' : '') + o, k: TKAT.includes(k) ? k : 'Übung', priv};
+      if (cur) Object.assign(cur, neu); else S.termine.push({...neu, id: 't' + (S.nid++)});
+      S.tmed = null; S.tw = d < isoDay(new Date()) ? 'v' : 'k'; done(cur ? 'Termin gespeichert' + (priv ? '' : ' – sofort auf der Website') : 'Termin angelegt' + (priv ? ' – nur intern' : ' – sofort auf der Website'), u); go('mtermine'); break; }
     case 'f-name': { const m = S.members[S.nch]; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.off) return; const vn = val(fm, 'vn'), nn = val(fm, 'nn');
       if (!vn || !nn) { $('#e-name').textContent = 'Bitte Vorname und Nachname angeben.'; (vn ? fm.elements.nn : fm.elements.vn).focus(); return; }
       if (vn === vnOf(m) && nn === nnOf(m)) { S.nch = null; render({keep:true}); break; }

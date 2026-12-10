@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 10.12.2026 · Lastenheft 1.57 · Demo v33 · `test_app.py` (897 Prüfungen) und `test_security.py` (75 Prüfungen)
+Stand 10.12.2026 · Lastenheft 1.58 · Demo v34 · `test_app.py` (914 Prüfungen) und `test_security.py` (75 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -34,8 +34,8 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-13 | Muss | Handbuch: Das PDF „Handbuch Mitgliederbereich“ ist nach dem Anmelden i… | Bereich „System“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-14 | Muss | Bearbeiten im Editor (B-19): Beiträge (Titel, Kategorie, Text, Fotos, … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 4× direkt, z. B. „Kommandant: alle Beiträge und Einsätze in der Übersicht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 7× direkt, z. B. „B-34/B-17: Name ändern lässt sich rückgängig machen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 7× direkt, z. B. „B-35/B-16: Löschen fragt an der Stelle nach“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 8× direkt, z. B. „B-35/B-17: Rückgängig nimmt das Wiederherstellen zurück“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-18 | Muss | Übersicht „Inhalte“ als Arbeitsliste, am Handy zuerst gedacht und ausg… | 9× direkt, z. B. „B-18: Statusfilter „Entwurf““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite (am Rechner re… | 8× direkt, z. B. „B-19: „Termin ändern“ springt direkt zur Veröffentlichu“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-20 | Muss | Grenzen gegen Missbrauch: Höchstlängen für alle Textfelder ohne Ausnah… | 1× direkt, z. B. „B-20: jedes Textfeld hat eine Höchstlänge“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -53,6 +53,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-32 | Muss | Empfänger und Versand der Rundmail: „An wen?“ – „Alle Benutzer“ (Stand… | 11× direkt, z. B. „B-32: Schritt 2 – „Alle Benutzer“ vorgewählt, mit Anzah“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-33 | Muss | Rundmail technisch: Versand über den Mail-Versand des Hosters (Kapitel… | 1× direkt, z. B. „B-33: verschickte Rundmail nur ansehen, als neue verwen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-34 | Muss | Vorname und Nachname: Jedes Konto hat Vorname und Nachname als getrenn… | 6× direkt, z. B. „B-34: ohne Nachname geht es nicht weiter, der Fokus spr“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-35 | Muss | Termine pflegen (Kommandanten, Vorstand, Admins), am Handy zuerst geda… | 17× direkt, z. B. „B-35: Chip „Termine“ in „Inhalte““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -64,7 +65,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | D-02 | Muss | Übernommen werden nur Datum, Uhrzeit (auf die Viertelstunde gerundet),… | 1× direkt, z. B. „Einsatz von Hand: Straße oder Hausnummer im Einsatzort “ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-03 | Muss | Zuordnung DIVERA-Stichwort → öffentliche Einsatzart mit Symbol, im Bac… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-04 | Muss | Veröffentlichung frühestens 2 Stunden nach dem Alarm (einstellbar), au… | Bereich „Einsatz von Hand“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
-| D-05 | Muss | Alle nicht-privaten Termine werden alle 15 Minuten übernommen, ebenso … | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
+| D-05 | Muss | Alle nicht-privaten Termine werden alle 15 Minuten übernommen, ebenso … | 1× direkt, z. B. „B-35/D-05: Termine aus DIVERA sind gekennzeichnet und n“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-06 | Muss | Der Zugangsschlüssel liegt nur auf dem Server. | Bereich „Freigabe und DIVERA“ | Code-Suche: Schlüssel nur in wp-config.php; Diagnosebericht ohne Schlüssel |
 | D-07 | Soll | Die Jahresstatistik wird automatisch aus den veröffentlichten Einsätze… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-08 | Muss | Fällt DIVERA aus, läuft die Website normal weiter. Der Fehler erschein… | 3× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
@@ -105,7 +106,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-01 | Muss | Startseite: Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mi… | 4× direkt, z. B. „[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-02 | Muss | Aktuelles: Beiträge als Liste mit Foto, filterbar nach Kategorie; zuer… | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-03 | Muss | Einsätze: Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über … | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-04 | Muss | Termine: Nicht-private DIVERA-Termine (D-05) mit Kategorien. Jubiläums… | 1× direkt, z. B. „F-04: Termine mit „Vormerken“ und Kalender-Abo“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-04 | Muss | Termine: Nicht-private DIVERA-Termine (D-05) und im Mitgliederbereich … | 2× direkt, z. B. „B-35/F-04: neuer Termin sofort auf der öffentlichen Sei“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-05 | Muss | Fahrzeuge & Technik: Neuestes Fahrzeug hervorgehoben. Je Fahrzeug eine… | „Fahrzeugseite zeigt alle Fotos inkl. Wechsellader“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-06 | Muss | Mitmachen: Formular ganz oben (Name, Telefon oder E-Mail, Interesse, D… | Bereich „Formulare“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-07 | Muss | Jugendfeuerwehr: Vorstellung, Gruppenstunde, Ansprechperson, Button „S… | 1× direkt, z. B. „F-07/L-11: Jugendfeuerwehr mit „Schnuppern“, Fotos nur “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -165,7 +166,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Frauen und Männer | 1× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-14 | Muss | Balken-Grafik | 12× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-15 | Muss | Anmeldeseite | 6× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-15 | Muss | Anmeldeseite | 7× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-03 | Muss | Beiträge zeitgesteuert veröffentlichen (B-29), auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
@@ -184,7 +185,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 177 Anforderungen. 150 prüft die Demo, 27 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 178 Anforderungen. 151 prüft die Demo, 27 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
