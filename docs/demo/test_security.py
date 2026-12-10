@@ -27,24 +27,25 @@ def rec(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' – ' + str(detail) if detail else ''))
 
 PUBLIC = ['start','jubilaeum','aktuelles','einsaetze','termine','buerger','foerdern','mitmachen','fahrzeuge','jugend','verein','partner','impressum','datenschutz','login']
-BACKR = ['redaktion','beitraege','seiten','einladen','planung','mitglieder','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
+BACKR = ['redaktion','beitraege','seiten','einladen','planung','mitglieder','rundmail','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
 # Erwarteter Zugriff je Rolle (Rollentabelle 2.5, E-01, E-05, E-08, B-12)
 ALLOWED = {
     'Mitglied': {'lernen'},
     'Autor': {'beitraege','planung','lernen'},
-    'Vorstand': {'seiten','lernen'},
-    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
-    'Administrator': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','system','lernen'},
+    'Vorstand': {'seiten','lernen','rundmail'},
+    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
+    'Administrator': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
     'publish':'frei', 'drop':'frei', 'q-restore':'frei', 'm-del-ok':'adm', 'revoke':'frei', 'resend':'frei', 'm-off-ok':'frei', 'm-on':'frei',
     'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'frei', 'lt-new':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt',
+    'rm-new':'rm', 'rm-tpl':'rm', 'rm-send-ok':'rm', 'rm-del':'rm', 'rm-wieder':'frei',
     'edit':'schreib', 'new':'schreib', 'hide':'schreib', 'h-restore':'schreib', 's-new':'schreib', 's-del-ok':'frei',
 }
-FORMS = {'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
+FORMS = {'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
 def may(role, need):
-    return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied'}[need]
+    return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied', 'rm': role in ('Administrator','Freigeber','Vorstand')}[need]
 
 XSS = ['<img src=x onerror="window.__x=1">', '"><svg onload="window.__x=1">', "'><script>window.__x=1</script>", '{{constructor.constructor("window.__x=1")()}}']
 SNAP = "JSON.stringify(window.__demo.state(), (k, v) => ['nid','toastT'].includes(k) ? undefined : v)"
