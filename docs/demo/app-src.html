@@ -1495,7 +1495,7 @@ V.beitraege = () => {
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
 const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
   return `<div class="card" id="aktionen"><h2 style="font-size:22px">Weitere Aktionen</h2>
-    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${o.hid || o.entw || (o.ab && o.ab > Date.now()) ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
+    ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${k === 'n' && o.ab && o.ab > Date.now() && !o.hid && canEdit(o) ? `<button class="btn o sm" data-act="to-draft" data-id="${esc(o.id)}" style="color:var(--ink)">Zurück in den Entwurf</button>` : ''}${o.hid || o.entw || (o.ab && o.ab > Date.now()) ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
     <span class="mini">Ausgeblendet = nicht mehr öffentlich, bleibt aber erhalten. Jede Aktion lässt sich rückgängig machen.</span></div>
     ${histHtml(k, o)}`; };
 const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div>
@@ -1526,7 +1526,8 @@ const planInfo = q => (q.ab && q.ab > Date.now()) || q.hv ? `<p class="mini plan
 const newsForm = (ed, pre) => { const red = isRed(), src = ed || pre, entw = !!(ed && ed.entw); if (entw) { pre = ed; ed = null; }
   const cats = ['Verein','Übung','Ausbildung','Jugendfeuerwehr','Bürgertipp']; if (src && src.cat && !cats.includes(src.cat)) cats.unshift(src.cat);
   const btn = ed ? (red ? 'Änderung zur Freigabe einreichen' : 'Änderungen speichern') : (red ? 'Zur Freigabe einreichen' : 'Veröffentlichen');
-  const hint = ed ? (red ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Deine Änderungen sind sofort online. Instagram wird nicht erneut gepostet.') : (red ? 'Du reichst Beiträge ein; der Kommandant gibt sie frei. Mit „Entwurf speichern“ bereitet ihr den Beitrag vorher gemeinsam vor.' : 'Du darfst freigeben und veröffentlichst direkt. Mit „Entwurf speichern“ bereitet ihr den Beitrag erst gemeinsam vor.');
+  const planAm = ed && ed.ab && ed.ab > Date.now() ? fmtTs(ed.ab).replace(', ', ' um ') : '';
+  const hint = planAm ? (red ? 'Der Kommandant gibt deine Änderung frei. Der Beitrag bleibt geplant: erscheint am ' + planAm + '.' : 'Geplant: erscheint am ' + planAm + '. Deine Änderungen erscheinen mit dem Beitrag – bis dahin ist nichts öffentlich.') : ed ? (red ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Deine Änderungen sind sofort online. Instagram wird nicht erneut gepostet.') : (red ? 'Du reichst Beiträge ein; der Kommandant gibt sie frei. Mit „Entwurf speichern“ bereitet ihr den Beitrag vorher gemeinsam vor.' : 'Du darfst freigeben und veröffentlichst direkt. Mit „Entwurf speichern“ bereitet ihr den Beitrag erst gemeinsam vor.');
   return `<form class="card${ed ? ' editing' : ''}" id="f-post" novalidate><h1 style="font-size:30px">${ed ? 'Beitrag bearbeiten' : entw ? 'Entwurf bearbeiten' : pre ? 'Beitrag überarbeiten' : 'Neuer Beitrag'}</h1>
       <input type="hidden" name="of" value="${ed ? esc(ed.id) : entw ? esc(pre.id) : ''}">
       ${f('Titel', `<input name="t" required maxlength="120" value="${src ? esc(src.t) : ''}">`)}
@@ -2550,6 +2551,9 @@ document.addEventListener('click', e => {
       else { S.article = v; if (route() === 'aktuelles') { render(); window.scrollTo(0, 0); } else go('aktuelles'); } break; }
     /* Freigabe */
     case 'publish': publish(id); break;
+    case 'to-draft': { const n = getC('n', id); if (!n || !canEdit(n) || !(n.ab && n.ab > Date.now())) break; const u = snapAll();
+      n.entw = true; delete n.ab; delete n.pub; hEv('n', n, 'Zurück in den Entwurf genommen (ohne Termin)');
+      done('Zurückgenommen – wieder ein Entwurf ohne Termin', u, null); render({keep:true}); break; }
     case 'post-draft': { const fm = $('#f-post'), err = $('#e-post'); if (!fm || !S.user) break; err.textContent = '';
       const t = val(fm, 't'); if (!t) { err.textContent = 'Bitte einen Titel eingeben.'; fm.elements.t.focus(); break; }
       const pv = planVals(fm); if (pv.err) { err.textContent = pv.err; break; }

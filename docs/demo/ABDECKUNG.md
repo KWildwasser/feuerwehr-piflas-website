@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 10.12.2026 · Lastenheft 1.52 · Demo v28 · `test_app.py` (840 Prüfungen) und `test_security.py` (72 Prüfungen)
+Stand 10.12.2026 · Lastenheft 1.53 · Demo v29 · `test_app.py` (843 Prüfungen) und `test_security.py` (72 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -47,7 +47,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-26 | Muss | Einladungsmail im Design der Website (B-01): Absender „Feuerwehr Pifla… | 3× direkt, z. B. „B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-27 | Muss | Einheitliche E-Mails: Alle Mails der Website – Einladung (B-26), Lerne… | 1× direkt, z. B. „B-27: Vorschau im Design der Einladung, offene Themen a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-28 | Muss | E-Mails verwalten (Admins, Bereich „System“ → „E-Mails“): jede Mail-Ar… | 3× direkt, z. B. „B-28: Karte „E-Mails“ mit allen acht Mail-Arten“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-29 | Muss | Geplant veröffentlichen und gemeinsam vorbereiten: Jeder Beitrag hat „… | 15× direkt, z. B. „B-29: „Sofort veröffentlichen“ ist Standard, dazu „Entw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-29 | Muss | Geplant veröffentlichen und gemeinsam vorbereiten: Jeder Beitrag hat „… | 18× direkt, z. B. „B-29: „Sofort veröffentlichen“ ist Standard, dazu „Entw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-30 | Muss | Hervorhebung auf der Startseite: Mit dem Häkchen „Auf der Startseite h… | 8× direkt, z. B. „B-30: Häkchen zeigt „Hervorheben bis“, 14 Tage vorbeleg“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
