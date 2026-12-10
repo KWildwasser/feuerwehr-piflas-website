@@ -465,6 +465,40 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .sgh{font-size:14px;margin:6px 0 -2px;color:var(--g2);text-transform:uppercase;letter-spacing:.05em}
 @media(prefers-reduced-motion:reduce){.drawer,.sheet,.push,.toast,.scrim,.fab{transition:none}.neu{animation:none}}
 /* Demo v28: B-29/B-30 */
+/* Demo v31: B-02 Benutzerverwaltung nach Rollen (Variante B) */
+.mkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mkpi>div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:2px}
+.mkpi b{font-size:30px;line-height:1;font-family:var(--fc,inherit)}
+.mkpi span{font-size:13px;color:var(--g2)}
+.mkpi .rot b{color:var(--rot)}
+.mgr{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.07);padding:0 12px 6px}
+.mgr>summary{min-height:48px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px;cursor:pointer;list-style:none}
+.mgr>summary::-webkit-details-marker{display:none}
+.mgr>summary::after{content:"▾";margin-left:auto;color:var(--g2)}
+.mgr[open]>summary::after{content:"▴"}
+.mgr.mziel{box-shadow:inset 0 0 0 2px var(--ink)}
+.mkonto{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie)}
+.mkonto[hidden]{display:none}
+.mkonto[draggable=true]{cursor:grab}
+.mav{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#6b6f75}
+.mav.r-Freigeber{background:#C50E1F}.mav.r-Vorstand{background:#5b2d91}.mav.r-Autor{background:#1f4f99}.mav.r-Administrator{background:#1d1f22}
+.mzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.pill.r-Freigeber{background:#FBE3E5;color:#9c0f1c}.pill.r-Vorstand{background:#EDE4F7;color:#5b2d91}.pill.r-Autor{background:#E2ECFB;color:#1f4f99}.pill.r-Administrator{background:#1d1f22;color:#fff}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap}
+.mpanel,.mdrop{flex-basis:100%;border-top:1px dashed var(--linie);margin-top:6px;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.mdrop{background:#FFF6D6;border-radius:10px;padding:10px 12px;border:0}
+.mschr{display:flex;gap:6px}.mschr span{flex:1;height:6px;border-radius:3px;background:#E3E0DA}.mschr span.an{background:var(--rot)}
+.ms{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ms[hidden]{display:none!important}
+.ms legend{font-size:22px;font-weight:800;margin-bottom:8px;padding:0}
+.mrk{display:flex;gap:12px;align-items:flex-start;border:2px solid #E3E0DA;border-radius:14px;padding:12px 14px;cursor:pointer}
+.mrk:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mrk input{width:22px;height:22px;margin-top:2px;accent-color:var(--rot);flex:none}
+.mrk b{display:block;font-size:17px}
+@media(max-width:759px){#mi-fab{position:fixed;right:16px;bottom:calc(140px + var(--sab));z-index:40;min-height:54px;padding:0 26px;font-size:17px;box-shadow:0 6px 16px rgba(197,14,31,.35)}}
+@media(min-width:1100px){.mrollen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.mrollen .mgr{min-height:200px}.mkpi{grid-template-columns:repeat(4,1fr)}section.band .wrap:has(.mrollen){max-width:1400px}}
+
 /* Demo v30: B-18/B-19 Arbeitsliste der Redaktion (Vorschlag A) */
 .isuch input{width:100%;min-height:48px;border:1.5px solid #B9BCC0;border-radius:24px;padding:10px 18px;font:inherit;font-size:16px;background:#fff;box-sizing:border-box}
 .reiter,.artl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px}
@@ -761,6 +795,7 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
    Regeln: Du-Form, N-13, keine externen Anfragen. Nach jeder Änderung build.py und test_app.py ausführen. */
 {
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I = {
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -919,6 +954,7 @@ const ACC = [
   {n:'Sabine Beispiel', m:'sabine@beispiel.de', r:'Freigeber'},
   {n:'Erika Musterfrau', m:'erika@beispiel.de', r:'Administrator'},
   {n:'Felix Probst', m:'felix@beispiel.de', r:'Administrator', akt:false},
+  {n:'Karl Vorstand', m:'karl@beispiel.de', r:'Vorstand'},
   {n:'Jonas Beispiel', m:'jonas@beispiel.de', r:'Autor'},
   {n:'Mia Muster', m:'mia@beispiel.de', r:'Autor'},
   {n:'Lukas Schreiber', m:'lukas@beispiel.de', r:'Autor'},
@@ -1022,8 +1058,6 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
   queue: [
     {kind:'news', id:'n1', cat:'Übung', t:'Leistungsprüfung erfolgreich abgelegt', txt:'Unsere Gruppe hat die Leistungsprüfung „Die Gruppe im Löscheinsatz“ bestanden. Herzlichen Glückwunsch!', von:'Jonas Beispiel (Redaktion)', by:'Jonas Beispiel', ig:true, imgs:[]},
     {kind:'news', id:'n2', cat:'Jugendfeuerwehr', t:'Jugendfeuerwehr beim Wissenstest', txt:'[Anzahl] Jugendliche haben den Wissenstest bestanden. Fotos nur mit Einwilligung der Eltern.', von:'Mia Muster (Redaktion)', by:'Mia Muster', ig:false, imgs:[]},
-    {kind:'change', id:'c1', k:'fz', tid:'fz_mtw', vals:{d:'[Fahrzeugtyp] · Mannschaftstransport für [Anzahl] Personen, auch für die Jugendfeuerwehr'}, note:'Einsatzzweck ergänzt', von:'Lukas Schreiber (Redaktion)', by:'Lukas Schreiber'},
-    {kind:'change', id:'c2', k:'v', tid:'verein', vals:{chronik:null}, note:'Meilenstein ergänzt', von:'Jonas Beispiel (Redaktion)', by:'Jonas Beispiel'}
   ],
   topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, lprog: {}, quiz: null,
   er: {an: true, stufen: [{art:'neu', tag:1}], uhr: '18:00', nach: 2, log: []}, erv: false, erj: false, mtx: {}, mav: null, mae: null, dropped: [], hist: {}, seedH: true, rl: {}, t0, mails: [], mailed: [], mview: null,
@@ -1036,7 +1070,7 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
     {d:'13.12.', t:'Jugendfeuerwehr: Jahresrückblick', w:'Mia Muster', s:'Idee'}
   ]};
   st.results = seedRes(st);
-  st.queue[3].vals.chronik = st.verein.chronik.slice(0, 1).concat([{y:'[Jahr]', t:'Einweihung des Gerätehauses in der Gartenstraße', x:'[Jahr und Details bitte ergänzen]'}], st.verein.chronik.slice(1));
+  /* Lastenheft 1.55: keine Seiten-Vorschläge der Redaktion mehr in der Freigabe */
   return st; };
 S = fresh();
 const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) delete IMG[k]; }); Object.assign(IMG, IMG0); };
@@ -1044,11 +1078,12 @@ const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) del
 const ROLES = {
   'Freigeber': {label:'Kommandant', tabs:['redaktion','beitraege','seiten','lernen','mitglieder']},
   'Administrator': {label:'Admin', tabs:['redaktion','beitraege','seiten','lernen','mitglieder','system']},
-  'Autor': {label:'Redaktion', tabs:['beitraege','seiten','lernen']},
+  'Vorstand': {label:'Vorstand', tabs:['seiten','lernen']},
+  'Autor': {label:'Redaktion', tabs:['beitraege','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
 };
-const RL = {Administrator:'Admin', Freigeber:'Kommandant', Autor:'Redaktion', Mitglied:'Mitglied'};
+const RL = {Administrator:'Admin', Freigeber:'Kommandant', Vorstand:'Vorstand', Autor:'Redaktion', Mitglied:'Mitglied'};
 const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren']];
 const MENU = [['Aktuell', ['aktuelles','einsaetze','termine']], ['Mitmachen', ['mitmachen','jugend','foerdern']], ['Ratgeber', ['buerger']], ['Über uns', ['verein','fahrzeuge','partner']]];
 const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
@@ -1057,8 +1092,8 @@ const menuHtml = r => { const pl = Object.fromEntries(pubList()); const a = k =>
 const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.slice(1)] : PUB;
 const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
-const TABOF = {editor:'beitraege', fotos:'seiten', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
-const TITLE = {editor:'Bearbeiten', fotos:'Fotos', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
+const TABOF = {editor:'beitraege', einladen:'mitglieder', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
+const TITLE = {editor:'Bearbeiten', einladen:'Einladen', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
 
 /* ---------- Bausteine ---------- */
 const route = () => (location.hash || '#start').slice(1);
@@ -1313,7 +1348,7 @@ V.login = () => {
       <button type="button" class="lnk" data-act="pw-forgot" aria-expanded="${!!S.pwf}">Passwort vergessen?</button>
       <span class="mini" id="demo-konten">Demo-Konten, Passwort beliebig: max@beispiel.de (Kommandant), erika@beispiel.de (Admin), jonas@beispiel.de (Redaktion), anna@beispiel.de (Mitglied)</span></form>
     ${S.pwf ? `<form class="card" id="f-pw" novalidate><b>Passwort zurücksetzen</b>${f('Deine E-Mail', '<input name="m" type="email" required autocomplete="username" maxlength="120">')}<p class="err" id="e-pw"></p><button class="btn" type="submit">Link schicken</button><span class="mini">Der Link gilt einmalig 1 Stunde. Danach legst du ein neues Passwort fest.</span></form>` : ''}
-    <div class="card stack" id="quick"><b>Schnell-Anmeldung für die Demo</b><span class="mini">Ohne E-Mail und Code – einfach ein Beispielkonto wählen:</span><div class="row2 ql"><button class="btn o sm" type="button" data-act="quick-login" data-role="Freigeber" style="color:var(--ink)">Kommandant</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Administrator" style="color:var(--ink)">Admin</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Autor" style="color:var(--ink)">Redaktion</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Mitglied" style="color:var(--ink)">Mitglied</button></div>
+    <div class="card stack" id="quick"><b>Schnell-Anmeldung für die Demo</b><span class="mini">Ohne E-Mail und Code – einfach ein Beispielkonto wählen:</span><div class="row2 ql"><button class="btn o sm" type="button" data-act="quick-login" data-role="Freigeber" style="color:var(--ink)">Kommandant</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Administrator" style="color:var(--ink)">Admin</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Vorstand" style="color:var(--ink)">Vorstand</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Autor" style="color:var(--ink)">Redaktion</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Mitglied" style="color:var(--ink)">Mitglied</button></div>
     </div><span class="mini">Kein Konto? Konten werden nur per Einladung durch die Admins vergeben.</span></div></div>`);
 };
 
@@ -1322,6 +1357,7 @@ V.login = () => {
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
 const isRed = () => !!S.user && S.user.role === 'Autor';
+const isVor = () => !!S.user && S.user.role === 'Vorstand';
 /* Lastenheft 1.46: Redaktion sieht und bearbeitet alle Beiträge (über die Freigabe), Einsatzberichte nur Kommandant und Admin */
 const canEdit = n => !!S.user;
 const nImgs = n => n.imgs && n.imgs.length ? n.imgs : (n.img ? [n.img] : []);
@@ -1678,7 +1714,7 @@ const itemForm = (k, o) => { const nw = !o, x = o || {}, img = S.sdraft !== unde
     ${f('Was hast du geändert? (optional, erscheint im Verlauf)', '<input name="note" maxlength="200">')}
     <label class="chk"><input type="checkbox" name="ok" required><span class="ct">Geprüft: Bildrechte geklärt, keine Kennzeichen oder erkennbaren Personen ohne Einverständnis.</span></label>
     <p class="err" id="e-item"></p><button class="btn" type="submit">${sBtn()}</button><button class="btn o" type="button" data-act="s-cancel" style="color:var(--ink)">Abbrechen</button><span class="mini">${sHint()}</span></form>`; };
-const itemCard = (k, o) => { const key = hk(k, o.id), may = !isRed();
+const itemCard = (k, o) => { const key = hk(k, o.id), may = isAdm() || isKdt();
   if (S.sed === key) return itemForm(k, o);
   return `<div class="card sitem" data-key="${esc(key)}"><div style="display:flex;gap:12px;align-items:center">${o.img && IMG[o.img] ? `<img src="${IMG[o.img]}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none">` : '<span class="ph" style="width:72px;height:72px;min-height:0;flex:none;font-size:12px;padding:4px">Foto folgt</span>'}<span style="min-width:0"><b>${esc(o.n)}</b>${o.neu ? ' <span class="tag" style="background:var(--rot);color:#fff">Neu</span>' : ''}<span class="mini" style="display:block">${esc(k === 'fz' ? (o.kurz || '') : o.alt || '')}${pending(k, o) ? ' · Änderung wartet auf Freigabe' : ''}</span></span></div>
     ${S.sdel === key ? `<div class="stat" style="font-size:15px;padding:10px 12px" id="sdel-box"><b>„${esc(o.n)}“ entfernen?</b> Verschwindet sofort von der Website. 30 Tage lang kannst du es unten wiederherstellen.</div><div class="row2"><button class="btn sm" data-act="s-del-ok" data-key="${esc(key)}">Ja, entfernen</button><button class="btn o sm" data-act="s-del-no" style="color:var(--ink)">Abbrechen</button></div>`
@@ -1708,7 +1744,7 @@ V.seiten = () => { const sp = S.sp, red = isRed();
   return sec(`<h1 style="font-size:40px">Seiten</h1><p style="color:var(--grau)">Texte, Chronik und Fahrzeuge pflegen – ohne Programmieren.${red ? ' Deine Änderungen gehen zur Freigabe an den Kommandanten.' : ''}</p>
     <div class="chips" id="spchips" role="group" aria-label="Bereich">${SP.map(([k, l]) => `<button class="chip" data-act="sp" data-v="${k}" aria-pressed="${sp === k}">${l}</button>`).join('')}</div>
     ${body}
-    ${isAdm() ? '<a class="card plink" href="#fotos"><b>Alle Fotos der Website</b><span>Fotos zentral ersetzen oder entfernen</span></a>' : ''}`); };
+    `); };
 const mediaGroups = () => {
   const g = [['Beiträge', []], ['Seiten', []], ['Fahrzeuge & Technik', []], ['Instagram-Vorschau', []]], seen = {};
   const add = (i, k, w) => { if (!k || !(k in IMG)) return; if (seen[k]) { seen[k].w.push(w); return; } seen[k] = {k, w:[w]}; g[i][1].push(seen[k]); };
@@ -1793,8 +1829,9 @@ V.system = () => {
 const INV = {
   Mitglied: {zfa:'', los:'Öffne das aktuelle Monatsthema und mach den kurzen Test.', kann:['jeden Monat ein neues Lernthema anschauen – in etwa zehn Minuten, gern auch am Handy.', 'dein Wissen mit fünf kurzen Fragen testen. Ab vier richtigen hast du bestanden.', 'jederzeit sehen, welche Themen du schon gemacht hast. Deine Ergebnisse sehen nur du und die Kommandanten.']},
   Autor: {zfa:'empfohlen', los:'Schreib deinen ersten Beitrag, zum Beispiel über die letzte Übung.', kann:['Beiträge mit Fotos schreiben – über Übungen, Feste oder Lehrgänge. Ein Kommandant schaut drüber und stellt sie online.', 'Änderungen an Fahrzeugen, Chronik und Verein vorschlagen.', 'bei den monatlichen Lernthemen mitmachen.']},
+  Vorstand: {zfa:'pflicht', los:'Schau unter „Seiten“, ob Verein, Vorstandschaft und Chronik noch stimmen.', kann:['den Verein mit der Vorstandschaft, die Chronik und die Fahrzeuge auf der Website pflegen – deine Änderungen sind sofort online.', 'neue Fahrzeuge mit Foto vorstellen, etwa als „Neu im Fuhrpark“.', 'bei den monatlichen Lernthemen mitmachen.']},
   Freigeber: {zfa:'pflicht', los:'Schau in die Freigabe – dort wartet, was die Redaktion eingereicht hat.', kann:['Beiträge, Einsatzberichte und Änderungen freigeben. Wartet etwas, bekommst du eine kurze Mail.', 'selbst schreiben, Einsätze von Hand anlegen und alle Seiten pflegen.', 'Lernthemen mit dem Assistenten anlegen und im Lernstand sehen, welche Themen sich für den Übungsabend lohnen.']},
-  Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen sowie Fotos verwalten.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
+  Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
 /* Lastenheft 1.49: Benutzername = E-Mail-Adresse */
 const invLogin = m => m.m.toLowerCase();
 const invMail = m => { const r = INV[m.r] || INV.Mitglied, von = S.user ? S.user.name : 'die Admins';
@@ -1811,28 +1848,51 @@ const invMail = m => { const r = INV[m.r] || INV.Mitglied, von = S.user ? S.user
     <p class="mini imf">Du bekommst diese Mail, weil ${esc(von)} dich eingeladen hat. Fragen? Melde dich einfach bei ${esc(von)}. Falls du mit der Mail nichts anfangen kannst, ignoriere sie – ohne Passwort entsteht kein Zugang.<br><br><b>Feuerwehr Piflas e.V.</b></p></div></article>`; };
 const invBox = () => { const m = S.imail && S.members.find(x => x.m === S.imail && x.inv); return m ? `<div class="tip" style="background:#E8EEF7;padding:12px"><span style="font-size:15px"><b>Nur Demo:</b> So sieht die Einladungsmail an ${esc(m.n)} aus. Die echte Website verschickt sie beim Einladen und bei „Erneut senden“.</span></div>${invMail(m)}` : ''; };
 const cntR = r => S.members.filter(m => m.r === r && !m.inv && !m.off).length;
-V.mitglieder = () => sec(`<h1 style="font-size:40px">Mitglieder</h1>
-  <div class="stat" style="font-size:15px" id="rollen"><b>Jedes Konto hat genau eine Rolle.</b> Aktiv: ${cntR('Freigeber')} Kommandanten · ${cntR('Administrator')} Admins · ${cntR('Autor')} Redaktion · ${cntR('Mitglied')} Mitglieder (nur Lernen). Es gibt immer mindestens zwei Admins.</div>
-  <form class="card" id="f-invite" novalidate><h2 style="font-size:26px">Neues Mitglied einladen</h2>
-    ${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}
-    ${f('Rolle', '<select name="r"><option value="Autor">Redaktion</option><option value="Freigeber">Kommandant</option><option value="Mitglied">Mitglied · nur Lernen</option></select>')}
-    <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label>
-    <p class="err" id="e-invite"></p><button class="btn" type="submit">Einladung senden</button><span class="mini">Link 48 Std. gültig; das Mitglied legt sein Passwort selbst fest.</span></form>
+/* B-02 (Lastenheft 1.55): Benutzerverwaltung nach Rollen – Kennzahlen, Zu tun, Gruppen, Rolle am Konto, Ziehen am Rechner */
+const RTXT_D = {Mitglied:'Lesen und lernen – die meisten Aktiven.', Autor:'Beiträge schreiben und einreichen, alle Beiträge bearbeiten (über die Freigabe), lernen.', Vorstand:'Verein, Chronik und Fahrzeuge auf der Website pflegen, lernen. 2-Faktor-Anmeldung ist Pflicht.', Freigeber:'Freigeben, Mitglieder verwalten, Lernthemen anlegen, Seiten pflegen. 2-Faktor-Anmeldung ist Pflicht.', Administrator:'Alles, dazu System und Einstellungen.'};
+const GR_D = [['Freigeber', 'Kommandanten'], ['Vorstand', 'Vorstand'], ['Autor', 'Redaktion'], ['Mitglied', 'Mitglieder']];
+const kz = n => String(n).split(/\s+/).slice(0, 2).map(x => x.charAt(0).toUpperCase()).join('');
+const mAsk = (m, i) => `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
+const mRow = (m, i) => { const ich = m.n === S.user.name, adm = m.r === 'Administrator', darf = !ich && !adm, zieh = darf && !m.inv && !m.off;
+  const meta = `<span class="pill r-${esc(m.r)}">${esc(RL[m.r] || m.r)}</span><span class="mini ${m.inv ? 'st-wait' : 'st-ok'}">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : '<span class="mini">Aktiver Feuerwehrdienst</span>'}`;
+  const btns = m.inv ? `<button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button>` : m.off ? `<button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button>` : '';
+  const auf = darf && !m.off ? `<button class="btn o sm" data-act="r-edit" data-i="${i}" aria-expanded="${S.rch === i}" style="color:var(--ink)">Rolle ▸</button>` : '';
+  const panel = S.rch === i && darf ? `<div class="mpanel">${roleEd(m, i)}<div class="row2">${m.inv ? `<button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--rot-d)">Zurückziehen</button>` : `<button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--rot-d)">Austritt: deaktivieren</button>`}</div></div>` : '';
+  const hinweis = ich ? '<span class="mini">Deine eigene Rolle ändert jemand anderes.</span>' : adm ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>' : '';
+  return `<div class="mkonto" data-n="${esc(m.n)}" data-i="${i}"${zieh ? ' draggable="true"' : ''}><span class="mav r-${esc(m.r)}" aria-hidden="true">${esc(kz(m.n))}</span><span class="mzt"><b>${esc(m.n)}${ich ? ' (du)' : ''}</b><span class="mmeta">${meta}</span>${hinweis}</span><span class="mbtns">${btns}${auf}</span>${panel}${S.moff === i ? mAsk(m, i) : ''}${adm && isAdm() && !ich && !m.off ? offEd(m, i) : ''}</div>`; };
+const mGruppe = (id, titel, liste, rolle) => `<details class="mgr" id="mg-${id}"${rolle ? ` data-rolle="${rolle}"` : ''} open><summary>${esc(titel)} <span class="mini">(${liste.length})</span></summary>${S.mdrop && S.mdrop.r === rolle ? (() => { const m = S.members[S.mdrop.i]; return `<div class="mdrop" id="m-drop"><p style="margin:0"><b>${esc(m.n)}</b> wird <b>${esc(RL[rolle])}</b>?</p><span class="mini">${esc(RTXT_D[rolle])}</span><div class="row2"><button class="btn sm" data-act="m-drop-ja" data-i="${S.mdrop.i}" data-r="${rolle}">Ja, Rolle ändern</button><button class="btn o sm" data-act="m-drop-no" style="color:var(--ink)">Abbrechen</button></div></div>`; })() : ''}${liste.map(([m, i]) => mRow(m, i)).join('') || '<p class="leer" style="margin:6px 0">Niemand.</p>'}</details>`;
+V.mitglieder = () => { const all = S.members.map((m, i) => [m, i]), aktiv = all.filter(([m]) => !m.inv && !m.off), ein = all.filter(([m]) => m.inv), zfa = aktiv.filter(([m]) => /Pflicht/.test(m.s || ''));
+  const kpi = [[aktiv.length, 'aktive Konten', ''], [aktiv.filter(([m]) => m.akt !== false).length, 'im aktiven Feuerwehrdienst', ''], [ein.length, ein.length === 1 ? 'Einladung offen' : 'Einladungen offen', ein.length ? 'rot' : ''], [zfa.length, '2-Faktor fehlt (Pflicht)', zfa.length ? 'rot' : '']];
+  const zutun = ein.map(([m, i]) => `<div class="li" style="align-items:center;gap:10px"><span style="flex:1"><b>${esc(m.n)}:</b> ${esc(m.s)}</span><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button></div>`).concat(zfa.map(([m]) => `<div class="li"><span><b>${esc(m.n)}:</b> 2-Faktor-Anmeldung fehlt – wird beim nächsten Anmelden verlangt.</span></div>`));
+  return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Mitglieder</h1><a class="btn" href="#einladen" id="mi-fab">+ Einladen</a></div>
+  <div class="mkpi" id="m-kpi">${kpi.map(([n, l, c]) => `<div class="${c}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  ${zutun.length ? `<div class="card" id="m-zutun" style="gap:6px"><h2 style="font-size:22px">Zu tun</h2>${zutun.join('')}</div>` : ''}
   ${invBox()}
-  <h2 style="font-size:26px">Alle Konten <span class="mini">(Beispiel)</span></h2>
-  <div class="stack" id="mlist">${S.members.map((m, i) => `<div class="card" style="gap:6px${m.inv ? ';border-style:dashed' : ''}"><div class="sh"><b>${esc(m.n)}</b><span class="tag t-bma">${esc(RL[m.r] || m.r)}</span></div><span class="${m.inv ? 'st-wait' : 'st-ok'}" style="font-size:15px">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : ''}${m.inv ? `<div class="row2"><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button><button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--ink)">Zurückziehen</button></div>` : m.off ? `<div class="row2"><button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button></div>` : roleEd(m, i) + offEd(m, i)}</div>`).join('')}</div>`);
+  <label class="f">Suchen<input type="search" id="m-q" placeholder="Name oder E-Mail" autocomplete="off" maxlength="80"></label>
+  <div class="stack" id="konten" style="gap:10px"><div class="mrollen">${GR_D.map(([r, t]) => mGruppe(r, t, aktiv.filter(([m]) => m.r === r), r)).join('')}</div>
+  ${mGruppe('admin', 'Admins', aktiv.filter(([m]) => m.r === 'Administrator'))}${mGruppe('eingeladen', 'Eingeladen', ein)}${mGruppe('aus', 'Ausgetreten', all.filter(([m]) => m.off))}</div>
+  <p class="mini" style="margin:0">Jedes Konto hat genau eine Rolle. Am Rechner: ein Konto in eine andere Spalte ziehen ändert die Rolle – nach einer Nachfrage. Die Rolle Admin vergibt ein Admin nur im WordPress-Backend.</p>`); };
+/* Einladen in drei Schritten: Person → Rolle → Prüfen (B-01, B-02) */
+V.einladen = () => sec(`<a class="btn o sm" href="#mitglieder" style="align-self:flex-start;color:var(--ink)">← Zur Übersicht</a>
+  <form class="card" id="f-invite" novalidate data-s="1"><h1 style="font-size:34px">Einladen</h1><div class="mschr" aria-hidden="true"><span class="an"></span><span></span><span></span></div><span class="mini" id="ew-n">Schritt 1 von 3</span>
+    <fieldset class="ms" data-s="1"><legend>Wen lädst du ein?</legend>${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}<div class="row2"><button class="btn" type="button" data-act="ew-weiter">Weiter: Rolle</button></div></fieldset>
+    <fieldset class="ms" data-s="2" hidden><legend>Welche Rolle bekommt <span id="ew-vn">die Person</span>?</legend>${ROPT.map(([v, l]) => `<label class="mrk"><input type="radio" name="r" value="${v}"${v === 'Mitglied' ? ' checked' : ''}><span><b>${esc(RL[v])}</b><span class="mini">${esc(RTXT_D[v])}</span></span></label>`).join('')}
+      <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="button" data-act="ew-weiter">Weiter: Prüfen</button></div></fieldset>
+    <fieldset class="ms" data-s="3" hidden><legend>Prüfen und senden</legend><div class="stat" id="ew-pruefen" style="font-size:15px"></div><span class="mini">Link 48 Std. gültig; die Person legt ihr Passwort selbst fest. Kommandanten, Vorstand und Admins richten beim ersten Anmelden die 2-Faktor-Anmeldung ein.</span><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Einladung senden</button></div></fieldset>
+    <p class="err" id="e-invite"></p></form>`);
+const ewSchritt = (fm, n) => { fm.dataset.s = n; fm.querySelectorAll('.ms').forEach(x => { x.hidden = +x.dataset.s !== n; }); fm.querySelectorAll('.mschr span').forEach((x, k) => x.classList.toggle('an', k < n)); $('#ew-n').textContent = 'Schritt ' + n + ' von 3'; };
 /* Austritt (B-08): Konto deaktivieren statt löschen – Beiträge bleiben, Anmelden geht nicht mehr; nie unter zwei Admins (A-08) */
 const offEd = (m, i) => m.n === S.user.name || S.rch === i || (m.r === 'Administrator' && !isAdm()) ? '' : S.moff !== i ? `<div class="row2"><button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--ink)">Deaktivieren (Austritt)</button></div>`
   : `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
 /* Rolle ändern (B-02): nur Admins, nie die eigene Rolle, immer mindestens zwei Admins (A-08) */
 /* Die Rolle Admin wird nur im WordPress-Backend vergeben (Lastenheft 1.48) */
-const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Freigeber','Kommandant']];
+const ROPT = [['Mitglied','Mitglied · nur Lernen'],['Autor','Redaktion'],['Vorstand','Vorstand'],['Freigeber','Kommandant']];
 const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene Rolle ändert jemand anderes.</span>'
   : m.r === 'Administrator' ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>'
   : S.rch !== i ? `<div class="row2"><button class="btn o sm" data-act="r-edit" data-i="${i}" style="color:var(--ink)">Rolle ändern</button></div>`
   : `<form id="f-role" class="stack" style="gap:8px" novalidate>${f('Neue Rolle für ' + esc(m.n), `<select name="r">${ROPT.map(([v, l]) => `<option value="${v}"${m.r === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}
     <label class="chk"><input type="checkbox" name="akt"${m.akt !== false ? ' checked' : ''}><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label>
-    <p class="err" id="e-role"></p><span class="mini">Gilt sofort. Für Admin und Kommandant ist die 2-Faktor-Anmeldung Pflicht. Lernergebnisse bleiben erhalten.</span>
+    <p class="err" id="e-role"></p><span class="mini" id="r-txt">${esc(RTXT_D[m.r] || '')}</span><span class="mini">Gilt sofort. Für Admin, Kommandant und Vorstand ist die 2-Faktor-Anmeldung Pflicht. Lernergebnisse bleiben erhalten.</span>
     <div class="row2"><button class="btn sm" type="submit">Speichern</button><button class="btn o sm" type="button" data-act="r-no" style="color:var(--ink)">Abbrechen</button></div></form>`;
 
 
@@ -2347,9 +2407,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['redaktion','beitraege','editor','seiten','fotos','planung','mitglieder','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
+const BACKR = ['redaktion','beitraege','editor','seiten','einladen','planung','mitglieder','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => ROLES[S.user.role].tabs.includes(TABOF[r] || r) && (r !== 'fotos' || isAdm()) && (r !== 'editor' || !!S.ed) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => ROLES[S.user.role].tabs.includes(TABOF[r] || r) && (r !== 'editor' || !!S.ed) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2536,7 +2596,7 @@ function saveOrSubmit(k, o, vals, note) {
    Die echte Website prüft genauso auf dem Server (Capability je Aktion); die Demo-Steuerung meldet sich selbst passend an. */
 const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
 const NEED = {publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
-  'm-del':'adm', 'm-del-ok':'adm', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
+  'm-del':'adm', 'm-del-ok':'adm', 'm-drop-ja':'frei', 'ew-weiter':'frei', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
@@ -2728,9 +2788,9 @@ document.addEventListener('click', e => {
     case 's-edit': S.sed = b.dataset.key; S.sdraft = undefined; render({keep:true}); setTimeout(() => { const t = $('#f-item'); if (t) { t.scrollIntoView({block:'start'}); window.scrollBy(0, -70); } }, 30); break;
     case 's-cancel': S.sed = null; S.sdraft = undefined; render({keep:true}); break;
     case 's-img-rm': S.sdraft = null; sThumb(); break;
-    case 's-del': if (isRed()) break; S.sdel = b.dataset.key; render({keep:true}); break;
+    case 's-del': if (!(isAdm() || isKdt())) break; S.sdel = b.dataset.key; render({keep:true}); break;
     case 's-del-no': S.sdel = null; render({keep:true}); break;
-    case 's-del-ok': { if (isRed()) break; const [k, oid] = b.dataset.key.split(':'), c = getC(k, oid); S.sdel = null; if (!c) break; const u = snapAll();
+    case 's-del-ok': { if (!(isAdm() || isKdt())) break; const [k, oid] = b.dataset.key.split(':'), c = getC(k, oid); S.sdel = null; if (!c) break; const u = snapAll();
       const L = k === 'fz' ? S.fz : S.ger, i = L.indexOf(c); L.splice(i, 1); hEv(k, c, 'Entfernt (30 Tage wiederherstellbar)'); S.trash.unshift({k, item:c, i});
       done('„' + c.n + '“ entfernt – 30 Tage wiederherstellbar', u, [k, c.id]); render({keep:true}); break; }
     case 'row-add': case 'row-rm': { const fm = $('#' + b.dataset.f); if (!fm) break; const rows = formRows(fm);
@@ -2751,7 +2811,18 @@ document.addEventListener('click', e => {
     /* Mitglieder */
     case 'r-edit': S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
     case 'r-no': S.rch = null; render({keep:true}); break;
-    case 'm-off': S.moff = +b.dataset.i; render({keep:true}); break;
+    case 'ew-weiter': case 'ew-zurueck': { const fm = $('#f-invite'), n = +fm.dataset.s, e = $('#e-invite'); e.textContent = '';
+      if (act === 'ew-zurueck') { ewSchritt(fm, n - 1); break; }
+      if (n === 1 && (!val(fm, 'n') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(fm, 'm')))) { e.textContent = 'Bitte Name und gültige E-Mail-Adresse angeben.'; (val(fm, 'n') ? fm.elements.m : fm.elements.n).focus(); break; }
+      if (n === 1) $('#ew-vn').textContent = val(fm, 'n').split(/\s+/)[0];
+      if (n === 2) { const r = fm.elements.r.value; $('#ew-pruefen').innerHTML = `<b>${esc(val(fm, 'n'))}</b> (${esc(val(fm, 'm'))}) bekommt eine Einladung als <b>${esc(RL[r])}</b>${fm.elements.akt.checked ? ', im aktiven Feuerwehrdienst' : ''}.<br><span class="mini">${esc(RTXT_D[r])}</span>`; }
+      ewSchritt(fm, n + 1); break; }
+    case 'm-drop-no': S.mdrop = null; render({keep:true}); break;
+    case 'm-drop-ja': { const m = S.members[+b.dataset.i], r = b.dataset.r; S.mdrop = null; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.r === r) { render({keep:true}); break; }
+      const u = snapAll(), was = RL[m.r], d = today(); m.r = r;
+      m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (['Freigeber', 'Vorstand'].includes(r) ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
+      done('Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
+    case 'm-off': S.moff = +b.dataset.i; S.rch = null; render({keep:true}); break;
     case 'm-off-no': S.moff = null; render({keep:true}); break;
     case 'm-off-ok': { const m = S.members[+b.dataset.i]; S.moff = null; if (!m || m.n === S.user.name) { render({keep:true}); break; }
       if (m.r === 'Administrator' && cntR('Administrator') <= 2) { toast('Es muss immer mindestens zwei Admins geben.'); render({keep:true}); break; }
@@ -2971,12 +3042,12 @@ document.addEventListener('submit', e => {
       if (m.r === 'Administrator' && r !== 'Administrator' && cntR('Administrator') <= 2) { $('#e-role').textContent = 'Es muss immer mindestens zwei Admins geben. Lade zuerst eine weitere Person als Admin ein.'; return; }
       if (r === m.r && akt === (m.akt !== false)) { S.rch = null; render({keep:true}); break; }
       const u = snapAll(), was = RL[m.r]; m.r = r; m.akt = akt; const d = today();
-      m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (r === 'Administrator' || r === 'Freigeber' ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
+      m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (['Administrator', 'Freigeber', 'Vorstand'].includes(r) ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
       S.rch = null; done(was === RL[r] ? 'Aktiver Feuerwehrdienst für ' + m.n + ' geändert' : 'Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
     case 'f-invite': {
       if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
       S.members.push({n: val(fm,'n'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});
-      done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); render({keep:true}); break;
+      done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); go('mitglieder'); window.scrollTo(0, 0); break;
     }
   }
 });
@@ -2985,6 +3056,14 @@ window.addEventListener('scroll', () => { const y = window.scrollY; if (Math.abs
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('#scrim').addEventListener('click', closeAll);
 /* Suche in „Inhalte“: filtert sofort beim Tippen, ohne die Seite neu aufzubauen */
+document.addEventListener('input', e => { if (e.target.id === 'm-q') { const q = e.target.value.trim().toLowerCase(); $$('#konten .mkonto').forEach(z => { z.hidden = !!q && !z.textContent.toLowerCase().includes(q) && !(S.members[+z.dataset.i] || {m: ''}).m.toLowerCase().includes(q); }); } });
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#f-role') && e.target.name === 'r') { const t = $('#r-txt'); if (t) t.textContent = RTXT_D[e.target.value] || ''; } });
+let mZieh = null;
+document.addEventListener('dragstart', e => { const z = e.target.closest && e.target.closest('.mkonto[draggable=true]'); if (!z) return; mZieh = +z.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(mZieh)); });
+document.addEventListener('dragover', e => { const g = mZieh !== null && e.target.closest && e.target.closest('.mgr[data-rolle]'); if (g) { e.preventDefault(); $$('.mgr').forEach(x => x.classList.toggle('mziel', x === g)); } });
+document.addEventListener('dragend', () => { mZieh = null; $$('.mgr').forEach(x => x.classList.remove('mziel')); });
+document.addEventListener('drop', e => { const g = mZieh !== null && e.target.closest && e.target.closest('.mgr[data-rolle]'), i = mZieh; mZieh = null; $$('.mgr').forEach(x => x.classList.remove('mziel')); if (!g) return; e.preventDefault();
+  const m = S.members[i]; if (!m || m.r === g.dataset.rolle || !(isAdm() || isKdt())) return; S.mdrop = {i, r: g.dataset.rolle}; render({keep:true}); });
 document.addEventListener('input', e => { if (e.target.form && e.target.form.id === 'f-post') edSichern(); if (e.target.id === 'q') { S.flt.q = e.target.value; S.flt.n = 20; updRes(); } if (e.target.id === 'li-q') { S.li.q = e.target.value; $('#li-list').innerHTML = liList(); } });
 document.addEventListener('change', e => { const fm = e.target.form;
   if (!fm || fm.id !== 'f-post' || !['hv', 'pd', 'pw'].includes(e.target.name)) return;

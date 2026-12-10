@@ -27,13 +27,14 @@ def rec(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' – ' + str(detail) if detail else ''))
 
 PUBLIC = ['start','jubilaeum','aktuelles','einsaetze','termine','buerger','foerdern','mitmachen','fahrzeuge','jugend','verein','partner','impressum','datenschutz','login']
-BACKR = ['redaktion','beitraege','seiten','fotos','planung','mitglieder','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
+BACKR = ['redaktion','beitraege','seiten','einladen','planung','mitglieder','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
 # Erwarteter Zugriff je Rolle (Rollentabelle 2.5, E-01, E-05, E-08, B-12)
 ALLOWED = {
     'Mitglied': {'lernen'},
-    'Autor': {'beitraege','seiten','planung','lernen'},
-    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
-    'Administrator': {'redaktion','beitraege','seiten','fotos','planung','mitglieder','system','lernen'},
+    'Autor': {'beitraege','planung','lernen'},
+    'Vorstand': {'seiten','lernen'},
+    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
+    'Administrator': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','system','lernen'},
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
@@ -224,7 +225,8 @@ async def main():
         rec(out[0] == out[1] and 'Wenn es ein Konto' in out[0], 'B-05: „Passwort vergessen“ antwortet immer gleich (kein Konto-Verrat)', out[0][:70])
         # Austritt (B-08)
         await fresh(); await login('Administrator'); await go('mitglieder')
-        jonas = pg.locator('#mlist .card', has_text='Jonas Beispiel')
+        jonas = pg.locator('#konten .mkonto', has_text='Jonas Beispiel')
+        await jonas.locator('[data-act=r-edit]').click(); await pg.wait_for_timeout(120)
         await jonas.locator('[data-act=m-off]').click(); await pg.wait_for_timeout(120)
         rec(await pg.locator('#moff-ask').count() == 1 and 'bleiben erhalten' in await pg.inner_text('#moff-ask'), 'B-08: Deaktivieren fragt nach und sagt, dass Beiträge bleiben')
         await pg.click('#moff-ask [data-act=m-off-ok]'); await pg.wait_for_timeout(150)
@@ -235,8 +237,8 @@ async def main():
         await logout(); await go('login'); await try_login('jonas@beispiel.de')
         rec(await pg.locator('#f-2fa').count() == 0 and 'stimmt nicht' in await pg.inner_text('#e-login'), 'B-08: deaktiviertes Konto kann sich nicht anmelden (gleiche Meldung wie unbekannt)')
         await fresh(); await login('Administrator'); await go('mitglieder')
-        rec(await pg.locator('#mlist .card', has_text='Erika Musterfrau').locator('[data-act=m-off]').count() == 0, 'B-08: eigenes Konto nicht deaktivierbar')
-        other = pg.locator('#mlist .card').filter(has=pg.locator('.tag', has_text='Admin')).filter(has_not_text='Erika Musterfrau')
+        rec(await pg.locator('#konten .mkonto', has_text='Erika Musterfrau').locator('[data-act=m-off]').count() == 0, 'B-08: eigenes Konto nicht deaktivierbar')
+        other = pg.locator('#konten .mkonto').filter(has=pg.locator('.pill.r-Administrator')).filter(has_not_text='Erika Musterfrau')
         if await other.count():
             await other.first.locator('[data-act=m-off]').click(); await pg.wait_for_timeout(100); await pg.click('#moff-ask [data-act=m-off-ok]'); await pg.wait_for_timeout(150)
             rec(await pg.evaluate("window.__demo.state().members.filter(m => m.r === 'Administrator' && !m.inv && !m.off).length") >= 2, 'A-08: der zweite Admin kann nicht deaktiviert werden')
