@@ -497,6 +497,16 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .mrk input{width:22px;height:22px;margin-top:2px;accent-color:var(--rot);flex:none}
 .mrk b{display:block;font-size:17px}
 @media(max-width:759px){#mi-fab{position:fixed;right:16px;bottom:calc(140px + var(--sab));z-index:40;min-height:54px;padding:0 26px;font-size:17px;box-shadow:0 6px 16px rgba(197,14,31,.35)}}
+/* F-15: Fotos in Beitrag und Einsatzbericht (Variante A) */
+.ftitel{display:block;position:relative;width:100%;max-width:560px;margin:0 auto;padding:10px;border:0;border-radius:14px;background:#F1EEE9;cursor:zoom-in}
+.ftitel img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px}
+.fhint{position:absolute;right:18px;bottom:18px;background:rgba(29,29,27,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px}
+.fkacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fkachel{padding:0;border:0;background:none;cursor:zoom-in;min-height:44px}.fkachel img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+#gross{position:fixed;inset:0;z-index:300;background:rgba(17,17,17,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 12px 16px}
+#gross img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain}#gross p{color:#fff;margin:0;font-size:15px;text-align:center}
+#gross .gzu{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+@media(min-width:900px){.ftitel img{max-height:360px}.fkacheln{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Demo v32: Rundmails */
 #f-rm [hidden],.rmgrid [hidden]{display:none!important}
 .rmz{align-items:center;gap:10px}.rmz .mini{display:block}
@@ -1223,6 +1233,13 @@ V.jubilaeum = () => {
   ${sec(`<div class="tip" style="background:#FBEAEA"><span><b style="display:block;font-size:18px">Hilf mit beim Jubiläum!</b>Für unsere Feste brauchen wir viele helfende Hände – an Grill, Kasse und Aufbau. <a href="#mitmachen">Jetzt melden</a> oder <a href="#foerdern">Fördermitglied werden</a>.</span></div><p class="mini" id="foto-hinweis" style="font-size:14px">Hinweis: Bei unseren Veranstaltungen wird fotografiert. Die Bilder können auf dieser Website und auf Instagram erscheinen. Wenn du nicht abgebildet werden möchtest, sprich unser Team an. Mehr dazu im <a href="#datenschutz">Datenschutz</a>.</p><a href="#verein">Zur Chronik des Vereins</a>`)}`;
 };
 
+/* F-15 (Lastenheft 1.56): Titelbild ganz und begrenzt, weitere Fotos als Kacheln, Großansicht beim Antippen */
+const fotoTitel = (k, alt) => `<button type="button" class="ftitel" data-act="foto-gross" data-k="${esc(k)}" data-alt="${esc(alt)}" aria-label="Foto vergrößern: ${esc(alt)}"><img src="${IMG[k]}" alt="${esc(alt)}"><span class="fhint" aria-hidden="true">⤢ Antippen zum Vergrößern</span></button>`;
+const fotoKacheln = (ks, altF) => `<div class="fkacheln">${ks.map((k, i) => `<button type="button" class="fkachel" data-act="foto-gross" data-k="${esc(k)}" data-alt="${esc(altF(i))}" aria-label="Foto vergrößern: ${esc(altF(i))}"><img src="${IMG[k]}" alt="${esc(altF(i))}"></button>`).join('')}</div>`;
+const fotoGross = (k, alt) => { const alt0 = document.querySelector('#gross'); if (alt0) alt0.remove();
+  const g = document.createElement('div'); g.id = 'gross'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', 'Foto in voller Größe');
+  g.innerHTML = `<button type="button" class="gzu" data-act="foto-zu" aria-label="Schließen">✕</button><img src="${IMG[k]}" alt="${esc(alt)}"><p>${esc(alt)}</p>`;
+  document.body.appendChild(g); g.querySelector('.gzu').focus(); };
 V.aktuelles = () => {
   let a = S.article && allNews().find(n => n.id === S.article);
   const pq = !a && S.article && S.user && S.queue.find(q => q.id === S.article && q.kind === 'news');
@@ -1231,10 +1248,10 @@ V.aktuelles = () => {
   if (pn) a = {...pn, img: nImgs(pn)[0], preview:true, vtxt: pn.entw ? 'Das ist ein Entwurf – noch nicht eingereicht.' : pn.hid ? 'Der Beitrag ist ausgeblendet.' : 'Geplant: erscheint am ' + fmtTs(pn.ab) + '.'};
   if (a) return sec(`<div class="row2"><button class="btn o sm" data-act="article-close" style="align-self:flex-start">← Alle Berichte</button>${S.user ? '<a class="btn o sm" href="#beitraege" style="color:var(--ink)">Zur Redaktion</a>' : ''}${S.user && !a.preview && S.news.includes(S.news.find(n => n.id === a.id)) && canEdit(a) ? `<button class="btn o sm" data-act="edit" data-id="${a.id}" style="color:var(--ink)">Bearbeiten</button>` : ''}</div>
     ${a.preview ? `<div class="stat" id="vorschau" style="font-size:16px"><b>Vorschau – noch nicht öffentlich.</b> ${a.vtxt ? esc(a.vtxt) : a.of ? 'Deine Änderung wartet auf die Freigabe durch den Kommandanten. Bis dahin bleibt die bisherige Fassung online.' : 'Dein Beitrag wartet auf die Freigabe durch den Kommandanten.'}</div>` : ''}
-    ${a.img ? `<img class="pic" src="${IMG[a.img]}" alt="${esc(a.alt || a.t)}" style="aspect-ratio:16/9">` : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>`}
+    ${a.img ? fotoTitel(a.img, a.alt || a.t) : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>`}
     <div><span class="tag t-news">${esc(a.cat || 'Verein')}</span> <span class="mini">${esc(a.d)}</span></div><h1 style="font-size:40px">${esc(a.t)}</h1>
     ${(a.body || [a.txt]).map(p => `<p>${esc(p)}</p>`).join('')}
-    ${(a.imgs || []).length > 1 ? `<div class="gal">${a.imgs.slice(1).map((k, i) => `<img src="${IMG[k]}" alt="${esc((a.alt || a.t) + ' – Foto ' + (i + 2))}">`).join('')}</div>` : ''}
+    ${(a.imgs || []).length > 1 ? fotoKacheln(a.imgs.slice(1), i => (a.alt || a.t) + ' – Foto ' + (i + 2)) : ''}
     <div class="tip" style="background:#FBEAEA"><span><b style="display:block">Lust, dabei zu sein?</b>Wir freuen uns über jede helfende Hand. <a href="#mitmachen">Jetzt mitmachen</a></span></div>`);
   const cats = ['Alle', ...new Set(allNews().map(n => n.cat || 'Verein'))];
   const ls = allNews().filter(n => S.ncat === 'Alle' || (n.cat || 'Verein') === S.ncat), more = ls.length - S.pn;
@@ -1248,10 +1265,10 @@ V.einsaetze = () => {
   if (S.detail) {
     const e = pubE().find(x => x.id === S.detail);
     if (e) return sec(`<button class="btn o sm" data-act="detail-close" style="align-self:flex-start">← Alle Einsätze</button>
-      ${(e.imgs || []).length ? `<img class="pic" src="${IMG[e.imgs[0]]}" alt="${esc('Einsatzfoto: ' + e.t)}" style="aspect-ratio:16/9">` : e.typ === 'thl' ? `<figure style="margin:0"><img class="pic" src="${IMG.thl}" alt="Übungsfahrzeug nach Entfernen von Türen und B-Säule" style="aspect-ratio:16/9"><figcaption class="cap">Symbolfoto aus einer Übung</figcaption></figure>` : `<div class="ph" style="min-height:180px;background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Einsatzfoto (ohne Personen und Kennzeichen)</div>`}
+      ${(e.imgs || []).length ? fotoTitel(e.imgs[0], 'Einsatzfoto: ' + e.t) : e.typ === 'thl' ? `<figure style="margin:0"><img class="pic" src="${IMG.thl}" alt="Übungsfahrzeug nach Entfernen von Türen und B-Säule" style="aspect-ratio:16/9"><figcaption class="cap">Symbolfoto aus einer Übung</figcaption></figure>` : `<div class="ph" style="min-height:180px;background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Einsatzfoto (ohne Personen und Kennzeichen)</div>`}
       <div>${tag(e.typ)}</div><h1 style="font-size:40px">${esc(e.t)}</h1>
       <div class="kv"><span>Datum</span><b>${e.d}${e.y}</b><span>Alarm</span><b>${e.z} Uhr (gerundet)</b><span>Einsatzart</span><b>${ART[e.typ][1]}</b><span>Fahrzeuge</span><b>${esc(e.fz)}</b></div>
-      <p>${esc(e.txt)}</p>${(e.imgs || []).length > 1 ? `<div class="gal">${e.imgs.slice(1).map((k, i) => `<img src="${IMG[k]}" alt="${esc('Einsatzfoto ' + (i + 2) + ': ' + e.t)}">`).join('')}</div>` : ''}<span class="mini">Beispielinhalt</span>`);
+      <p>${esc(e.txt)}</p>${(e.imgs || []).length > 1 ? fotoKacheln(e.imgs.slice(1), i => 'Einsatzfoto ' + (i + 2) + ': ' + e.t) : ''}<span class="mini">Beispielinhalt</span>`);
   }
   const yl = [...new Set(pubE().map(e => e.y))].sort((a, b) => b - a), recent = yl.slice(0, 3), older = yl.slice(3);
   const list = pubE().filter(e => e.y === S.year), shown = list.filter(e => S.etyp === 'alle' || e.typ === S.etyp);
@@ -2764,6 +2781,8 @@ document.addEventListener('click', e => {
     case 'detail': S.detail = +id; if (route() !== 'einsaetze') { go('einsaetze'); } else { render(); } break;
     case 'detail-close': S.detail = null; render(); break;
     case 'article': S.article = id; if (route() !== 'aktuelles') { go('aktuelles'); } else { render(); window.scrollTo(0,0); } break;
+    case 'foto-gross': fotoGross(b.dataset.k, b.dataset.alt || ''); break;
+    case 'foto-zu': { const g = document.querySelector('#gross'); if (g) g.remove(); break; }
     case 'article-close': S.article = null; render(); break;
     case 'year': S.year = +b.dataset.y; S.pe = 20; render({keep:true}); break;
     case 'etyp': S.etyp = b.dataset.v; S.pe = 20; render({keep:true}); break;
@@ -3224,7 +3243,7 @@ document.addEventListener('submit', e => {
 });
 let lastY = 0;
 window.addEventListener('scroll', () => { const y = window.scrollY; if (Math.abs(y - lastY) < 8) return; document.body.classList.toggle('fabhide', y > lastY && y > 120); lastY = y; }, {passive:true});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const g = document.querySelector('#gross'); if (g) { g.remove(); return; } closeAll(); } });
 $('#scrim').addEventListener('click', closeAll);
 /* Suche in „Inhalte“: filtert sofort beim Tippen, ohne die Seite neu aufzubauen */
 document.addEventListener('input', e => { if (e.target.id === 'm-q') { const q = e.target.value.trim().toLowerCase(); $$('#konten .mkonto').forEach(z => { z.hidden = !!q && !z.textContent.toLowerCase().includes(q) && !(S.members[+z.dataset.i] || {m: ''}).m.toLowerCase().includes(q); }); } });
