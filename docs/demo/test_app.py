@@ -412,6 +412,12 @@ async def main():
             await pg.click('[data-act=tm-w][data-v=k]'); await pg.wait_for_timeout(60)
             await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(150)
             # B-34 (Lastenheft 1.57): nach Nachname sortiert, Name am Konto ändern
+            vw1, vh1 = await pg.evaluate('[innerWidth, innerHeight]')
+            for bw in (1440, 390):
+                await pg.set_viewport_size({'width': bw, 'height': 900}); await pg.wait_for_timeout(150)
+                sp = await pg.evaluate("Math.min(...[...document.querySelectorAll('#konten .mkonto')].filter(z => z.offsetParent).map(z => z.querySelector('.mzt').getBoundingClientRect().width))")
+                rec(sp >= 150, f'B-02/B-34: Name in der Kontoliste lesbar breit ({bw} px)', str(round(sp)))
+            await pg.set_viewport_size({'width': vw1, 'height': vh1}); await pg.wait_for_timeout(150)
             mg = [x.split('\n')[0] for x in await pg.locator('#mg-Mitglied .mkonto b').all_inner_texts()]
             rec(mg == ['Anna Beispiel', 'David Beispiel', 'Ben Muster', 'Emil Muster', 'Clara Probe'], 'B-34: Konten je Rolle nach Nachname sortiert, dann nach Vorname', str(mg))
             await pg.click('#mg-Mitglied .mkonto:has-text("Clara Probe") [data-act=n-edit]'); await pg.wait_for_timeout(80)
