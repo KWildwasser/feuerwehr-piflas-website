@@ -464,6 +464,53 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .sgh{font-size:14px;margin:6px 0 -2px;color:var(--g2);text-transform:uppercase;letter-spacing:.05em}
 @media(prefers-reduced-motion:reduce){.drawer,.sheet,.push,.toast,.scrim,.fab{transition:none}.neu{animation:none}}
 /* Demo v28: B-29/B-30 */
+/* Demo v30: B-18/B-19 Arbeitsliste der Redaktion (Vorschlag A) */
+.isuch input{width:100%;min-height:48px;border:1.5px solid #B9BCC0;border-radius:24px;padding:10px 18px;font:inherit;font-size:16px;background:#fff;box-sizing:border-box}
+.reiter,.artl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px}
+.reiter::-webkit-scrollbar,.artl::-webkit-scrollbar{display:none}
+.reiter .chip,.artl .chip{flex:none;white-space:nowrap}
+.reiter .chip{font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.reiter .chip b{background:#EFEDE8;color:var(--ink);border-radius:9px;padding:1px 7px;font-size:12px}
+.reiter .chip[aria-pressed=true] b{background:#fff}
+.ifilter{background:#fff;border-radius:14px;padding:0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ifilter[open]{padding-bottom:14px}
+.ifilter>summary,.ab>summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none}
+.ifilter>summary::-webkit-details-marker,.ab>summary::-webkit-details-marker{display:none}
+.ifilter>summary::after,.ab>summary::after{content:"▾";margin-left:auto;color:var(--g2)}
+.ifilter[open]>summary::after,.ab[open]>summary::after{content:"▴"}
+#ilist.alist{display:flex;flex-direction:column;gap:8px;background:none;box-shadow:none;border:0}
+#ilist .orow{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:8px 4px 8px 8px;background:#fff;border:0;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.07);cursor:pointer;text-align:left}
+#ilist .orow.an{box-shadow:inset 0 0 0 2px var(--ink)}
+.oth{width:60px;height:60px;flex:none;border-radius:10px;background:#E3E0DA center/cover;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--g2);margin-right:6px}
+.ozt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ozt>b{font-size:16px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ometa{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pill{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap;background:#ECEAE5;color:#4a4e53}
+.pill.p-wait{background:#FFF1C9;color:#7a5600}.pill.p-plan{background:#E2ECFB;color:#1f4f99}.pill.p-on{background:#E1F2E4;color:#1d6b2c}.pill.p-off{background:#3a3d41;color:#fff}
+.ostart{color:#1f4f99;font-weight:700}
+.odots{width:44px;min-height:44px;flex:none;border:0;background:none;font-size:24px;line-height:1;color:var(--g2);cursor:pointer;border-radius:10px}
+.odots[aria-expanded=true]{background:#EFEDE8;color:var(--ink)}
+.zakt{flex-basis:100%;padding:10px 6px 6px;border-top:1px solid var(--linie);margin-top:8px;cursor:default;display:flex;flex-direction:column;gap:10px}
+.zakt .row2{gap:8px;flex-wrap:wrap}
+.owahl{display:none;width:22px;height:22px;margin:0 8px 0 4px;accent-color:var(--ink)}
+.wahlleiste{position:sticky;top:8px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px}
+.wahlleiste .lnk{color:#fff}
+.wahlleiste[hidden]{display:none!important}
+.wahlleiste .wx{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.wahlfrage{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+@media(max-width:759px){#nb-fab{position:fixed;right:16px;bottom:calc(140px + var(--sab));z-index:40;min-height:54px;padding:0 26px;font-size:17px;box-shadow:0 6px 16px rgba(197,14,31,.35)}}
+.edkopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gesichert{margin-left:auto;color:#1d6b2c;font-size:13px}
+.ab{border-top:1px solid var(--linie);padding-top:4px}
+.ab>:not(summary){margin-top:14px}
+.ab>summary{font-size:18px}
+.edleiste{position:sticky;bottom:calc(64px + var(--sab));z-index:8;background:#fff;margin:0 -18px;padding:10px 18px;border-top:1px solid var(--linie);box-shadow:0 -6px 14px rgba(0,0,0,.06);display:flex;flex-wrap:wrap;gap:10px}
+.wrap.split{max-width:1400px;display:grid;grid-template-columns:minmax(360px,440px) 1fr;gap:24px;align-items:start}
+.split-liste{position:sticky;top:80px;max-height:calc(100vh - 170px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 6px 160px 2px;scroll-padding-bottom:160px}
+.split-liste>*,.split-ed>*{flex-shrink:0}
+.split .owahl{display:block}
+.split-ed{min-width:0}
+
 /* ===== Feinschliff (Demo v16): ruhige Flächen, weiche Schatten statt Rahmen, einheitliche Abstände ===== */
 :root{--hell:#F6F5F2;--linie:#E9E7E2;--r:18px;--sh1:0 0 0 1px rgba(31,35,40,.06),0 1px 2px rgba(31,35,40,.05);--sh2:0 0 0 1px rgba(31,35,40,.05),0 2px 4px rgba(31,35,40,.04),0 12px 28px -14px rgba(31,35,40,.18)}
 body{letter-spacing:.003em}
@@ -1119,8 +1166,10 @@ V.aktuelles = () => {
   let a = S.article && allNews().find(n => n.id === S.article);
   const pq = !a && S.article && S.user && S.queue.find(q => q.id === S.article && q.kind === 'news');
   if (pq) a = {...pq, d:'Entwurf', body:[pq.txt], img:(pq.imgs || [])[0], ph:'Foto folgt', preview:true};
+  const pn = !a && S.article && S.user && S.news.find(n => n.id === S.article);
+  if (pn) a = {...pn, img: nImgs(pn)[0], preview:true, vtxt: pn.entw ? 'Das ist ein Entwurf – noch nicht eingereicht.' : pn.hid ? 'Der Beitrag ist ausgeblendet.' : 'Geplant: erscheint am ' + fmtTs(pn.ab) + '.'};
   if (a) return sec(`<div class="row2"><button class="btn o sm" data-act="article-close" style="align-self:flex-start">← Alle Berichte</button>${S.user ? '<a class="btn o sm" href="#beitraege" style="color:var(--ink)">Zur Redaktion</a>' : ''}${S.user && !a.preview && S.news.includes(S.news.find(n => n.id === a.id)) && canEdit(a) ? `<button class="btn o sm" data-act="edit" data-id="${a.id}" style="color:var(--ink)">Bearbeiten</button>` : ''}</div>
-    ${a.preview ? `<div class="stat" id="vorschau" style="font-size:16px"><b>Vorschau – noch nicht öffentlich.</b> ${a.of ? 'Deine Änderung wartet auf die Freigabe durch den Kommandanten. Bis dahin bleibt die bisherige Fassung online.' : 'Dein Beitrag wartet auf die Freigabe durch den Kommandanten.'}</div>` : ''}
+    ${a.preview ? `<div class="stat" id="vorschau" style="font-size:16px"><b>Vorschau – noch nicht öffentlich.</b> ${a.vtxt ? esc(a.vtxt) : a.of ? 'Deine Änderung wartet auf die Freigabe durch den Kommandanten. Bis dahin bleibt die bisherige Fassung online.' : 'Dein Beitrag wartet auf die Freigabe durch den Kommandanten.'}</div>` : ''}
     ${a.img ? `<img class="pic" src="${IMG[a.img]}" alt="${esc(a.alt || a.t)}" style="aspect-ratio:16/9">` : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>`}
     <div><span class="tag t-news">${esc(a.cat || 'Verein')}</span> <span class="mini">${esc(a.d)}</span></div><h1 style="font-size:40px">${esc(a.t)}</h1>
     ${(a.body || [a.txt]).map(p => `<p>${esc(p)}</p>`).join('')}
@@ -1455,41 +1504,66 @@ const rowsAll = () => {
   const es = isRed() ? [] : S.einsaetze.map(e => ({k:'e', o:e, y:e.y, key:e.y * 1e4 + pdd(e.d), typ:'e', lab:'Einsatz · ' + ART[e.typ][0]}));
   return ns.concat(es).sort((a, b) => b.key - a.key);
 };
-const rowMatch = r => { const F = S.flt, o = r.o, q = F.q.trim().toLowerCase();
+const rowMatch = (r, ohneSt) => { const F = S.flt, o = r.o, q = F.q.trim().toLowerCase();
   if (F.typ !== 'alle' && r.typ !== F.typ) return false;
   if (F.y !== 'alle' && String(r.y) !== F.y) return false;
-  if (F.st !== 'alle' && stOf(r.k, o)[1] !== F.st) return false;
+  if (!ohneSt && F.st !== 'alle' && stOf(r.k, o)[1] !== F.st) return false;
   return !q || [o.t, o.txt, (o.body || []).join(' '), o.by, o.cat, o.fz, o.d, r.y].join(' ').toLowerCase().includes(q); };
-const oRow = r => { const o = r.o, [st, sc] = stOf(r.k, o), ni = r.k === 'n' ? nImgs(o).length : (o.imgs || []).length;
-  return `<button class="li orow" data-act="open" data-k="${r.k}" data-id="${esc(o.id)}" data-key="${r.k}:${esc(o.id)}"><span class="dt">${esc(o.d)}<small>${r.y}</small></span><span style="flex:1;min-width:0"><span class="mini">${esc(r.lab)}</span><b>${esc(o.t)}</b><span class="mini st-${sc}" style="display:block">${esc(st)}${r.k === 'n' && hvOn(o) && !o.hid ? ' · Startseite bis ' + dmyIso(o.hv).slice(0, 6) : ''}${o.by ? ' · von ' + esc(o.by) : ''}${r.k === 'e' && o.hand ? ' · von Hand' : ''}${ni ? ' · ' + ni + ' Foto' + (ni > 1 ? 's' : '') : ''}</span>${lastCh(r.k, o) ? `<span class="mini lastch" style="display:block">Zuletzt geändert ${fmtTs(lastCh(r.k, o).ts)} von ${lastCh(r.k, o).by === S.user.name ? 'dir' : esc(lastCh(r.k, o).by)}</span>` : ''}${fremd(r.k, o) ? `<span class="tag hfremd">Von ${esc(fremd(r.k, o).by)} geändert</span>` : ''}</span></button>`; };
+/* B-18: Zeile der Arbeitsliste – Titelbild, Status-Farbe, „⋯“ klappt die Aktionen direkt darunter auf (kein Popup, N-15) */
+const kurzTs = ts => { const d = new Date(ts); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}. ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const zAkt = r => { const o = r.o, k = r.k, id = esc(o.id), key = k + ':' + o.id, may = k === 'n' ? canEdit(o) : !isRed(), plan = !!(o.ab && o.ab > Date.now()), live = !o.hid && !o.entw && !plan;
+  const b = (act, txt, rot) => `<button class="btn o sm" data-act="${act}" data-k="${k}" data-id="${id}" style="color:${rot ? 'var(--rot-d)' : 'var(--ink)'}">${txt}</button>`;
+  let h = b('open', 'Bearbeiten') + (live ? b(k === 'e' ? 'detail' : 'article', 'Ansehen') : k === 'n' ? b('article', 'Vorschau') : '');
+  if (k === 'n' && plan && !isRed()) h += b('z-sofort', 'Sofort veröffentlichen');
+  if (k === 'n' && (plan || o.entw) && may) h += b('z-termin', 'Termin ändern');
+  if (k === 'n' && plan && may) h += b('to-draft', 'Zurück in den Entwurf');
+  h += b('z-verlauf', 'Verlauf');
+  if (may && !o.entw) h += b('hide', o.hid ? 'Einblenden' : 'Ausblenden');
+  if (isAdm() || isKdt()) h += b('z-del', 'Löschen', true);
+  return `<div class="zakt" id="zakt-${k}-${id}" data-act="noop"><div class="row2">${h}</div>${S.zdel === key ? `<div class="zdel"><p style="margin:0 0 8px"><b>„${esc(o.t)}“ löschen?</b> Kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.</p><div class="row2"><button class="btn" data-act="c-del-ok" data-k="${k}" data-id="${id}">Ja, löschen</button><button class="btn o" data-act="z-del-no" style="color:var(--ink)">Abbrechen</button></div></div>` : ''}</div>`; };
+const oRow = r => { const o = r.o, [st, sc] = stOf(r.k, o), im = r.k === 'n' ? nImgs(o) : (o.imgs || []), ni = im.length, key = r.k + ':' + o.id, bild = im[0] && IMG[im[0]];
+  const meta = [r.lab, o.by, (o.d || '') + (r.y || '')].filter(Boolean).map(esc).join(' · ') + (r.k === 'e' && o.hand ? ' · von Hand' : '') + (ni ? ' · ' + ni + ' Foto' + (ni > 1 ? 's' : '') : '');
+  return `<div class="li orow${S.ed && S.ed.k === r.k && S.ed.id === o.id ? ' an' : ''}" data-act="open" data-k="${r.k}" data-id="${esc(o.id)}" data-key="${key}">
+    <input type="checkbox" class="owahl" data-act="wahl" data-wk="${key}" aria-label="Auswählen: ${esc(o.t)}"${S.wahl && S.wahl[key] ? ' checked' : ''}>
+    <span class="oth"${bild ? ` style="background-image:url('${bild}')"` : ''}>${bild ? '' : 'Foto folgt'}</span>
+    <span class="ozt"><b>${esc(o.t)}</b><span class="ometa"><span class="pill p-${sc}">${esc(sc === 'plan' ? 'Geplant ' + kurzTs(o.ab) : st)}</span><span class="mini">${meta}</span></span>${r.k === 'n' && hvOn(o) && !o.hid ? `<span class="mini ostart">Startseite bis ${dmyIso(o.hv).slice(0, 6)}</span>` : ''}${lastCh(r.k, o) ? `<span class="mini lastch" style="display:block">Zuletzt geändert ${fmtTs(lastCh(r.k, o).ts)} von ${lastCh(r.k, o).by === S.user.name ? 'dir' : esc(lastCh(r.k, o).by)}</span>` : ''}${fremd(r.k, o) ? `<span class="tag hfremd">Von ${esc(fremd(r.k, o).by)} geändert</span>` : ''}</span>
+    <button class="odots" data-act="zmenu" data-wk="${key}" aria-expanded="${S.zmenu === key}" aria-label="Aktionen für „${esc(o.t)}“">⋯</button>${S.zmenu === key ? zAkt(r) : ''}</div>`; };
 /* B-07: letzte echte Änderung und „von anderen geändert“ (eigener Beitrag, noch nicht angesehen) */
 const lastCh = (k, o) => { const h = S.hist[hk(k, o.id)]; if (!h) return null; const l = h[h.length - 1]; return l.act === 'Ausgangsfassung' ? null : l; };
 const fremd = (k, o) => { if (k !== 'n' || !S.user || o.by !== S.user.name) return null; const l = lastCh(k, o); return l && l.by !== S.user.name && !((S.seen || {})[hk(k, o.id)] >= l.ts) ? l : null; };
-const resHtml = () => { const hit = rowsAll().filter(rowMatch), n = S.flt.n;
-  return `<p class="mini" id="icount" aria-live="polite" style="margin:0"><b>${hit.length}</b> ${hit.length === 1 ? 'Treffer' : 'Treffer'}${hit.length > n ? ` · ${n} angezeigt` : ''}</p>
-    <div class="list" id="ilist">${hit.slice(0, n).map(oRow).join('') || '<p class="leer">Nichts gefunden. <button class="lnk" data-act="flt-reset">Filter zurücksetzen</button></p>'}</div>
+const resHtml = () => { const hit = rowsAll().filter(r => rowMatch(r)), n = S.flt.n, nw = Object.keys(S.wahl || {}).length;
+  return `<div class="wahlleiste" id="wahl-leiste"${nw ? '' : ' hidden'}><span><b id="wahl-n">${nw}</b> ausgewählt</span><button class="lnk" data-act="w-was" data-was="hide">Ausblenden</button><button class="lnk" data-act="w-was" data-was="draft">In den Entwurf</button>${isAdm() || isKdt() ? '<button class="lnk" data-act="w-del-frage">Löschen</button>' : ''}<button class="wx" data-act="w-ab" aria-label="Auswahl aufheben">✕</button>${S.wdel ? '<div class="wahlfrage"><b>Ausgewählte löschen?</b> Sie kommen 30 Tage in den Papierkorb. <button class="btn sm" data-act="w-was" data-was="del">Ja, löschen</button><button class="btn o sm" data-act="w-del-no" style="color:var(--ink)">Abbrechen</button></div>' : ''}</div>
+    <p class="mini" id="icount" aria-live="polite" style="margin:0"><b>${hit.length}</b> Treffer${hit.length > n ? ` · ${n} angezeigt` : ''}</p>
+    <div class="list alist" id="ilist">${hit.slice(0, n).map(oRow).join('') || '<p class="leer">Nichts gefunden. <button class="lnk" data-act="flt-reset">Filter zurücksetzen</button></p>'}</div>
     ${hit.length > n ? `<button class="btn o" data-act="flt-more" id="flt-more" style="align-self:center;color:var(--ink)">Weitere 20 anzeigen (noch ${hit.length - n})</button>` : ''}`; };
-V.beitraege = () => {
-  const red = isRed(), F = S.flt, all = rowsAll(), years = [...new Set(all.map(r => r.y))].sort((a, b) => b - a);
+const ST_R = [['alle', 'Alle'], ['draft', 'Entwürfe'], ['wait', 'Wartet'], ['plan', 'Geplant'], ['on', 'Online'], ['off', 'Ausgeblendet']];
+const breitD = () => window.matchMedia('(min-width:1100px)').matches;
+/* B-18: Suche, Status-Reiter mit Anzahl, Art-Chips, weitere Filter */
+const listeKopf = () => { const red = isRed(), F = S.flt, all = rowsAll(), years = [...new Set(all.map(r => r.y))].sort((a, b) => b - a), z = {alle: 0};
+  all.filter(r => rowMatch(r, true)).forEach(r => { z.alle++; const c = stOf(r.k, r.o)[1]; z[c] = (z[c] || 0) + 1; });
   const types = [['alle','Alle']].concat(red ? [] : [['e','Einsätze']]).concat([['uebung','Übungen'], ['bericht','Berichte']]);
-  const ret = S.dropped.map((d, i) => [d, i]).filter(([d]) => d.q.by === S.user.name && d.q.kind !== 'einsatz');
-  const trash = S.trash.filter(x => x.k === 'n' || x.k === 'e');
-  return sec(`<h1 style="font-size:40px">Inhalte</h1>
-    <div class="row2"><button class="btn" data-act="new" data-k="n">+ Neuer Beitrag</button>${red ? '' : '<button class="btn o" data-act="new" data-k="e" style="color:var(--ink)">+ Neuer Einsatz</button>'}</div>
+  return `<div class="isuch" role="search"><input type="search" id="q" value="${esc(F.q)}" aria-label="Suchen" placeholder="Suchen: Titel, Text, Ort, Fahrzeug, Name" autocomplete="off" maxlength="80"></div>
+    <div class="reiter" id="reiter" role="group" aria-label="Status">${ST_R.map(([k, l]) => `<button class="chip" data-act="flt" data-f="st" data-v="${k}" aria-pressed="${F.st === k}">${l} <b>${z[k] || 0}</b></button>`).join('')}</div>
+    <div class="artl" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}</div>
+    <details class="ifilter" id="filter"${S.fltOpen || F.y !== 'alle' || breitD() ? ' open' : ''}><summary data-act="flt-auf">Weitere Filter: Jahr</summary><div class="fsel"><label class="f">Jahr<select id="fy"><option value="alle">Alle Jahre</option>${years.map(y => `<option${F.y === String(y) ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div></details>
+    ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}`; };
+const fuerDich = () => { const ret = S.dropped.map((d, i) => [d, i]).filter(([d]) => d.q.by === S.user.name && d.q.kind !== 'einsatz'), fr = S.news.filter(o => fremd('n', o));
+  if (!ret.length && !fr.length) return '';
+  return `<div class="card" id="fuer-dich" style="border-color:#E3A008;background:#FFF6D6;gap:10px"><h2 style="font-size:22px">Für dich (${ret.length + fr.length})</h2>
+    ${ret.length ? `<div id="returned" class="stack" style="gap:8px"><b class="mini">Zurück an dich</b>${ret.map(([d, i]) => `<div class="li" style="flex-direction:column;gap:6px;background:#fff;border-radius:10px"><b>${esc(d.q.t || KINDS[d.q.k || 'n'].l)}</b><span class="mini">${d.note ? 'Hinweis von ' + esc(d.by) + ': „' + esc(d.note) + '“' : 'Zurückgegeben von ' + esc(d.by)}</span>${d.q.kind === 'news' ? `<button class="btn o sm" data-act="re-edit" data-i="${i}" style="color:var(--ink);align-self:flex-start">Überarbeiten und neu einreichen</button>` : `<a class="btn o sm" href="#seiten" style="color:var(--ink);align-self:flex-start">Unter „Seiten“ neu bearbeiten</a>`}</div>`).join('')}</div>` : ''}
+    ${fr.length ? `<div id="fremd-hinweis" class="stack" style="gap:6px"><span class="mini"><b>${fr.length === 1 ? '1 deiner Beiträge wurde' : fr.length + ' deiner Beiträge wurden'} von anderen geändert.</b> Tippe auf den Beitrag, um zu sehen, was geändert wurde.</span>${fr.map(o => `<button class="li" data-act="open" data-k="n" data-id="${esc(o.id)}" style="background:#fff;border-radius:10px;text-align:left"><b>${esc(o.t)}</b> <span class="mini">· Von ${esc(fremd('n', o).by)} geändert</span></button>`).join('')}</div>` : ''}</div>`; };
+const neuKnoepfe = () => `<div class="row2"><button class="btn" id="nb-fab" data-act="new" data-k="n">+ Beitrag</button>${isRed() ? '' : '<button class="btn o" data-act="new" data-k="e" style="color:var(--ink)">+ Neuer Einsatz</button>'}</div>`;
+const listeTeil = () => `<h1 style="font-size:40px">Inhalte</h1>${neuKnoepfe()}${listeKopf()}<div class="stack" id="ires" style="gap:10px">${resHtml()}</div>`;
+const splitHtml = (liste, rechts) => `<section class="band"><div class="wrap split"><aside class="split-liste">${liste}</aside><div class="split-ed stack">${rechts}</div></div></section>`;
+V.beitraege = () => {
+  const red = isRed(), trash = S.trash.filter(x => x.k === 'n' || x.k === 'e');
+  const inner = `<h1 style="font-size:40px">Inhalte</h1>${neuKnoepfe()}
     <a class="btn o sm" href="#planung" id="to-plan" style="color:var(--ink);align-self:flex-start">Redaktionsplan</a>
-    ${red ? '' : ivBanner()}
-    ${ret.length ? `<div class="card" id="returned" style="border-color:#E3A008"><h2 style="font-size:22px">Zurück an dich</h2>${ret.map(([d, i]) => `<div class="li" style="flex-direction:column;gap:6px"><b>${esc(d.q.t || KINDS[d.q.k || 'n'].l)}</b><span class="mini">${d.note ? 'Hinweis von ' + esc(d.by) + ': „' + esc(d.note) + '“' : 'Zurückgegeben von ' + esc(d.by)}</span>${d.q.kind === 'news' ? `<button class="btn o sm" data-act="re-edit" data-i="${i}" style="color:var(--ink);align-self:flex-start">Überarbeiten und neu einreichen</button>` : `<a class="btn o sm" href="#seiten" style="color:var(--ink);align-self:flex-start">Unter „Seiten“ neu bearbeiten</a>`}</div>`).join('')}</div>` : ''}
-    ${(() => { const n = S.news.filter(o => fremd('n', o)).length; return n ? `<div class="stat warnbox" id="fremd-hinweis" style="font-size:15px"><b>${n === 1 ? '1 deiner Beiträge wurde' : n + ' deiner Beiträge wurden'} von anderen geändert.</b> Tippe auf den Beitrag, um zu sehen, was geändert wurde.</div>` : ''; })()}
-    <div class="card" id="filter" role="search" style="gap:12px">
-      <label class="f">Suchen<input type="search" id="q" value="${esc(F.q)}" placeholder="Titel, Text, Ort, Fahrzeug oder Name" autocomplete="off" maxlength="80"></label>
-      <div class="chips" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}</div>
-      <div class="fsel"><label class="f">Jahr<select id="fy"><option value="alle">Alle Jahre</option>${years.map(y => `<option${F.y === String(y) ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
-      <label class="f">Status<select id="fs">${[['alle','Alle'],['on','Online'],['off','Ausgeblendet'],['wait','Änderung wartet'],['plan','Geplant'],['draft','Entwurf']].map(([k, l]) => `<option value="${k}"${F.st === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-      ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}
-    </div>
+    ${red ? '' : ivBanner()}${fuerDich()}${listeKopf()}
     <div class="stack" id="ires" style="gap:10px">${resHtml()}</div>
-    <p class="mini" style="margin:0">${red ? 'Du siehst alle Beiträge. Deine Änderungen gehen zur Freigabe. Tippe auf einen Eintrag zum Bearbeiten oder für den Verlauf.' : 'Tippe auf einen Eintrag: bearbeiten, ausblenden, Verlauf ansehen oder nach Nachfrage löschen (30 Tage im Papierkorb).'}</p>
-    ${isAdm() || isKdt() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`);
+    <p class="mini" style="margin:0">${red ? 'Du siehst alle Beiträge. Deine Änderungen gehen zur Freigabe. Tippe auf einen Eintrag zum Bearbeiten, auf „⋯“ für weitere Aktionen.' : 'Tippe auf einen Eintrag zum Bearbeiten, auf „⋯“ für weitere Aktionen – z. B. ausblenden, Verlauf oder nach Nachfrage löschen (30 Tage im Papierkorb).'}</p>
+    ${isAdm() || isKdt() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`;
+  return breitD() ? splitHtml(inner, '<div class="card"><h2>Beitrag auswählen</h2><p style="margin:0">Tippe links auf einen Beitrag – oder lege einen neuen an.</p></div>') : sec(inner);
 };
 
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
@@ -1501,6 +1575,19 @@ const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
 const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div>
     <label class="btn o sm upl" style="color:var(--ink)">${I.img}Fotos hinzufügen<input class="vh" type="file" accept="image/*" multiple data-up="post"></label>
     <span class="mini">Das erste Foto ist das Titelbild – „Titelbild“ tippen, um ein anderes nach vorn zu holen. Fotos werden verkleinert, Standortdaten automatisch entfernt.</span></div>`;
+/* B-19: Eingaben laufend auf dem Gerät sichern und nach Abbruch wieder anbieten */
+const edKey = () => 'demo-ed-' + (S.ed && S.ed.id ? S.ed.k + S.ed.id : 'neu');
+const edGelesen = () => { try { return JSON.parse(localStorage.getItem(edKey()) || 'null'); } catch (e) { return null; } };
+const edWert = (k, v) => S.edWerte && S.edWerte[k] !== undefined ? S.edWerte[k] : v;
+let edT;
+const edSichern = () => { clearTimeout(edT); edT = setTimeout(() => { const fm = $('#f-post'); if (!fm) return; const d = new Date(), z = p2(d.getHours()) + ':' + p2(d.getMinutes());
+  try { localStorage.setItem(edKey(), JSON.stringify({t: fm.elements.t.value, txt: fm.elements.txt.value, alt: fm.elements.alt.value, imgs: S.draft.slice(), zeit: z})); } catch (e) { return; }
+  const g = $('#ed-gesichert'); if (g) g.textContent = '✓ Auf diesem Gerät gesichert ' + z; }, 600); };
+const edBox = () => { if (S.edWerte || S.edVerworfen) return ''; const w = edGelesen(); if (!w) return '';
+  const o = S.ed && S.ed.id ? getC(S.ed.k, S.ed.id) : null, txt = o ? (o.body || [o.txt]).join('\n\n') : '';
+  if (o && w.t === o.t && w.txt === txt) return '';
+  if (!o && !w.t && !w.txt) return '';
+  return `<div class="stat warnbox" id="ed-entwurf" style="font-size:15px"><b>Nicht gespeicherte Eingaben von ${esc(w.zeit || '')} Uhr gefunden.</b> Auf diesem Gerät gesichert, z. B. nach einem Abbruch.<div class="row2" style="margin-top:8px"><button class="btn sm" type="button" data-act="ed-uebernehmen">Übernehmen</button><button class="btn o sm" type="button" data-act="ed-verwerfen" style="color:var(--ink)">Verwerfen</button></div></div>`; };
 /* B-29/B-30: „Erscheint am“ und „Auf der Startseite hervorheben“ */
 const planBox = src => { const nw = new Date(), on = !!(src && src.hv), fut = src && src.ab && src.ab > Date.now(), at = fut ? new Date(src.ab) : nw;
   const online = src && src.id && !src.entw && !fut && !src.kind;
@@ -1530,17 +1617,18 @@ const newsForm = (ed, pre) => { const red = isRed(), src = ed || pre, entw = !!(
   const hint = planAm ? (red ? 'Der Kommandant gibt deine Änderung frei. Der Beitrag bleibt geplant: erscheint am ' + planAm + '.' : 'Geplant: erscheint am ' + planAm + '. Deine Änderungen erscheinen mit dem Beitrag – bis dahin ist nichts öffentlich.') : ed ? (red ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Deine Änderungen sind sofort online. Instagram wird nicht erneut gepostet.') : (red ? 'Du reichst Beiträge ein; der Kommandant gibt sie frei. Mit „Entwurf speichern“ bereitet ihr den Beitrag vorher gemeinsam vor.' : 'Du darfst freigeben und veröffentlichst direkt. Mit „Entwurf speichern“ bereitet ihr den Beitrag erst gemeinsam vor.');
   return `<form class="card${ed ? ' editing' : ''}" id="f-post" novalidate><h1 style="font-size:30px">${ed ? 'Beitrag bearbeiten' : entw ? 'Entwurf bearbeiten' : pre ? 'Beitrag überarbeiten' : 'Neuer Beitrag'}</h1>
       <input type="hidden" name="of" value="${ed ? esc(ed.id) : entw ? esc(pre.id) : ''}">
-      ${f('Titel', `<input name="t" required maxlength="120" value="${src ? esc(src.t) : ''}">`)}
+      ${edBox()}<details class="ab" id="ab-inhalt" open><summary>Inhalt</summary>
+      ${f('Titel', `<input name="t" required maxlength="120" value="${esc(edWert('t', src ? src.t : ''))}">`)}
       ${f('Kategorie', `<select name="k">${cats.map(c => `<option${src && src.cat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`)}
-      ${planBox(src)}
-      ${f('Text', `<textarea name="txt" required maxlength="8000">${src ? esc((src.body || [src.txt]).join('\n\n')) : ''}</textarea>`)}
-      ${photoBox()}
-      ${f('Bildbeschreibung (für blinde Menschen, optional)', `<input name="alt" maxlength="200" placeholder="z. B. Gruppe bei der Leistungsprüfung vor dem Gerätehaus" value="${src && src.alt && src.alt !== src.t ? esc(src.alt) : ''}">`)}
+      ${f('Text', `<textarea name="txt" required maxlength="8000">${esc(edWert('txt', src ? (src.body || [src.txt]).join('\n\n') : ''))}</textarea>`)}</details>
+      <details class="ab" id="ab-fotos" open><summary>Fotos <span class="mini">${S.draft.length ? '(' + S.draft.length + ')' : ''}</span></summary>${photoBox()}
+      ${f('Bildbeschreibung (für blinde Menschen, optional)', `<input name="alt" maxlength="200" placeholder="z. B. Gruppe bei der Leistungsprüfung vor dem Gerätehaus" value="${esc(edWert('alt', src && src.alt && src.alt !== src.t ? src.alt : ''))}">`)}</details>
+      <details class="ab" id="ab-plan" open><summary>Veröffentlichung</summary>${planBox(src)}</details>
       ${ed ? f('Was hast du geändert? (optional, erscheint im Verlauf)', '<input name="note" maxlength="200" placeholder="z. B. Tippfehler korrigiert">') : '<label class="chk"><input type="checkbox" name="ig" checked><span class="ct">Auch auf Instagram posten</span></label>'}
       <label class="chk"><input type="checkbox" name="ok" required><span class="ct">Geprüft: Bildrechte geklärt, Abgebildete informiert bzw. einverstanden (bei Kindern die Eltern).</span></label>
       <p class="err" id="e-post"></p>
-      <button class="btn" type="submit">${btn}</button>${ed ? '' : '\n      <button class="btn o" type="button" data-act="post-draft" style="color:var(--ink)">Entwurf speichern</button>'}
-      <button class="btn o" type="button" data-act="edit-cancel" style="color:var(--ink)">Abbrechen</button>
+      <div class="edleiste">${(ed || entw) ? `<button class="btn o" type="button" data-act="article" data-id="${esc((ed || pre).id)}" id="ed-vorschau" style="color:var(--ink)">Vorschau</button>` : ''}<button class="btn" type="submit">${btn}</button>${ed ? '' : '\n      <button class="btn o" type="button" data-act="post-draft" style="color:var(--ink)">Entwurf speichern</button>'}
+      <button class="btn o" type="button" data-act="edit-cancel" style="color:var(--ink)">Abbrechen</button></div>
       <span class="mini">${hint}</span></form>`; };
 const isoOf = e => e ? `${e.y}-${e.d.slice(3, 5)}-${e.d.slice(0, 2)}` : '';
 const einsatzForm = ed => { const sw = ed ? ed.t.split(', ')[0] : '', ort = ed ? ed.t.split(', ').slice(1).join(', ') : '';
@@ -1563,7 +1651,8 @@ const einsatzForm = ed => { const sw = ed ? ed.t.split(', ')[0] : '', ort = ed ?
     <button class="btn o" type="button" data-act="edit-cancel" style="color:var(--ink)">Abbrechen</button>
     <span class="mini">${ed ? 'Änderungen sind sofort online.' : 'Erscheint frühestens 2 Stunden nach der Alarmzeit (D-04) – liegt der Alarm kürzer zurück, wird der Bericht automatisch später veröffentlicht.'}</span></form>`; };
 V.editor = () => { const E = S.ed, o = E.id ? getC(E.k, E.id) : null, pre = E.re !== undefined && S.dropped[E.re] ? S.dropped[E.re].q : null;
-  return sec(`<button class="btn o sm" data-act="edit-cancel" style="align-self:flex-start;color:var(--ink)">← Zur Übersicht</button>
+  const wrapE = h => breitD() ? splitHtml(listeTeil(), h) : sec(h);
+  return wrapE(`<div class="edkopf"><button class="btn o sm" data-act="edit-cancel" style="color:var(--ink)">← Zur Übersicht</button><span class="gesichert" id="ed-gesichert" aria-live="polite"></span></div>
     ${E.fremd ? `<div class="stat warnbox" id="fremd-info" style="font-size:15px"><b>${esc(E.fremd.by)}</b> hat deinen Beitrag am ${fmtTs(E.fremd.ts)} geändert${E.fremd.ok ? ' (freigegeben von ' + esc(E.fremd.ok) + ')' : ''}. <button class="lnk" data-act="h-show" data-key="${E.k}:${esc(E.id)}">Was wurde geändert?</button></div>` : ''}
     ${E.k === 'e' ? einsatzForm(o) : newsForm(o, pre)}${o ? actBox(E.k, o) : ''}`); };
 
@@ -2412,7 +2501,7 @@ function dropQ(id, note) {
   if (q.kind === 'einsatz') S.step = 1;
   done(q.kind === 'einsatz' ? 'Entwurf verworfen – nichts veröffentlicht' : 'Zur Überarbeitung zurückgeschickt', u); return true;
 }
-const openEd = (k, id, re) => { const o = id ? getC(k, id) : null;
+const openEd = (k, id, re) => { const o = id ? getC(k, id) : null; S.edWerte = null; S.edVerworfen = false;
   if ((id && !o) || (k === 'e' && isRed()) || (k === 'n' && o && !canEdit(o))) return;
   S.ed = {k, id: id || null}; if (re !== undefined) S.ed.re = re; S.cdel = null;
   if (o) { S.ed.fremd = fremd(k, o); S.seen = S.seen || {}; S.seen[hk(k, id)] = Date.now(); }
@@ -2551,10 +2640,35 @@ document.addEventListener('click', e => {
       else { S.article = v; if (route() === 'aktuelles') { render(); window.scrollTo(0, 0); } else go('aktuelles'); } break; }
     /* Freigabe */
     case 'publish': publish(id); break;
+    case 'noop': break;
+    case 'flt-auf': S.fltOpen = !$('#filter').open; break;
+    case 'zmenu': S.zmenu = S.zmenu === b.dataset.wk ? null : b.dataset.wk; S.zdel = null; updRes(); break;
+    case 'z-del': S.zdel = b.dataset.k + ':' + id; updRes(); break;
+    case 'z-del-no': S.zdel = null; updRes(); break;
+    case 'z-sofort': { const n = getC('n', id); if (!n || isRed() || !(n.ab && n.ab > Date.now())) break; const u = snapAll();
+      delete n.ab; n.pub = Date.now(); const d = new Date(); n.d = `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.`; n.y = d.getFullYear(); hEv('n', n, 'Sofort veröffentlicht (Termin vorgezogen)');
+      S.zmenu = null; done('Veröffentlicht – der Termin wurde vorgezogen', u, ['n', n.id]); render({keep:true}); break; }
+    case 'z-termin': S.zmenu = null; openEd('n', id); setTimeout(() => { const p = $('#plan'); if (p) p.scrollIntoView({block:'start'}); }, 60); break;
+    case 'z-verlauf': S.zmenu = null; S.hOpen = hk(b.dataset.k, id); openEd(b.dataset.k, id); setTimeout(() => { const v = $('#verlauf-' + b.dataset.k + '-' + id); if (v) { v.open = true; v.scrollIntoView({block:'start'}); } }, 60); break;
+    case 'wahl': S.wahl = S.wahl || {}; if (b.checked) S.wahl[b.dataset.wk] = true; else delete S.wahl[b.dataset.wk]; S.wdel = false; { const l = $('#wahl-leiste'), n = Object.keys(S.wahl).length; if (l) { l.hidden = !n; $('#wahl-n').textContent = n; } } break;
+    case 'w-ab': S.wahl = {}; S.wdel = false; updRes(); break;
+    case 'w-del-frage': S.wdel = true; updRes(); break;
+    case 'w-del-no': S.wdel = false; updRes(); break;
+    case 'w-was': { const was = b.dataset.was, keys = Object.keys(S.wahl || {}); if (!keys.length) break; const u = snapAll(); let n = 0;
+      keys.forEach(key => { const [k, ...r] = key.split(':'), c = getC(k, r.join(':')); if (!c) return;
+        if (was === 'hide' && (k === 'n' ? canEdit(c) : !isRed()) && !c.entw && !c.hid) { c.hid = true; hEv(k, c, 'Ausgeblendet'); n++; }
+        if (was === 'draft' && k === 'n' && canEdit(c) && c.ab && c.ab > Date.now()) { c.entw = true; delete c.ab; delete c.pub; hEv(k, c, 'Zurück in den Entwurf genommen (ohne Termin)'); n++; }
+        if (was === 'del' && (isAdm() || isKdt())) { const i = (k === 'e' ? S.einsaetze : S.news).indexOf(c); hEv(k, c, 'Gelöscht (Papierkorb, 30 Tage)');
+          if (k === 'e') S.einsaetze = S.einsaetze.filter(x => x !== c); else S.news = S.news.filter(x => x !== c); S.trash.unshift({k, item:c, i}); n++; } });
+      S.wahl = {}; S.wdel = false;
+      done(n + (was === 'hide' ? ' ausgeblendet' : was === 'del' ? ' in den Papierkorb gelegt' : ' in den Entwurf zurückgenommen'), u); render({keep:true}); break; }
+    case 'ed-uebernehmen': { const w = edGelesen(); if (w) { S.edWerte = w; S.draft = (w.imgs || []).slice(); } render({keep:true}); break; }
+    case 'ed-verwerfen': try { localStorage.removeItem(edKey()); } catch (e) { /* egal */ } S.edWerte = null; S.edVerworfen = true; render({keep:true}); break;
     case 'to-draft': { const n = getC('n', id); if (!n || !canEdit(n) || !(n.ab && n.ab > Date.now())) break; const u = snapAll();
       n.entw = true; delete n.ab; delete n.pub; hEv('n', n, 'Zurück in den Entwurf genommen (ohne Termin)');
       done('Zurückgenommen – wieder ein Entwurf ohne Termin', u, null); render({keep:true}); break; }
     case 'post-draft': { const fm = $('#f-post'), err = $('#e-post'); if (!fm || !S.user) break; err.textContent = '';
+      try { localStorage.removeItem(edKey()); localStorage.removeItem('demo-ed-neu'); } catch (e) { /* egal */ } S.edWerte = null; S.edVerworfen = false;
       const t = val(fm, 't'); if (!t) { err.textContent = 'Bitte einen Titel eingeben.'; fm.elements.t.focus(); break; }
       const pv = planVals(fm); if (pv.err) { err.textContent = pv.err; break; }
       const u = snapAll(), of = val(fm, 'of'), v = {cat: val(fm, 'k'), t, txt: fm.elements.txt.value.trim(), imgs: S.draft.slice(), alt: val(fm, 'alt')};
@@ -2574,7 +2688,7 @@ document.addEventListener('click', e => {
     case 'edit': openEd('n', id); break;
     case 'new': if (b.dataset.k === 'e' && isRed()) break; openEd(b.dataset.k, null); setTimeout(() => { const t = $('#main form input:not([type=hidden])'); if (t) t.focus({preventScroll:true}); }, 30); break;
     case 're-edit': openEd('n', null, +b.dataset.i); break;
-    case 'edit-cancel': S.ed = null; S.draft = []; S.cdel = null; go('beitraege'); break;
+    case 'edit-cancel': S.ed = null; S.draft = []; S.cdel = null; S.edWerte = null; S.edVerworfen = false; go('beitraege'); break;
     case 'flt': S.flt[b.dataset.f] = b.dataset.v; S.flt.n = 20; render({keep:true}); break;
     case 'flt-more': S.flt.n += 20; updRes(); break;
     case 'flt-reset': S.flt = {q:'', typ:'alle', y:'alle', st:'alle', n:20}; render({keep:true}); break;
@@ -2718,6 +2832,7 @@ document.addEventListener('submit', e => {
     case 'f-quick': if (!check(fm, 'e-quick')) return; fm.reset(); toast('Super! Wir melden uns in den nächsten Tagen bei dir (Demo)'); break;
     case 'f-post': {
       if (!check(fm, 'e-post')) return;
+      try { localStorage.removeItem(edKey()); localStorage.removeItem('demo-ed-neu'); } catch (e) { /* egal */ } S.edWerte = null; S.edVerworfen = false;
       const pv = planVals(fm); if (pv.err) { $('#e-post').textContent = pv.err; return; }
       let of = val(fm,'of'); const note = val(fm, 'note');
       const v = {cat: val(fm,'k'), t: val(fm,'t'), txt: fm.elements.txt.value.trim(), imgs: S.draft.slice(), alt: val(fm,'alt'), hv: pv.hv, ab: pv.ab || undefined};
@@ -2865,7 +2980,7 @@ window.addEventListener('scroll', () => { const y = window.scrollY; if (Math.abs
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('#scrim').addEventListener('click', closeAll);
 /* Suche in „Inhalte“: filtert sofort beim Tippen, ohne die Seite neu aufzubauen */
-document.addEventListener('input', e => { if (e.target.id === 'q') { S.flt.q = e.target.value; S.flt.n = 20; updRes(); } if (e.target.id === 'li-q') { S.li.q = e.target.value; $('#li-list').innerHTML = liList(); } });
+document.addEventListener('input', e => { if (e.target.form && e.target.form.id === 'f-post') edSichern(); if (e.target.id === 'q') { S.flt.q = e.target.value; S.flt.n = 20; updRes(); } if (e.target.id === 'li-q') { S.li.q = e.target.value; $('#li-list').innerHTML = liList(); } });
 document.addEventListener('change', e => { const fm = e.target.form;
   if (!fm || fm.id !== 'f-post' || !['hv', 'pd', 'pw'].includes(e.target.name)) return;
   const tm = fm.elements.pw && fm.elements.pw.value === 'termin', ab = tm && fm.elements.pd.value ? fm.elements.pd.value : isoDay(new Date());
