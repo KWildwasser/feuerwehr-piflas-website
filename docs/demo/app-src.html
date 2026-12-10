@@ -506,6 +506,8 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 #gross img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain}#gross p{color:#fff;margin:0;font-size:15px;text-align:center}
 #gross .gzu{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
 @media(min-width:900px){.ftitel img{max-height:360px}.fkacheln{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Demo v33: B-34 Vorname und Nachname nebeneinander, am Handy untereinander */
+.nmz>.f{flex:1 1 180px;min-width:0}
 /* Demo v32: Rundmails */
 #f-rm [hidden],.rmgrid [hidden]{display:none!important}
 .rmz{align-items:center;gap:10px}.rmz .mini{display:block}
@@ -517,7 +519,15 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .rmatt .mini{display:block}.rmpdf{flex:none;width:44px;height:44px;border-radius:8px;background:var(--rot);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
 .rmb h2{font-size:26px;margin:0}.rmb ul{margin:0;padding-left:22px}
 .rmprev{display:none;flex-direction:column;gap:8px}.rmprev[data-auf]{display:flex}
-.rmtools .btn{min-width:44px}
+/* Rundmail: Werkzeugleiste wie in jedem Mail-Programm, direkt über dem Textfeld */
+.rm-editor{border:1.5px solid #CFCCC5;border-radius:10px;background:#fff;overflow:hidden}
+.rm-editor:focus-within{border-color:#C50E1F;box-shadow:0 0 0 2px rgba(197,14,31,.25)}
+.rm-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 6px;background:#F6F5F2;border-bottom:1px solid #E2DFD8}
+.rm-wz{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:6px;background:none;color:#1F2328;font:700 17px/1 FwText,system-ui,sans-serif;cursor:pointer}
+.rm-wz:hover{background:#E9E6E0}.rm-wz:active{background:#DEDAD2}.rm-wz:focus-visible{outline:2px solid #C50E1F;outline-offset:-2px}
+.rm-wz svg{width:20px;height:20px}.rm-wz.rm-kursiv{font:italic 400 19px/1 Georgia,serif}.rm-wz.rm-ph{font-size:14px;font-weight:600}
+.rm-sep{width:1px;height:24px;background:#D6D2CA;margin:0 4px}
+.rm-editor textarea{display:block;width:100%;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0}
 @media(min-width:1100px){.rmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.rmprev{display:flex;position:sticky;top:90px}#rm-prev-btn{display:none}section.band.rmsec .wrap{max-width:1400px}}
 @media(min-width:1100px){.mrollen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.mrollen .mgr{min-height:200px}.mkpi{grid-template-columns:repeat(4,1fr)}section.band .wrap:has(.mrollen){max-width:1400px}}
 
@@ -967,6 +977,10 @@ const ORTE = ['Piflas', 'Ergolding', 'Oberglaim', '[weitere Ortsteile]'];
 /* Überörtliche Einsätze: Gemeinde (ohne Straße). Beispiele für die Auswahlliste, im Backend pflegbar. */
 const ORTE_AUS = ['Landshut', '[weitere Nachbargemeinden]'];
 /* Konten der Demo (fiktiv): 3 Kommandanten, 2 Admins, mehrere Redaktionsmitglieder. Jedes Konto hat genau EINE Rolle (B-01). */
+/* B-34 (Lastenheft 1.57): Vorname und Nachname getrennt – das letzte Wort ist der Nachname */
+const nmT = n => { const p = String(n || '').trim().split(/\s+/).filter(Boolean); return p.length > 1 ? [p.slice(0, -1).join(' '), p[p.length - 1]] : [p[0] || '', '']; };
+const vnOf = m => m.vn || nmT(m.n)[0], nnOf = m => m.nn || nmT(m.n)[1];
+const nachNN = ([a], [b]) => nnOf(a).localeCompare(nnOf(b), 'de') || vnOf(a).localeCompare(vnOf(b), 'de');
 const ACC = [
   {n:'Max Mustermann', m:'max@beispiel.de', r:'Freigeber'},
   {n:'Thomas Muster', m:'thomas@beispiel.de', r:'Freigeber'},
@@ -1078,11 +1092,11 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
     {kind:'news', id:'n1', cat:'Übung', t:'Leistungsprüfung erfolgreich abgelegt', txt:'Unsere Gruppe hat die Leistungsprüfung „Die Gruppe im Löscheinsatz“ bestanden. Herzlichen Glückwunsch!', von:'Jonas Beispiel (Redaktion)', by:'Jonas Beispiel', ig:true, imgs:[]},
     {kind:'news', id:'n2', cat:'Jugendfeuerwehr', t:'Jugendfeuerwehr beim Wissenstest', txt:'[Anzahl] Jugendliche haben den Wissenstest bestanden. Fotos nur mit Einwilligung der Eltern.', von:'Mia Muster (Redaktion)', by:'Mia Muster', ig:false, imgs:[]},
   ],
-  topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, lprog: {}, quiz: null,
+  topics: TOPICS.map(t => JSON.parse(JSON.stringify(t))), results: [], lt: null, ted: null, qres: null, lsel: null, rch: null, nch: null, lprog: {}, quiz: null,
   er: {an: true, stufen: [{art:'neu', tag:1}], uhr: '18:00', nach: 2, log: []}, erv: false, erj: false, mtx: {}, mav: null, mae: null, dropped: [], hist: {}, seedH: true, rl: {}, t0, mails: [], mailed: [], mview: null,
   user: null, pending2fa: null, next: null, draft: [], uid: 1, mdel: null, gone: {}, cdel: null, trash: [], year: 2026, etyp: 'alle', pe: 20, ncat: 'Alle', pn: 6, tf: 'Alle', detail: null, neu: null, alarmNr: 0, step: 1, nid: 100,
   ed: null, flt: {q:'', typ:'alle', y:'alle', st:'alle', n:20}, sp: 'verein', sed: null, sdraft: undefined, tmp: {}, keyForm: null,
-  members: ACC.map(a => ({...a, s: a.inv ? 'Eingeladen · läuft in 31 Std. ab' : (a.r === 'Autor' || a.r === 'Mitglied' ? 'Aktiv' : 'Aktiv · 2FA eingerichtet'), inv: !!a.inv})),
+  members: ACC.map(a => ({...a, vn: nmT(a.n)[0], nn: nmT(a.n)[1], s: a.inv ? 'Eingeladen · läuft in 31 Std. ab' : (a.r === 'Autor' || a.r === 'Mitglied' ? 'Aktiv' : 'Aktiv · 2FA eingerichtet'), inv: !!a.inv})),
   rm: {ed: null, s: 1, ask: false, prev: false, gesichert: '', aus: ['emil@beispiel.de'], tpl: null, list: [
     {id:'r1', st:'geplant', s:'Monatseinladung Januar', t:'Servus {vorname}!\n\nunsere Monatsübung ist am **Freitag, 9. Januar, um 19:30 Uhr** am Gerätehaus. Thema: Technische Hilfe mit dem neuen Rettungssatz.\n\nDen Dienstplan findest du im Anhang.', att:[{n:'Dienstplan-Januar.pdf', kb:240}], kn:true, kl:'Zum Mitgliederbereich', an:['alle'], extra:'jugendwart@beispiel.de\npartnerwehr@beispiel.de', w:'monat', d:'', u:'18:00', tag:1, by:'Karl Vorstand', at:Date.parse('2026-11-20T10:12:00')},
     {id:'r2', st:'entwurf', s:'Christbaumsammlung – Helfer gesucht', t:'Servus {vorname}!\n\nam **Samstag, 10. Januar** sammeln wir wieder die Christbäume ein. Wir brauchen Helferinnen und Helfer:\n\n- Fahrer mit Anhänger\n- Sammeln ab 9:00 Uhr\n- Brotzeit danach im Gerätehaus', att:[], kn:false, kl:'Zum Mitgliederbereich', an:['akt'], extra:'', w:'sofort', d:'', u:'18:00', tag:1, by:'Max Mustermann', at:Date.parse('2026-11-23T10:12:00')},
@@ -1873,7 +1887,7 @@ const invMail = m => { const r = INV[m.r] || INV.Mitglied, von = S.user ? S.user
   st.push(['Loslegen', r.los]);
   return `<article class="card mail invmail" id="imail"><div class="mhead"><span><b>Von:</b> Feuerwehr Piflas &lt;noreply@feuerwehr-piflas.de&gt;</span><span><b>An:</b> ${esc(m.n)} &lt;${esc(m.m)}&gt;</span><span><b>Betreff:</b> Einladung zum Mitgliederbereich der Feuerwehr Piflas</span></div>
     <div class="imk"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span><span>Mitgliederbereich</span></div>
-    <div class="imb"><h2>Servus ${esc(m.n.split(' ')[0])}!</h2><p>Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.</p>
+    <div class="imb"><h2>Servus ${esc(vnOf(m))}!</h2><p>Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.</p>
     <div class="imknopf"><a class="btn wl big" href="#mitglieder" data-act="inv-demo">Anmelden</a></div><span class="mini">Der Link gilt 48 Stunden und nur einmal.</span>
     <ol class="ims">${st.map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>
     <div class="imkann"><h3>Du kannst</h3><ul>${r.kann.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -1889,13 +1903,16 @@ const mAsk = (m, i) => `<div class="stat warnbox stack" style="gap:8px;font-size
 const mRow = (m, i) => { const ich = m.n === S.user.name, adm = m.r === 'Administrator', darf = !ich && !adm, zieh = darf && !m.inv && !m.off;
   const meta = `<span class="pill r-${esc(m.r)}">${esc(RL[m.r] || m.r)}</span><span class="mini ${m.inv ? 'st-wait' : 'st-ok'}">${esc(m.s)}</span>${m.akt === false ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : '<span class="mini">Aktiver Feuerwehrdienst</span>'}`;
   const btns = m.inv ? `<button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button><button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button>` : m.off ? `<button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button>` : '';
+  const nmb = darf && !m.off ? `<button class="btn o sm" data-act="n-edit" data-i="${i}" aria-expanded="${S.nch === i}" style="color:var(--ink)">Name ändern</button>` : '';
   const auf = darf && !m.off ? `<button class="btn o sm" data-act="r-edit" data-i="${i}" aria-expanded="${S.rch === i}" style="color:var(--ink)">Rolle ▸</button>` : '';
   const panel = S.rch === i && darf ? `<div class="mpanel">${roleEd(m, i)}<div class="row2">${S.rm.aus.includes(m.m) ? `<button class="btn o sm" data-act="rm-wieder" data-i="${i}" style="color:var(--ink)">Rundmails wieder zulassen (auf Wunsch)</button>` : ''}${m.inv ? `<button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--rot-d)">Zurückziehen</button>` : `<button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--rot-d)">Austritt: deaktivieren</button>`}</div></div>` : '';
   const rmAb = S.rm.aus.includes(m.m) ? '<span class="mini">Rundmails abbestellt</span>' : '';
   const hinweis = rmAb + (ich ? '<span class="mini">Deine eigene Rolle ändert jemand anderes.</span>' : adm ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>' : '');
-  return `<div class="mkonto" data-n="${esc(m.n)}" data-i="${i}"${zieh ? ' draggable="true"' : ''}><span class="mav r-${esc(m.r)}" aria-hidden="true">${esc(kz(m.n))}</span><span class="mzt"><b>${esc(m.n)}${ich ? ' (du)' : ''}</b><span class="mmeta">${meta}</span>${hinweis}</span><span class="mbtns">${btns}${auf}</span>${panel}${S.moff === i ? mAsk(m, i) : ''}${adm && isAdm() && !ich && !m.off ? offEd(m, i) : ''}</div>`; };
+  return `<div class="mkonto" data-n="${esc(m.n)}" data-i="${i}"${zieh ? ' draggable="true"' : ''}><span class="mav r-${esc(m.r)}" aria-hidden="true">${esc(kz(m.n))}</span><span class="mzt"><b>${esc(m.n)}${ich ? ' (du)' : ''}</b><span class="mmeta">${meta}</span>${hinweis}</span><span class="mbtns">${btns}${nmb}${auf}</span>${S.nch === i && darf ? nameEd(m) : ''}${panel}${S.moff === i ? mAsk(m, i) : ''}${adm && isAdm() && !ich && !m.off ? offEd(m, i) : ''}</div>`; };
+const nameEd = m => `<form id="f-name" class="mpanel stack" style="gap:8px" novalidate><div class="row2 nmz">${f('Vorname', `<input name="vn" required maxlength="40" autocomplete="off" value="${esc(vnOf(m))}">`)}${f('Nachname', `<input name="nn" required maxlength="40" autocomplete="off" value="${esc(nnOf(m))}">`)}</div>
+  <p class="err" id="e-name"></p><span class="mini">Gilt sofort überall auf der Website, z. B. bei einem Tippfehler oder nach einer Heirat.</span><div class="row2"><button class="btn sm" type="submit">Speichern</button><button class="btn o sm" type="button" data-act="n-no" style="color:var(--ink)">Abbrechen</button></div></form>`;
 const mGruppe = (id, titel, liste, rolle) => `<details class="mgr" id="mg-${id}"${rolle ? ` data-rolle="${rolle}"` : ''} open><summary>${esc(titel)} <span class="mini">(${liste.length})</span></summary>${S.mdrop && S.mdrop.r === rolle ? (() => { const m = S.members[S.mdrop.i]; return `<div class="mdrop" id="m-drop"><p style="margin:0"><b>${esc(m.n)}</b> wird <b>${esc(RL[rolle])}</b>?</p><span class="mini">${esc(RTXT_D[rolle])}</span><div class="row2"><button class="btn sm" data-act="m-drop-ja" data-i="${S.mdrop.i}" data-r="${rolle}">Ja, Rolle ändern</button><button class="btn o sm" data-act="m-drop-no" style="color:var(--ink)">Abbrechen</button></div></div>`; })() : ''}${liste.map(([m, i]) => mRow(m, i)).join('') || '<p class="leer" style="margin:6px 0">Niemand.</p>'}</details>`;
-V.mitglieder = () => { const all = S.members.map((m, i) => [m, i]), aktiv = all.filter(([m]) => !m.inv && !m.off), ein = all.filter(([m]) => m.inv), zfa = aktiv.filter(([m]) => /Pflicht/.test(m.s || ''));
+V.mitglieder = () => { const all = S.members.map((m, i) => [m, i]).sort(nachNN), aktiv = all.filter(([m]) => !m.inv && !m.off), ein = all.filter(([m]) => m.inv), zfa = aktiv.filter(([m]) => /Pflicht/.test(m.s || ''));
   const kpi = [[aktiv.length, 'aktive Konten', ''], [aktiv.filter(([m]) => m.akt !== false).length, 'im aktiven Feuerwehrdienst', ''], [ein.length, ein.length === 1 ? 'Einladung offen' : 'Einladungen offen', ein.length ? 'rot' : ''], [zfa.length, '2-Faktor fehlt (Pflicht)', zfa.length ? 'rot' : '']];
   const zutun = ein.map(([m, i]) => `<div class="li" style="align-items:center;gap:10px"><span style="flex:1"><b>${esc(m.n)}:</b> ${esc(m.s)}</span><button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button></div>`).concat(zfa.map(([m]) => `<div class="li"><span><b>${esc(m.n)}:</b> 2-Faktor-Anmeldung fehlt – wird beim nächsten Anmelden verlangt.</span></div>`));
   return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Mitglieder</h1><span class="row2"><a class="btn o" href="#rundmail" id="mi-rm" style="color:var(--ink)">${I.mail}Rundmails</a><a class="btn" href="#einladen" id="mi-fab">+ Einladen</a></span></div>
@@ -1933,7 +1950,7 @@ const rmHtml = (t, vn, nn) => { const ps = String(t || '').replace(/\{vorname\}/
 const rmKb = kb => kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : kb + ' KB';
 const rmWann = it => it.w === 'monat' ? `jeden Monat am ${it.tag}. um ${it.u} Uhr` + (it.bis ? ' bis ' + it.bis.split('-').reverse().join('.') : '') : it.w === 'termin' && it.d ? `am ${it.d.split('-').reverse().join('.')} um ${it.u} Uhr` : 'sofort';
 const rmKurz = ts => { const d = new Date(ts); return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '. ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
-const rmBsp = it => { const e = rmEmpf(it), m = e.mem[0]; return m ? {vn: m.n.split(' ')[0], nn: m.n, an: m.n + ' <' + m.m + '>'} : {vn: '', nn: '', an: e.extra[0] || '–'}; };
+const rmBsp = it => { const e = rmEmpf(it), m = e.mem[0]; return m ? {vn: vnOf(m), nn: m.n, an: m.n + ' <' + m.m + '>'} : {vn: '', nn: '', an: e.extra[0] || '–'}; };
 const rmMail = it => { const b = rmBsp(it), von = it.by || (S.user && S.user.name) || '';
   const body = rmHtml(it.t, b.vn, b.nn) || '<p class="mini">Noch kein Text.</p>';
   return `<article class="card mail invmail" id="rm-mail"><div class="mhead"><span><b>Von:</b> Feuerwehr Piflas &lt;noreply@feuerwehr-piflas.de&gt;</span><span><b>An:</b> ${esc(b.an)} (jede Person einzeln)</span><span><b>Betreff:</b> ${esc(it.s || '(ohne Betreff)')}</span></div>
@@ -1969,8 +1986,8 @@ V.rmedit = () => { const it = rmCur(); if (!it) return V.rundmail();
     ${rmPlanBox(it)}
     <fieldset class="ms" data-s="1"${wo === 1 ? '' : ' hidden'}><legend>1 · Schreiben</legend>
       ${f('Betreff', `<input name="s" maxlength="120" autocomplete="off" value="${esc(it.s)}">`)}
-      <div class="stack" style="gap:6px"><div class="row2 rmtools" role="toolbar" aria-label="Formatierung">${[['b', 'B', 'Fett'], ['i', 'I', 'Kursiv'], ['l', '• Liste', 'Liste'], ['a', 'Link', 'Link'], ['v', '{vorname}', 'Platzhalter Vorname']].map(([k, t, l]) => `<button class="btn o sm" type="button" data-act="rm-fmt" data-f="${k}" aria-label="${l}" style="color:var(--ink)">${t}</button>`).join('')}</div>
-      ${f(Text, `<textarea name="t" rows="9" maxlength="8000">${esc(it.t)}</textarea>`)}<span class="mini">**fett**, *kursiv*, Zeilen mit „- “ werden eine Liste, [Text](https://…) ein Link; {vorname} und {name} setzt die Website je Person ein.</span></div>
+      <div class="stack" style="gap:6px"><div class="f"><span id="rm-tl">Text</span><div class="rm-editor"><div class="rm-werkzeug" role="toolbar" aria-label="Formatierung"><button type="button" class="rm-wz" data-act="rm-fmt" data-f="b" title="Fett" aria-label="Fett">B</button><button type="button" class="rm-wz rm-kursiv" data-act="rm-fmt" data-f="i" title="Kursiv" aria-label="Kursiv">I</button><button type="button" class="rm-wz" data-act="rm-fmt" data-f="l" title="Aufzählung" aria-label="Aufzählung"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="4.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><path d="M9 6.5h11M9 12h11M9 17.5h11"/></svg></button><button type="button" class="rm-wz" data-act="rm-fmt" data-f="a" title="Link einfügen" aria-label="Link einfügen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.8-2.8a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.8 2.8a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></button><span class="rm-sep" aria-hidden="true"></span><button type="button" class="rm-wz rm-ph" data-act="rm-fmt" data-f="v" title="Platzhalter Vorname einfügen" aria-label="Platzhalter Vorname einfügen">{ } Vorname</button></div>
+      <textarea name="t" rows="9" maxlength="8000" aria-labelledby="rm-tl">${esc(it.t)}</textarea></div></div><span class="mini">**fett**, *kursiv*, Zeilen mit „- “ werden eine Liste, [Text](https://…) ein Link; {vorname} und {name} setzt die Website je Person ein.</span></div>
       <div class="stack" style="gap:6px" id="rm-atts"><span class="lab" style="font-weight:700">Anhang (PDF oder Bild, zusammen bis 10 MB)</span>${(it.att || []).map((a, i) => `<div class="rmatt"><span class="rmpdf" aria-hidden="true">${/\.pdf$/i.test(a.n) ? 'PDF' : 'BILD'}</span><span style="flex:1"><b>${esc(a.n)}</b><span class="mini">${rmKb(a.kb)}</span></span><button class="btn o sm" type="button" data-act="rm-att-rm" data-i="${i}" aria-label="${esc(a.n)} entfernen" style="color:var(--ink)">×</button></div>`).join('')}
       ${(it.att || []).length < RM_MAXA ? `<label class="btn o sm upl" style="color:var(--ink);align-self:flex-start">+ Datei hinzufügen<input class="vh" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple data-rmup="1"></label>` : ''}</div>
       <label class="chk"><input type="checkbox" name="kn"${it.kn ? ' checked' : ''}><span class="ct">Knopf in der Mail</span></label>
@@ -2030,7 +2047,7 @@ const rmFmt = (k) => { const ta = $('#f-rm [name=t]'); if (!ta) return; const a 
 /* Einladen in drei Schritten: Person → Rolle → Prüfen (B-01, B-02) */
 V.einladen = () => sec(`<a class="btn o sm" href="#mitglieder" style="align-self:flex-start;color:var(--ink)">← Zur Übersicht</a>
   <form class="card" id="f-invite" novalidate data-s="1"><h1 style="font-size:34px">Einladen</h1><div class="mschr" aria-hidden="true"><span class="an"></span><span></span><span></span></div><span class="mini" id="ew-n">Schritt 1 von 3</span>
-    <fieldset class="ms" data-s="1"><legend>Wen lädst du ein?</legend>${f('Name', '<input name="n" required autocomplete="off" maxlength="80">')}${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}<div class="row2"><button class="btn" type="button" data-act="ew-weiter">Weiter: Rolle</button></div></fieldset>
+    <fieldset class="ms" data-s="1"><legend>Wen lädst du ein?</legend><div class="row2 nmz">${f('Vorname', '<input name="vn" required autocomplete="off" maxlength="40">')}${f('Nachname', '<input name="nn" required autocomplete="off" maxlength="40">')}</div>${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}<div class="row2"><button class="btn" type="button" data-act="ew-weiter">Weiter: Rolle</button></div></fieldset>
     <fieldset class="ms" data-s="2" hidden><legend>Welche Rolle bekommt <span id="ew-vn">die Person</span>?</legend>${ROPT.map(([v, l]) => `<label class="mrk"><input type="radio" name="r" value="${v}"${v === 'Mitglied' ? ' checked' : ''}><span><b>${esc(RL[v])}</b><span class="mini">${esc(RTXT_D[v])}</span></span></label>`).join('')}
       <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="button" data-act="ew-weiter">Weiter: Prüfen</button></div></fieldset>
     <fieldset class="ms" data-s="3" hidden><legend>Prüfen und senden</legend><div class="stat" id="ew-pruefen" style="font-size:15px"></div><span class="mini">Link 48 Std. gültig; die Person legt ihr Passwort selbst fest. Kommandanten und Admins richten beim ersten Anmelden die 2-Faktor-Anmeldung ein (Pflicht).</span><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Einladung senden</button></div></fieldset>
@@ -2751,7 +2768,7 @@ function saveOrSubmit(k, o, vals, note) {
    Die echte Website prüft genauso auf dem Server (Capability je Aktion); die Demo-Steuerung meldet sich selbst passend an. */
 const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), rm: () => isAdm() || isKdt() || isVor(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
 const NEED = {'rm-new':'rm', 'rm-tpl':'rm', 'rm-open':'rm', 'rm-fmt':'rm', 'rm-weiter':'rm', 'rm-zurueck':'rm', 'rm-prev':'rm', 'rm-test':'rm', 'rm-send-ok':'rm', 'rm-ask-no':'rm', 'rm-att-rm':'rm', 'rm-jetzt':'rm', 'rm-entwurf':'rm', 'rm-stop':'rm', 'rm-copy':'rm', 'rm-tpl-save':'rm', 'rm-del':'rm', 'rm-wieder':'frei', publish:'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
-  'm-del':'adm', 'm-del-ok':'adm', 'm-drop-ja':'frei', 'ew-weiter':'frei', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
+  'm-del':'adm', 'm-del-ok':'adm', 'm-drop-ja':'frei', 'ew-weiter':'frei', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'n-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
@@ -2966,7 +2983,9 @@ document.addEventListener('click', e => {
       } else { IMG[k] = PH_DEL; S.gone[k] = true; done('Foto entfernt – Platzhalter sichtbar', u); }
       render({keep:true}); break; }
     /* Mitglieder */
-    case 'r-edit': S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
+    case 'n-edit': S.nch = S.nch === +b.dataset.i ? null : +b.dataset.i; S.rch = null; S.moff = null; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-name [name=vn]'); if (x) x.focus(); }, 30); break;
+    case 'n-no': S.nch = null; render({keep:true}); break;
+    case 'r-edit': S.nch = null; S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
     case 'r-no': S.rch = null; render({keep:true}); break;
     /* Rundmails (B-31, B-32) */
     case 'rm-new': rmNeu({}); break;
@@ -2995,9 +3014,9 @@ document.addEventListener('click', e => {
     case 'rm-wieder': { const m = S.members[+b.dataset.i]; if (!m) break; const u = snapAll(); S.rm.aus = S.rm.aus.filter(x => x !== m.m); done(m.n + ' bekommt wieder Rundmails', u); render({keep:true}); break; }
     case 'ew-weiter': case 'ew-zurueck': { const fm = $('#f-invite'), n = +fm.dataset.s, e = $('#e-invite'); e.textContent = '';
       if (act === 'ew-zurueck') { ewSchritt(fm, n - 1); break; }
-      if (n === 1 && (!val(fm, 'n') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(fm, 'm')))) { e.textContent = 'Bitte Name und gültige E-Mail-Adresse angeben.'; (val(fm, 'n') ? fm.elements.m : fm.elements.n).focus(); break; }
-      if (n === 1) $('#ew-vn').textContent = val(fm, 'n').split(/\s+/)[0];
-      if (n === 2) { const r = fm.elements.r.value; $('#ew-pruefen').innerHTML = `<b>${esc(val(fm, 'n'))}</b> (${esc(val(fm, 'm'))}) bekommt eine Einladung als <b>${esc(RL[r])}</b>${fm.elements.akt.checked ? ', im aktiven Feuerwehrdienst' : ''}.<br><span class="mini">${esc(RTXT_D[r])}</span>`; }
+      if (n === 1 && (!val(fm, 'vn') || !val(fm, 'nn') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(fm, 'm')))) { e.textContent = 'Bitte Vorname, Nachname und gültige E-Mail-Adresse angeben.'; (!val(fm, 'vn') ? fm.elements.vn : !val(fm, 'nn') ? fm.elements.nn : fm.elements.m).focus(); break; }
+      if (n === 1) $('#ew-vn').textContent = val(fm, 'vn');
+      if (n === 2) { const r = fm.elements.r.value; $('#ew-pruefen').innerHTML = `<b>${esc(val(fm, 'vn') + ' ' + val(fm, 'nn'))}</b> (${esc(val(fm, 'm'))}) bekommt eine Einladung als <b>${esc(RL[r])}</b>${fm.elements.akt.checked ? ', im aktiven Feuerwehrdienst' : ''}.<br><span class="mini">${esc(RTXT_D[r])}</span>`; }
       ewSchritt(fm, n + 1); break; }
     case 'm-drop-no': S.mdrop = null; render({keep:true}); break;
     case 'm-drop-ja': { const m = S.members[+b.dataset.i], r = b.dataset.r; S.mdrop = null; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.r === r) { render({keep:true}); break; }
@@ -3229,9 +3248,14 @@ document.addEventListener('submit', e => {
       const u = snapAll(), was = RL[m.r]; m.r = r; m.akt = akt; const d = today();
       m.s = 'Aktiv · Rolle geändert am ' + p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' von ' + S.user.name + (['Administrator', 'Freigeber'].includes(r) ? ' · 2FA beim nächsten Anmelden Pflicht' : '');
       S.rch = null; done(was === RL[r] ? 'Aktiver Feuerwehrdienst für ' + m.n + ' geändert' : 'Rolle von ' + m.n + ': ' + was + ' → ' + RL[r], u); render({keep:true}); break; }
+    case 'f-name': { const m = S.members[S.nch]; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.off) return; const vn = val(fm, 'vn'), nn = val(fm, 'nn');
+      if (!vn || !nn) { $('#e-name').textContent = 'Bitte Vorname und Nachname angeben.'; (vn ? fm.elements.nn : fm.elements.vn).focus(); return; }
+      if (vn === vnOf(m) && nn === nnOf(m)) { S.nch = null; render({keep:true}); break; }
+      const u = snapAll(), alt = m.n; m.vn = vn; m.nn = nn; m.n = vn + ' ' + nn; S.nch = null;
+      done('Name geändert: ' + alt + ' → ' + m.n, u); render({keep:true}); break; }
     case 'f-invite': {
       if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
-      S.members.push({n: val(fm,'n'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});
+      S.members.push({n: val(fm,'vn') + ' ' + val(fm,'nn'), vn: val(fm,'vn'), nn: val(fm,'nn'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});
       done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); go('mitglieder'); window.scrollTo(0, 0); break;
     }
   }

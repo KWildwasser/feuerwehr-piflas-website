@@ -350,7 +350,9 @@ async def main():
             rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and 'Admins (2)' in gr, 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
             # Mitglieder: Einladen in drei Schritten
             await pg.click('#mi-fab'); await pg.wait_for_timeout(120)
-            await pg.fill('#f-invite [name=n]', 'Neu Mitglied'); await pg.fill('#f-invite [name=m]', 'kaputt'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
+            await pg.fill('#f-invite [name=vn]', 'Neu'); await pg.fill('#f-invite [name=m]', 'neu@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]'); await pg.wait_for_timeout(60)
+            rec('Nachname' in await pg.inner_text('#e-invite') and await pg.evaluate("document.activeElement.name") == 'nn' and await pg.locator('#f-invite [data-s="2"]').is_hidden(), 'B-34: ohne Nachname geht es nicht weiter, der Fokus springt ins Feld Nachname')
+            await pg.fill('#f-invite [name=nn]', 'Mitglied'); await pg.fill('#f-invite [name=m]', 'kaputt'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
             rec('E-Mail' in await pg.inner_text('#e-invite'), 'Einladung: ungültige E-Mail abgefangen')
             await pg.fill('#f-invite [name=m]', 'neu@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]'); await pg.wait_for_timeout(60)
             rec(await pg.locator('#f-invite .mrk').count() == 4 and 'Neu' in await pg.inner_text('#ew-vn'), 'B-02: Schritt 2 – vier Rollen als Karten mit dem, was sie dürfen')
@@ -363,6 +365,19 @@ async def main():
             await pg.click('#mg-eingeladen .mkonto:has-text("Neu Mitglied") [data-act=r-edit]'); await pg.wait_for_timeout(80)
             await pg.click('#mg-eingeladen [data-act=revoke]'); await pg.wait_for_timeout(80)
             rec(await pg.locator('#mg-eingeladen .mkonto').count() == n1 - 1, 'Einladung zurückziehen')
+            # B-34 (Lastenheft 1.57): nach Nachname sortiert, Name am Konto ändern
+            mg = [x.split('\n')[0] for x in await pg.locator('#mg-Mitglied .mkonto b').all_inner_texts()]
+            rec(mg == ['Anna Beispiel', 'David Beispiel', 'Ben Muster', 'Emil Muster', 'Clara Probe'], 'B-34: Konten je Rolle nach Nachname sortiert, dann nach Vorname', str(mg))
+            await pg.click('#mg-Mitglied .mkonto:has-text("Clara Probe") [data-act=n-edit]'); await pg.wait_for_timeout(80)
+            rec(await pg.locator('#f-name').is_visible() and await pg.input_value('#f-name [name=vn]') == 'Clara' and await pg.input_value('#f-name [name=nn]') == 'Probe' and await pg.locator('main [role=dialog], main dialog[open]').count() == 0, 'B-34/N-15: „Name ändern“ klappt am Konto Vorname und Nachname auf, kein Popup')
+            await pg.fill('#f-name [name=nn]', ''); await pg.click('#f-name [type=submit]'); await pg.wait_for_timeout(60)
+            rec('Nachname' in await pg.inner_text('#e-name') and await pg.locator('#f-name').is_visible(), 'B-34: Name ändern ohne Nachname wird abgelehnt')
+            await pg.fill('#f-name [name=nn]', 'Huber'); await pg.click('#f-name [type=submit]'); await pg.wait_for_timeout(80)
+            mg = [x.split('\n')[0] for x in await pg.locator('#mg-Mitglied .mkonto b').all_inner_texts()]
+            rec('Clara Probe → Clara Huber' in await toast() and mg[2] == 'Clara Huber' and await pg.locator('#toast [data-act=undo]').count() == 1, 'B-34: neuer Name gilt sofort, Liste neu sortiert, Rückgängig angeboten', str(mg))
+            await pg.click('#toast [data-act=undo]'); await pg.wait_for_timeout(120)
+            rec('Clara Probe' in await pg.inner_text('#mg-Mitglied') and 'Clara Huber' not in await pg.inner_text('#mg-Mitglied'), 'B-34/B-17: Name ändern lässt sich rückgängig machen')
+            rec(await pg.locator('#konten .mkonto:has-text("Felix Probst") [data-act=n-edit]').count() == 0 and await pg.locator('#konten .mkonto:has-text("(du)") [data-act=n-edit]').count() == 0, 'B-34: Admin-Konten und das eigene Konto ohne „Name ändern“ im Mitgliederbereich')
             # Wartbarkeit: System-Bereich für Admins
             await pg.click('.btabs a[href="#system"]'); await pg.wait_for_timeout(120)
             rec(await hash() == '#system' and await pg.locator('#ampel > div').count() == 6, 'Wartbarkeit: Zustands-Ampel mit 6 Punkten')
@@ -1206,7 +1221,7 @@ async def main():
             rec('Servus Lena!' in im and 'eingeladen.' in im and 'Passwort festlegen' in im and '48 Stunden' in im and 'Du kannst' in im and 'Beiträge mit Fotos schreiben' in im and 'Empfohlen.' in im and 'lena' in im, 'B-26: Einladungsmail – Begrüßung, Knopf, Schritte und „Du kannst“ für die Redaktion', im[:120].replace(chr(10), ' '))
             rec(await pg.locator('#imail .btn.wl').count() == 1 and await pg.locator('#imail img').count() == 0, 'B-26: Knopf im Standard-Design mit Balken-Grafik, nichts nachgeladen')
             await pg.evaluate("location.hash='einladen'"); await pg.wait_for_timeout(120)
-            await pg.fill('#f-invite [name=n]', 'Tom Neu'); await pg.fill('#f-invite [name=m]', 'tom@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
+            await pg.fill('#f-invite [name=vn]', 'Tom'); await pg.fill('#f-invite [name=nn]', 'Neu'); await pg.fill('#f-invite [name=m]', 'tom@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
             await pg.click('#f-invite [data-s="2"] [data-act=ew-weiter]'); await pg.click('#f-invite [type=submit]'); await pg.wait_for_timeout(150)
             await pg.click('#konten .mkonto:has-text("Tom Neu") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
             im = await pg.inner_text('#imail')
