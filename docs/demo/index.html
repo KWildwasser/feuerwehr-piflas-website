@@ -1515,6 +1515,7 @@ V.login = () => {
   if (S.pending2fa) return sec(`<div class="lgx"><figure class="lgfoto"><img src="${IMG.halle}" alt="Gerätehaus der Feuerwehr Piflas bei Nacht"><span>Für Piflas im Einsatz.</span></figure><div class="login stack"><span class="lgb" aria-hidden="true">Mitgliederbereich</span><h1>Bestätigung</h1><p>Wir haben einen 6-stelligen Code an deine Authenticator-App geschickt.</p>
     <form class="card" id="f-2fa" novalidate>${f('Code', '<input name="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required pattern="[0-9]{6}">')}<p class="err" id="e-2fa"></p><button class="btn" type="submit">Bestätigen</button><span class="mini">Demo: beliebige 6 Ziffern.</span></form></div></div>`);
   return sec(`<div class="lgx"><figure class="lgfoto"><img src="${IMG.halle}" alt="Gerätehaus der Feuerwehr Piflas bei Nacht"><span>Für Piflas im Einsatz.</span></figure><div class="login stack"><span class="lgb" aria-hidden="true">Mitgliederbereich</span><h1>Anmelden für Mitglieder</h1><p>Nur für eingeladene Mitglieder des Feuerwehr Piflas e.V. Deine Rolle ist in deinem Konto hinterlegt – du musst nichts auswählen.</p>
+    <div class="tip" id="lg-neu" style="background:#E8EEF7;padding:12px"><span style="font-size:15px"><b>Neu eingeladen?</b> Öffne den Link aus deiner Einladungsmail und lege dort dein Passwort fest. Link abgelaufen oder Mail weg? Tippe unten auf „Passwort vergessen?“ – du bekommst sofort einen neuen Link.</span></div>
     <form class="card" id="f-login" novalidate>
       ${f('E-Mail', '<input name="mail" type="email" required autocomplete="username" maxlength="120">')}
       ${f('Passwort', '<input name="pw" type="password" required autocomplete="current-password" maxlength="200">')}
@@ -1522,7 +1523,7 @@ V.login = () => {
       <p class="err" id="e-login"></p><button class="btn" type="submit">Anmelden</button>
       <button type="button" class="lnk" data-act="pw-forgot" aria-expanded="${!!S.pwf}">Passwort vergessen?</button>
       <span class="mini" id="demo-konten">Demo-Konten, Passwort beliebig: max@beispiel.de (Kommandant), erika@beispiel.de (Admin), jonas@beispiel.de (Redaktion), anna@beispiel.de (Mitglied)</span></form>
-    ${S.pwf ? `<form class="card" id="f-pw" novalidate><b>Passwort zurücksetzen</b>${f('Deine E-Mail', '<input name="m" type="email" required autocomplete="username" maxlength="120">')}<p class="err" id="e-pw"></p><button class="btn" type="submit">Link schicken</button><span class="mini">Der Link gilt einmalig 1 Stunde. Danach legst du ein neues Passwort fest.</span></form>` : ''}
+    ${S.pwf ? `<form class="card" id="f-pw" novalidate><b>Passwort zurücksetzen</b>${f('Deine E-Mail', '<input name="m" type="email" required autocomplete="username" maxlength="120">')}<p class="err" id="e-pw"></p><button class="btn" type="submit">Link schicken</button><span class="mini">Du bekommst einen Link, mit dem du dein Passwort festlegst – auch, wenn du noch keins hast. Er lässt sich mehrmals öffnen (24 Stunden, Einladung 7 Tage). Schau auch im Spam-Ordner nach.</span></form>` : ''}
     <div class="card stack" id="quick"><b>Schnell-Anmeldung für die Demo</b><span class="mini">Ohne E-Mail und Code – einfach ein Beispielkonto wählen:</span><div class="row2 ql"><button class="btn o sm" type="button" data-act="quick-login" data-role="Freigeber" style="color:var(--ink)">Kommandant</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Administrator" style="color:var(--ink)">Admin</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Vorstand" style="color:var(--ink)">Vorstand</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Autor" style="color:var(--ink)">Redaktion</button><button class="btn o sm" type="button" data-act="quick-login" data-role="Mitglied" style="color:var(--ink)">Mitglied</button></div>
     </div><span class="mini">Kein Konto? Konten werden nur per Einladung durch die Admins vergeben.</span></div></div>`);
 };
@@ -2042,7 +2043,8 @@ V.system = () => {
     ['ok','Datensicherung','Täglich 3 Uhr, extern gespeichert – letzte: heute', ''],
     [S.iface.div.st, 'DIVERA-Verbindung', iv('div') + (S.iface.div.man ? ' · Notbetrieb' : ''), S.iface.div.st === 'ok' ? '' : '<button class="btn sm" data-act="jump" data-to="diag-div">Diagnose</button>'],
     [S.iface.ig.st, 'Instagram-Verbindung', iv('ig'), S.iface.ig.st === 'ok' ? '' : '<button class="btn sm" data-act="ig-reconnect">Neu verbinden</button>'],
-    ['ok','Sicherheitszertifikat (https)','Erneuert sich automatisch', '']
+    ['ok','Sicherheitszertifikat (https)','Erneuert sich automatisch', ''],
+    ['ok','E-Mail-Versand','Über das Postfach noreply@feuerwehr-piflas.de (SMTP, mit Signatur) – landet nicht im Spam', '']
   ];
   const warn = H.filter(h => h[0] !== 'ok').length;
   return sec(`<h1 style="font-size:40px">System</h1>
@@ -2084,16 +2086,16 @@ const INV = {
   Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
 /* Lastenheft 1.49: Benutzername = E-Mail-Adresse */
 const invLogin = m => m.m.toLowerCase();
+/* Lastenheft 1.68 (B-26/B-39): „So geht’s beim ersten Mal“ je Rolle */
+const invErst = (zfa, ziel) => zfa === 'pflicht' ? [['Vorher: App aufs Handy laden', 'Eine kostenlose Authenticator-App, z. B. „Google Authenticator“ oder „Microsoft Authenticator“ (App Store bzw. Google Play). Auf dem iPhone geht auch die eingebaute App „Passwörter“ von Apple.'], ['Auf „Anmelden“ tippen, Passwort zweimal eingeben', 'Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben und einem Sonderzeichen (z. B. ! ? # -). Dann „Passwort speichern“.'], ['2-Faktor-Anmeldung einrichten', 'Die Website zeigt einen QR-Code. Am Rechner: mit dem Handy scannen (in der App auf „+“). Nur am Handy: auf den QR-Code tippen oder „Schlüssel kopieren“ und in der App einfügen. Dann die 6 Ziffern aus der App eintragen.'], ['Fertig', 'Ab jetzt fragt die Website beim Anmelden nach E-Mail-Adresse, Passwort und den 6 Ziffern aus der App.']] : [['Auf „Anmelden“ tippen', 'Es öffnet sich die Seite „Passwort festlegen“ der Feuerwehr Piflas.'], ['Passwort zweimal eingeben', 'Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben und einem Sonderzeichen (z. B. ! ? # -). Dann „Passwort speichern“. Tipp: Lass es vom Handy oder Browser speichern.'], ['Fertig', 'Du bist angemeldet und siehst den Mitgliederbereich. Später meldest du dich auf ' + ziel + ' mit deiner E-Mail-Adresse und deinem Passwort an.']];
 const invMail = m => { const r = INV[m.r] || INV.Mitglied, von = S.user ? S.user.name : 'die Admins';
-  const st = [['Anmelden und Passwort festlegen', 'Tippe auf den roten Knopf „Anmelden“. Dein Passwort wählst du selbst.'], ['Später wieder anmelden', 'Auf feuerwehr-piflas.de/mitglieder mit deiner E-Mail-Adresse ' + invLogin(m) + ' und deinem Passwort.']];
-  if (r.zfa) st.push(['2-Faktor-Anmeldung einrichten', (r.zfa === 'pflicht' ? 'Für deine Rolle Pflicht.' : 'Empfohlen.') + ' Du brauchst eine Authenticator-App auf dem Handy – das dauert etwa zwei Minuten.']);
-  st.push(['Loslegen', r.los]);
+  const bis = new Date(Date.now() + 7 * 864e5), bisT = p2(bis.getDate()) + '.' + p2(bis.getMonth() + 1) + '.' + bis.getFullYear();
   return `<article class="card mail invmail" id="imail"><div class="mhead"><span><b>Von:</b> Feuerwehr Piflas &lt;noreply@feuerwehr-piflas.de&gt;</span><span><b>An:</b> ${esc(m.n)} &lt;${esc(m.m)}&gt;</span><span><b>Betreff:</b> Einladung zum Mitgliederbereich der Feuerwehr Piflas</span></div>
     <div class="imk"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span></div>
     <div class="imb"><h2>Servus ${esc(vnOf(m))}!</h2><p>Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.</p>
-    <div class="imknopf"><a class="btn wl big" href="#mitglieder" data-act="inv-demo">Anmelden</a></div><span class="mini">Der Link gilt 48 Stunden und nur einmal.</span>
-    <ol class="ims">${st.map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>
-    <div class="imkann"><h3>Du kannst</h3><ul>${r.kann.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="imknopf"><a class="btn wl big" href="#mitglieder" data-act="inv-demo">Anmelden</a></div><span class="mini" id="inv-bis">Der Link gilt 7 Tage, bis ${bisT}.</span>
+    <a class="lnk" href="#mitglieder" data-act="inv-demo" id="inv-textlink" style="font-weight:700;color:var(--rot-d);align-self:flex-start">Hier tippen: Passwort festlegen und Anmelden</a>
+    <div class="imkann" id="inv-erst"><h3>So geht’s beim ersten Mal</h3><ol class="ims">${invErst(r.zfa, 'feuerwehr-piflas.de/mitglieder').map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>${r.zfa === 'empfohlen' ? '<p class="mini" style="margin:8px 0 0">Empfohlen: die 2-Faktor-Anmeldung – erklärt im Handbuch, Kapitel 3.</p>' : ''}</div>
     <p>Alles Weitere erklärt das <a href="handbuch.pdf" target="_blank" rel="noopener">Handbuch (PDF)</a> – im Mitgliederbereich jederzeit oben über das Buch-Symbol.</p>
     <p class="mini imf">Du bekommst diese Mail, weil ${esc(von)} dich eingeladen hat. Fragen? Melde dich einfach bei ${esc(von)}. Falls du mit der Mail nichts anfangen kannst, ignoriere sie – ohne Passwort entsteht kein Zugang.<br><br><b>Feuerwehr Piflas e.V.</b></p></div></article>`; };
 const invBox = () => { const m = S.imail && S.members.find(x => x.m === S.imail && x.inv); return m ? `<div class="tip" style="background:#E8EEF7;padding:12px"><span style="font-size:15px"><b>Nur Demo:</b> So sieht die Einladungsmail an ${esc(m.n)} aus. Die echte Website verschickt sie beim Einladen und bei „Erneut senden“.</span></div>${invMail(m)}` : ''; };
@@ -2257,7 +2259,7 @@ V.einladen = () => sec(`<a class="btn o sm" href="#mitglieder" style="align-self
     <fieldset class="ms" data-s="1"><legend>Wen lädst du ein?</legend><div class="row2 nmz">${f('Vorname', '<input name="vn" required autocomplete="off" maxlength="40">')}${f('Nachname', '<input name="nn" required autocomplete="off" maxlength="40">')}</div>${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}<div class="row2"><button class="btn" type="button" data-act="ew-weiter">Weiter: Rolle</button></div></fieldset>
     <fieldset class="ms" data-s="2" hidden><legend>Welche Rolle bekommt <span id="ew-vn">die Person</span>?</legend>${ROPT.map(([v, l]) => `<label class="mrk"><input type="radio" name="r" value="${v}"${v === 'Mitglied' ? ' checked' : ''}><span><b>${esc(RL[v])}</b><span class="mini">${esc(RTXT_D[v])}</span></span></label>`).join('')}
       <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="button" data-act="ew-weiter">Weiter: Prüfen</button></div></fieldset>
-    <fieldset class="ms" data-s="3" hidden><legend>Prüfen und senden</legend><div class="stat" id="ew-pruefen" style="font-size:15px"></div><span class="mini">Link 48 Std. gültig; die Person legt ihr Passwort selbst fest. Kommandanten und Admins richten beim ersten Anmelden die 2-Faktor-Anmeldung ein (Pflicht).</span><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Einladung senden</button></div></fieldset>
+    <fieldset class="ms" data-s="3" hidden><legend>Prüfen und senden</legend><div class="stat" id="ew-pruefen" style="font-size:15px"></div><span class="mini">Link 7 Tage gültig; die Person legt ihr Passwort selbst fest. Kommandanten und Admins richten beim ersten Anmelden die 2-Faktor-Anmeldung ein (Pflicht).</span><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Einladung senden</button></div></fieldset>
     <p class="err" id="e-invite"></p></form>`);
 const ewSchritt = (fm, n) => { fm.dataset.s = n; fm.querySelectorAll('.ms').forEach(x => { x.hidden = +x.dataset.s !== n; }); fm.querySelectorAll('.mschr span').forEach((x, k) => x.classList.toggle('an', k < n)); $('#ew-n').textContent = 'Schritt ' + n + ' von 3'; };
 /* Austritt (B-08): Konto deaktivieren statt löschen – Beiträge bleiben, Anmelden geht nicht mehr; nie unter zwei Admins (A-08) */
@@ -2619,7 +2621,7 @@ const liList = () => { const w = S.li.q.trim().toLowerCase().split(/\s+/).filter
 /* ---------- E-Mails im einheitlichen Design (B-27, B-28) und Erinnerungen an Lernthemen (E-33) ---------- */
 const H_L = 'Ein kurzer Test mit fünf Fragen, ab vier richtigen hast du bestanden. Deine Ergebnisse sehen nur du und die Kommandanten.';
 const MAILART = {
-  einladung: {n:'Einladung', f:'Neue Konten (Admins und Kommandanten laden ein)', b:'Einladung zum Mitgliederbereich der Feuerwehr Piflas', e:'Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.', h:'Der Link gilt 48 Stunden und nur einmal.', k:'Anmelden', p:['vorname','rolle']},
+  einladung: {n:'Einladung', f:'Neue Konten (Admins und Kommandanten laden ein)', b:'Einladung zum Mitgliederbereich der Feuerwehr Piflas', e:'Du bist zum Mitgliederbereich der Website der Feuerwehr Piflas eingeladen.', h:'Der Link gilt 7 Tage, bis [Datum].', k:'Anmelden', p:['vorname','rolle']},
   lernen_neu: {n:'Lernen: neues Thema', f:'Alle im aktiven Feuerwehrdienst (Plan unter „Lerninhalte“)', b:'Neues Lernthema: {titel}', e:'Das Lernthema für {monat} ist da – dauert etwa zehn Minuten, gern auch am Handy. Tippe auf das Thema und leg los.', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat']},
   lernen_erinnerung: {n:'Lernen: Erinnerung', f:'Wer ein Thema noch offen hat', b:'Kleine Erinnerung: {titel}', e:'Für dich steht noch etwas zum Lernen an – tippe auf ein Thema und leg los. Dauert jeweils etwa zehn Minuten.', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat']},
   lernen_letzte: {n:'Lernen: letzte Erinnerung', f:'Wer das Thema kurz vor Monatsende noch offen hat', b:'Nur noch {tage} Tage: {titel}', e:'Das Thema für {monat} läuft nur noch {tage} Tage. Für dich steht noch an:', h:H_L, k:'Jetzt lernen', p:['vorname','titel','monat','tage']},
@@ -3261,7 +3263,7 @@ document.addEventListener('click', e => {
     case 'pw-forgot': S.pwf = !S.pwf; render({keep:true}); break;
     case 'inv-mail': S.imail = S.imail === b.dataset.m ? null : b.dataset.m; render({keep:true}); setTimeout(() => { const x = document.querySelector('#imail'); if (x) x.scrollIntoView({block:'start'}); }, 30); break;
     case 'inv-demo': toast('Nur Demo: Der Link führt zum Festlegen des Passworts.'); break;
-    case 'resend': S.members[+b.dataset.i].s = 'Eingeladen · Link 48 Std. gültig'; toast('Einladung erneut gesendet (Demo)'); render({keep:true}); break;
+    case 'resend': S.members[+b.dataset.i].s = 'Eingeladen · Link 7 Tage gültig'; toast('Einladung erneut gesendet (Demo)'); render({keep:true}); break;
     case 'revoke': { S.rch = null; const u = snapAll(), m = S.members.splice(+b.dataset.i, 1)[0]; done('Einladung an ' + m.n + ' zurückgezogen', u); render({keep:true}); break; }
     /* Schnittstellen (A-10 bis A-12) */
     case 'jump': { const t = $('#' + b.dataset.to); if (t) { t.scrollIntoView({block:'start'}); window.scrollBy(0, -70); } break; }
@@ -3492,7 +3494,7 @@ document.addEventListener('submit', e => {
       done('Name geändert: ' + alt + ' → ' + m.n, u); render({keep:true}); break; }
     case 'f-invite': {
       if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
-      S.members.push({n: val(fm,'vn') + ' ' + val(fm,'nn'), vn: val(fm,'vn'), nn: val(fm,'nn'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});
+      S.members.push({n: val(fm,'vn') + ' ' + val(fm,'nn'), vn: val(fm,'vn'), nn: val(fm,'nn'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 7 Tage gültig', inv:true, akt: fm.elements.akt.checked});
       paLog('Einladung', [val(fm,'m')], 1, 'Einladung zum Mitgliederbereich der Feuerwehr Piflas');
       done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); go('mitglieder'); window.scrollTo(0, 0); break;
     }
