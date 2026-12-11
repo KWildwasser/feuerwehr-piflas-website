@@ -46,7 +46,7 @@ async def main():
         await pg.evaluate("document.querySelector('#aktionen [data-act=c-del]').click()"); await pg.wait_for_timeout(200)
         await el('#aktionen','15-loeschen.png')
         await pg.evaluate("document.querySelector('[data-act=c-del-no]').click()"); await pg.wait_for_timeout(150)
-        await go('beitraege'); await pg.click('[data-act=new][data-k=e]'); await pg.wait_for_timeout(250)
+        await go('meinsaetze'); await pg.click('[data-act=new][data-k=e]'); await pg.wait_for_timeout(250)
         await pg.fill('#f-einsatz [name=sw]','Ölspur'); await pg.fill('#f-einsatz [name=ort]','Landshut'); await pg.fill('#f-einsatz [name=zt]','14:30'); await pg.evaluate("document.querySelectorAll('#f-einsatz [name=fz]')[1].checked = true")
         await el('#f-einsatz','18-einsatz-hand.png')
         await pg.evaluate("""(() => { const d = window.__demo, S = d.state(), n = S.news.find(x => (x.imgs || []).length && x.img === x.imgs[0]) || S.news[0], body = (n.body || [n.txt]).slice(); body[0] = body[0].replace(/[.!]?$/, '. Danke an alle, die mitgeholfen haben!'); S.queue.push({kind:'news', id:'hb1', of:n.id, t:n.t, cat:n.cat, txt:body.join('\\n\\n'), imgs:(n.imgs || []).slice(), alt:n.alt, note:'Dank ergänzt', von:'Lukas Schreiber (Redaktion)', by:'Lukas Schreiber'}); })()""")
@@ -79,10 +79,12 @@ async def main():
         # Freigeber: Alarm
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Freigeber]').click()"); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('[data-act=alarm]').click()"); await pg.wait_for_timeout(600)
-        await go('redaktion'); await pg.evaluate("document.querySelectorAll('.toast').forEach(t=>t.style.opacity=0)")
+        await go('meinsaetze'); await pg.evaluate("document.querySelectorAll('.toast').forEach(t=>t.style.opacity=0)")
+        await pg.add_style_tag(content='#fab,.btabs{display:none!important}.toast,#toast{opacity:0!important}.btop,.mtop,header{position:static!important}'); await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(150); await pg.screenshot(path=str(O/'37-einsaetze.png'))
+        await pg.evaluate("document.querySelectorAll('style').forEach(s=>{ if (s.textContent.startsWith('#fab,.btabs')) s.remove(); })")
         await pg.set_input_files('main article >> nth=0 >> input[data-up=q]', [find(ROOT/'assets'/'fotos'/'fz_wlf.jpg', '/home/claude/fotos/out/fz_wlf.jpg')]); await pg.wait_for_timeout(600)
         await el('article.card','13-freigabe-einsatz.png')
-        await el('article.card >> nth=1','14-freigabe-beitrag.png') if await pg.locator('article.card').count()>1 else None
+        await go('redaktion'); await el('article.card','14-freigabe-beitrag.png')
         # Lernen (Kapitel 12 und 13)
         await go('redaktion'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Mitglied]').click()"); await pg.wait_for_timeout(300)

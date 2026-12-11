@@ -496,6 +496,11 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .mkpi b{font-size:30px;line-height:1;font-family:var(--fc,inherit)}
 .mkpi span{font-size:13px;color:var(--g2)}
 .mkpi .rot b{color:var(--rot)}
+.iseg{display:inline-flex;align-self:flex-start;background:#E9E7E2;border-radius:999px;padding:4px;gap:4px;max-width:100%;overflow-x:auto}
+.iseg a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.iseg a[aria-current=page]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pill.p-pruef{background:#FFF1D6;color:#8A5A00}
+.ezq{text-align:left;width:100%;box-shadow:inset 4px 0 0 #E09B00}.ezq.an{box-shadow:inset 4px 0 0 #E09B00,inset 0 0 0 2px var(--ink)}
 .nw{gap:10px}.nw-ges{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0}.nw-ges b{font:700 52px/1 FwCond,sans-serif}.nw-ges span{font-weight:700;font-size:18px}.nw-ges small{font-size:14px;color:var(--g2)}
 .nw-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .nw-k{background:var(--hell);border-radius:14px;padding:12px 14px;border-top:5px solid var(--f);display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -886,6 +891,7 @@ const I = {
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>',
+  alarm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M5 7l1.5 1.5M19 7l-1.5 1.5M6 19v-5a6 6 0 0 1 12 0v5"/><path d="M4 19h16"/></svg>',
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2.7 9 2.7 12 0v-5"/><path d="M22 9v6"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M20 19v3H6.5"/></svg>',
@@ -1207,9 +1213,9 @@ S = fresh();
 const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) delete IMG[k]; }); Object.assign(IMG, IMG0); };
 
 const ROLES = {
-  'Freigeber': {label:'Kommandant', tabs:['redaktion','beitraege','seiten','lernen','mitglieder']},
-  'Administrator': {label:'Admin', tabs:['redaktion','beitraege','seiten','lernen','mitglieder','system']},
-  'Vorstand': {label:'Vorstand', tabs:['mtermine','seiten','lernen','mitglieder']}, /* Lastenheft 1.63: „Mitglieder“ nur mit Nachwuchs und Rundmails (B-36) */
+  'Freigeber': {label:'Kommandant', tabs:['redaktion','meinsaetze','beitraege','lernen','mitglieder']}, /* Lastenheft 1.64: „Einsätze“ eigener Bereich (B-37), „Seiten“ unter „Inhalte“ (B-38) */
+  'Administrator': {label:'Admin', tabs:['redaktion','meinsaetze','beitraege','lernen','mitglieder','system']},
+  'Vorstand': {label:'Vorstand', tabs:['mtermine','lernen','mitglieder']}, /* Lastenheft 1.64: „Inhalte“ (Termine, Seiten) */ /* Lastenheft 1.63: „Mitglieder“ nur mit Nachwuchs und Rundmails (B-36) */
   'Autor': {label:'Redaktion', tabs:['beitraege','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
@@ -1226,7 +1232,7 @@ const navHtml = r => { const pl = Object.fromEntries(PUB);
     `<div class="udd${UEBER.includes(r) ? ' akt' : ''}"><button type="button" class="udd-b" data-act="udd" aria-expanded="false" aria-haspopup="true">Über uns <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="udd-m">${UEBER.map(k => `<a href="#${k}"${r===k?' aria-current="page"':''}>${MLAB[k] || pl[k]}</a>`).join('')}</div></div>`; };
 const jubStrip = () => jubActive() ? `<a class="jubstrip" id="jubstrip" href="#jubilaeum">★ <b>125 Jahre Feuerwehr Piflas</b> – alle Feste im Jubiläumsjahr ${JUB.founded + 125} ›</a>` : '';
 const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.slice(1)] : PUB;
-const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
+const BACK = {redaktion:['Freigabe',I.check], meinsaetze:['Einsätze',I.alarm], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
 const TABOF = {editor:'beitraege', einladen:'mitglieder', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
 const TITLE = {mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
@@ -1250,12 +1256,13 @@ const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.rol
   <div class="mwer" id="who"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></div>
   <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
   <div class="tr"><button class="btn dk sm mab" data-act="logout">Abmelden</button><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}</a><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
-const tabOf = r => r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
-const backTabs = r => `<nav class="btabs" aria-label="Redaktion">${ROLES[S.user.role].tabs.map(k => `<a href="#${k}"${tabOf(r)===k?' aria-current="page"':''}>${BACK[k][1]}${BACK[k][0]}${todoB(k)}</a>`).join('')}</nav>`;
+const tabOf = r => r === 'seiten' ? (S.user && ROLES[S.user.role].tabs.includes('beitraege') ? 'beitraege' : 'mtermine') : r === 'editor' && S.ed && S.ed.k === 'e' ? 'meinsaetze' : r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
+const backTabs = r => `<nav class="btabs" aria-label="Redaktion">${ROLES[S.user.role].tabs.map(k => `<a href="#${k}"${tabOf(r)===k?' aria-current="page"':''}>${k === 'mtermine' && !ROLES[S.user.role].tabs.includes('beitraege') ? I.doc + 'Inhalte' : BACK[k][1] + BACK[k][0]}${todoB(k)}</a>`).join('')}</nav>`;
 /* Zähler an den Tabs (B-22): zeigt, wo etwas zu tun ist – für Vorlesesoftware mit Klartext */
 const todo = k => {
   if (!S.user) return [0, ''];
-  if (k === 'redaktion') return [S.queue.length, 'warten auf Freigabe'];
+  if (k === 'redaktion') return [S.queue.filter(q => q.kind !== 'einsatz').length, 'warten auf Freigabe'];
+  if (k === 'meinsaetze') return [S.queue.filter(q => q.kind === 'einsatz').length, 'zu prüfen'];
   if (k === 'beitraege') { const n = isRed() ? S.dropped.filter(d => d.q.by === S.user.name && d.q.kind !== 'einsatz').length : 0; return [n, 'zurück an dich']; }
   if (k === 'lernen') { const cur = lVisible()[0]; let n = cur && lState(S.user.name, cur.id) !== 'ok' ? 1 : 0;
     if (isKdt()) n += [curM(), nextM(curM())].filter(m => !S.topics.some(t => t.m === m && t.st === 'aktiv')).length; return [n, 'zu tun']; }
@@ -1657,15 +1664,15 @@ const ivBanner = () => { const d = S.iface.div; if (d.st !== 'bad' && !d.man) re
 const qKind = q => q.kind === 'einsatz' ? ['Neuer Einsatzbericht', 'e', q.hand ? 'von Hand angelegt' : 'automatisch aus DIVERA']
   : q.kind === 'news' ? (q.of ? ['Änderung · Beitrag', 'c', 'eingereicht von ' + q.von] : ['Neuer Beitrag', 'n', 'eingereicht von ' + q.von])
   : q.add ? ['Neu · ' + KINDS[q.k].l, 'n', 'eingereicht von ' + q.von] : ['Änderung · ' + KINDS[q.k].l, 'c', 'eingereicht von ' + q.von];
-V.redaktion = () => {
-  const okTxt = q => q.kind === 'einsatz' ? 'Geprüft: keine erkennbaren Personen, Kennzeichen, Adressen oder vertraulichen Details (Verschwiegenheit, Datenschutz).' : q.kind === 'change' ? 'Geprüft: Angaben stimmen, Bildrechte geklärt, keine vertraulichen Details.' : 'Geprüft: Bildrechte geklärt, Abgebildete informiert bzw. einverstanden (bei Kindern die Eltern), keine vertraulichen Details.';
-  const acts = q => `<div class="qact">
+/* Lastenheft 1.64: Karten der Freigabe – auch im Bereich „Einsätze“ (B-37) */
+  const qOkTxt = q => q.kind === 'einsatz' ? 'Geprüft: keine erkennbaren Personen, Kennzeichen, Adressen oder vertraulichen Details (Verschwiegenheit, Datenschutz).' : q.kind === 'change' ? 'Geprüft: Angaben stimmen, Bildrechte geklärt, keine vertraulichen Details.' : 'Geprüft: Bildrechte geklärt, Abgebildete informiert bzw. einverstanden (bei Kindern die Eltern), keine vertraulichen Details.';
+  const qActs = q => `<div class="qact">
       ${q.kind === 'news' && !q.of ? `<label class="chk"><input type="checkbox" id="ig-${q.id}" ${q.ig ? 'checked' : ''}><span class="ct">Auch auf Instagram posten</span></label>` : ''}
-      <label class="chk"><input type="checkbox" id="ok-${q.id}" ${q.ok ? 'checked' : ''}><span class="ct">${okTxt(q)}</span></label>
+      <label class="chk"><input type="checkbox" id="ok-${q.id}" ${q.ok ? 'checked' : ''}><span class="ct">${qOkTxt(q)}</span></label>
       <p class="err" id="e-${q.id}"></p>
       <div class="pb"><button class="btn" data-act="publish" data-id="${q.id}">${q.kind === 'change' ? 'Übernehmen' : 'Veröffentlichen'}</button><button class="btn o" data-act="drop" data-id="${q.id}" style="color:var(--ink)">${q.kind === 'einsatz' ? 'Verwerfen' : 'Zurück zur Überarbeitung'}</button></div>
       ${q.kind === 'einsatz' ? '' : f('Hinweis bei Rückgabe (optional)', `<input id="note-${q.id}" maxlength="300" placeholder="z. B. Bitte noch Datum ergänzen">`)}</div>`;
-  const card = q => { const [lab, cls, sub] = qKind(q);
+  const qCard = q => { const [lab, cls, sub] = qKind(q);
     const head = `<div class="qh"><span class="qk qk-${cls}">${esc(lab)}</span><span class="mini">${esc(sub)}</span></div>`;
     if (q.kind === 'einsatz') return `
     <article class="card qc" data-q="${q.id}">${head}
@@ -1678,7 +1685,7 @@ V.redaktion = () => {
       <label class="chk"><input type="checkbox" id="ig-${q.id}" ${q.ig ? 'checked' : ''}><span class="ct">Auch auf Instagram posten</span></label>
       <div class="stat" style="padding:10px 12px;font-size:15px">Erscheint frühestens um ${q.ab} Uhr (2 Std. nach Alarm). In der Demo sofort.</div>
       ${q.typ === 'thl' ? `<div class="tip" style="background:#FBEAEA;padding:12px"><span style="font-size:15px"><b>Bei Verletzten oder Toten:</b> erst veröffentlichen, wenn Polizei und Angehörige informiert sind. Keine Details zu Personen.</span></div>` : ''}
-      ${acts(q)}</article>`;
+      ${qActs(q)}</article>`;
     let body, title;
     if (q.kind === 'news' && q.of) { const n = getC('n', q.of); if (!n) return ''; title = n.t;
       body = `<p class="qsum">Was sich ändert:</p>${diffHtml('n', n, {...n, ...editVals(q, n)})}${planInfo(q)}<p class="mini" style="margin:0">Bis zur Freigabe bleibt die bisherige Fassung online.</p>`; }
@@ -1690,25 +1697,28 @@ V.redaktion = () => {
       body = `<p class="qsum">Was sich ändert:</p>${diffHtml(q.k, o, {...o, ...q.vals})}`; }
     return `
     <article class="card qc" data-q="${q.id}">${head}<h2 style="font-size:24px">${esc(title)}</h2>
-      ${q.note ? `<p class="hnote" style="margin:0">„${esc(q.note)}“</p>` : ''}${body}${acts(q)}</article>`; };
-  const dr = S.dropped.map((d, i) => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(d.q.t || (d.q.add ? d.q.vals.n : (getC(d.q.k, d.q.tid) || {}).n) || KINDS[d.q.k || 'n'].l)}</b><span class="mini" style="display:block">${d.q.kind === 'einsatz' ? 'Einsatz-Entwurf verworfen' : 'Zurück an ' + esc(d.q.by)}${d.note ? ' · „' + esc(d.note) + '“' : ''} · ${esc(d.by)}, ${fmtTs(d.at)} · 30 Tage wiederherstellbar</span></span><button class="btn o sm" data-act="q-restore" data-i="${i}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('');
-  const cnt = {}; S.queue.forEach(q => { const l = qKind(q)[0].split(' · ')[0]; cnt[l] = (cnt[l] || 0) + 1; });
-  return sec(`<h1 style="font-size:40px">Zur Freigabe${S.queue.length ? ` <span style="color:var(--rot)">${S.queue.length}</span>` : ''}</h1>
-    ${S.queue.length ? `<p class="qsumm" id="qsumm">${Object.entries(cnt).map(([l, c]) => `<span class="tag">${c}× ${esc(l)}</span>`).join(' ')}</p>${legend}` : ''}
+      ${q.note ? `<p class="hnote" style="margin:0">„${esc(q.note)}“</p>` : ''}${body}${qActs(q)}</article>`; };
+const drRow = (d, i) => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(d.q.t || (d.q.add ? d.q.vals.n : (getC(d.q.k, d.q.tid) || {}).n) || KINDS[d.q.k || 'n'].l)}</b><span class="mini" style="display:block">${d.q.kind === 'einsatz' ? 'Einsatz-Entwurf verworfen' : 'Zurück an ' + esc(d.q.by)}${d.note ? ' · „' + esc(d.note) + '“' : ''} · ${esc(d.by)}, ${fmtTs(d.at)} · 30 Tage wiederherstellbar</span></span><button class="btn o sm" data-act="q-restore" data-i="${i}" style="color:var(--ink)">Wiederherstellen</button></div>`;
+V.redaktion = () => {
+  const fq = S.queue.filter(q => q.kind !== 'einsatz');
+  const dr = S.dropped.map((d, i) => d.q.kind === 'einsatz' ? '' : drRow(d, i)).join('');
+  const cnt = {}; fq.forEach(q => { const l = qKind(q)[0].split(' · ')[0]; cnt[l] = (cnt[l] || 0) + 1; });
+  return sec(`<h1 style="font-size:40px">Zur Freigabe${fq.length ? ` <span style="color:var(--rot)">${fq.length}</span>` : ''}</h1>
+    ${fq.length ? `<p class="qsumm" id="qsumm">${Object.entries(cnt).map(([l, c]) => `<span class="tag">${c}× ${esc(l)}</span>`).join(' ')}</p>${legend}` : ''}
     <p class="mini" id="mailinfo" style="margin:0">Bei jeder neuen Einreichung bekommen alle Kommandanten eine E-Mail mit Link hierher.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''}</p>
-    ${ivBanner()}${S.queue.map(card).join('') || '<p class="leer">Nichts zur Freigabe.<br>Neue Einsätze aus DIVERA erscheinen hier automatisch.</p>'}
+    ${fq.map(qCard).join('') || '<p class="leer">Nichts zur Freigabe.<br>Einsatzberichte aus DIVERA prüfst du unter „Einsätze“.</p>'}
     <h2 style="font-size:24px" id="dropped-head">Verworfen und zurückgegeben</h2><div class="list" id="dropped">${dr || '<p class="leer">Nichts verworfen.</p>'}</div>`);
 };
 
 /* ---------- Inhalte: Übersicht mit Suche, Filtern und Seitenweise-Laden (B-18) ---------- */
 const pdd = s => { const m = /^(\d\d)\.(\d\d)\./.exec(s || ''); return m ? +m[2] * 100 + +m[1] : 0; };
 const rowsAll = () => {
-  const ns = S.news.filter(canEdit).map((n, i) => ({k:'n', o:n, y:n.y || 2026, key:(n.y || 2026) * 1e4 + (pdd(n.d) || 1300 - i), typ: n.cat === 'Übung' ? 'uebung' : 'bericht', lab: n.cat || 'Verein'}));
-  const es = isRed() ? [] : S.einsaetze.map(e => ({k:'e', o:e, y:e.y, key:e.y * 1e4 + pdd(e.d), typ:'e', lab:'Einsatz · ' + ART[e.typ][0]}));
+  const ns = S.lk === 'e' ? [] : S.news.filter(canEdit).map((n, i) => ({k:'n', o:n, y:n.y || 2026, key:(n.y || 2026) * 1e4 + (pdd(n.d) || 1300 - i), typ: n.cat === 'Übung' ? 'uebung' : 'bericht', lab: n.cat || 'Verein'}));
+  const es = isRed() || S.lk !== 'e' ? [] : S.einsaetze.map(e => ({k:'e', o:e, y:e.y, key:e.y * 1e4 + pdd(e.d), typ:'e', lab:'Einsatz · ' + ART[e.typ][0]}));
   return ns.concat(es).sort((a, b) => b.key - a.key);
 };
 const rowMatch = (r, ohneSt) => { const F = S.flt, o = r.o, q = F.q.trim().toLowerCase();
-  if (F.typ !== 'alle' && r.typ !== F.typ) return false;
+  if (S.lk !== 'e' && F.typ !== 'alle' && r.typ !== F.typ) return false;
   if (F.y !== 'alle' && String(r.y) !== F.y) return false;
   if (!ohneSt && F.st !== 'alle' && stOf(r.k, o)[1] !== F.st) return false;
   return !q || [o.t, o.txt, (o.body || []).join(' '), o.by, o.cat, o.fz, o.d, r.y].join(' ').toLowerCase().includes(q); };
@@ -1744,10 +1754,10 @@ const breitD = () => window.matchMedia('(min-width:1100px)').matches;
 /* B-18: Suche, Status-Reiter mit Anzahl, Art-Chips, weitere Filter */
 const listeKopf = () => { const red = isRed(), F = S.flt, all = rowsAll(), years = [...new Set(all.map(r => r.y))].sort((a, b) => b - a), z = {alle: 0};
   all.filter(r => rowMatch(r, true)).forEach(r => { z.alle++; const c = stOf(r.k, r.o)[1]; z[c] = (z[c] || 0) + 1; });
-  const types = [['alle','Alle']].concat(red ? [] : [['e','Einsätze']]).concat([['uebung','Übungen'], ['bericht','Berichte']]);
-  return `<div class="isuch" role="search"><input type="search" id="q" value="${esc(F.q)}" aria-label="Suchen" placeholder="Suchen: Titel, Text, Ort, Fahrzeug, Name" autocomplete="off" maxlength="80"></div>
+  const types = S.lk === 'e' ? [] : [['alle','Alle'], ['uebung','Übungen'], ['bericht','Berichte']];
+  return `<div class="isuch" role="search"><input type="search" id="q" value="${esc(F.q)}" aria-label="Suchen" placeholder="${S.lk === 'e' ? 'Suchen: Titel, Ort, Fahrzeug, Text' : 'Suchen: Titel, Text, Ort, Fahrzeug, Name'}" autocomplete="off" maxlength="80"></div>
     <div class="reiter" id="reiter" role="group" aria-label="Status">${ST_R.map(([k, l]) => `<button class="chip" data-act="flt" data-f="st" data-v="${k}" aria-pressed="${F.st === k}">${l} <b>${z[k] || 0}</b></button>`).join('')}</div>
-    <div class="artl" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}${canTm() ? '<a class="chip" href="#mtermine" id="chip-termine">Termine</a>' : ''}</div>
+    ${types.length ? `<div class="artl" role="group" aria-label="Art">${types.map(([k, l]) => `<button class="chip" data-act="flt" data-f="typ" data-v="${k}" aria-pressed="${F.typ === k}">${l}</button>`).join('')}</div>` : ''}
     <details class="ifilter" id="filter"${S.fltOpen || F.y !== 'alle' || breitD() ? ' open' : ''}><summary data-act="flt-auf">Weitere Filter: Jahr</summary><div class="fsel"><label class="f">Jahr<select id="fy"><option value="alle">Alle Jahre</option>${years.map(y => `<option${F.y === String(y) ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div></details>
     ${F.q || F.typ !== 'alle' || F.y !== 'alle' || F.st !== 'alle' ? '<button class="lnk" data-act="flt-reset" style="align-self:flex-start">Filter zurücksetzen</button>' : ''}`; };
 const fuerDich = () => { const ret = S.dropped.map((d, i) => [d, i]).filter(([d]) => d.q.by === S.user.name && d.q.kind !== 'einsatz'), fr = S.news.filter(o => fremd('n', o));
@@ -1755,19 +1765,42 @@ const fuerDich = () => { const ret = S.dropped.map((d, i) => [d, i]).filter(([d]
   return `<div class="card" id="fuer-dich" style="border-color:#E3A008;background:#FFF6D6;gap:10px"><h2 style="font-size:22px">Für dich (${ret.length + fr.length})</h2>
     ${ret.length ? `<div id="returned" class="stack" style="gap:8px"><b class="mini">Zurück an dich</b>${ret.map(([d, i]) => `<div class="li" style="flex-direction:column;gap:6px;background:#fff;border-radius:10px"><b>${esc(d.q.t || KINDS[d.q.k || 'n'].l)}</b><span class="mini">${d.note ? 'Hinweis von ' + esc(d.by) + ': „' + esc(d.note) + '“' : 'Zurückgegeben von ' + esc(d.by)}</span>${d.q.kind === 'news' ? `<button class="btn o sm" data-act="re-edit" data-i="${i}" style="color:var(--ink);align-self:flex-start">Überarbeiten und neu einreichen</button>` : `<a class="btn o sm" href="#seiten" style="color:var(--ink);align-self:flex-start">Unter „Seiten“ neu bearbeiten</a>`}</div>`).join('')}</div>` : ''}
     ${fr.length ? `<div id="fremd-hinweis" class="stack" style="gap:6px"><span class="mini"><b>${fr.length === 1 ? '1 deiner Beiträge wurde' : fr.length + ' deiner Beiträge wurden'} von anderen geändert.</b> Tippe auf den Beitrag, um zu sehen, was geändert wurde.</span>${fr.map(o => `<button class="li" data-act="open" data-k="n" data-id="${esc(o.id)}" style="background:#fff;border-radius:10px;text-align:left"><b>${esc(o.t)}</b> <span class="mini">· Von ${esc(fremd('n', o).by)} geändert</span></button>`).join('')}</div>` : ''}</div>`; };
-const neuKnoepfe = () => `<div class="row2"><button class="btn" id="nb-fab" data-act="new" data-k="n">+ Beitrag</button>${isRed() ? '' : '<button class="btn o" data-act="new" data-k="e" style="color:var(--ink)">+ Neuer Einsatz</button>'}</div>`;
-const listeTeil = () => `<h1 style="font-size:40px">Inhalte</h1>${neuKnoepfe()}${listeKopf()}<div class="stack" id="ires" style="gap:10px">${resHtml()}</div>`;
+const neuKnoepfe = () => S.lk === 'e' ? '' : `<div class="row2"><button class="btn" id="nb-fab" data-act="new" data-k="n">+ Beitrag</button></div>`;
+const listeTeil = () => `${S.lk === 'e' ? '<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Einsätze</h1><button class="btn" id="ne-fab" data-act="new" data-k="e">+ Einsatz</button></div>' : '<h1 style="font-size:40px">Inhalte</h1>' + inhSeg('beitraege')}${neuKnoepfe()}${listeKopf()}<div class="stack" id="ires" style="gap:10px">${resHtml()}</div>`;
 const splitHtml = (liste, rechts) => `<section class="band"><div class="wrap split"><aside class="split-liste">${liste}</aside><div class="split-ed stack">${rechts}</div></div></section>`;
-V.beitraege = () => {
-  const red = isRed(), trash = S.trash.filter(x => x.k === 'n' || x.k === 'e');
-  const inner = `<h1 style="font-size:40px">Inhalte</h1>${neuKnoepfe()}
+V.beitraege = () => { S.lk = 'n'; if (S.flt.typ === 'e') S.flt.typ = 'alle';
+  const red = isRed(), trash = S.trash.filter(x => x.k === 'n');
+  const inner = `<h1 style="font-size:40px">Inhalte</h1>${inhSeg('beitraege')}${neuKnoepfe()}
     <a class="btn o sm" href="#planung" id="to-plan" style="color:var(--ink);align-self:flex-start">Redaktionsplan</a>
-    ${red ? '' : ivBanner()}${fuerDich()}${listeKopf()}
+    ${fuerDich()}${listeKopf()}
     <div class="stack" id="ires" style="gap:10px">${resHtml()}</div>
     <p class="mini" style="margin:0">${red ? 'Du siehst alle Beiträge. Deine Änderungen gehen zur Freigabe. Tippe auf einen Eintrag zum Bearbeiten, auf „⋯“ für weitere Aktionen.' : 'Tippe auf einen Eintrag zum Bearbeiten, auf „⋯“ für weitere Aktionen – z. B. ausblenden, Verlauf oder nach Nachfrage löschen (30 Tage im Papierkorb).'}</p>
     ${isAdm() || isKdt() ? `<h2 style="font-size:26px" id="p-head" tabindex="-1">Papierkorb</h2><div class="list" id="trash">${trash.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">${x.k === 'e' ? 'Einsatzbericht' : 'Beitrag'} · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>` : ''}`;
   return breitD() ? splitHtml(inner, '<div class="card"><h2>Beitrag auswählen</h2><p style="margin:0">Tippe links auf einen Beitrag – oder lege einen neuen an.</p></div>') : sec(inner);
 };
+
+/* ---------- B-37 (Lastenheft 1.64): Bereich „Einsätze“ – anlegen, verwalten, prüfen und freigeben ---------- */
+const ezRow = q => `<button class="li orow ezq${S.ezqSel === q.id ? ' an' : ''}" data-act="ezq" data-id="${esc(q.id)}" type="button"><span class="oth">Foto folgt</span><span class="ozt"><b>${esc(q.t)}</b><span class="ometa"><span class="pill p-pruef">Zu prüfen</span><span class="mini">${esc(ART[q.typ][0])} · ${esc(q.d + q.y)} · ${esc(q.z)} Uhr · ${q.hand ? 'von Hand' : 'aus DIVERA'}</span></span></span></button>`;
+V.meinsaetze = () => { S.lk = 'e'; const eq = S.queue.filter(q => q.kind === 'einsatz'), wide = breitD(), sel = eq.find(q => q.id === S.ezq) || eq[0]; S.ezqSel = sel ? sel.id : null;
+  const dr = S.dropped.map((d, i) => d.q.kind === 'einsatz' ? drRow(d, i) : '').join(''), tr = S.trash.filter(x => x.k === 'e');
+  const inner = `<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Einsätze</h1><button class="btn" id="ne-fab" data-act="new" data-k="e">+ Einsatz</button></div>
+    ${ivBanner()}
+    <section class="stack" id="ez-pruef" style="gap:10px" aria-labelledby="ez-pruef-h"><h2 id="ez-pruef-h" style="font-size:24px">Zu prüfen${eq.length ? ` <span style="color:var(--rot)">${eq.length}</span>` : ''}</h2>
+      ${eq.length ? (wide ? `<div class="list alist" id="ez-rows">${eq.map(ezRow).join('')}</div>` : eq.map(qCard).join('')) : '<p class="leer" id="ez-leer">Nichts zu prüfen. Neue Einsätze aus DIVERA erscheinen hier automatisch.</p>'}</section>
+    <h2 style="font-size:24px">Alle Einsatzberichte</h2>${listeKopf()}
+    <div class="stack" id="ires" style="gap:10px">${resHtml()}</div>
+    <p class="mini" style="margin:0">Tippe auf einen Einsatzbericht zum Bearbeiten, auf „⋯“ für weitere Aktionen – z. B. ausblenden, Verlauf oder nach Nachfrage löschen (30 Tage im Papierkorb).</p>
+    <h2 style="font-size:22px" id="ez-dropped-head">Verworfen</h2><div class="list" id="ez-dropped">${dr || '<p class="leer">Nichts verworfen.</p>'}</div>
+    <h2 style="font-size:22px" id="ez-p-head">Papierkorb</h2><div class="list" id="ez-trash">${tr.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.t)}</b><span class="mini" style="display:block">Einsatzbericht · wird nach 30 Tagen endgültig gelöscht</span></span><button class="btn o sm" data-act="restore" data-id="e${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Der Papierkorb ist leer.</p>'}</div>`;
+  return wide ? splitHtml(inner, sel ? qCard(sel) : '<div class="card" id="ez-rechts"><h2>Nichts zu prüfen</h2><p style="margin:0">Tippe links auf einen Einsatzbericht zum Bearbeiten – oder lege mit „+ Einsatz“ einen neuen an.</p></div>') : sec(inner); };
+/* B-38 (Lastenheft 1.64): „Inhalte“ – Umschalter Beiträge · Termine · Seiten, nur was die eigene Rolle darf */
+const canSeiten = () => isAdm() || isKdt() || isVor();
+const inhSeg = cur => { const t = ROLES[S.user.role].tabs, L = [];
+  if (t.includes('beitraege')) L.push(['beitraege', 'Beiträge', 'chip-inhalte']);
+  if (canTm()) L.push(['mtermine', 'Termine', 'chip-termine']);
+  if (canSeiten()) L.push(['seiten', 'Seiten', 'chip-seiten']);
+  return L.length < 2 ? '' : `<nav class="iseg" id="iseg" aria-label="Inhalte">${L.map(([h, l, id]) => `<a href="#${h}" id="${id}"${h === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`; };
+const lkHome = () => S.lk === 'e' ? 'meinsaetze' : 'beitraege';
 
 /* ---------- B-35 (Lastenheft 1.58): Termine im Mitgliederbereich pflegen ---------- */
 const TKAT = ['Übung', 'Jugend', 'Verein', 'Jubiläum', 'Intern'], TWT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -1781,8 +1814,8 @@ const tmRow = t => `<div class="li tmz" data-id="${esc(t.id)}" style="flex-wrap:
     : `<div class="row2" style="flex-basis:100%"><button class="btn o sm" data-act="tm-edit" data-id="${esc(t.id)}" style="color:var(--ink)">Bearbeiten</button><button class="btn o sm" data-act="tm-del" data-id="${esc(t.id)}" style="color:var(--rot-d)">Löschen</button></div>`}</div>`;
 V.mtermine = () => { const heute = isoDay(new Date()), past = S.tw === 'v', vor1 = new Date(); vor1.setFullYear(vor1.getFullYear() - 1); const ab = isoDay(vor1);
   const l = S.termine.filter(t => past ? tmIso(t) < heute && tmIso(t) >= ab : tmIso(t) >= heute).sort((a, b) => past ? tKey(b) - tKey(a) : tKey(a) - tKey(b));
-  return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Termine</h1><button class="btn" data-act="tm-new" id="tm-neu">+ Termin</button></div>
-  ${isVor() ? '' : '<div class="artl" role="group" aria-label="Art"><a class="chip" href="#beitraege" id="chip-inhalte">Beiträge und Einsätze</a><button class="chip" aria-pressed="true" type="button">Termine</button></div>'}
+  return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Inhalte</h1><button class="btn" data-act="tm-new" id="tm-neu">+ Termin</button></div>
+  ${inhSeg('mtermine')}
   <div class="reiter" role="group" aria-label="Zeitraum"><button class="chip" data-act="tm-w" data-v="k" aria-pressed="${!past}">Kommend</button><button class="chip" data-act="tm-w" data-v="v" aria-pressed="${past}">Vergangen</button></div>
   <div class="list" id="tm-liste">${l.map(tmRow).join('') || `<p class="leer">${past ? 'Keine Termine in den letzten 12 Monaten.' : 'Keine kommenden Termine.'}</p>`}</div>
   <p class="mini" style="margin:0">Änderungen sind sofort auf der Website. Termine mit „aus DIVERA“ änderst du in DIVERA – sonst überschreibt sie der nächste Abgleich.</p>
@@ -1881,7 +1914,7 @@ const einsatzForm = ed => { const sw = ed ? ed.t.split(', ')[0] : '', ort = ed ?
     <button class="btn" type="submit">${ed ? 'Änderungen speichern' : 'Speichern und veröffentlichen'}</button>
     <button class="btn o" type="button" data-act="edit-cancel" style="color:var(--ink)">Abbrechen</button>
     <span class="mini">${ed ? 'Änderungen sind sofort online.' : 'Erscheint frühestens 2 Stunden nach der Alarmzeit (D-04) – liegt der Alarm kürzer zurück, wird der Bericht automatisch später veröffentlicht.'}</span></form>`; };
-V.editor = () => { const E = S.ed, o = E.id ? getC(E.k, E.id) : null, pre = E.re !== undefined && S.dropped[E.re] ? S.dropped[E.re].q : null;
+V.editor = () => { S.lk = S.ed && S.ed.k === 'e' ? 'e' : 'n'; const E = S.ed, o = E.id ? getC(E.k, E.id) : null, pre = E.re !== undefined && S.dropped[E.re] ? S.dropped[E.re].q : null;
   const wrapE = h => breitD() ? splitHtml(listeTeil(), h) : sec(h);
   return wrapE(`<div class="edkopf"><button class="btn o sm" data-act="edit-cancel" style="color:var(--ink)">← Zur Übersicht</button><span class="gesichert" id="ed-gesichert" aria-live="polite"></span></div>
     ${E.fremd ? `<div class="stat warnbox" id="fremd-info" style="font-size:15px"><b>${esc(E.fremd.by)}</b> hat deinen Beitrag am ${fmtTs(E.fremd.ts)} geändert${E.fremd.ok ? ' (freigegeben von ' + esc(E.fremd.ok) + ')' : ''}. <button class="lnk" data-act="h-show" data-key="${E.k}:${esc(E.id)}">Was wurde geändert?</button></div>` : ''}
@@ -1931,7 +1964,7 @@ V.seiten = () => { const sp = S.sp, red = isRed();
       ${S.sed === sp + ':new' ? itemForm(sp, null) : ''}
       <div class="stack" id="slist">${(sp === 'fz' ? S.fz : S.ger).map(o => itemCard(sp, o)).join('')}</div>
       ${red ? '' : `<h2 style="font-size:22px" id="s-trash-head">Entfernt (30 Tage wiederherstellbar)</h2><div class="list" id="s-trash">${tr.map(x => `<div class="li" style="align-items:center"><span style="flex:1;min-width:0"><b>${esc(x.item.n)}</b></span><button class="btn o sm" data-act="restore" data-id="${x.k}${esc(x.item.id)}" style="color:var(--ink)">Wiederherstellen</button></div>`).join('') || '<p class="leer">Nichts entfernt.</p>'}</div>`}`;
-  return sec(`<h1 style="font-size:40px">Seiten</h1><p style="color:var(--grau)">Texte, Chronik und Fahrzeuge pflegen – ohne Programmieren.${red ? ' Deine Änderungen gehen zur Freigabe an den Kommandanten.' : ''}</p>
+  return sec(`<h1 style="font-size:40px">Inhalte</h1>${inhSeg('seiten')}<p style="color:var(--grau)">Seiten: Texte, Chronik und Fahrzeuge pflegen – ohne Programmieren.${red ? ' Deine Änderungen gehen zur Freigabe an den Kommandanten.' : ''}</p>
     <div class="chips" id="spchips" role="group" aria-label="Bereich">${SP.map(([k, l]) => `<button class="chip" data-act="sp" data-v="${k}" aria-pressed="${sp === k}">${l}</button>`).join('')}</div>
     ${body}
     `); };
@@ -2233,7 +2266,7 @@ V.postfach = () => {
       <p>Hallo ${esc(k.n.split(' ')[0])},</p>
       <p>${m.typ === 'neu' ? 'auf der Website wartet etwas Neues auf deine Freigabe:' : 'auf der Website ' + (m.qs.length === 1 ? 'wartet noch eine Einreichung' : 'warten noch ' + m.qs.length + ' Einreichungen') + ' auf Freigabe:'}</p>
       <ul class="mlist">${m.qs.map(q => `<li>${esc(qWhat(q))}</li>`).join('')}</ul>
-      ${open.length ? '<a class="btn" href="#redaktion" id="mail-link" style="align-self:flex-start">Zur Freigabe</a>' : '<p class="mini" id="mail-done" style="margin:0"><b>Schon erledigt.</b> Inzwischen hat jemand freigegeben oder zurückgegeben.</p>'}
+      ${open.length ? (m.qs.every(q => q.kind === 'einsatz') ? '<a class="btn" href="#meinsaetze" id="mail-link" style="align-self:flex-start">Zu den Einsätzen</a>' : '<a class="btn" href="#redaktion" id="mail-link" style="align-self:flex-start">Zur Freigabe</a>') : '<p class="mini" id="mail-done" style="margin:0"><b>Schon erledigt.</b> Inzwischen hat jemand freigegeben oder zurückgegeben.</p>'}
       <p class="mini">Aus Datenschutzgründen steht der Inhalt nicht in der Mail – du siehst ihn nach dem Anmelden. Du bekommst diese Mail, weil du die Rolle „Kommandant“ hast. Es reicht, wenn eine Person freigibt.${S.settings.mailOn ? ' Solange etwas offen ist, kommt täglich um ' + esc(S.settings.mailT) + ' Uhr eine Erinnerung.' : ''} Ohne Tracking.</p></article>`); }
   return sec(`${hd}<h1 style="font-size:34px">Postfach</h1><div class="list" id="inbox">${S.mails.map(x => `<button class="li" data-act="mail-open" data-id="${x.id}"><span class="dt">${p2(new Date(x.at).getHours())}:${p2(new Date(x.at).getMinutes())}</span><span style="flex:1;min-width:0"><span class="mini">${x.typ === 'neu' ? 'Neue Einreichung' : 'Tägliche Erinnerung'}</span><b>${esc(mSubj(x))}</b></span></button>`).join('') || '<p class="leer">Keine E-Mails.</p>'}</div>`);
 };
@@ -2726,9 +2759,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['mtermine','mtermin','redaktion','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
+const BACKR = ['mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2800,7 +2833,7 @@ const DATES = [['now','Heute',null,''], ['2026-12','Dez. 2026',[2026,11,10],'Adv
 let tT, pT;
 /* Meldung unten; mit u = true zusätzlich der Knopf „Rückgängig“ (B-17) */
 const toast = (m, u, vw) => { const t = $('#toast'); t.innerHTML = '<span>' + esc(m) + '</span>' + (vw ? viewBtn(vw, 'tb') : '') + (u ? '<button type="button" class="tb" data-act="undo">Rückgängig</button>' : ''); t.classList.toggle('act', !!(u || vw)); t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), u ? 10000 : 3000); };
-const push = m => { $('#pushtxt').textContent = m; const p = $('#push'); p.classList.add('on'); clearTimeout(pT); pT = setTimeout(() => p.classList.remove('on'), 4500); };
+const push = (m, h) => { $('#pushtxt').textContent = m; const p = $('#push'); p.setAttribute('href', '#' + (h || 'redaktion')); p.classList.add('on'); clearTimeout(pT); pT = setTimeout(() => p.classList.remove('on'), 4500); };
 const setOpen = (cls, el, open) => {
   document.body.classList.toggle(cls, open);
   el.setAttribute('aria-hidden', String(!open));
@@ -2821,13 +2854,13 @@ const sortE = () => S.einsaetze.sort((a, b) => ekey(b) - ekey(a));
 function alarm() {
   if (S.queue.some(q => q.kind === 'einsatz')) return;
   if (!S.user || isRed()) loginAs('Freigeber');
-  if (S.iface.div.st === 'bad' || S.iface.div.man) { toast('DIVERA ist gestört – es kommt kein Entwurf. Lege den Einsatz bei Bedarf von Hand an.'); go('redaktion'); return; }
+  if (S.iface.div.st === 'bad' || S.iface.div.man) { toast('DIVERA ist gestört – es kommt kein Entwurf. Lege den Einsatz bei Bedarf von Hand an.'); go('meinsaetze'); return; }
   const a = ALARME[S.alarmNr % ALARME.length]; S.alarmNr++;
   const t = roundNow(), ab = new Date(t.getTime() + 7200e3);
   S.queue.unshift({kind:'einsatz', id:'e' + (S.nid++), typ:a.typ, t:a.t, fz:a.fz, d:`${p2(t.getDate())}.${p2(t.getMonth()+1)}.`, y:t.getFullYear(), z:`${p2(t.getHours())}:${p2(t.getMinutes())}`, ab:`${p2(ab.getHours())}:${p2(ab.getMinutes())}`, txt:`Wir waren mit ${a.fz.split(',')[0]} vor Ort.`, ig:true, imgs:[]});
   S.step = 2;
-  push('Neuer Einsatzbericht wartet auf Freigabe');
-  go('redaktion');
+  push('Neuer Einsatzbericht wartet auf Freigabe', 'meinsaetze');
+  go('meinsaetze');
 }
 function termSync() {
   sheet(false);
@@ -2951,6 +2984,7 @@ document.addEventListener('click', e => {
     case 'slide-vor': case 'slide-zur': { const g = document.querySelector('#slide'); if (g) slideZeig(+g.dataset.i + (act === 'slide-vor' ? 1 : -1)); break; }
     case 'article-close': S.article = null; render(); break;
     case 'nwz': S.nwz = b.dataset.v; render({keep:true}); break;
+    case 'ezq': S.ezq = b.dataset.id; render({keep:true}); break;
     case 'year': S.year = +b.dataset.y; S.pe = 20; render({keep:true}); break;
     case 'etyp': S.etyp = b.dataset.v; S.pe = 20; render({keep:true}); break;
     case 'emore': S.pe += 20; render({keep:true}); break;
@@ -3071,7 +3105,7 @@ document.addEventListener('click', e => {
       if (n) { Object.assign(n, editVals(v, n), {cat: v.cat, ab: pv.ab || undefined, hv: pv.hv}); hEv('n', n, 'Entwurf bearbeitet'); }
       else { const d = new Date(); n = {id: 'n' + (S.nid++), y: d.getFullYear(), d: `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.`, by: S.user.name, cat: v.cat, entw: true, ph: 'Foto folgt', ...editVals(v), ab: pv.ab || undefined, hv: pv.hv};
         S.news.unshift(n); hNew('n', n, 'Als Entwurf gespeichert'); }
-      S.draft = []; S.ed = null; done('Entwurf gespeichert – alle in der Redaktion können ihn weiter bearbeiten', u, null); go('beitraege'); window.scrollTo(0, 0); break; }
+      S.draft = []; S.ed = null; done('Entwurf gespeichert – alle in der Redaktion können ihn weiter bearbeiten', u, null); go(lkHome()); window.scrollTo(0, 0); break; }
     case 'drop': { syncQ(); const nt = $('#note-' + id); dropQ(id, nt ? nt.value.trim() : ''); render({keep:true}); break; }
     case 'q-restore': { const i = +b.dataset.i, d = S.dropped[i]; if (!d) break; const u = snapAll(); S.dropped.splice(i, 1);
       if (d.q.kind === 'einsatz') { S.queue.unshift(d.q); S.step = 2; } else S.queue.push(d.q);
@@ -3082,7 +3116,7 @@ document.addEventListener('click', e => {
     case 'edit': openEd('n', id); break;
     case 'new': if (b.dataset.k === 'e' && isRed()) break; openEd(b.dataset.k, null); setTimeout(() => { const t = $('#main form input:not([type=hidden])'); if (t) t.focus({preventScroll:true}); }, 30); break;
     case 're-edit': openEd('n', null, +b.dataset.i); break;
-    case 'edit-cancel': S.ed = null; S.draft = []; S.cdel = null; S.edWerte = null; S.edVerworfen = false; go('beitraege'); break;
+    case 'edit-cancel': S.ed = null; S.draft = []; S.cdel = null; S.edWerte = null; S.edVerworfen = false; go(lkHome()); break;
     case 'flt': S.flt[b.dataset.f] = b.dataset.v; S.flt.n = 20; render({keep:true}); break;
     case 'flt-more': S.flt.n += 20; updRes(); break;
     case 'flt-reset': S.flt = {q:'', typ:'alle', y:'alle', st:'alle', n:20}; render({keep:true}); break;
@@ -3099,7 +3133,7 @@ document.addEventListener('click', e => {
       hEv(k, c, 'Gelöscht (Papierkorb, 30 Tage)');
       if (k === 'e') S.einsaetze = S.einsaetze.filter(x => x !== c); else { S.news = S.news.filter(x => x !== c); S.queue = S.queue.filter(q => q.of !== c.id); }
       S.trash.unshift({k, item:c, i}); S.ed = null; S.draft = [];
-      done('Gelöscht – 30 Tage im Papierkorb', u, [k, c.id]); go('beitraege'); break; }
+      done('Gelöscht – 30 Tage im Papierkorb', u, [k, c.id]); go(lkHome()); break; }
     case 'restore': { const x = S.trash.find(t => t.k + t.item.id === id); if (!x || !(isAdm() || isKdt())) break; const u = snapAll();
       S.trash = S.trash.filter(t => t !== x);
       const L = {e:S.einsaetze, n:S.news, fz:S.fz, g:S.ger}[x.k]; L.splice(Math.min(x.i, L.length), 0, x.item); hEv(x.k, x.item, 'Wiederhergestellt');
@@ -3212,7 +3246,7 @@ document.addEventListener('click', e => {
     case 'if-copy': { const t = report(b.dataset.s); try { navigator.clipboard.writeText(t).catch(() => {}); } catch (_) {} toast('Diagnosebericht kopiert – ohne Zugangsdaten'); break; }
     /* Demo-Steuerung */
     case 'alarm': sheet(false); alarm(); break;
-    case 'demo-publish': { sheet(false); const q = S.queue.find(x => x.kind === 'einsatz'); if (q) { if (route() !== 'redaktion') go('redaktion'); setTimeout(() => { q.ok = true; publish(q.id, true); go('start'); }, 50); } break; }
+    case 'demo-publish': { sheet(false); const q = S.queue.find(x => x.kind === 'einsatz'); if (q) { if (route() !== 'meinsaetze') go('meinsaetze'); setTimeout(() => { q.ok = true; publish(q.id, true); go('start'); }, 50); } break; }
     case 'demo-result': sheet(false); go('start'); setTimeout(() => { const el = document.querySelector('.li.neu') || document.querySelector('.list'); if (el) el.scrollIntoView({block:'center'}); }, 60); break;
     case 'demo-freigabe': sheet(false); if (!S.user || isRed()) loginAs('Freigeber'); go(isAdm() || isKdt() ? 'redaktion' : 'beitraege'); break;
     case 'demo-submit': { sheet(false); const mia = S.members.find(m => m.n === 'Mia Muster');
@@ -3294,7 +3328,7 @@ document.addEventListener('submit', e => {
           done('Änderung zur Freigabe eingereicht', u, null, ['q', item.id]);
         } else { saveC('n', n, editVals(v, n), {note, noRate:true}); n.hv = pv.hv; if (fut) { n.ab = pv.ab || undefined; if (!n.ab) n.pub = Date.now(); }
           done(n.ab && n.ab > Date.now() ? 'Gespeichert – erscheint am ' + fmtTs(n.ab) : 'Änderungen gespeichert – sofort online', u, ['n', n.id]); }
-        S.draft = []; S.ed = null; go('beitraege'); window.scrollTo(0, 0); break;
+        S.draft = []; S.ed = null; go(lkHome()); window.scrollTo(0, 0); break;
       }
       if (!rateOk()) return;
       const u = snapAll();
@@ -3303,7 +3337,7 @@ document.addEventListener('submit', e => {
       S.draft = []; S.ed = null; S.queue.push(item);
       if (isRed()) done('Zur Freigabe eingereicht' + (item.ab ? ' – erscheint nach der Freigabe am ' + fmtTs(item.ab) : ''), u, null, ['q', item.id]);
       else { item.ok = true; publish(item.id, true, true, u); }
-      go('beitraege'); window.scrollTo(0, 0);
+      go(lkHome()); window.scrollTo(0, 0);
       break;
     }
     case 'f-einsatz': {
@@ -3317,7 +3351,7 @@ document.addEventListener('submit', e => {
       if (/\d|stra(ß|ss)e|str\.|weg\b|gasse|platz|allee|ring\b/i.test(val(fm, 'ort'))) { err.textContent = 'Beim Einsatzort bitte nur Ortsteil oder Gemeinde angeben – keine Straße, keine Hausnummer.'; fm.elements.ort.focus(); return; }
       const vals = {t: val(fm, 'sw') + ', ' + val(fm, 'ort'), typ: val(fm, 'typ'), d: `${dt.slice(8, 10)}.${dt.slice(5, 7)}.`, y: +dt.slice(0, 4), z, fz: fzv, txt: val(fm, 'txt'), imgs: S.draft.slice()};
       const o = S.ed && S.ed.id ? getC('e', S.ed.id) : null, u = snapAll();
-      if (o) { if (!saveC('e', o, vals, {note: val(fm, 'note')})) return; sortE(); S.ed = null; S.draft = []; done('Einsatzbericht gespeichert – sofort online', u, ['e', o.id]); go('beitraege'); break; }
+      if (o) { if (!saveC('e', o, vals, {note: val(fm, 'note')})) return; sortE(); S.ed = null; S.draft = []; done('Einsatzbericht gespeichert – sofort online', u, ['e', o.id]); go(lkHome()); break; }
       if (!rateOk()) return;
       const ne = {id: S.nid++, ...vals, hand: S.user.name}, ab = al.getTime() + 7200e3;
       if (ab > Date.now()) ne.ab = ab;
@@ -3325,7 +3359,7 @@ document.addEventListener('submit', e => {
       if (fm.elements.ig.checked && !ne.ab) S.posts.unshift(ART[ne.typ][0]);
       S.ed = null; S.draft = []; S.year = ne.y;
       done(ne.ab ? 'Gespeichert – erscheint automatisch ' + fmtTs(ne.ab) + ' (2 Std. nach Alarm)' : 'Einsatzbericht veröffentlicht', u, ['e', ne.id]);
-      go('beitraege'); break;
+      go(lkHome()); break;
     }
     case 'f-item': {
       if (!check(fm, 'e-item')) return;
@@ -3497,7 +3531,7 @@ document.addEventListener('change', async e => {
 });
 /* Nur für die automatischen Tests (test_app.py): Lesezugriff auf den Zustand */
 window.__demo = { state: () => S, render: () => render({keep:true}) };
-window.addEventListener('hashchange', () => { closeAll(); if (route() !== 'redaktion') $('#push').classList.remove('on'); render({focusMain:true}); });
+window.addEventListener('hashchange', () => { closeAll(); if ('#' + route() !== $('#push').getAttribute('href')) $('#push').classList.remove('on'); render({focusMain:true}); });
 render();
 }
 

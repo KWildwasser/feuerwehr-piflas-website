@@ -27,14 +27,14 @@ def rec(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' – ' + str(detail) if detail else ''))
 
 PUBLIC = ['start','jubilaeum','aktuelles','einsaetze','termine','buerger','foerdern','mitmachen','fahrzeuge','jugend','verein','partner','impressum','datenschutz','login']
-BACKR = ['redaktion','beitraege','seiten','einladen','planung','mitglieder','rundmail','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
+BACKR = ['redaktion','meinsaetze','beitraege','seiten','einladen','planung','mitglieder','rundmail','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
 # Erwarteter Zugriff je Rolle (Rollentabelle 2.5, E-01, E-05, E-08, B-12)
 ALLOWED = {
     'Mitglied': {'lernen'},
     'Autor': {'beitraege','planung','lernen'},
     'Vorstand': {'seiten','lernen','rundmail','mitglieder'},
-    'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
-    'Administrator': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
+    'Freigeber': {'redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
+    'Administrator': {'redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
@@ -137,7 +137,7 @@ async def main():
 
         # ================= 2. Eingaben (N-05, B-20, E-04) =================
         pages = [('Administrator', ['mitglieder', 'system']),
-                 ('Freigeber', ['beitraege:new-n', 'beitraege:new-e', 'seiten:verein', 'seiten:chronik', 'seiten:fz', 'planung', 'lthema']),
+                 ('Freigeber', ['beitraege:new-n', 'meinsaetze:new-e', 'seiten:verein', 'seiten:chronik', 'seiten:fz', 'planung', 'lthema']),
                  (None, ['mitmachen', 'start', 'login'])]
         nomax, fuzzed = [], []
         for pay in XSS:
@@ -265,7 +265,7 @@ async def main():
         q0 = await pg.evaluate('window.__demo.state().queue.length')
         await login('Freigeber'); await act({'act': 'alarm'}); await pg.wait_for_timeout(200)
         rec(await pg.evaluate('window.__demo.state().queue.length') == q0, 'A-10: DIV-FMT – bei geänderter Antwort wird nichts übernommen')
-        await go('redaktion'); rec('von Hand' in await pg.inner_text('main'), 'D-08: Freigabe zeigt bei Störung „Einsatz von Hand anlegen“')
+        await go('meinsaetze'); rec('von Hand' in await pg.inner_text('main'), 'D-08: „Einsätze“ zeigt bei Störung „Einsatz von Hand anlegen“')
         await go('termine'); rec(await pg.locator('.list .li, .list > *').count() > 0, 'D-08: bei DIVERA-Störung bleiben die bisherigen Termine sichtbar')
         # Doppelklick beim Veröffentlichen erzeugt nichts doppelt
         await fresh(); await login('Freigeber'); await go('redaktion')
@@ -316,7 +316,7 @@ async def main():
         rec(all(links), 'S-01: „Fördermitglied werden“ von Startseite, Mitmachen und Jubiläum verlinkt', str(links))
         await go('foerdern'); t = await pg.inner_text('main')
         rec('[' in t or '€' in t, 'S-01: Höhe des Jahresbeitrags genannt oder als Platzhalter markiert')
-        await login('Freigeber'); await act({'act': 'alarm'}); await pg.wait_for_timeout(250); await go('redaktion')
+        await login('Freigeber'); await act({'act': 'alarm'}); await pg.wait_for_timeout(250); await go('meinsaetze')
         th = await pg.locator('main').inner_text()
         rec('Polizei und Angehörige' in th, 'W-05/L-04: Warnhinweis bei technischer Hilfe')
         ig = pg.locator('main input[id^=ig-]')
