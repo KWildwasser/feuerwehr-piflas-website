@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 11.12.2026 · Lastenheft 1.71 · Demo v47 · `test_app.py` (945 Prüfungen) und `test_security.py` (76 Prüfungen)
+Stand 11.12.2026 · Lastenheft 1.72 · Demo v48 · `test_app.py` (956 Prüfungen) und `test_security.py` (77 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -61,6 +61,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-38 | Muss | „Inhalte“ bündelt alles, was auf der Website steht (Lastenheft 1.64): … | 1× direkt, z. B. „B-38: „Seiten“ liegt unter „Inhalte“ (Leiste bleibt auf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-39 | Muss | Ersteinrichtung und Passwort – verlässlich auch ohne IT-Erfahrung (Las… | 1× direkt, z. B. „B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Da“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-40 | Muss | Konto endgültig löschen (Lastenheft 1.68, nur Admins, im WordPress-Bac… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 9× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -193,7 +194,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 186 Anforderungen. 157 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 187 Anforderungen. 158 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

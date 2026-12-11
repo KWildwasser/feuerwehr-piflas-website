@@ -27,14 +27,14 @@ def rec(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' – ' + str(detail) if detail else ''))
 
 PUBLIC = ['start','jubilaeum','aktuelles','einsaetze','termine','buerger','foerdern','mitmachen','fahrzeuge','jugend','verein','partner','impressum','datenschutz','login']
-BACKR = ['redaktion','meinsaetze','beitraege','seiten','einladen','planung','mitglieder','rundmail','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
+BACKR = ['zweifaktor','redaktion','meinsaetze','beitraege','seiten','einladen','planung','mitglieder','rundmail','system','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen']
 # Erwarteter Zugriff je Rolle (Rollentabelle 2.5, E-01, E-05, E-08, B-12)
 ALLOWED = {
-    'Mitglied': {'lernen'},
-    'Autor': {'beitraege','planung','lernen'},
-    'Vorstand': {'seiten','lernen','rundmail','mitglieder'},
-    'Freigeber': {'redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
-    'Administrator': {'redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
+    'Mitglied': {'lernen','zweifaktor'},
+    'Autor': {'beitraege','planung','lernen','zweifaktor'},
+    'Vorstand': {'seiten','lernen','rundmail','mitglieder','zweifaktor'},
+    'Freigeber': {'zweifaktor','redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
+    'Administrator': {'zweifaktor','redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {

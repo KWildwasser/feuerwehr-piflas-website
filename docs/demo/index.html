@@ -514,6 +514,18 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .nwauf>summary>span{flex:1;min-width:0;display:flex;flex-direction:column}.nwauf>summary b{font-size:17px}.nwauf>summary small{font-size:14px;color:var(--g2)}
 .nwauf>summary>i{font:700 26px/1 FwCond,sans-serif;font-style:normal;color:var(--rot)}
 .nw-in{display:flex;flex-direction:column;gap:10px;padding:0 0 16px}
+/* B-41 (Lastenheft 1.72): 2-Faktor-Einrichtung in Schritten */
+.zf{max-width:720px;gap:14px}.zf .unter{margin:0;color:var(--g2);font-size:16px}.zf .snr{font-size:14px;color:var(--g2);margin:-6px 0 0}
+.zf .zfw{display:flex;flex-direction:column;gap:10px}.zf .zfw button{text-align:left;display:flex;gap:12px;align-items:center;border:2px solid #E3E0DA;border-radius:14px;padding:12px 14px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
+.zf .zfw button:hover{border-color:var(--ink)}.zf .zfw b{display:block;font-size:17px}.zf .zfw span span{font-size:14px;color:var(--g2)}
+.zf .zfi{width:40px;height:40px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;background:#3A3F45}
+.zf .zfapp{display:flex;align-items:center;gap:12px;border:1px solid var(--linie);border-radius:14px;padding:10px 12px}.zf .zfapp b{display:block}.zf .zfapp span span{font-size:14px;color:var(--g2)}
+.zf .qrbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.zf .qr{width:180px;height:180px;flex:none;border:8px solid #fff;outline:1px solid var(--linie);border-radius:6px;background:#fff}
+.zf ol.nr{margin:0;padding-left:22px;line-height:1.5}
+.zf .schl{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:1px;background:var(--hell);border-radius:10px;padding:10px 12px;word-break:break-all}
+.zf .code{width:100%;max-width:280px;height:64px;font-size:32px;letter-spacing:10px;text-align:center;font-family:ui-monospace,Menlo,monospace;border:2px solid var(--ink);border-radius:12px}
+.zf .tipp{background:#FFF7DB;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}.zf .ok{background:#E7F4EA}.zf .ok h2{color:#1E6B35}
+.zfh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FFF7DB;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:15px}.zfh>span{flex:1 1 220px}
 @media(max-width:759px){.mkonto>.mbtns{order:3;flex-basis:100%;padding-left:42px}}
 .iseg{display:inline-flex;align-self:flex-start;background:#E9E7E2;border-radius:999px;padding:4px;gap:4px;max-width:100%;overflow-x:auto}
 .iseg a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -1262,7 +1274,7 @@ const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.s
 const BACK = {redaktion:['Freigabe',I.check], meinsaetze:['Einsätze',I.alarm], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
 const TABOF = {editor:'beitraege', einladen:'mitglieder', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
-const TITLE = {mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
+const TITLE = {zweifaktor:'2-Faktor-Anmeldung', mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
 
 /* ---------- Bausteine ---------- */
 const route = () => (location.hash || '#start').slice(1);
@@ -2197,6 +2209,43 @@ const rmMail = it => { const b = rmBsp(it), von = it.by || (S.user && S.user.nam
     ${it.kn && it.kl ? `<div class="imknopf"><a class="btn wl big" href="#lernen" data-act="inv-demo">${esc(it.kl)}</a></div>` : ''}
     <p class="mini imf">Diese Rundmail kommt von ${esc(von)} für die Feuerwehr Piflas e.V. · <a href="#rundmail" data-act="rm-abmelden">Keine Rundmails mehr</a></p></div></article>`; };
 const rmZeile = (it, rechts) => `<button class="li rmz" data-act="rm-open" data-id="${it.id}"><span style="flex:1;min-width:0"><b>${esc(it.s || '(ohne Betreff)')}</b><span class="mini">${rechts}</span></span>${it.st === 'geplant' ? `<span class="tag t-thl">${it.w === 'monat' ? 'jeden ' + it.tag + '.' : rmKurz(Date.parse(it.d + 'T' + it.u))}</span>` : it.st === 'entwurf' ? '<span class="tag t-bma">Entwurf</span>' : '<span class="tag t-ok">verschickt</span>'}</button>`;
+/* B-41 (Lastenheft 1.72): eigene Seite „2-Faktor-Anmeldung einrichten“ – Passkey oder Authenticator-App */
+const ZF_KEY = 'JBSW Y3DP EHPK 3PXP JBSW Y3DP';
+const zfPflicht = () => !!S.user && ['Freigeber', 'Administrator'].includes(S.user.role);
+const zfHat = () => { const m = S.user && S.members.find(x => x.n === S.user.name); return !!(S.zfOk || {})[S.user && S.user.name] || !!(m && /2FA eingerichtet/.test(m.s || '')); };
+const zfHandy = () => matchMedia('(pointer:coarse)').matches || innerWidth < 760;
+const zfQr = () => { let x = 7, o = ''; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648, n = 29, an = new Set();
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (rnd() < .45) an.add(i + ',' + j);
+  [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([a, b]) => { for (let i = -1; i < 8; i++) for (let j = -1; j < 8; j++) an.delete((a + i) + ',' + (b + j)); for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (i === 0 || i === 6 || j === 0 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5)) an.add((a + i) + ',' + (b + j)); });
+  an.forEach(k => { const [a, b] = k.split(','); o += `<rect x="${a}" y="${b}" width="1" height="1"/>`; }); return `<svg class="qr" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR-Code für die Authenticator-App">${o}</svg>`; };
+const zfHinweis = r => S.user && !zfPflicht() && S.user.role !== 'Mitglied' && !zfHat() && !S.zfSpaeter && r !== 'zweifaktor' ? `<div class="wrap"><div class="zfh" id="zf-hinweis"><span><b>Mehr Sicherheit:</b> 2-Faktor-Anmeldung einrichten – empfohlen für ${esc(ROLES[S.user.role].label)}. Dauert etwa 2 Minuten.</span><a class="btn sm" href="#zweifaktor">Einrichten</a><button class="btn o sm" data-act="zf-spaeter" style="color:var(--ink)">Später</button></div></div>` : '';
+V.zweifaktor = () => { const z = S.zf || (S.zf = {s: 0}), h = zfHandy(), fertig = z.s === 4;
+  const kopf = `<h1 style="font-size:36px">2-Faktor-Anmeldung einrichten</h1><p class="unter">${zfPflicht() ? 'Für Kommandanten und Admins Pflicht.' : 'Empfohlen – schützt dein Konto, auch wenn jemand dein Passwort kennt.'} Dauert etwa 2 Minuten. Danach fragt die Website beim Anmelden zusätzlich nach deinem Passkey oder 6 Ziffern aus einer App.</p>`;
+  const balken = z.s >= 1 && z.s <= 3 && z.weg === 'app' ? `<div class="mschr" aria-hidden="true">${[1, 2, 3].map(i => `<span class="${i <= z.s ? 'an' : ''}"></span>`).join('')}</div><p class="snr" id="zf-schritt">Schritt ${z.s} von 3</p>` : '';
+  let k = '';
+  if (z.s === 0) k = `<div class="card" id="zf-wahl"><h2 style="font-size:22px">Wie möchtest du dich zusätzlich ausweisen?</h2><div class="zfw">
+      <button data-act="zf-weg" data-w="passkey" id="zf-passkey"><span class="zfi" style="background:#1E6B35">✓</span><span><b>Passkey – Fingerabdruck, Gesicht oder Handy-PIN</b><span>Empfohlen, am einfachsten: kein Abtippen, keine extra App.</span></span></button>
+      <button data-act="zf-weg" data-w="app" id="zf-app"><span class="zfi">123</span><span><b>Authenticator-App</b><span>6 Ziffern aus einer App – geht mit jedem Handy.</span></span></button></div></div>`;
+  else if (z.weg === 'passkey' && !fertig) k = `<div class="card" id="zf-pk"><h2 style="font-size:22px">Passkey anlegen</h2><p>Tippe auf „Passkey anlegen“. Dein Gerät fragt dann nach Fingerabdruck, Gesicht oder PIN – das ist alles.</p><p class="mini">Der Passkey bleibt auf deinem Gerät bzw. in deinem Passwort-Speicher (iCloud-Schlüsselbund, Google). Am Rechner kannst du ihn auch mit dem Handy bestätigen (QR-Code des Browsers).</p><p class="err" id="e-zf"></p><div class="row2"><button class="btn o" data-act="zf-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" data-act="zf-passkey">Passkey anlegen</button></div></div>`;
+  else if (z.s === 1) k = `<div class="card" id="zf-s1"><h2 style="font-size:22px">1. App aufs Handy laden</h2><p>Du brauchst eine kostenlose Authenticator-App. Eine davon reicht:</p>
+      <div class="zfapp"><span class="zfi" style="background:#1A73E8">G</span><span><b>Google Authenticator</b><span>App Store und Google Play</span></span></div>
+      <div class="zfapp"><span class="zfi" style="background:#0078D4">M</span><span><b>Microsoft Authenticator</b><span>App Store und Google Play</span></span></div>
+      <div class="zfapp"><span class="zfi"></span><span><b>iPhone: App „Passwörter“</b><span>schon installiert (ab iOS 18)</span></span></div>
+      <div class="row2"><button class="btn o" data-act="zf-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" data-act="zf-weiter">Habe ich – weiter</button></div></div>`;
+  else if (z.s === 2) { const scan = `<div class="qrbox" id="zf-qr">${zfQr()}<ol class="nr"><li>In der App auf <b>„+“</b> tippen</li><li><b>„QR-Code scannen“</b> wählen</li><li>Mit dem Handy diesen Code scannen</li></ol></div>`,
+      link = `<p>Du bist am Handy? Dann geht es ohne Scannen:</p><a class="btn" id="zf-oeffnen" href="#zweifaktor" data-act="zf-oeffnen" style="align-self:stretch;justify-content:center">In der Authenticator-App öffnen</a>`;
+    k = `<div class="card" id="zf-s2"><h2 style="font-size:22px">2. Feuerwehr Piflas in der App hinzufügen</h2>${h ? link : scan}
+      <p class="mini">${h ? 'Klappt das nicht: Schlüssel kopieren, in der App „+“ → „Schlüssel eingeben“ und einfügen.' : 'Kein Scan möglich? In der App „Schlüssel eingeben“ und diesen Schlüssel abtippen oder kopieren:'}</p>
+      <div class="schl" id="zf-schl">${ZF_KEY}</div><div class="row2"><button class="btn o sm" data-act="zf-kopieren" style="color:var(--ink)">Schlüssel kopieren</button><button class="lnk" data-act="zf-anders" style="font-size:14px">${h ? 'Doch am Rechner? QR-Code zeigen' : 'Doch nur am Handy? Ohne Scannen'}</button></div>
+      ${z.anders ? (h ? scan : link) : ''}
+      <p class="tipp">In der App erscheint jetzt <b>„Feuerwehr Piflas“</b> mit 6 Ziffern, die sich alle 30 Sekunden ändern.</p>
+      <div class="row2"><button class="btn o" data-act="zf-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" data-act="zf-weiter">Weiter: Code eingeben</button></div></div>`; }
+  else if (z.s === 3) k = `<form class="card" id="f-zf" novalidate><h2 style="font-size:22px">3. Code aus der App eingeben</h2><p>Die 6 Ziffern, die die App gerade bei <b>„Feuerwehr Piflas“</b> zeigt:</p>
+      <input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-label="6-stelliger Code" required>
+      <p class="err" id="e-zf"></p><p class="mini">Abgelaufen, während du tippst? Einfach die neuen Ziffern nehmen. <b>Nur Demo:</b> Jeder 6-stellige Code gilt, „000000“ zeigt die Fehlermeldung.</p>
+      <div class="row2"><button class="btn o" type="button" data-act="zf-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Bestätigen und fertig</button></div></form>`;
+  else k = `<div class="card ok" id="zf-fertig"><h2 style="font-size:22px">✓ Fertig – 2-Faktor-Anmeldung ist eingerichtet</h2><p>Ab jetzt beim Anmelden: E-Mail-Adresse, Passwort und ${z.weg === 'passkey' ? 'dein Passkey (Fingerabdruck, Gesicht oder PIN)' : 'die 6 Ziffern aus der App'}.</p><p class="mini">Du bekommst dazu eine Sicherheitsmail. Neues Handy oder App gelöscht? Melde dich bei einem Admin – der setzt die 2-Faktor-Anmeldung zurück.</p><div class="row2"><button class="btn" data-act="zf-ende">Zum Mitgliederbereich</button></div></div>`;
+  return sec(`<div class="stack zf">${kopf}${balken}${k}</div>`); };
 V.rundmail = () => { const L = S.rm.list, g = L.filter(x => x.st === 'geplant'), e = L.filter(x => x.st === 'entwurf'), v = L.filter(x => x.st === 'verschickt').sort((a, b) => b.sent - a.sent);
   const box = (id, t, inner) => `<div class="card" id="${id}" style="gap:6px"><h2 style="font-size:24px">${t}</h2>${inner}</div>`;
   return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Rundmails</h1><button class="btn" data-act="rm-new" id="rm-fab">+ Rundmail</button></div>
@@ -2816,9 +2865,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
+const BACKR = ['zweifaktor','mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => r === 'zweifaktor' || ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2845,7 +2894,7 @@ function render(opts = {}) {
   $('#chrome').innerHTML = S.user ? backHead(r) : pubHead(r);
   $('#main').className = bk ? 'bm' : '';
   { const sl = document.querySelector('#slide'); if (sl) sl.remove(); }
-  $('#main').innerHTML = undoBar() + V[r]() + (S.user ? backTabs(r) : '');
+  $('#main').innerHTML = undoBar() + zfHinweis(r) + V[r]() + (S.user && r !== 'zweifaktor' ? backTabs(r) : '');
   pbAlle();
   { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) {
     dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : '<a class="btn" id="dr-mit" href="#mitmachen">Mitmachen</a>'; }
@@ -2877,6 +2926,7 @@ function renderSteps() {
     box('H', 'Neuer Einsatz', 'Für Einsätze, die nicht aus DIVERA kommen – etwa bei einer Störung.', '<button class="btn sm" data-act="demo-manual">Formular öffnen</button>') +
     box('M', 'E-Mail an die Kommandanten', 'Jede Einreichung löst eine kurze Mail mit Link zur Freigabe aus, dazu täglich eine Erinnerung. Der Inhalt steht aus Datenschutzgründen nicht in der Mail.', '<div class="row2"><button class="btn sm" data-act="demo-mail">Postfach öffnen</button><button class="btn o sm" data-act="demo-remind" style="color:var(--ink)">Erinnerung simulieren</button></div>') +
     box('L', 'Lernen', 'Jeden Monat ein Thema mit kurzem Test. Mitglieder lernen, die Kommandanten sehen den Lernstand.', '<div class="row2"><button class="btn sm" data-act="demo-lern" data-v="m">Als Mitglied lernen</button><button class="btn o sm" data-act="demo-lern" data-v="k" style="color:var(--ink)">Lernstand ansehen</button></div>') +
+    box('Z', '2-Faktor-Einrichtung', 'Passkey oder Authenticator-App in drei Schritten – so richten Kommandanten und Admins ihre Pflicht-Anmeldung ein.', '<button class="btn sm" data-act="demo-2fa">Einrichtung ansehen</button>') +
     box('V', 'Verlauf und Rückgängig', 'Jede Änderung ist mit Name und Zeit nachvollziehbar und lässt sich rückgängig machen.', '<button class="btn sm" data-act="demo-verlauf">Verlauf ansehen</button>') +
     box('S', 'Störung simulieren', 'Zeigt Diagnose und Notbetrieb – und was Besucherinnen und Besucher sehen.', `<div class="chips" role="group" aria-label="Störung simulieren">${[['DIV-401','DIVERA: Schlüssel'],['DIV-FMT','DIVERA: Format'],['IG-190','Instagram'],['ok','Alles behoben']].map(([k, l]) => `<button class="chip" data-act="fail" data-v="${k}" aria-pressed="${fail === k}">${l}</button>`).join('')}</div>`) +
     box('T', 'Termine aus DIVERA', 'Neue Termine werden automatisch übernommen und stehen auf der Startseite – private Termine nicht.', '<button class="btn dk sm" data-act="sync">Termin-Sync simulieren</button>') +
@@ -3292,6 +3342,16 @@ document.addEventListener('click', e => {
     case 'm-on': { const m = S.members[+b.dataset.i]; if (!m) break; const u = snapAll(); m.off = false; m.s = m.s0 || 'Aktiv'; done(m.n + ' wieder aktiv', u); render({keep:true}); break; }
     case 'pw-forgot': S.pwf = !S.pwf; render({keep:true}); break;
     case 'inv-mail': S.imail = S.imail === b.dataset.m ? null : b.dataset.m; render({keep:true}); setTimeout(() => { const x = document.querySelector('#imail'); if (x) x.scrollIntoView({block:'start'}); }, 30); break;
+    case 'zf-weg': S.zf = {s: b.dataset.w === 'app' ? 1 : 1, weg: b.dataset.w}; render(); window.scrollTo(0, 0); break;
+    case 'zf-weiter': S.zf.s++; S.zf.anders = false; render(); window.scrollTo(0, 0); if (S.zf.s === 3) setTimeout(() => { const c = document.querySelector('#f-zf [name=code]'); if (c) c.focus(); }, 30); break;
+    case 'zf-zurueck': S.zf.s = S.zf.weg === 'passkey' || S.zf.s <= 1 ? 0 : S.zf.s - 1; if (!S.zf.s) S.zf.weg = null; S.zf.anders = false; render(); break;
+    case 'zf-anders': S.zf.anders = !S.zf.anders; render({keep:true}); break;
+    case 'zf-kopieren': try { navigator.clipboard.writeText(ZF_KEY.replace(/ /g, '')); } catch (x) {} toast('Schlüssel kopiert – in der App „Schlüssel eingeben“ und einfügen'); break;
+    case 'zf-oeffnen': toast('Nur Demo: Hier öffnet sich die Authenticator-App mit „Feuerwehr Piflas“.'); break;
+    case 'zf-passkey': S.zf.s = 4; (S.zfOk || (S.zfOk = {}))[S.user.name] = 'passkey'; paLog('Sicherheitshinweis', [(S.members.find(x => x.n === S.user.name) || {m: 'du@beispiel.de'}).m], 1, 'Sicherheitshinweis: 2-Faktor-Anmeldung eingerichtet (Passkey)'); toast('Nur Demo: Passkey angelegt'); render(); break;
+    case 'zf-ende': S.zf = null; go(ROLES[S.user.role].tabs[0]); break;
+    case 'zf-spaeter': S.zfSpaeter = true; toast('Erinnerung ausgeblendet – du findest es jederzeit im Handbuch, Kapitel 3'); render({keep:true}); break;
+    case 'demo-2fa': sheet(false); if (!S.user || !zfPflicht()) loginAs('Freigeber'); S.zf = {s: 0}; go('zweifaktor'); break;
     case 'inv-demo': toast('Nur Demo: Der Link führt zum Festlegen des Passworts.'); break;
     case 'resend': S.members[+b.dataset.i].s = 'Eingeladen · Link 7 Tage gültig'; toast('Einladung erneut gesendet (Demo)'); render({keep:true}); break;
     case 'revoke': { S.rch = null; const u = snapAll(), m = S.members.splice(+b.dataset.i, 1)[0]; done('Einladung an ' + m.n + ' zurückgezogen', u); render({keep:true}); break; }
@@ -3359,6 +3419,10 @@ document.addEventListener('submit', e => {
     case 'f-login': { if (locked()) return; if (!check(fm, 'e-login')) return; const m = S.members.find(x => x.m.toLowerCase() === val(fm, 'mail').toLowerCase() && !x.inv && !x.off);
       if (!m || !ROLES[m.r]) { if (failed()) return; $('#e-login').textContent = 'E-Mail oder Passwort stimmt nicht. Demo: Nutze eine der Beispiel-Adressen unten.'; return; }
       S.pending2fa = {name: m.n, role: m.r}; render(); setTimeout(() => { const c = document.querySelector('#f-2fa input'); if (c) c.focus(); }, 30); break; }
+    case 'f-zf': { const e = document.getElementById('e-zf'), c = (fm.code.value || '').replace(/\s+/g, '');
+      if ((S.zf.sperre || 0) > Date.now()) { e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; break; }
+      if (!/^\d{6}$/.test(c) || c === '000000') { S.zf.fehl = (S.zf.fehl || 0) + 1; if (S.zf.fehl >= 5) { S.zf.sperre = Date.now() + 15 * 60e3; S.zf.fehl = 0; e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; } else e.textContent = 'Code stimmt nicht – nimm die aktuellen 6 Ziffern bei „Feuerwehr Piflas“. Stimmt die Uhrzeit am Handy (automatisch)?'; fm.code.select(); break; }
+      S.zf.s = 4; (S.zfOk || (S.zfOk = {}))[S.user.name] = 'app'; paLog('Sicherheitshinweis', [(S.members.find(x => x.n === S.user.name) || {m: 'du@beispiel.de'}).m], 1, 'Sicherheitshinweis: 2-Faktor-Anmeldung eingerichtet (App)'); render(); window.scrollTo(0, 0); break; }
     case 'f-2fa': {
       if (locked('e-2fa')) return;
       if (!/^[0-9]{6}$/.test(val(fm, 'code'))) { if (!failed('e-2fa')) $('#e-2fa').textContent = 'Bitte gib den 6-stelligen Code ein.'; return; }

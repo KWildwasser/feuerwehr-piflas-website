@@ -33,6 +33,10 @@ async def main():
         print('nach 2fa', await pg.evaluate('location.hash'), await pg.inner_text('#e-2fa') if await pg.locator('#e-2fa').count() else '-', await pg.input_value('#f-2fa input') if await pg.locator('#f-2fa').count() else '-')
         await pg.evaluate("document.querySelectorAll('.toast').forEach(t=>t.style.opacity=0)")
         await pg.screenshot(path=str(O/'03-uebersicht.png'))
+        # B-41 (1.72): 2-Faktor-Einrichtung
+        await pg.evaluate("window.__demo.state().zf = {s: 0}"); await go('zweifaktor'); await el('#zf-wahl', '38-2fa-wahl.png')
+        await pg.click('#zf-app'); await pg.wait_for_timeout(150); await pg.click('#zf-s1 [data-act=zf-weiter]'); await pg.wait_for_timeout(200); await el('#zf-s2', '39-2fa-app.png')
+        await pg.evaluate("window.__demo.state().zf = null")
         # Beitrag
         await go('beitraege'); await pg.add_style_tag(content='#fab,.btabs{display:none!important}'); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'17-inhalte.png'), clip={'x':0,'y':0,'width':390,'height':1150}, full_page=True)
         await pg.click('[data-act=new][data-k=n]'); await pg.wait_for_timeout(250)
