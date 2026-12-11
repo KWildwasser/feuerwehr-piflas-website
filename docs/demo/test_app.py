@@ -918,7 +918,7 @@ async def main():
             if not await pg.locator('#rm-vorschau').is_visible(): await pg.click('[data-act=rm-prev]'); await pg.wait_for_timeout(100)
             mv = await pg.inner_text('#rm-mail')
             rec(await pg.locator('#rm-vorschau').is_visible() and 'Servus Max!' in mv and 'Freitag, 9. Januar' in mv and '**' not in mv and 'Keine Rundmails mehr' in mv and 'Dienstplan-Januar.pdf' in mv and 'Karl Vorstand' in mv, 'B-31: Vorschau der echten Mail – Anrede mit Vorname, Formatierung, Anhang, Abmelde-Link, Absender')
-            rec(await pg.locator('#rm-mail .imk').count() == 1 and await pg.locator('#rm-mail ul li').count() == 2, 'B-27/B-31: Kopfband im Design der Website, Liste als Aufzählung')
+            rec(await pg.locator('#rm-mail .imk').count() == 1 and 'Mitgliederbereich' not in await pg.inner_text('#rm-mail .imk') and await pg.evaluate("document.querySelector('#rm-mail .imk .logo').getBoundingClientRect().height") >= 80 and await pg.locator('#rm-mail ul li').count() == 2, 'B-27/B-31 (1.65): Kopfband mit großem zweizeiligem Logo, ohne „Mitgliederbereich“, Liste als Aufzählung')
             await pg.click('[data-act=rm-weiter]'); await pg.wait_for_timeout(150)
             an = await pg.inner_text('#rm-an')
             rec('Alle Benutzer' in an and '13' in an and await pg.is_checked('#f-rm [name=an][value=alle]'), 'B-32: Schritt 2 – „Alle Benutzer“ vorgewählt, mit Anzahl (ohne Abbesteller)', an.replace('\n', ' '))
