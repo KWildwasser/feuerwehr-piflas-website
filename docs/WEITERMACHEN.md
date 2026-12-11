@@ -81,7 +81,7 @@ Reihenfolge bei jeder Änderung: **Lastenheft (ID) → Demo → Prüfung in test
 
 Feste Uhr: Beide Testsuiten starten die Uhr im Browser am 23.11.2026, 12 Uhr (`TESTZEIT` in test_app.py), damit sie an jedem Tag gleich laufen. Die Beispieltermine der Demo liegen relativ zum heutigen Tag.
 
-Regeln für die Demo: Du-Form; Frauen und Männer gleichermaßen ansprechen (neutrale Formen zuerst, sonst beide Formen, keine Sternchen; Ausnahmen Kommandant, Admin und FwDV-Funktionen – N-13); jede Eingabe mit `esc()` ausgeben; keine externen Anfragen. Der Aufbau des Quelltexts steht als Kommentar am Anfang des Skripts in `app-src.html`.
+Regeln für die Demo: Du-Form; alle gleichermaßen ansprechen (neutrale Formen zuerst, sonst beide Formen, keine Sternchen; Ausnahmen Kommandant, Admin und FwDV-Funktionen – N-13); jede Eingabe mit `esc()` ausgeben; keine externen Anfragen. Der Aufbau des Quelltexts steht als Kommentar am Anfang des Skripts in `app-src.html`.
 
 ## 4. Nächste Schritte (Reihenfolge)
 
@@ -104,7 +104,7 @@ Für die eigentliche Umsetzung mit Claude Code: neues Repository anlegen, `laste
 **Grundlagen**
 - **WordPress** auf dem Vereins-Hosting, weil Mitglieder mit eigenen Konten pflegen. **Wartbarkeit** durch Ehrenamtliche ist Leitprinzip (A-01 bis A-12).
 - **Keine Spenden online** (Festlegung des Projekts, Vorstand bestätigt noch; die Satzung erlaubt Spenden, § 12), **Beitritt nur schriftlich** per PDF (Satzung § 4, S-04), **keine Cookies, keine Drittanbieter** (N-01).
-- **Du-Form**, Frauen und Männer gleichermaßen ansprechen (N-13); Ausnahmen „Kommandant“, „Admin“ und FwDV-Funktionen.
+- **Du-Form**, alle gleichermaßen ansprechen (N-13); Ausnahmen „Kommandant“, „Admin“ und FwDV-Funktionen.
 
 **Sicherheit und Tests**
 - Jede schreibende Aktion prüft die Rolle selbst, nicht nur den sichtbaren Knopf (B-03, N-05). Externe Links nur https://. Jedes Textfeld mit Höchstlänge, doppeltes Absenden erzeugt nichts doppelt (B-20).

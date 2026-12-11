@@ -24,7 +24,7 @@ FESTE ENTSCHEIDUNGEN (nur auf ausdrücklichen Wunsch ändern)
 
 TEXTE UND STIL
 - Website-Texte durchgehend in Du-Form, einfache Sprache, kurze Sätze, für das Handy gedacht.
-- Frauen und Männer gleichermaßen ansprechen (N-13): neutrale Formen zuerst, sonst beide Formen ausschreiben, keine Sternchen oder Doppelpunkte. Ausnahmen: „Kommandant“ statt „Kommando“, „Admin“ statt „Administration“. Feuerwehrfunktionen wie in der FwDV bzw. den bayerischen Vorschriften (z. B. Gruppenführer, Maschinist, Jugendwart).
+- Alle gleichermaßen ansprechen, „alle“ statt „Frauen und Männer“ (N-13): neutrale Formen zuerst, sonst beide Formen ausschreiben, keine Sternchen oder Doppelpunkte. Ausnahmen: „Kommandant“ statt „Kommando“, „Admin“ statt „Administration“. Feuerwehrfunktionen wie in der FwDV bzw. den bayerischen Vorschriften (z. B. Gruppenführer, Maschinist, Jugendwart).
 - Farben (Corporate Identity): Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D; Logo aus dem Briefpapier, Schrift Roboto (selbst gehostet). Designs im Projekt beachten.
 - Fehlende Fakten (Namen, Termine, Beiträge, Fahrzeugdaten) nie erfinden, sondern als [Platzhalter] markieren und in den offenen Punkten sammeln.
 - Bildnachweis standardmäßig „Fotos: Feuerwehr Piflas“.

@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 11.12.2026 · Lastenheft 1.62 · Demo v38 · `test_app.py` (928 Prüfungen) und `test_security.py` (75 Prüfungen)
+Stand 11.12.2026 · Lastenheft 1.63 · Demo v39 · `test_app.py` (934 Prüfungen) und `test_security.py` (75 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -54,6 +54,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-33 | Muss | Rundmail technisch: Versand über den Mail-Versand des Hosters (Kapitel… | 1× direkt, z. B. „B-33: verschickte Rundmail nur ansehen, als neue verwen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-34 | Muss | Vorname und Nachname: Jedes Konto hat Vorname und Nachname als getrenn… | 7× direkt, z. B. „B-34: ohne Nachname geht es nicht weiter, der Fokus spr“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-35 | Muss | Termine pflegen (Kommandanten, Vorstand, Admins), am Handy zuerst geda… | 17× direkt, z. B. „B-35: Chip „Termine“ in „Inhalte““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-36 | Muss | Nachwuchs (Admins, Kommandanten, Vorstand) im Bereich „Mitglieder“ dir… | 6× direkt, z. B. „B-36/F-06: jede Anfrage zählt anonym mit – Startseite u“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -108,7 +109,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-03 | Muss | Einsätze: Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über … | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-04 | Muss | Termine: Nicht-private DIVERA-Termine (D-05) und im Mitgliederbereich … | 2× direkt, z. B. „B-35/F-04: neuer Termin sofort auf der öffentlichen Sei“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-05 | Muss | Fahrzeuge & Technik: Neuestes Fahrzeug hervorgehoben. Je Fahrzeug eine… | „Fahrzeugseite zeigt alle Fotos inkl. Wechsellader“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-06 | Muss | Mitmachen: Formular ganz oben (Name, Telefon oder E-Mail, Interesse, D… | Bereich „Formulare“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-06 | Muss | Mitmachen: Formular ganz oben (Name, Telefon oder E-Mail, Interesse, D… | 1× direkt, z. B. „B-36/F-06: jede Anfrage zählt anonym mit – Startseite u“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-07 | Muss | Jugendfeuerwehr: Vorstellung, Gruppenstunde, Ansprechperson, Button „S… | 1× direkt, z. B. „F-07/L-11: Jugendfeuerwehr mit „Schnuppern“, Fotos nur “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-08 | Muss | Verein & Chronik: Vorstandschaft, Mitgliedschaft und Chronik ab Gründu… | 1× direkt, z. B. „F-08: Vorstandschaft mit allen Ämtern laut Satzung § 8“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-09 | Muss | Partnerfeuerwehren: Eigene Seite. Je Wehr (Ergolding, Oberglaim) eine … | Bereich „Navigation“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -164,7 +165,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-10 | Muss | Bildrechte | Bereich „Inhalte (`test_security.py`)“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-11 | Muss | Tests | Diese Liste | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
-| N-13 | Muss | Frauen und Männer | 1× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-14 | Muss | Balken-Grafik | 12× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-15 | Muss | Anmeldeseite | 7× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
@@ -185,7 +186,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 178 Anforderungen. 151 prüft die Demo, 27 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 179 Anforderungen. 152 prüft die Demo, 27 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

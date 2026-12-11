@@ -11,7 +11,7 @@ test_security.py; welche ID wie geprüft wird: ABDECKUNG.md).
 Arbeitspakete: docs/start/ARBEITSPAKETE.md. Handbuch: docs/handbuch/ (A-06).
 
 ## Regeln
-- Oberfläche, Commits und Handbuch auf Deutsch in Du-Form, Frauen und Männer
+- Oberfläche, Commits und Handbuch auf Deutsch in Du-Form, alle gleichermaßen angesprochen
   gleichermaßen ansprechen, neutrale Formen zuerst (N-13); Code englisch.
 - WordPress Coding Standards, PHP >= 8.2, kein Page-Builder.
 - Inhalte in die Datenbank, nie ins Repo. Alles Veränderliche als

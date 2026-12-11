@@ -55,7 +55,7 @@ async def main():
         await go('seiten'); await pg.click('[data-act=sp][data-v=fz]'); await pg.wait_for_timeout(200); await el('#slist','20-seiten-fahrzeuge.png')
         await pg.click('[data-act=sp][data-v=chronik]'); await pg.wait_for_timeout(200); await el('#f-chronik','21-chronik.png')
         # Mitglieder
-        await go('mitglieder'); await pg.screenshot(path=str(O/'07-mitgliederliste.png'))
+        await go('mitglieder'); await el('#nw', '36-nachwuchs.png'); await pg.evaluate("document.getElementById('nw').remove()"); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'07-mitgliederliste.png'))
         await go('einladen'); await pg.fill('#f-invite [name=vn]', 'Lena'); await pg.fill('#f-invite [name=nn]', 'Probe'); await pg.fill('#f-invite [name=m]', 'lena.neu@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]'); await pg.wait_for_timeout(150); await el('#f-invite','06-einladen.png')
         await go('mitglieder'); await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=r-edit]'); await pg.wait_for_timeout(200); await el('#konten .mkonto:has(#f-role)','27-rolle.png'); await pg.evaluate("document.querySelector('[data-act=r-no]').click()"); await pg.wait_for_timeout(150)
         await pg.click('#konten .mkonto:has-text("Clara Probe") [data-act=n-edit]'); await pg.wait_for_timeout(200); await el('#konten .mkonto:has(#f-name)','34-name.png'); await pg.evaluate("document.querySelector('[data-act=n-no]').click()"); await pg.wait_for_timeout(150)

@@ -209,7 +209,7 @@ async def main():
                     gen += [rt+': '+m.group(0) for m in re.finditer(pat, t)]
                 rec(not gen, 'Ansprache: N-13 – keine rein männlichen Formen, Ausnahmen Kommandant und Admin', '; '.join(gen)[:200])
                 await pg.evaluate("location.hash='mitmachen'"); await pg.wait_for_timeout(60)
-                rec('Frauen und Männer sind bei uns gleichermaßen willkommen' in await pg.inner_text('main'), 'Mitmachen: Frauen und Männer ausdrücklich willkommen')
+                rec('Bei uns sind alle willkommen.' in await pg.inner_text('main') and 'Frauen und Männer' not in await pg.inner_text('main'), 'N-13 (1.63): Mitmachen – „Bei uns sind alle willkommen.“')
                 await pg.evaluate("location.hash='verein'"); await pg.wait_for_timeout(80)
                 rec(await pg.locator('main a[href="#partner"]').count() == 1, 'Partner: Verweis von der Verein-Seite')
                 ext = await pg.evaluate("[...document.querySelectorAll('#footer a[target=_blank], main a[target=_blank]')].every(a => a.rel.includes('noopener'))")
@@ -291,6 +291,7 @@ async def main():
             rec(await pg.locator('.hero [data-act]').count() == 0, 'Hero-Knöpfe sind normale Links (ohne Scroll-Skript)')
             # Schnell-Meldung auf der Startseite
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(100)
+            nw0 = await pg.evaluate("(() => { const d = new Date(), k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), v = (window.__demo.state().nw[k] || {}).einsatz; return v ? v.slice() : [0, 0]; })()")
             await pg.click('#f-quick button[type=submit]')
             rec('Bitte prüfen' in await pg.inner_text('#e-quick'), 'Schnell-Meldung: leere Eingabe abgefangen')
             await pg.fill('#f-quick [name=name]', 'Lisa'); await pg.fill('#f-quick [name=kontakt]', '0171 000000'); await pg.check('#f-quick [name=ds]'); await pg.click('#f-quick button[type=submit]')
@@ -349,6 +350,21 @@ async def main():
             kp = await pg.inner_text('#m-kpi')
             gr = await pg.eval_on_selector_all('#konten .mgr > summary', 'els => els.map(e => e.innerText.replace(/\s+/g, " ").trim())')
             rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and 'Admins (2)' in gr, 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
+            # ---------- Nachwuchs (Lastenheft 1.63, B-36) ----------
+            nw = await pg.evaluate("""(() => { const d = new Date(), y = d.getFullYear(), k = y + '-' + String(d.getMonth() + 1).padStart(2, '0'), z = window.__demo.state().nw;
+              const s = a => Object.keys(z).filter(x => x.startsWith(y + '-')).reduce((t, x) => t + (z[x][a] ? z[x][a][0] + z[x][a][1] : 0), 0);
+              return {jetzt: (z[k] || {}).einsatz || [0, 0], soll: ['einsatz', 'jugend', 'foerder', 'schnupper'].map(s), ist: [...document.querySelectorAll('#nw-kacheln .nw-k b')].map(b => +b.textContent),
+                cols: document.querySelectorAll('#nw-chart .nw-col').length, ges: document.querySelector('#nw-ges').textContent, text: document.querySelector('#nw').innerText,
+                vorKonten: document.querySelector('#nw').compareDocumentPosition(document.querySelector('#konten')) & 4, nachKpi: document.querySelector('#m-kpi').compareDocumentPosition(document.querySelector('#nw')) & 4}; })()""")
+            rec(nw['jetzt'][0] == nw0[0] + 1 and nw['jetzt'][1] == nw0[1] + 1, 'B-36/F-06: jede Anfrage zählt anonym mit – Startseite und Seite „Mitmachen“ getrennt', f"{nw0} → {nw['jetzt']}")
+            rec(nw['ist'] == nw['soll'] and nw['cols'] == 12 and str(datetime.now().year) in nw['ges'] and nw['vorKonten'] and nw['nachKpi'], 'B-36: „Nachwuchs“ unter den Kennzahlen – Kacheln je Interesse, 12 Monate im Diagramm', str(nw['ist']) + ' / ' + str(nw['soll']))
+            rec(not any(n in nw['text'] for n in ['Lisa', 'Tom', '0171']) and 'Vorjahr' in nw['text'] and 'Woher:' in nw['text'] and 'Brandschutzerziehung' in nw['text'], 'B-36: nur Zahlen, keine Namen oder Kontaktdaten; Vorjahr, Woher und Brandschutzerziehung')
+            await pg.click('#nw [data-act=nwz][data-v=alle]'); await pg.wait_for_timeout(100)
+            na = await pg.evaluate("[document.querySelectorAll('#nw-chart .nw-col').length, new Set(Object.keys(window.__demo.state().nw).map(k => k.slice(0, 4))).size, document.querySelector('#nw').innerText]")
+            await pg.click('#nw [data-act=nwz][data-v="12"]'); await pg.wait_for_timeout(100)
+            n12 = await pg.evaluate("[document.querySelectorAll('#nw-chart .nw-col').length, document.querySelector('#nw-ges').textContent]")
+            rec(na[0] == na[1] and 'Anfragen je Jahr' in na[2] and 'Vorjahr' not in na[2] and n12[0] == 12 and 'letzten 12 Monaten' in n12[1], 'B-36: Zeitraum „Seit Start“ (je Jahr) und „Letzte 12 Monate“', f'{na[:2]} {n12}')
+            await pg.click('#nw [data-act=nwz][data-v=jahr]'); await pg.wait_for_timeout(100)
             # Mitglieder: Einladen in drei Schritten
             await pg.click('#mi-fab'); await pg.wait_for_timeout(120)
             await pg.fill('#f-invite [name=vn]', 'Neu'); await pg.fill('#f-invite [name=m]', 'neu@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]'); await pg.wait_for_timeout(60)
@@ -595,7 +611,7 @@ async def main():
                 await pg.evaluate("location.hash='login'"); await pg.wait_for_timeout(100)
                 await pg.click(f'#quick [data-role={role}]'); await pg.wait_for_timeout(150)
                 tb = await pg.eval_on_selector_all('.btabs a', 'els => els.map(e => e.getAttribute("href"))')
-                ok = await hash() == first and ((role == 'Administrator' and '#seiten' in tb and '#system' in tb and '#mitglieder' in tb) or (role == 'Autor' and tb == ['#beitraege','#lernen']) or (role == 'Vorstand' and tb == ['#mtermine','#seiten','#lernen','#rundmail']) or (role == 'Freigeber' and '#system' not in tb and '#redaktion' in tb and '#seiten' in tb and '#lernen' in tb) or (role == 'Mitglied' and tb == ['#lernen']))
+                ok = await hash() == first and ((role == 'Administrator' and '#seiten' in tb and '#system' in tb and '#mitglieder' in tb) or (role == 'Autor' and tb == ['#beitraege','#lernen']) or (role == 'Vorstand' and tb == ['#mtermine','#seiten','#lernen','#mitglieder']) or (role == 'Freigeber' and '#system' not in tb and '#redaktion' in tb and '#seiten' in tb and '#lernen' in tb) or (role == 'Mitglied' and tb == ['#lernen']))
                 rec(ok and lab in await toast(), f'Schnell-Login als {lab}', str(tb))
                 await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(100)
             # ---------- Bearbeiten, Ausblenden, Löschen (B-14 bis B-16), Verlauf (B-07), Rückgängig (B-17) ----------
@@ -863,10 +879,15 @@ async def main():
             await pg.evaluate("(() => { const d = window.__demo; d.state().article = null; location.hash = 'seiten'; d.render(); })()"); await pg.wait_for_timeout(150)
             # ---------- Rundmails (Lastenheft 1.56, B-31 bis B-33) ----------
             tb = await pg.eval_on_selector_all('.btabs a', 'els => els.map(e => e.getAttribute("href"))')
-            rec(tb == ['#mtermine', '#seiten', '#lernen', '#rundmail'], 'B-31/B-35: Vorstand hat die Bereiche „Termine“ und „Rundmail“ in der unteren Leiste', str(tb))
+            rec(tb == ['#mtermine', '#seiten', '#lernen', '#mitglieder'], 'B-31/B-35/B-36: Vorstand hat die Bereiche „Termine“ und „Mitglieder“ in der unteren Leiste', str(tb))
             await pg.click('.btabs a[href="#mtermine"]'); await pg.wait_for_timeout(150)
             rec(await pg.locator('#tm-neu').count() == 1 and await pg.locator('#chip-inhalte').count() == 0, 'B-35: Vorstand pflegt Termine im eigenen Bereich (ohne „Inhalte“)')
-            await pg.click('.btabs a[href="#rundmail"]'); await pg.wait_for_timeout(150)
+            await pg.click('.btabs a[href="#mitglieder"]'); await pg.wait_for_timeout(150)
+            rec(await pg.locator('#nw #nw-kacheln .nw-k').count() == 4 and await pg.locator('#konten, #m-kpi, #mi-fab, [data-act=resend]').count() == 0 and await pg.locator('#mi-rm').count() == 1, 'B-36: Vorstand sieht in „Mitglieder“ nur Nachwuchs und Rundmails, keine Konten')
+            await pg.evaluate("location.hash='einladen'"); await pg.wait_for_timeout(150)
+            rec(await hash() != '#einladen' and await pg.locator('#f-invite').count() == 0, 'B-36: Vorstand kann nicht einladen', await hash())
+            await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(150)
+            await pg.click('#mi-rm'); await pg.wait_for_timeout(150)
             ov = await pg.inner_text('main')
             rec(all(k in ov for k in ['Geplant', 'Entwürfe', 'Verschickt', 'Vorlagen', 'Monatseinladung Januar', 'jeden Monat am 1.']), 'B-31: Übersicht mit Geplant, Entwürfe, Verschickt und Vorlagen')
             vs = await pg.inner_text('#rm-verschickt')

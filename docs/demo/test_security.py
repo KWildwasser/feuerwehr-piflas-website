@@ -32,7 +32,7 @@ BACKR = ['redaktion','beitraege','seiten','einladen','planung','mitglieder','run
 ALLOWED = {
     'Mitglied': {'lernen'},
     'Autor': {'beitraege','planung','lernen'},
-    'Vorstand': {'seiten','lernen','rundmail'},
+    'Vorstand': {'seiten','lernen','rundmail','mitglieder'},
     'Freigeber': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
     'Administrator': {'redaktion','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
 }

@@ -55,6 +55,7 @@ figcaption{{font-size:8.5pt;color:#5B6168;margin-top:1.5mm}}
 ul.cl{{list-style:none;padding-left:0}} ul.cl li::before{{content:"☐  ";color:#C50E1F;font-size:12pt}}
 table{{width:100%;border-collapse:collapse;margin:1mm 0 4mm;font-size:9.3pt}}
 thead{{display:table-header-group}} tr{{page-break-inside:avoid}}
+table.rm{{font-size:8.6pt}} table.rm td.j,table.rm td.n{{text-align:center;white-space:nowrap}} table.rm td.j{{color:#1E6B35;font-weight:700}} table.rm td.n{{color:#8a8d91}} table.rm tr.g th{{background:#F4F3F0;text-align:left;font-size:8.6pt;padding-top:6px}}
 th{{background:#1F2328;color:#fff;text-align:left;padding:5px 6px}} td{{border-bottom:1px solid #E4E2DD;padding:5px 6px;vertical-align:top}}
 tbody tr:nth-child(even) td{{background:#F8F7F4}}
 .r{{display:inline-block;font-family:FwText;font-size:8.5pt;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;vertical-align:middle;letter-spacing:.02em}}
@@ -65,7 +66,7 @@ dl.faq dt{{font-weight:700;margin-top:3mm}} dl.faq dd{{margin:1mm 0 0 0}}
 cover = f'''<section class="cover"><div class="bar"></div><img src="data:image/svg+xml;base64,{logo}" alt="Feuerwehr Piflas">
 <h1>Handbuch<br>Mitgliederbereich</h1><p class="sub">So pflegst du die Website der Feuerwehr Piflas –<br>Schritt für Schritt, am Handy, ohne IT-Kenntnisse.</p>
 <div class="rollen"><span class="r a">Alle</span><span class="r f">Kommandant</span><span class="r ad">Admin</span></div>
-<table><tr><td>Version</td><td><b>1.41</b></td></tr><tr><td>Stand</td><td>11.12.2026 (auf Basis der Demo v37)</td></tr><tr><td>Grundlage</td><td>Lastenheft v1.62, F-11, B-06, B-23, F-15, B-35, B-34, B-31 bis B-33, B-29, B-30, E-30 bis E-32, N-14, B-05, B-08, F-11, E-17, E-29, B-10, B-23, E-15 bis E-28, B-02, B-22, u. a. A-06, A-10 bis A-12, B-01, B-07, B-13 bis B-21, D-09, W-09, E-01 bis E-14</td></tr><tr><td>Pflege</td><td>Admins – bei jeder neuen Funktion ergänzen</td></tr></table>
+<table><tr><td>Version</td><td><b>1.42</b></td></tr><tr><td>Stand</td><td>11.12.2026 (auf Basis der Demo v39)</td></tr><tr><td>Grundlage</td><td>Lastenheft v1.63, B-36, F-11, B-06, B-23, F-15, B-35, B-34, B-31 bis B-33, B-29, B-30, E-30 bis E-32, N-14, B-05, B-08, F-11, E-17, E-29, B-10, B-23, E-15 bis E-28, B-02, B-22, u. a. A-06, A-10 bis A-12, B-01, B-07, B-13 bis B-21, D-09, W-09, E-01 bis E-14</td></tr><tr><td>Pflege</td><td>Admins – bei jeder neuen Funktion ergänzen</td></tr></table>
 <div class="foot">Feuerwehr Piflas e.V. · Gartenstraße 2 · 84030 Ergolding / Piflas · Nur für Mitglieder mit Zugang</div></section>'''
 head = f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Handbuch Mitgliederbereich – Website Feuerwehr Piflas</title><style>{css}</style></head><body>'
 (H/'cover.html').write_text(head.replace('</style>','@page{margin:0}</style>') + cover + '</body></html>')
@@ -76,7 +77,7 @@ async def run():
         await pg.goto((H/'cover.html').as_uri()); await pg.wait_for_timeout(300)
         await pg.pdf(path=str(H/'cover.pdf'), format='A4', print_background=True, prefer_css_page_size=True)
         await pg.goto((H/'body.html').as_uri()); await pg.wait_for_timeout(600)
-        hdr = '<div style="font-family:sans-serif;font-size:7.5pt;color:#8a8d91;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Handbuch Mitgliederbereich · Website Feuerwehr Piflas</span><span>Version 1.41 · 11.12.2026</span></div>'
+        hdr = '<div style="font-family:sans-serif;font-size:7.5pt;color:#8a8d91;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Handbuch Mitgliederbereich · Website Feuerwehr Piflas</span><span>Version 1.42 · 11.12.2026</span></div>'
         ftr = '<div style="font-family:sans-serif;font-size:7.5pt;color:#8a8d91;width:100%;padding:0 17mm;display:flex;justify-content:space-between"><span>Feuerwehr Piflas e.V. · nur für Mitglieder mit Zugang</span><span>Seite <span class="pageNumber"></span> von <span class="totalPages"></span></span></div>'
         await pg.pdf(path=str(H/'body.pdf'), format='A4', print_background=True, display_header_footer=True, header_template=hdr, footer_template=ftr, prefer_css_page_size=True, tagged=True, outline=True)
         await b.close()
