@@ -500,6 +500,7 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .iseg a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .iseg a[aria-current=page]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pill.p-pruef{background:#FFF1D6;color:#8A5A00}
+.pill.p-fehl{background:#FBEAEA;color:#8E1520}.pa{align-items:flex-start;gap:10px}.pa-fehler{color:var(--rot-d)}
 .ezq{text-align:left;width:100%;box-shadow:inset 4px 0 0 #E09B00}.ezq.an{box-shadow:inset 4px 0 0 #E09B00,inset 0 0 0 2px var(--ink)}
 .nw{gap:10px}.nw-ges{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0}.nw-ges b{font:700 52px/1 FwCond,sans-serif}.nw-ges span{font-weight:700;font-size:18px}.nw-ges small{font-size:14px;color:var(--g2)}
 .nw-kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -2008,6 +2009,26 @@ const diagHtml = s => { const x = S.iface[s], e = ERR[x.code], [nm, what, every]
     <div class="row2"><button class="btn o sm" data-act="if-test" data-s="${s}" style="color:var(--ink)">Verbindung testen</button>${s === 'ig' && x.st !== 'ok' ? '<button class="btn sm" data-act="ig-reconnect">Neu verbinden</button>' : ''}${s === 'div' ? '<button class="btn o sm" data-act="if-key" style="color:var(--ink)">Schlüssel neu eintragen</button>' : ''}<button class="btn o sm" data-act="if-man" data-s="${s}" style="color:var(--ink)">${x.man ? 'Notbetrieb beenden' : 'Notbetrieb einschalten'}</button><button class="btn o sm" data-act="if-copy" data-s="${s}" style="color:var(--ink)">Diagnosebericht kopieren</button></div>
     ${S.keyForm === s ? `<form class="stack" id="f-key" novalidate>${f('Neuer API-Schlüssel aus DIVERA', '<input name="key" type="password" required minlength="8" autocomplete="off">')}<span class="mini">Wird verschlüsselt gespeichert und danach nie wieder angezeigt. In der Demo wird nichts gespeichert.</span><p class="err" id="e-key"></p><button class="btn sm" type="submit" style="align-self:flex-start">Speichern und testen</button></form>` : ''}
     <details class="help"><summary>Technische Details</summary><pre class="dlog" id="report-${s}">${esc(report(s))}</pre></details></div>`; };
+/* ---------- A-14 (Lastenheft 1.66): Postausgang – Zeit, Art, Empfänger, Betreff, Status; kein Inhalt, keine Namen aus Mitmach-Anfragen ---------- */
+const paSeed = () => { const h = 36e5, now = Date.now();
+  return [
+    {t: now - 2 * h, art: 'Freigabe: neue Einreichung', an: ['max@beispiel.de', 'thomas@beispiel.de', 'sabine@beispiel.de'], n: 3, b: 'Neu zur Freigabe: Neuer Beitrag', ok: true},
+    {t: now - 5 * h, art: 'Mitmach-Anfrage', an: ['info@feuerwehr-piflas.de'], n: 1, b: 'Mitmach-Anfrage: Jugendfeuerwehr', ok: true},
+    {t: now - 26 * h, art: 'Lernen: Erinnerung', an: ['tom@beispiel.de'], n: 1, b: 'Erinnerung: Dein Lernthema des Monats wartet', ok: false, f: 'Postfach des Empfängers ist voll (552)'},
+    {t: now - 27 * h, art: 'Lernen: Erinnerung', an: ['anna@beispiel.de', 'ben@beispiel.de', 'jonas@beispiel.de'], n: 8, b: 'Erinnerung: Dein Lernthema des Monats wartet', ok: true},
+    {t: now - 3 * 24 * h, art: 'Rundmail', an: ['anna@beispiel.de', 'ben@beispiel.de', 'erika@beispiel.de'], n: 15, b: 'Einladung zur Monatsübung im Dezember', ok: true},
+    {t: now - 4 * 24 * h, art: 'Einladung', an: ['lena@beispiel.de'], n: 1, b: 'Einladung zum Mitgliederbereich der Feuerwehr Piflas', ok: true},
+    {t: now - 6 * 24 * h, art: 'Test-Mail', an: ['erika@beispiel.de'], n: 1, b: 'Test-Mail der Website Feuerwehr Piflas', ok: true},
+    {t: now - 9 * 24 * h, art: 'WordPress', an: ['karl@beispiel.de'], n: 1, b: 'Passwort zurücksetzen', ok: true}
+  ]; };
+const paLog = (art, an, n, b, ok = true, f = '') => { if (!S.pa) S.pa = paSeed(); S.pa.unshift({t: Date.now(), art, an: an.slice(0, 3), n, b, ok, f}); S.pa = S.pa.slice(0, 500); };
+const paCard = () => { if (!S.pa) S.pa = paSeed(); const fe = S.paf === 'f', L = S.pa.filter(x => !fe || !x.ok), nf = S.pa.filter(x => !x.ok).length, n = S.pan || 20;
+  return `<div class="card" id="postausgang" style="gap:10px"><h2 style="font-size:26px">Postausgang</h2>
+    <p class="mini" style="margin:0">Alle Mails der Website der letzten 30 Tage: wann, welche Art, an wen, Betreff und ob sie rausging. Der Inhalt wird nicht gespeichert; bei Mitmach-Anfragen steht kein Name im Betreff.</p>
+    <div class="reiter" role="group" aria-label="Status"><button class="chip" data-act="paf" data-v="a" aria-pressed="${!fe}">Alle <b>${S.pa.length}</b></button><button class="chip" data-act="paf" data-v="f" aria-pressed="${fe}">Fehlgeschlagen <b>${nf}</b></button></div>
+    <div class="list" id="pa-liste">${L.slice(0, n).map(x => `<div class="li pa${x.ok ? '' : ' pa-f'}"><span style="flex:1;min-width:0"><b>${esc(x.b)}</b><span class="mini" style="display:block">${fmtTs(x.t)} · ${esc(x.art)} · an ${esc(x.an[0] || '–')}${x.n > 1 ? ` und ${x.n - 1} weitere` : ''}</span>${x.ok ? '' : `<span class="mini pa-fehler" style="display:block">Fehler: ${esc(x.f || 'unbekannt')}</span>`}</span><span class="pill ${x.ok ? 'p-on' : 'p-fehl'}">${x.ok ? 'Gesendet' : 'Fehlgeschlagen'}</span></div>`).join('') || '<p class="leer">Keine Mails.</p>'}</div>
+    ${L.length > n ? `<button class="btn o sm" data-act="pa-mehr" style="align-self:flex-start;color:var(--ink)">Weitere anzeigen (noch ${L.length - n})</button>` : ''}</div>`; };
+
 V.system = () => {
   const iv = s => { const x = S.iface[s], e = ERR[x.code]; return e ? `${e[1]} (${x.code})` : (s === 'div' ? 'Letzter Abruf vor 4 Minuten' : 'Verbunden – erneuert sich automatisch'); };
   const H = [
@@ -2026,6 +2047,7 @@ V.system = () => {
   <p class="mini" style="margin:0">Fällt eine Schnittstelle aus, läuft die Website weiter. Die Ampel zeigt, was zu tun ist; der Diagnosebericht hilft der Technik (ohne Zugangsdaten).</p>
   ${diagHtml('div')}${diagHtml('ig')}
   ${mailsCard()}
+  ${paCard()}
   <form class="card" id="f-settings" novalidate><h2 style="font-size:26px">Inhalte ändern – ohne Programmieren</h2>
     <div class="f">Bürgertipp<span class="mini">Wechselt automatisch mit der Jahreszeit. Jetzt angezeigt: <b id="tip-auto">${esc(tipNow().t)}</b></span></div>
     <label class="chk"><input type="checkbox" name="sonderOn" ${S.settings.sonderOn ? 'checked' : ''}><span class="ct">Aktuellen Sonderhinweis zeigen (z. B. Waldbrandgefahr, Unwetter, Hochwasser)</span></label>
@@ -2052,7 +2074,7 @@ V.system = () => {
 const INV = {
   Mitglied: {zfa:'', los:'Öffne das aktuelle Monatsthema und mach den kurzen Test.', kann:['jeden Monat ein neues Lernthema anschauen – in etwa zehn Minuten, gern auch am Handy.', 'dein Wissen mit fünf kurzen Fragen testen. Ab vier richtigen hast du bestanden.', 'jederzeit sehen, welche Themen du schon gemacht hast. Deine Ergebnisse sehen nur du und die Kommandanten.']},
   Autor: {zfa:'empfohlen', los:'Schreib deinen ersten Beitrag, zum Beispiel über die letzte Übung.', kann:['Beiträge mit Fotos schreiben – über Übungen, Feste oder Lehrgänge. Ein Kommandant schaut drüber und stellt sie online.', 'Änderungen an Fahrzeugen, Chronik und Verein vorschlagen.', 'bei den monatlichen Lernthemen mitmachen.']},
-  Vorstand: {zfa:'empfohlen', los:'Schau unter „Seiten“, ob Verein, Vorstandschaft und Chronik noch stimmen.', kann:['den Verein mit der Vorstandschaft, die Chronik und die Fahrzeuge auf der Website pflegen – deine Änderungen sind sofort online.', 'neue Fahrzeuge mit Foto vorstellen, etwa als „Neu im Fuhrpark“.', 'bei den monatlichen Lernthemen mitmachen.']},
+  Vorstand: {zfa:'empfohlen', los:'Schau unter „Inhalte“ → „Seiten“, ob Verein, Vorstandschaft und Chronik noch stimmen.', kann:['den Verein mit der Vorstandschaft, die Chronik und die Fahrzeuge auf der Website pflegen – deine Änderungen sind sofort online.', 'neue Fahrzeuge mit Foto vorstellen, etwa als „Neu im Fuhrpark“.', 'bei den monatlichen Lernthemen mitmachen.']},
   Freigeber: {zfa:'pflicht', los:'Schau in die Freigabe – dort wartet, was die Redaktion eingereicht hat.', kann:['Beiträge, Einsatzberichte und Änderungen freigeben. Wartet etwas, bekommst du eine kurze Mail.', 'selbst schreiben, Einsätze von Hand anlegen und alle Seiten pflegen.', 'Lernthemen mit dem Assistenten anlegen und im Lernstand sehen, welche Themen sich für den Übungsabend lohnen.']},
   Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
 /* Lastenheft 1.49: Benutzername = E-Mail-Adresse */
@@ -2253,7 +2275,7 @@ const roleEd = (m, i) => m.n === S.user.name ? '<span class="mini">Deine eigene 
    (Anmeldung mit 2FA nötig). Keine Inhalte, keine Knöpfe zum Freigeben in der Mail. */
 const kdts = () => S.members.filter(m => m.r === 'Freigeber' && !m.inv);
 const qCopy = q => JSON.parse(JSON.stringify(q));
-const syncMails = () => S.queue.forEach(q => { if (!S.mailed.includes(q.id)) { S.mailed.push(q.id); S.mails.unshift({id:'m' + (S.nid++), at:Date.now(), typ:'neu', qs:[qCopy(q)]}); } });
+const syncMails = () => S.queue.forEach(q => { if (!S.mailed.includes(q.id)) { S.mailed.push(q.id); S.mails.unshift({id:'m' + (S.nid++), at:Date.now(), typ:'neu', qs:[qCopy(q)]}); paLog('Freigabe: neue Einreichung', kdts().map(x => x.m), kdts().length, 'Neu zur Freigabe: ' + qKind(q)[0]); } });
 /* Die Mail nennt nur Art und einreichende Person – keine Inhalte (Verschwiegenheit, L-02) */
 const qWhat = q => q.kind === 'einsatz' ? 'Ein neuer Einsatzbericht' + (q.hand ? ' (von Hand angelegt)' : ' aus DIVERA') : qKind(q)[0] + ' von ' + q.von;
 const mSubj = m => m.typ === 'neu' ? 'Neu zur Freigabe: ' + qKind(m.qs[0])[0] : 'Erinnerung: ' + m.qs.length + (m.qs.length === 1 ? ' Einreichung wartet' : ' Einreichungen warten') + ' auf Freigabe';
@@ -2984,6 +3006,8 @@ document.addEventListener('click', e => {
     case 'slide-vor': case 'slide-zur': { const g = document.querySelector('#slide'); if (g) slideZeig(+g.dataset.i + (act === 'slide-vor' ? 1 : -1)); break; }
     case 'article-close': S.article = null; render(); break;
     case 'nwz': S.nwz = b.dataset.v; render({keep:true}); break;
+    case 'paf': S.paf = b.dataset.v; S.pan = 20; render({keep:true}); break;
+    case 'pa-mehr': S.pan = (S.pan || 20) + 20; render({keep:true}); break;
     case 'ezq': S.ezq = b.dataset.id; render({keep:true}); break;
     case 'year': S.year = +b.dataset.y; S.pe = 20; render({keep:true}); break;
     case 'etyp': S.etyp = b.dataset.v; S.pe = 20; render({keep:true}); break;
@@ -3201,6 +3225,7 @@ document.addEventListener('click', e => {
       const u = snapAll(), e = rmEmpf(it), d = today();
       if (it.w === 'monat') { S.rm.list.unshift({...JSON.parse(JSON.stringify(it)), id:'r' + (S.uid++), st:'verschickt', sent:d.getTime(), n:e.n, nx:e.extra.length}); }
       else { it.st = 'verschickt'; it.sent = d.getTime(); it.n = e.n; it.nx = e.extra.length; }
+      paLog('Rundmail', e.mem.map(m => m.m).concat(e.extra), e.n, it.s || '');
       S.rm.ask = false; S.rm.ed = null; done('Rundmail an ' + e.n + ' Empfänger verschickt', u); go('rundmail'); break; }
     case 'rm-entwurf': { const it = rmRead(); if (!it) break; const u = snapAll(); it.st = 'entwurf'; done('Zurück in den Entwurf – wird nicht verschickt', u); render({keep:true}); break; }
     case 'rm-stop': { const it = rmRead(); if (!it) break; const u = snapAll(); it.st = 'entwurf'; it.w = 'sofort'; done('Wiederholung beendet – die Rundmail ist wieder ein Entwurf', u); render({keep:true}); break; }
@@ -3306,8 +3331,8 @@ document.addEventListener('submit', e => {
       const nx = S.next && mayRoute(S.next) ? S.next : ROLES[r].tabs[0]; S.next = null; go(nx); break;
     }
     case 'f-pw': if (!check(fm, 'e-pw')) return; S.pwf = false; render({keep:true}); toast('Wenn es ein Konto mit dieser Adresse gibt, bekommst du gleich eine E-Mail mit einem Link (Demo).'); break;
-    case 'f-kontakt': if (!check(fm, 'e-kontakt')) return; nwZaehlen(fm.thema.value, 'mitmachen'); fm.reset(); toast('Danke! Wir melden uns bei dir (Demo)'); break;
-    case 'f-quick': if (!check(fm, 'e-quick')) return; nwZaehlen(fm.int.value, 'start'); fm.reset(); toast('Super! Wir melden uns in den nächsten Tagen bei dir (Demo)'); break;
+    case 'f-kontakt': if (!check(fm, 'e-kontakt')) return; nwZaehlen(fm.thema.value, 'mitmachen'); paLog('Mitmach-Anfrage', ['info@feuerwehr-piflas.de'], 1, 'Mitmach-Anfrage: ' + fm.thema.value); fm.reset(); toast('Danke! Wir melden uns bei dir (Demo)'); break;
+    case 'f-quick': if (!check(fm, 'e-quick')) return; nwZaehlen(fm.int.value, 'start'); paLog('Mitmach-Anfrage', ['info@feuerwehr-piflas.de'], 1, 'Mitmach-Anfrage: ' + fm.int.value); fm.reset(); toast('Super! Wir melden uns in den nächsten Tagen bei dir (Demo)'); break;
     case 'f-post': {
       if (!check(fm, 'e-post')) return;
       try { localStorage.removeItem(edKey()); localStorage.removeItem('demo-ed-neu'); } catch (e) { /* egal */ } S.edWerte = null; S.edVerworfen = false;
@@ -3463,6 +3488,7 @@ document.addEventListener('submit', e => {
     case 'f-invite': {
       if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
       S.members.push({n: val(fm,'vn') + ' ' + val(fm,'nn'), vn: val(fm,'vn'), nn: val(fm,'nn'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 48 Std. gültig', inv:true, akt: fm.elements.akt.checked});
+      paLog('Einladung', [val(fm,'m')], 1, 'Einladung zum Mitgliederbereich der Feuerwehr Piflas');
       done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); go('mitglieder'); window.scrollTo(0, 0); break;
     }
   }

@@ -1036,6 +1036,15 @@ async def main():
             rec(await pg.locator('.ig > div').count() == 9 and await pg.locator('#ig-fallback').count() == 0, 'Störung behoben: Vorschau wieder da')
             await pg.evaluate("location.hash='beitraege'"); await pg.wait_for_timeout(120)
             await lo()
+            # ---------- Postausgang (Lastenheft 1.66, A-14) ----------
+            await ql('Administrator'); await pg.evaluate("location.hash='system'"); await pg.wait_for_timeout(150)
+            pa = await pg.inner_text('#postausgang')
+            rec(await pg.locator('#pa-liste .pa').count() >= 5 and all(k in pa for k in ['Gesendet', 'Einladung', 'Mitmach-Anfrage: ', 'Rundmail', 'und 14 weitere']) and not any(x in pa for x in ['Lisa', 'Tom ', '0171']), 'A-14: Postausgang unter „System“ – Zeit, Art, Empfänger, Betreff, Status; keine Namen aus Mitmach-Anfragen')
+            await pg.click('#postausgang [data-act=paf][data-v=f]'); await pg.wait_for_timeout(100)
+            rec(await pg.locator('#pa-liste .pa').count() >= 1 and await pg.locator('#pa-liste .pa:not(.pa-f)').count() == 0 and 'Fehler:' in await pg.inner_text('#pa-liste'), 'A-14: Filter „Fehlgeschlagen“ zeigt nur fehlgeschlagene Mails mit Fehlergrund')
+            await pg.click('#postausgang [data-act=paf][data-v=a]'); await pg.wait_for_timeout(100)
+            await lo()
+            await ql('Freigeber'); rec(await pg.locator('#postausgang').count() == 0 and await pg.locator('.btabs a[href="#system"]').count() == 0, 'A-14: Postausgang nur für Admins'); await lo()
             # ---------- E-Mail an die Kommandanten (W-09) ----------
             await ql('Freigeber'); await pg.evaluate("location.hash='redaktion'"); await pg.wait_for_timeout(150)
             nq = await pg.locator('main article[data-q]').count(); mi = await pg.inner_text('#mailinfo')
