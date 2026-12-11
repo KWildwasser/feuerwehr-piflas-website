@@ -42,7 +42,7 @@
 <ol class="steps">
 <li>Du bekommst eine E-Mail „Einladung zum Mitgliederbereich der Feuerwehr Piflas“ von <b>Feuerwehr Piflas</b>. Nicht da? Schau auch im <b>Spam-Ordner</b> nach.</li>
 <li>Tippe auf den roten Knopf <b>„Anmelden“</b> – oder auf den Link <b>„Hier tippen: Passwort festlegen und Anmelden“</b> darunter. Der Link gilt <b>7 Tage</b> und lässt sich beliebig oft öffnen, bis dein Passwort steht – auch auf einem anderen Handy oder Rechner.</li>
-<li>Lege dein <b>eigenes Passwort</b> fest und gib es zur Sicherheit <b>zweimal</b> ein: mindestens 8 Zeichen mit <b>Groß- und Kleinbuchstaben</b> und einem <b>Sonderzeichen</b> (z. B. ! ? # -). Unter den Feldern siehst du, was noch fehlt. Nimm eins, das du nirgends sonst verwendest. Lass es am besten vom Handy oder Browser speichern.</li>
+<li>Lege dein <b>eigenes Passwort</b> fest und gib es zur Sicherheit <b>zweimal</b> ein: mindestens 8 Zeichen mit <b>Groß- und Kleinbuchstaben</b> und einem <b>Sonderzeichen</b> (z. B. ! ? # -). Die Zeichen erscheinen als Punkte; mit <b>„Passwort anzeigen“</b> siehst du beide Felder im Klartext. Unter den Feldern siehst du, was noch fehlt. Nimm eins, das du nirgends sonst verwendest. Lass es am besten vom Handy oder Browser speichern.</li>
 <li>Fertig – du bist sofort angemeldet und landest im Mitgliederbereich. Admins und Kommandanten richten zuerst die <b>2-Faktor-Anmeldung</b> ein: eine Authenticator-App aufs Handy laden (z. B. Google oder Microsoft Authenticator, auf dem iPhone die App „Passwörter“), am Rechner den QR-Code mit dem Handy scannen – <b>nur am Handy</b>: auf den QR-Code tippen oder <b>„Schlüssel kopieren“</b> und in der App einfügen –, dann die 6 Ziffern eintragen.</li></ol>
 <p class="note"><b>Link abgelaufen, Mail gelöscht oder Seite zu früh geschlossen?</b> Kein Problem: Auf der Anmeldeseite „Passwort vergessen?“ tippen und deine E-Mail-Adresse eingeben – du bekommst sofort einen neuen Link. Hast du dein Passwort schon festgelegt, führt der Link einfach zur Anmeldung.</p>
 <h3>3.2 Anmelden</h3>
@@ -201,10 +201,14 @@
 <h2>8. Mitglieder verwalten <span class="r f">Kommandant</span> <span class="r ad">Admin</span></h2>
 <p class="note">Die Rolle <b>Admin</b> vergibt oder entzieht ein Admin nur im WordPress-Backend (Menü „Mitglieder“). Im Mitgliederbereich stehen Mitglied, Redaktion, Vorstand und Kommandant zur Wahl; Admin-Konten lassen sich dort nicht ändern.</p>
 <h3>8.1 Die Übersicht</h3>
-<div class="two"><div><p>Unten auf <b>„Mitglieder“</b> tippen. Oben stehen die <b>Kennzahlen</b>: aktive Konten, im aktiven Feuerwehrdienst, offene Einladungen und wer die Pflicht-2-Faktor-Anmeldung noch nicht eingerichtet hat. Darunter <b>„Zu tun“</b> – etwa eine offene Einladung mit <b>„Erneut senden“</b>.</p>
-<ul><li>Die Konten stehen <b>nach Rollen gruppiert</b>: Kommandanten, Vorstand, Redaktion, Mitglieder, Admins, dazu Eingeladen und Ausgetreten. Jede Gruppe lässt sich auf- und zuklappen; darin stehen die Konten <b>nach Nachname</b> sortiert.</li>
+<div class="two"><div><p>Unten auf <b>„Mitglieder“</b> tippen. Die Seite ist kurz gehalten, von oben nach unten:</p>
+<ul><li><b>Kennzahlen</b> in einer Zeile: aktive Konten, im aktiven Feuerwehrdienst, offene Einladungen, ohne 2-Faktor.</li>
+<li><b>„Zu tun“</b> fasst zusammen: offene Einladungen in einer Zeile mit <b>„Ansehen ↓“</b> (springt zu „Eingeladen“), Einladungen, die in höchstens 2 Tagen ablaufen, einzeln mit <b>„Erneut senden“</b>, und wem die Pflicht-2-Faktor-Anmeldung noch fehlt.</li>
 <li><b>Suchen</b> nach Vorname, Nachname oder E-Mail filtert sofort.</li>
-<li>Jedes Konto zeigt Kürzel, Name, Rolle als Farbe, Status, „Aktiver Feuerwehrdienst“ und – falls Pflicht und noch offen – „2-Faktor fehlt“.</li></ul></div>
+<li>Die Konten stehen <b>nach Rollen</b>: Kommandanten, Vorstand, Redaktion, Mitglieder, darunter Eingeladen, Admins und Ausgetreten – <b>nach Nachname</b> sortiert. „Admins“ und „Ausgetreten“ sind zugeklappt; antippen klappt sie auf.</li>
+<li>Jedes Konto ist <b>eine Zeile</b>: Kürzel in der Farbe der Rolle, Name, E-Mail und „Einsatzdienst“. Ein Hinweis steht nur da, wenn etwas fehlt – etwa „2-Faktor fehlt“ oder „Rundmails abbestellt“.</li>
+<li><b>„⋯“</b> am Konto klappt Rolle, Status, „Rolle geändert am … von …“ und die Knöpfe <b>„Name ändern“</b> und <b>„Rolle ▸“</b> auf.</li>
+<li>Ganz unten: <b>Nachwuchs</b> (8.5), zugeklappt.</li></ul></div>
 <div><figure class="shot"><img src="img/07-mitgliederliste.png" alt=""><figcaption>Mitglieder nach Rollen</figcaption></figure></div></div>
 <h3>8.2 Neues Mitglied einladen – in drei Schritten</h3>
 <div class="two"><div><ol class="steps">
@@ -214,14 +218,14 @@
 <li><b>Prüfen und senden:</b> Stimmt alles, <b>„Einladung senden“</b>. Die Person bekommt einen Link, der 7 Tage gilt, und legt ihr Passwort selbst fest (Kapitel 3.1).</li></ol>
 <p class="note">Du kennst nie das Passwort eines Mitglieds und solltest es auch nie erfragen.</p></div>
 <div><figure class="shot"><img src="img/06-einladen.png" alt=""><figcaption>Schritt 2: Rolle wählen</figcaption></figure></div></div>
-<p><b>Benutzername ist die E-Mail-Adresse</b> – die Website legt ihn beim Einladen automatisch an. <b>Die Einladungsmail</b> kommt von „Feuerwehr Piflas“ und sieht aus wie die Website: „Servus …!“, der große rote Knopf <b>„Anmelden“</b> (führt zum Festlegen des Passworts, 48 Stunden gültig, nur einmal), die Schritte zum Start und die Box <b>„Du kannst“</b> – passend zur Rolle. Kommandanten und Admins richten als dritten Schritt die 2-Faktor-Anmeldung ein (Pflicht), Vorstand und Redaktion auf Wunsch, Mitglieder brauchen sie nicht.</p>
+<p><b>Benutzername ist die E-Mail-Adresse</b> – die Website legt ihn beim Einladen automatisch an. <b>Die Einladungsmail</b> kommt von „Feuerwehr Piflas“ (Antworten gehen an dich) und sieht aus wie die Website: „Servus …!“, der rote Knopf <b>„Anmelden“</b> und darunter derselbe Link als Text – 7 Tage gültig und beliebig oft nutzbar, bis das Passwort steht –, dazu <b>„So geht’s beim ersten Mal“</b> passend zur Rolle (Kapitel 3.1). Kommandanten und Admins richten dabei die 2-Faktor-Anmeldung ein (Pflicht), Vorstand und Redaktion auf Wunsch, Mitglieder brauchen sie nicht.</p>
 <h3>8.3 Rolle oder Name ändern, Austritt</h3>
-<div class="two"><div><p>Beim Konto auf <b>„Rolle ▸“</b> tippen – es klappt direkt am Konto auf: neue Rolle wählen (darunter steht, was sie darf), bei Bedarf „Aktiver Feuerwehrdienst“ anpassen, <b>„Speichern“</b>. Die Änderung gilt sofort, das Konto wandert in die neue Gruppe und zeigt, wann und von wem geändert wurde. „Rückgängig“ nimmt sie zurück.</p>
+<div class="two"><div><p>Beim Konto auf <b>„⋯“</b> und dann auf <b>„Rolle ▸“</b> tippen – es klappt direkt am Konto auf: neue Rolle wählen (darunter steht, was sie darf), bei Bedarf „Aktiver Feuerwehrdienst“ anpassen, <b>„Speichern“</b>. Die Änderung gilt sofort, das Konto wandert in die neue Gruppe und zeigt, wann und von wem geändert wurde. „Rückgängig“ nimmt sie zurück.</p>
 <p><b>Am Rechner</b> stehen die Rollen als Spalten nebeneinander: Ein Konto einfach in eine andere Spalte <b>ziehen</b> – die Website fragt an der Stelle nach („… wird Vorstand?“), erst mit <b>„Ja, Rolle ändern“</b> gilt es.</p>
 <ul><li>Deine <b>eigene</b> Rolle ändert jemand anderes.</li><li>Es bleiben immer <b>mindestens zwei Admins</b>.</li><li>Wer neu Kommandant oder Admin wird, richtet beim nächsten Anmelden die 2-Faktor-Anmeldung ein.</li></ul>
-<p><b>Mitglied hört auf:</b> „Rolle ▸“ → <b>„Austritt: deaktivieren“</b> und bestätigen. Anmelden geht dann nicht mehr; Beiträge und Verlauf bleiben, die Lernergebnisse werden sofort gelöscht. Unter „Ausgetreten“ holt <b>„Wieder aktivieren“</b> das Konto zurück. Eine offene Einladung nimmst du mit „Rolle ▸“ → <b>„Zurückziehen“</b> zurück.</p></div>
+<p><b>Mitglied hört auf:</b> „⋯“ → „Rolle ▸“ → <b>„Austritt: deaktivieren“</b> und bestätigen. Anmelden geht dann nicht mehr; Beiträge und Verlauf bleiben, die Lernergebnisse werden sofort gelöscht. Unter „Ausgetreten“ (antippen zum Aufklappen) holt <b>„Wieder aktivieren“</b> das Konto zurück. Eine offene Einladung nimmst du mit „⋯“ → „Rolle ▸“ → <b>„Zurückziehen“</b> zurück.</p></div>
 <div><figure class="shot"><img src="img/27-rolle.png" alt=""><figcaption>Rolle ändern am Konto</figcaption></figure></div></div>
-<div class="two"><div><p><b>Name ändern:</b> Beim Konto auf <b>„Name ändern“</b> tippen – Vorname und Nachname klappen direkt am Konto auf. Korrigieren, <b>„Speichern“</b>. Der neue Name gilt sofort überall auf der Website, etwa nach einem Tippfehler oder einer Heirat; „Rückgängig“ nimmt die Änderung zurück. Admin-Konten ändert ein Admin.</p>
+<div class="two"><div><p><b>Name ändern:</b> Beim Konto auf <b>„⋯“</b> und dann auf <b>„Name ändern“</b> tippen – Vorname und Nachname klappen direkt am Konto auf. Korrigieren, <b>„Speichern“</b>. Der neue Name gilt sofort überall auf der Website, etwa nach einem Tippfehler oder einer Heirat; „Rückgängig“ nimmt die Änderung zurück. Admin-Konten ändert ein Admin.</p>
 <p class="note">Konten aus der Zeit vor der Trennung hat die Website einmalig aufgeteilt: das letzte Wort wurde der Nachname. Passt das bei einem Doppelnamen nicht, hier korrigieren.</p></div>
 <div><figure class="shot"><img src="img/34-name.png" alt=""><figcaption>Name ändern am Konto</figcaption></figure></div></div>
 
@@ -245,7 +249,7 @@
 <div><figure class="shot"><img src="img/33-rundmail-empfaenger.png" alt=""><figcaption>Empfänger und Versand</figcaption></figure></div></div>
 
 <h3>8.5 Nachwuchs: Wer will mitmachen? <span class="r a">Vorstand</span></h3>
-<div class="two"><div><p>Unter den Kennzahlen im Bereich <b>„Mitglieder“</b> steht <b>„Nachwuchs über die Website“</b>: Wie viele Leute sich über das Formular „In 30 Sekunden melden“ gemeldet haben. Der Vorstand sieht im Bereich „Mitglieder“ nur diese Zahlen und „Rundmails“, keine Konten.</p>
+<div class="two"><div><p>Ganz unten im Bereich <b>„Mitglieder“</b> steht <b>„Nachwuchs über die Website“</b>: Wie viele Leute sich über das Formular „In 30 Sekunden melden“ gemeldet haben. Zugeklappt zeigt die Zeile die Zahlen des laufenden Jahres in Kurzform; antippen öffnet Kacheln und Diagramm. Der Vorstand sieht im Bereich „Mitglieder“ nur diese Zahlen (gleich aufgeklappt) und „Rundmails“, keine Konten.</p>
 <ul><li>Oben den <b>Zeitraum</b> wählen: das aktuelle Jahr, die letzten 12 Monate oder „Seit Start“.</li>
 <li>Die <b>Kacheln</b> zeigen je Interesse – Aktiv im Einsatzdienst, Jugendfeuerwehr, Fördermitglied, Erst mal reinschnuppern – die Zahl und die Veränderung zum Vorjahr.</li>
 <li>Das <b>Diagramm</b> zeigt die Anfragen je Monat (bei „Seit Start“ je Jahr), farbig nach Interesse. Darunter: <b>Woher</b> (Startseite oder Seite „Mitmachen“) und die Anfragen zur Brandschutzerziehung, die nicht als Nachwuchs zählen.</li>

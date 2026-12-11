@@ -349,15 +349,18 @@ async def main():
             rec('Erika Musterfrau Admin' in ' '.join((await pg.text_content('#who')).split()), 'Login: Rolle Admin aus dem Konto übernommen')
             kp = await pg.inner_text('#m-kpi')
             gr = await pg.eval_on_selector_all('#konten .mgr > summary', 'els => els.map(e => e.innerText.replace(/\s+/g, " ").trim())')
-            rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and 'Admins (2)' in gr, 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
-            # ---------- Nachwuchs (Lastenheft 1.63, B-36) ----------
+            rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and any(g.startswith('Admins (2)') for g in gr), 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
+            # ---------- Nachwuchs (Lastenheft 1.63, B-36; 1.71: ganz unten, zugeklappt) ----------
+            zu = await pg.evaluate("[!document.querySelector('#nw-auf').open, document.querySelector('#nw-auf > summary').innerText]")
+            rec(zu[0] and 'Nachwuchs über die Website' in zu[1] and 'Anfragen' in zu[1], 'B-36 (1.71): Nachwuchs ganz unten zugeklappt, mit Kurzfassung', zu[1].replace('\n', ' ')[:90])
+            await pg.click('#nw-auf > summary'); await pg.wait_for_timeout(100)
             nw = await pg.evaluate("""(() => { const d = new Date(), y = d.getFullYear(), k = y + '-' + String(d.getMonth() + 1).padStart(2, '0'), z = window.__demo.state().nw;
               const s = a => Object.keys(z).filter(x => x.startsWith(y + '-')).reduce((t, x) => t + (z[x][a] ? z[x][a][0] + z[x][a][1] : 0), 0);
               return {jetzt: (z[k] || {}).einsatz || [0, 0], soll: ['einsatz', 'jugend', 'foerder', 'schnupper'].map(s), ist: [...document.querySelectorAll('#nw-kacheln .nw-k b')].map(b => +b.textContent),
                 cols: document.querySelectorAll('#nw-chart .nw-col').length, ges: document.querySelector('#nw-ges').textContent, text: document.querySelector('#nw').innerText,
-                vorKonten: document.querySelector('#nw').compareDocumentPosition(document.querySelector('#konten')) & 4, nachKpi: document.querySelector('#m-kpi').compareDocumentPosition(document.querySelector('#nw')) & 4}; })()""")
+                vorKonten: document.querySelector('#konten').compareDocumentPosition(document.querySelector('#nw')) & 4, nachKpi: document.querySelector('#m-kpi').compareDocumentPosition(document.querySelector('#nw')) & 4}; })()""")
             rec(nw['jetzt'][0] == nw0[0] + 1 and nw['jetzt'][1] == nw0[1] + 1, 'B-36/F-06: jede Anfrage zählt anonym mit – Startseite und Seite „Mitmachen“ getrennt', f"{nw0} → {nw['jetzt']}")
-            rec(nw['ist'] == nw['soll'] and nw['cols'] == 12 and str(datetime.now().year) in nw['ges'] and nw['vorKonten'] and nw['nachKpi'], 'B-36: „Nachwuchs“ unter den Kennzahlen – Kacheln je Interesse, 12 Monate im Diagramm', str(nw['ist']) + ' / ' + str(nw['soll']))
+            rec(nw['ist'] == nw['soll'] and nw['cols'] == 12 and str(datetime.now().year) in nw['ges'] and nw['vorKonten'] and nw['nachKpi'], 'B-36 (1.71): „Nachwuchs“ unter den Konten – Kacheln je Interesse, 12 Monate im Diagramm', str(nw['ist']) + ' / ' + str(nw['soll']))
             rec(not any(n in nw['text'] for n in ['Lisa', 'Tom', '0171']) and 'Vorjahr' in nw['text'] and 'Woher:' in nw['text'] and 'Brandschutzerziehung' in nw['text'], 'B-36: nur Zahlen, keine Namen oder Kontaktdaten; Vorjahr, Woher und Brandschutzerziehung')
             await pg.click('#nw [data-act=nwz][data-v=alle]'); await pg.wait_for_timeout(100)
             na = await pg.evaluate("[document.querySelectorAll('#nw-chart .nw-col').length, new Set(Object.keys(window.__demo.state().nw).map(k => k.slice(0, 4))).size, document.querySelector('#nw').innerText]")
@@ -379,6 +382,7 @@ async def main():
             rec(await hash() == '#mitglieder' and 'Neu Mitglied' in await pg.inner_text('#mg-eingeladen') and 'Neu Mitglied' in await pg.inner_text('#m-zutun'), 'Einladung erscheint unter „Eingeladen“ und in „Zu tun“')
             await pg.click('#mg-eingeladen [data-act=resend] >> nth=0'); rec('erneut' in await toast(), 'Einladung erneut senden')
             n1 = await pg.locator('#mg-eingeladen .mkonto').count()
+            await pg.click('#mg-eingeladen .mkonto:has-text("Neu Mitglied") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#mg-eingeladen .mkonto:has-text("Neu Mitglied") [data-act=r-edit]'); await pg.wait_for_timeout(80)
             await pg.click('#mg-eingeladen [data-act=revoke]'); await pg.wait_for_timeout(80)
             rec(await pg.locator('#mg-eingeladen .mkonto').count() == n1 - 1, 'Einladung zurückziehen')
@@ -437,6 +441,7 @@ async def main():
             await pg.set_viewport_size({'width': vw1, 'height': vh1}); await pg.wait_for_timeout(150)
             mg = [x.split('\n')[0] for x in await pg.locator('#mg-Mitglied .mkonto b').all_inner_texts()]
             rec(mg == ['Anna Beispiel', 'David Beispiel', 'Ben Muster', 'Emil Muster', 'Clara Probe'], 'B-34: Konten je Rolle nach Nachname sortiert, dann nach Vorname', str(mg))
+            await pg.click('#mg-Mitglied .mkonto:has-text("Clara Probe") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#mg-Mitglied .mkonto:has-text("Clara Probe") [data-act=n-edit]'); await pg.wait_for_timeout(80)
             rec(await pg.locator('#f-name').is_visible() and await pg.input_value('#f-name [name=vn]') == 'Clara' and await pg.input_value('#f-name [name=nn]') == 'Probe' and await pg.locator('main [role=dialog], main dialog[open]').count() == 0, 'B-34/N-15: „Name ändern“ klappt am Konto Vorname und Nachname auf, kein Popup')
             await pg.fill('#f-name [name=nn]', ''); await pg.click('#f-name [type=submit]'); await pg.wait_for_timeout(60)
@@ -1328,9 +1333,12 @@ async def main():
             rec(await pg.locator('#l-admin, [data-act=lt-new]').count() == 0, 'E-05: Admin kann keine Themen anlegen')
             await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(120)
             rec('Mitglieder (5)' in (await pg.inner_text('#mg-Mitglied > summary')).replace('\n', ' '), 'E-01: Gruppe „Mitglieder“ in der Kontenübersicht', (await pg.inner_text('#mg-Mitglied > summary')).replace('\n', ' '))
+            await pg.click('#mg-admin > summary'); await pg.wait_for_timeout(80)
             rec('zählt nicht im Lernstand' in await pg.inner_text('#konten'), 'E-10: Konten außerhalb des aktiven Feuerwehrdienstes gekennzeichnet')
             own = pg.locator('#konten .mkonto:has-text("Erika Musterfrau")')
+            await own.locator('[data-act=m-mehr]').click(); await pg.wait_for_timeout(80)
             rec(await own.locator('[data-act=r-edit]').count() == 0 and 'eigene Rolle' in await own.inner_text(), 'B-02: eigene Rolle nicht änderbar')
+            await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=r-edit]'); await pg.wait_for_timeout(120)
             opts = await pg.evaluate("[...document.querySelectorAll('#f-role [name=r] option')].map(o => o.textContent.trim())")
             rec(len(opts) == 4 and 'Vorstand' in opts and not any('Admin' in o for o in opts), 'B-02 (1.55): vier Rollen zur Auswahl inkl. Vorstand – Admin nur im WordPress-Backend', ', '.join(opts))
@@ -1343,10 +1351,12 @@ async def main():
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
             rec(await pg.evaluate("window.__demo.state().members.find(m => m.n === 'Ben Muster').r") == 'Mitglied', 'B-17: Rollenänderung rückgängig')
             fel = pg.locator('#konten .mkonto:has-text("Felix Probst")')
+            await fel.locator('[data-act=m-mehr]').click(); await pg.wait_for_timeout(80)
             rec(await fel.locator('[data-act=r-edit]').count() == 0 and 'WordPress-Backend' in await fel.inner_text(), 'B-02/A-08: Admin-Konten lassen sich im Mitgliederbereich nicht ändern – Rolle Admin nur im WordPress-Backend')
+            await pg.click('#konten .mkonto:has-text("Mia Muster") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#konten .mkonto:has-text("Mia Muster") [data-act=r-edit]'); await pg.wait_for_timeout(120)
             await pg.select_option('#f-role [name=r]', 'Vorstand'); await pg.click('#f-role button[type=submit]'); await pg.wait_for_timeout(120)
-            rec('2FA beim nächsten Anmelden Pflicht' not in await pg.inner_text('#mg-Vorstand .mkonto:has-text("Mia Muster")') and 'Vorstand (2)' in (await pg.inner_text('#mg-Vorstand > summary')).replace('\n', ' ') and '2-Faktor fehlt' in await pg.inner_text('#m-kpi'), 'B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflicht-2FA')
+            rec('2FA beim nächsten Anmelden Pflicht' not in await pg.inner_text('#mg-Vorstand .mkonto:has-text("Mia Muster")') and 'Vorstand (2)' in (await pg.inner_text('#mg-Vorstand > summary')).replace('\n', ' ') and 'ohne 2-Faktor' in await pg.inner_text('#m-kpi'), 'B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflicht-2FA')
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
             # Am Rechner: Konto in eine andere Spalte ziehen – mit Nachfrage
             await pg.set_viewport_size({'width': 1280, 'height': 900}); await pg.evaluate("location.hash='system'"); await pg.wait_for_timeout(80); await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(150)
@@ -1358,6 +1368,7 @@ async def main():
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
             await pg.set_viewport_size({'width': 390, 'height': 844}); await pg.evaluate("location.hash='system'"); await pg.wait_for_timeout(80); await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(150)
             # B-26: Einladungsmail je Rolle
+            await pg.click('#konten .mkonto:has-text("Lena Probe") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#konten .mkonto:has-text("Lena Probe") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
             im = await pg.inner_text('#imail')
             rec('Servus Lena!' in im and 'eingeladen.' in im and 'Der Link gilt 7 Tage, bis ' in im and 'Hier tippen: Passwort festlegen und Anmelden' in im and 'So geht’s beim ersten Mal' in im and 'Passwort zweimal eingeben' in im and 'Empfohlen: die 2-Faktor-Anmeldung' in im and 'Später wieder anmelden' not in im and 'lena.neu@beispiel.de und deinem' not in im, 'B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Datum, Textlink, „So geht’s beim ersten Mal“ (Redaktion: 2-Faktor empfohlen)', im[:120].replace(chr(10), ' '))
@@ -1366,6 +1377,7 @@ async def main():
             await pg.evaluate("location.hash='einladen'"); await pg.wait_for_timeout(120)
             await pg.fill('#f-invite [name=vn]', 'Tom'); await pg.fill('#f-invite [name=nn]', 'Neu'); await pg.fill('#f-invite [name=m]', 'tom@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
             await pg.click('#f-invite [data-s="2"] [data-act=ew-weiter]'); await pg.click('#f-invite [type=submit]'); await pg.wait_for_timeout(150)
+            await pg.click('#konten .mkonto:has-text("Tom Neu") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
             await pg.click('#konten .mkonto:has-text("Tom Neu") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
             im = await pg.inner_text('#imail')
             rec('Servus Tom!' in im and '2-Faktor' not in im and 'So geht’s beim ersten Mal' in im and 'Empfohlen' not in im, 'B-26/B-04 (1.68): Mitglied – ohne Schritte und 2-Faktor, Lernen im Mittelpunkt', im[:120].replace(chr(10), ' '))
