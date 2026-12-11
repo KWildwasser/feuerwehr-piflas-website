@@ -1361,7 +1361,7 @@ async def main():
             await pg.click('#konten .mkonto:has-text("Lena Probe") [data-act=inv-mail]'); await pg.wait_for_timeout(150)
             im = await pg.inner_text('#imail')
             rec('Servus Lena!' in im and 'eingeladen.' in im and 'Der Link gilt 7 Tage, bis ' in im and 'Hier tippen: Passwort festlegen und Anmelden' in im and 'So geht’s beim ersten Mal' in im and 'Passwort zweimal eingeben' in im and 'Empfohlen: die 2-Faktor-Anmeldung' in im and 'Später wieder anmelden' not in im and 'lena.neu@beispiel.de und deinem' not in im, 'B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Datum, Textlink, „So geht’s beim ersten Mal“ (Redaktion: 2-Faktor empfohlen)', im[:120].replace(chr(10), ' '))
-            rec(await pg.locator('#imail .btn.wl').count() == 1 and await pg.locator('#imail img').count() == 0, 'B-26: Knopf im Standard-Design mit Balken-Grafik, nichts nachgeladen')
+            rec(await pg.locator('#imail #inv-knopf').count() == 1 and await pg.locator('#imail img').count() == 0 and 'Einladung von ' in await pg.inner_text('#imail .mhead'), 'B-26/A-15 (1.70): Knopf als Text, nichts nachgeladen, Betreff „Einladung von …“')
             rec(await pg.locator('#imail .imb a').count() == 2 and await pg.locator('#imail .imb a:not([data-act=inv-demo])').count() == 0 and 'feuerwehr-piflas.de/mitglieder' not in im, 'B-26 (1.69): Einladung nur mit Links zur Erstanmeldung')
             await pg.evaluate("location.hash='einladen'"); await pg.wait_for_timeout(120)
             await pg.fill('#f-invite [name=vn]', 'Tom'); await pg.fill('#f-invite [name=nn]', 'Neu'); await pg.fill('#f-invite [name=m]', 'tom@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]')
