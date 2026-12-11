@@ -286,6 +286,22 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .foot .mini{color:#A9ADB2}
 
 /* Backend */
+/* F-11 (1.61): flaches Menü, „Mitmachen“ rot, „Anmelden“ dezent, Jubiläumsstreifen */
+.jubstrip{display:block;background:var(--rot);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px;text-decoration:none;line-height:1.3}.jubstrip b{font-weight:800}
+.top .wrap{justify-content:flex-start;gap:24px}
+.top .dnav{display:none;margin-left:auto;gap:4px 26px;align-items:center}
+.top .tr{margin-left:auto;gap:16px}
+.top .mitm{display:none!important}
+.top .hanm{display:none!important;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;min-height:44px;background:none}
+@media(min-width:1100px){.top .dnav{display:flex}.top .tr{margin-left:0}.top .mitm{display:inline-flex!important;min-height:46px}.top .hanm{display:inline-flex!important}.top .menu{display:none}}
+.udd{position:relative}
+.udd-b{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:4px;padding:8px 0;cursor:pointer;min-height:44px}
+.udd.akt .udd-b{color:var(--rot)}
+.udd-m{display:none;position:absolute;top:100%;right:-18px;min-width:250px;background:#fff;border-top:4px solid var(--rot);border-radius:0 0 12px 12px;box-shadow:0 18px 40px -12px rgba(31,35,40,.28);z-index:50;padding:2px 0}
+.udd:hover .udd-m,.udd:focus-within .udd-m,.udd.auf .udd-m{display:block}
+.dnav .udd-m a{display:block;padding:12px 18px;border-top:1px solid #EEEBE6;color:var(--ink);text-decoration:none;font-weight:600}.dnav .udd-m a:first-child{border-top:0}
+.drawer .dlogin #dr-mit{background:var(--rot);--bf:var(--rot)}
+.danm a{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 16px 0;padding:14px;border-radius:12px;background:var(--hell);color:var(--ink);font-weight:600;text-decoration:none;min-height:52px}
 /* B-06/B-23 (1.60): Kopf für Angemeldete */
 .mtop .wrap{justify-content:flex-start;gap:18px}
 .mtop .mwer{display:none;flex-direction:column;line-height:1.2;font-size:15px;white-space:nowrap;color:var(--ink)}.mtop .mwer b{font-weight:700}.mtop .mwer span{color:var(--g2)}
@@ -825,6 +841,7 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
   <div class="dh"><span class="logo" style="width:130px;height:36px" role="img" aria-label="Feuerwehr Piflas"></span><button class="ib" data-act="menu-close" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dlogin"><a class="btn" id="dr-login" href="#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Anmelden</span></a></div>
   <nav id="mnav" aria-label="Hauptmenü"></nav>
+  <div class="danm" id="dr-anm"></div>
 </aside>
 
 <button class="fab" id="fab" data-act="sheet-open" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>Demo</button>
@@ -1150,10 +1167,15 @@ const ROLES = {
 };
 const RL = {Administrator:'Admin', Freigeber:'Kommandant', Vorstand:'Vorstand', Autor:'Redaktion', Mitglied:'Mitglied'};
 const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren']];
-const MENU = [['Aktuell', ['aktuelles','einsaetze','termine']], ['Mitmachen', ['mitmachen','jugend','foerdern']], ['Ratgeber', ['buerger']], ['Über uns', ['verein','fahrzeuge','partner']]];
+/* F-11 (Lastenheft 1.61): flaches Menü – die meistbesuchten Seiten direkt, nur „Über uns“ klappt auf; „Mitmachen“ als roter Knopf */
+const MENU_A = ['aktuelles','einsaetze','termine','buerger'], UEBER = ['verein','fahrzeuge','jugend','partner'];
 const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
-const menuHtml = r => { const pl = Object.fromEntries(pubList()); const a = k => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${MLAB[k] || pl[k]}</a>`;
-  return `<div class="mtop">${a('start') + (jubActive() ? a('jubilaeum') : '')}</div>` + MENU.map(([g, ks]) => `<div class="mgr"><h3 class="mg">${g}</h3><div class="mgl">${ks.map(a).join('')}</div></div>`).join(''); };
+const menuHtml = r => { const pl = Object.fromEntries(PUB); const a = k => `<a href="#${k}"${r===k?' aria-current="page"':''}>${MLAB[k] || pl[k]}</a>`;
+  return `<div class="mtop">${MENU_A.map(a).join('')}</div><div class="mgr"><h3 class="mg">Über uns</h3><div class="mgl">${UEBER.map(a).join('')}</div></div>`; };
+const navHtml = r => { const pl = Object.fromEntries(PUB);
+  return MENU_A.map(k => `<a href="#${k}"${r===k?' aria-current="page"':''}>${pl[k]}</a>`).join('') +
+    `<div class="udd${UEBER.includes(r) ? ' akt' : ''}"><button type="button" class="udd-b" data-act="udd" aria-expanded="false" aria-haspopup="true">Über uns <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="udd-m">${UEBER.map(k => `<a href="#${k}"${r===k?' aria-current="page"':''}>${MLAB[k] || pl[k]}</a>`).join('')}</div></div>`; };
+const jubStrip = () => jubActive() ? `<a class="jubstrip" id="jubstrip" href="#jubilaeum">★ <b>125 Jahre Feuerwehr Piflas</b> – alle Feste im Jubiläumsjahr ${JUB.founded + 125} ›</a>` : '';
 const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.slice(1)] : PUB;
 const BACK = {redaktion:['Freigabe',I.check], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
@@ -1166,18 +1188,18 @@ const tag = typ => `<span class="tag t-${typ}">${ART[typ][0]}</span>`;
 const eRow = (e, i) => `<button class="li${S.neu === e.id ? ' neu' : ''}" data-act="detail" data-id="${e.id}"><span class="dt">${e.d}</span><span>${tag(e.typ)}<b>${esc(e.t)}</b></span></button>`;
 const tRow = (t, vm) => `<div class="li${t.neu && S.neu === 'termin' ? ' neu' : ''}${t.jub ? ' jubrow' : ''}"><span class="cal"><b>${String(t.d).padStart(2,'0')}</b><span>${MON[t.m]}</span></span><span style="flex:1">${t.jub ? '<span class="tag t-jub">125 Jahre</span> ' : ''}<b>${esc(t.t)}</b><span class="mini" style="font-size:15px">${esc(t.o)}</span></span>${vm ? `<button class="ib" data-act="vormerken" data-t="${esc(t.t)}" aria-label="${esc(t.t)} vormerken (Kalenderdatei)" title="Vormerken">${I.cal}</button>` : ''}</div>`;
 const f = (label, inner) => `<label class="f">${label}${inner}</label>`;
-const pubHead = r => `<header class="top"><div class="wrap"><a href="#start" aria-label="Feuerwehr Piflas – Startseite"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
-  <nav class="dnav" aria-label="Hauptmenü">${pubList().slice(1,6).map(([k,l]) => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${l}</a>`).join('')}</nav>
-  <div class="tr"><button class="ib menu" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button><a class="btn dk sm hanm" href="#login">Anmelden</a></div></div></header>`;
+const pubHead = r => jubStrip() + `<header class="top"><div class="wrap"><a href="#start" aria-label="Feuerwehr Piflas – Startseite"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
+  <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
+  <div class="tr"><a class="btn sm mitm" href="#mitmachen">Mitmachen</a><a class="hanm" href="#login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Anmelden</span></a><button class="ib menu" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`;
 const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo w" role="img" aria-label="Feuerwehr Piflas"></span>
   <span>Feuerwehr Piflas e.V.<br>Gartenstraße 2, 84030 Ergolding / Piflas<br>info@feuerwehr-piflas.de · 0871 1433372 (nicht ständig besetzt)</span>
   <nav aria-label="Fußzeile"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="https://www.instagram.com/feuerwehrpiflas/">Instagram</a><a href="https://www.facebook.com/feuerwehrpiflas">Facebook</a><a href="#partner">Partnerfeuerwehren</a><a href="#login">Anmelden für Mitglieder</a></nav>
   <span class="mini">© 2026 Feuerwehr Piflas e.V. · Demo-Version mit Beispielinhalten · Fotos: Feuerwehr Piflas</span></div></footer>`;
 /* B-06/B-23 (Lastenheft 1.60): Kopf für Angemeldete wie die öffentliche Seite – Logo, Name, Menü, „Abmelden“, Handbuch; unter 1100 px Logo und ☰ */
 const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.role].label;
-  return `<header class="top mtop"><div class="wrap"><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
+  return jubStrip() + `<header class="top mtop"><div class="wrap"><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
   <div class="mwer" id="who"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></div>
-  <nav class="dnav" aria-label="Hauptmenü">${pubList().slice(1,6).map(([k,l]) => `<a href="#${k}"${r===k?' aria-current="page"':''}${k==='jubilaeum'?' class="jubnav"':''}>${l}</a>`).join('')}</nav>
+  <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
   <div class="tr"><button class="btn dk sm mab" data-act="logout">Abmelden</button><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}</a><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
 const tabOf = r => r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
 const backTabs = r => `<nav class="btabs" aria-label="Redaktion">${ROLES[S.user.role].tabs.map(k => `<a href="#${k}"${tabOf(r)===k?' aria-current="page"':''}>${BACK[k][1]}${BACK[k][0]}${todoB(k)}</a>`).join('')}</nav>`;
@@ -2687,8 +2709,9 @@ function render(opts = {}) {
   { const sl = document.querySelector('#slide'); if (sl) sl.remove(); }
   $('#main').innerHTML = undoBar() + V[r]() + (S.user ? backTabs(r) : '');
   pbAlle();
-  { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) { if (!window.DL0) window.DL0 = dlb.innerHTML;
-    dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : window.DL0; } }
+  { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) {
+    dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : '<a class="btn" id="dr-mit" href="#mitmachen">Mitmachen</a>'; }
+    const da = document.querySelector('#dr-anm'); if (da) da.innerHTML = S.user ? '' : `<a id="dr-login" href="#login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Anmelden für Mitglieder</span></a>`; }
   $('#footer').innerHTML = bk ? '' : pubFoot();
   $('#mnav').innerHTML = menuHtml(r);
   document.title = (r === 'start' ? '' : (pubList().find(p => p[0]===r)?.[1] || TITLE[r] || BACK[r]?.[0] || r.charAt(0).toUpperCase()+r.slice(1)) + ' – ') + 'Feuerwehr Piflas';
@@ -3074,6 +3097,7 @@ document.addEventListener('click', e => {
     case 'tm-del-no': S.tdel = null; render({keep:true}); break;
     case 'tm-del-ok': { const i = S.termine.findIndex(x => x.id === b.dataset.id); if (i < 0 || S.termine[i].div) break; const u = snapAll(), t = S.termine.splice(i, 1)[0]; S.ttrash.unshift(t); S.tdel = null; S.tmx = null; done('„' + t.t + '“ gelöscht – 30 Tage unter „Gelöscht“', u); render({keep:true}); break; }
     case 'tm-restore': { const i = S.ttrash.findIndex(x => x.id === b.dataset.id); if (i < 0) break; const u = snapAll(), t = S.ttrash.splice(i, 1)[0]; S.termine.push(t); done('„' + t.t + '“ wiederhergestellt', u); render({keep:true}); break; }
+    case 'udd': { const d = b.closest('.udd'), o = !d.classList.contains('auf'); d.classList.toggle('auf', o); b.setAttribute('aria-expanded', String(o)); break; }
     case 'n-edit': S.nch = S.nch === +b.dataset.i ? null : +b.dataset.i; S.rch = null; S.moff = null; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-name [name=vn]'); if (x) x.focus(); }, 30); break;
     case 'n-no': S.nch = null; render({keep:true}); break;
     case 'r-edit': S.nch = null; S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
