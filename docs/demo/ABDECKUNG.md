@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 11.12.2026 · Lastenheft 1.61 · Demo v37 · `test_app.py` (927 Prüfungen) und `test_security.py` (75 Prüfungen)
+Stand 11.12.2026 · Lastenheft 1.62 · Demo v38 · `test_app.py` (928 Prüfungen) und `test_security.py` (75 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -67,7 +67,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | D-04 | Muss | Veröffentlichung frühestens 2 Stunden nach dem Alarm (einstellbar), au… | Bereich „Einsatz von Hand“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-05 | Muss | Alle nicht-privaten Termine werden alle 15 Minuten übernommen, ebenso … | 1× direkt, z. B. „B-35/D-05: Termine aus DIVERA sind gekennzeichnet und n“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-06 | Muss | Der Zugangsschlüssel liegt nur auf dem Server. | Bereich „Freigabe und DIVERA“ | Code-Suche: Schlüssel nur in wp-config.php; Diagnosebericht ohne Schlüssel |
-| D-07 | Soll | Die Jahresstatistik wird automatisch aus den veröffentlichten Einsätze… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
+| D-07 |  | Entfällt (Lastenheft 1.62): keine Einsatzzahlen und keine Jahresstatis… | 1× direkt, z. B. „D-07 entfällt: keine Einsatzzahlen auf der Einsatzseite“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-08 | Muss | Fällt DIVERA aus, läuft die Website normal weiter. Der Fehler erschein… | 3× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-09 | Muss | Einsatz von Hand: Kommandant und Admins legen Einsätze ohne DIVERA an … | Bereich „Einsatz von Hand“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | E-01 | Muss | Rolle „Mitglied“: nur lesen und lernen. Die untere Leiste zeigt nur „L… | 3× direkt, z. B. „E-01: Mitglied landet in „Lernen“ und sieht nur diesen “ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |

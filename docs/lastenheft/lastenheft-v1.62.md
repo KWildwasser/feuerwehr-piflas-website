@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-11.12.2026 · Korbinian · Version 1.61 (WordPress) · Referenz: Demo v37 und Handbuch 1.41
+11.12.2026 · Korbinian · Version 1.62 (WordPress) · Referenz: Demo v38 und Handbuch 1.41
 
 ## 0. Auf einen Blick
 
@@ -52,7 +52,7 @@ Priorität: **Muss** = zum Go-live, **Soll** = kurz danach, **Kann** = später. 
 | --- | --- | --- | --- |
 | F-01 | Startseite | Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mitmachen“ (Fransen links, rot durchgehend bis zum rechten Bildschirmrand wie auf der Anmeldeseite, N-14); am Rechner unter Text und Foto, am Handy direkt unter dem Text. „Fördermitglied werden“ steht auf der Seite „Mitmachen“ und im Mitmach-Bereich, nicht in der Bühne. Die Überschrift der Bühne wird nicht getrennt (keine automatische Worttrennung). (2) Notruf 112, darunter 14 Tage vor Warntag oder Probealarm ein Hinweis (C-07). (3) Jubiläumsbereich, nur im Festjahr (J-02). (4) Hervorgehobener Beitrag als Banner über die volle Breite, nur wenn einer eingestellt ist (B-30). (5) Nächste 3 Termine und letzte 3 Einsätze. (6) „Aus dem Vereinsleben“: 3 Foto-Kacheln mit Link zum Beitrag. (7) Mitmach-Bereich (F-06). (8) Bürgertipp oder Sonderhinweis (C-04). (9) Instagram-Vorschau (I-01). Keine Fahrzeugdaten. | Muss |
 | F-02 | Aktuelles | Beiträge als Liste mit Foto, filterbar nach Kategorie; zuerst die neuesten 6, weitere mit „Weitere Berichte laden“. Beitragsseite mit Titelbild, Text und Galerie. | Muss |
-| F-03 | Einsätze | Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über eine Auswahl; filterbar nach Einsatzart; je 20 Einsätze, weitere mit „Weitere Einsätze anzeigen“. Detail mit Einsatzart, Ort (Ortsteil bzw. bei überörtlichen Einsätzen die Gemeinde), gerundeter Uhrzeit, Fahrzeugen, Kurzbericht und Fotos. Jahresstatistik (D-07). | Muss |
+| F-03 | Einsätze | Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über eine Auswahl; filterbar nach Einsatzart; je 20 Einsätze, weitere mit „Weitere Einsätze anzeigen“. Detail mit Einsatzart, Ort (Ortsteil bzw. bei überörtlichen Einsätzen die Gemeinde), gerundeter Uhrzeit, Fahrzeugen, Kurzbericht und Fotos. Keine Einsatzzahlen und keine Jahresstatistik (D-07). | Muss |
 | F-04 | Termine | Nicht-private DIVERA-Termine (D-05) und im Mitgliederbereich gepflegte Termine (B-35) mit Kategorien. Jubiläumstermine gekennzeichnet. „Vormerken“ je Termin als Kalenderdatei (.ics) und Kalender-Abo. | Muss |
 | F-05 | Fahrzeuge & Technik | Neuestes Fahrzeug hervorgehoben. Je Fahrzeug eine Karte mit Foto, Funkrufname, Typ und Kurzbeschreibung. Geräte und Ausrüstung sind zurzeit deaktiviert (B-21). Alle Angaben und Fotos im Backend pflegbar (B-21). | Muss |
 | F-06 | Mitmachen | Formular ganz oben (Name, Telefon oder E-Mail, Interesse, Datenschutz-Häkchen) mit Hinweis für unter 16-Jährige. Kurzform des Formulars auf der Startseite. Dazu der nächste Übungsabend und Wege zu Jugendfeuerwehr und Fördermitgliedschaft. Anfragen gehen per E-Mail an eine im System-Bereich hinterlegte Adresse (Werkzeuge → Feuerwehr Piflas; ohne Eintrag die Admin-Adresse, die Prüfliste erinnert daran). Die Website speichert sie nicht dauerhaft. Spamschutz ohne Drittanbieter (kein reCAPTCHA): verstecktes Feld, mindestens 3 Sekunden zwischen Laden und Absenden, höchstens 5 Anfragen pro Stunde je Anschluss. Auf „Mitmachen“ zusätzlich die Auswahl „Brandschutzerziehung für Kita oder Schule“ (C-05). | Muss |
@@ -76,7 +76,7 @@ Priorität: **Muss** = zum Go-live, **Soll** = kurz danach, **Kann** = später. 
 | D-04 | Veröffentlichung frühestens 2 Stunden nach dem Alarm (einstellbar), auch nach der Freigabe. | Muss |
 | D-05 | Alle nicht-privaten Termine werden alle 15 Minuten übernommen, ebenso Änderungen und Absagen. Nur Titel, Datum, Uhrzeit, Ort und Kategorie, keine Angaben zu Teilnehmenden, keine Notizen. | Muss |
 | D-06 | Der Zugangsschlüssel liegt nur auf dem Server. | Muss |
-| D-07 | Die Jahresstatistik wird automatisch aus den veröffentlichten Einsätzen berechnet. | Soll |
+| D-07 | Entfällt (Lastenheft 1.62): keine Einsatzzahlen und keine Jahresstatistik auf der Website. Größere Lagen mit vielen Einsätzen (z. B. Unwetter) stehen oft als ein gemeinsamer Bericht – eine Zahl würde dann nicht stimmen. | – |
 | D-08 | Fällt DIVERA aus, läuft die Website normal weiter. Der Fehler erscheint mit Fehlercode in der Ampel (A-03, A-11) und kommt per Mail. Im Freigabe-Bereich erscheint ein Hinweis mit dem Knopf „Einsatz von Hand anlegen“ (D-09). | Muss |
 | D-09 | Einsatz von Hand: Kommandant und Admins legen Einsätze ohne DIVERA an (z. B. bei einer Störung) – mit denselben datensparsamen Feldern (D-02): Stichwort, Einsatzart, Einsatzort (Ortsteil oder bei überörtlichen Einsätzen die Gemeinde; Vorschlagsliste im Backend pflegbar; Eingaben mit Ziffern oder Straßenbezeichnungen werden abgewiesen), Datum, Alarmzeit (automatisch auf 15 Minuten gerundet), Fahrzeuge aus der Fahrzeugliste (B-21), Kurzbericht, Fotos, Instagram-Häkchen und Pflicht-Bestätigung (W-04). Alarmzeiten in der Zukunft werden abgewiesen. Die 2-Stunden-Regel (D-04) gilt auch hier: Liegt der Alarm kürzer zurück, wird der Bericht automatisch später veröffentlicht (Status „Geplant“). Kommt der Einsatz später doch aus DIVERA, entsteht kein Doppel. | Muss |
 
@@ -382,7 +382,7 @@ WordPress auf dem Vereins-Hosting ist das Herzstück. Dort pflegen die Mitgliede
 | --- | --- | --- |
 | CMS | WordPress | Konten, Beiträge, Seiten, Mediathek |
 | Theme | Eigenes Block-Theme „ff-piflas“ | Design nach der Demo, geschützte Bausteine |
-| Einsatzberichte | Plugin Einsatzverwaltung | Einsatzliste und Statistik |
+| Einsatzberichte | Plugin Einsatzverwaltung | Einsatzliste |
 | Eigenes Plugin | „ff-piflas-connect“ | Rollen, Einladungen, DIVERA, Freigabe, Instagram, Foto-Bereinigung und -Übersicht, System-Bereich, Handbuch-Link |
 | Weitere Plugins | z. B. Two Factor, UpdraftPlus, Simple History, Enable Media Replace | 2FA, Backup, Protokoll, Foto ersetzen; Auswahl in Phase 0 |
 
@@ -662,3 +662,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.59 | 10.12.2026 | F-15 neu gefasst (Wunsch des Kommandanten: „wie auf Instagram“): Foto-Bühne mit Fortschrittsbalken, Logo, Datum, Kategorie und Titel im Bild; am Handy randlos 4:5 zum Wischen, am Rechner 16:9 mit Pfeilen; Fotos, die nicht zur Bühne passen, ganz mit unscharfem Rand aus demselben Foto; Vorschaubilder neben bzw. unter dem Text; Antippen öffnet eine Slideshow, die nur von Hand weiterblättert. Ersetzt Titelbild mit Kacheln aus 1.56. Demo v35, Handbuch 1.39. |
 | 1.60 | 10.12.2026 | B-06 und B-23 neu gefasst: Angemeldete sehen im Mitgliederbereich und auf der Website denselben Kopf wie die öffentliche Seite – zweizeiliges Logo, Name (Vorname/Nachname, Rolle), Menü, „Abmelden“ statt „Anmelden“, Handbuch in Knopfhöhe; unter 1.100 px Logo und ☰, im Menü oben „Abmelden“, Handbuch und Name. Der dunkle Streifen über der Website für Angemeldete entfällt. Demo v36, Handbuch 1.40. |
 | 1.61 | 11.12.2026 | F-11 neu (Menü-Variante A, flach): Aktuelles, Einsätze, Termine und Bürgerinfos direkt im Kopf, nur „Über uns“ klappt auf (mit Jugendfeuerwehr); „Mitmachen“ als einziger roter Knopf, „Anmelden“ dezent; kein „Start“ mehr; „125 Jahre“ als roter Streifen über dem Kopf bis Ende 2027; unter 1.100 px ☰ mit „Mitmachen“ oben und „Anmelden für Mitglieder“ unten. F-01: „Fördermitglied werden“ über die Seite „Mitmachen“. Demo v37, Handbuch 1.41. |
+| 1.62 | 11.12.2026 | D-07 entfällt: keine Einsatzzahlen und keine Jahresstatistik auf der Einsatzseite – größere Lagen mit vielen Einsätzen (z. B. Unwetter) stehen oft als ein Bericht, die Zahl würde dann nicht stimmen. F-03 angepasst. Demo v38. |

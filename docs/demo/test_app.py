@@ -10,7 +10,7 @@ Aufbau:  1. Seitenrundgang in 4 Breiten (360/390/430/1280): Überlauf, Überschr
 Testschnittstelle: window.__demo (nur Lesen des Zustands und Neuzeichnen, z. B. für den Spam-Schutz-Test)
 Exit-Code 1, sobald eine Prüfung fehlschlägt.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, re, sys
 from datetime import datetime, timedelta
 from playwright.async_api import async_playwright
 
@@ -263,9 +263,10 @@ async def main():
             rec(not await pg.evaluate("document.body.classList.contains('mopen')"), 'Escape schließt Menü')
             # Einsätze
             await pg.click('button.chip[data-y="2025"]'); await pg.wait_for_timeout(80)
-            rec((await pg.inner_text('.stat .num')).strip() == '2', 'Jahresfilter 2025 zeigt 2 Einsätze')
+            rec(await pg.locator('main .list .li').count() == 2, 'Jahresfilter 2025 zeigt 2 Einsätze')
+            rec(await pg.locator('main .stat').count() == 0 and 'Einsätze 2025' not in await pg.inner_text('main'), 'D-07 entfällt: keine Einsatzzahlen auf der Einsatzseite')
             await pg.select_option('#ey', '2018'); await pg.wait_for_timeout(100)
-            n18 = int((await pg.inner_text('.stat .num')).strip())
+            n18 = 20 + int(re.search(r'noch (\d+)', await pg.inner_text('#emore')).group(1))
             rec(n18 >= 30 and await pg.locator('main .list .li').count() == 20 and await pg.locator('#emore').count() == 1, 'Einsätze: ältere Jahre über Auswahl, 20 pro Seite', str(n18))
             await pg.click('#emore'); await pg.wait_for_timeout(100)
             rec(await pg.locator('main .list .li').count() == min(n18, 40), 'Einsätze: „Weitere Einsätze anzeigen“')
@@ -1068,7 +1069,7 @@ async def main():
             rec(not await pg.evaluate("document.body.classList.contains('sopen')"), 'Ergebnis ansehen schließt Demo-Steuerung')
             # Statistik zählt mit
             await pg.evaluate("location.hash='einsaetze'"); await pg.wait_for_timeout(100)
-            rec((await pg.inner_text('.stat .num')).strip() == '6', 'Statistik zählt neuen Einsatz mit', await pg.inner_text('.stat .num'))
+            rec(await pg.locator('main .list .li').count() == 6, 'Neuer Einsatz erscheint in der Liste', str(await pg.locator('main .list .li').count()))
             # Verwerfen, wiederherstellen, über Demo-Knopf freigeben
             await sheet_click('#steps [data-act=alarm]')
             await pg.click('main article >> nth=0 >> [data-act=drop]'); await pg.wait_for_timeout(100)

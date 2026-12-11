@@ -1357,14 +1357,9 @@ V.einsaetze = () => {
   }
   const yl = [...new Set(pubE().map(e => e.y))].sort((a, b) => b - a), recent = yl.slice(0, 3), older = yl.slice(3);
   const list = pubE().filter(e => e.y === S.year), shown = list.filter(e => S.etyp === 'alle' || e.typ === S.etyp);
-  const c = {thl:0,brand:0,bma:0,unw:0}; list.forEach(e => c[e.typ]++);
-  const max = Math.max(1, ...Object.values(c));
-  const col = {thl:'#1D4F8C',brand:'#C50E1F',bma:'#6B7178',unw:'#1E6B35'};
   return sec(`<h1>Einsätze</h1>
     <div class="chips" role="group" aria-label="Jahr wählen">${recent.map(y => `<button class="chip" data-act="year" data-y="${y}" aria-pressed="${S.year===y}">${y}</button>`).join('')}</div>
     ${older.length ? `<label class="f" style="max-width:260px">Ältere Jahre<select id="ey"><option value="">Jahr wählen …</option>${older.map(y => `<option value="${y}"${S.year===y?' selected':''}>${y}</option>`).join('')}</select></label>` : ''}
-    <div class="stat"><div><span class="num">${list.length}</span> <b>Einsätze ${S.year}</b> <span class="mini">(Beispiel)</span></div>
-      <div class="bars">${Object.keys(c).map(k => `<span>${ART[k][1].replace('Technische ','Techn. ')}</span><i style="background:${col[k]};width:${c[k]/max*100}%"></i><b>${c[k]}</b>`).join('')}</div></div>
     <div class="chips" role="group" aria-label="Einsatzart">${[['alle','Alle']].concat(Object.keys(ART).map(k => [k, ART[k][0]])).map(([k, l]) => `<button class="chip" data-act="etyp" data-v="${k}" aria-pressed="${S.etyp===k}">${l}</button>`).join('')}</div>
     <div class="list">${shown.slice(0, S.pe).map(eRow).join('') || '<p class="leer">Keine Einsätze für diese Auswahl.</p>'}</div>
     ${shown.length > S.pe ? `<button class="btn o" data-act="emore" id="emore" style="align-self:center;color:var(--ink)">Weitere Einsätze anzeigen (noch ${shown.length - S.pe})</button>` : ''}

@@ -31,7 +31,7 @@ for f in ['demo/test_app.py','demo/test_security.py']:
 manual={'F-05':'„Fahrzeugseite zeigt alle Fotos inkl. Wechsellader“','F-08':'„Chronik: sofort auf der Website“, „Partner: Verweis von der Verein-Seite“',
 'A-02':'– (Sperre gibt es nur im WordPress-Theme)','A-04':'–','A-05':'–','A-06':'„Handbuch: für eingeloggte Benutzer im Kopf verlinkt“','A-07':'–','A-09':'–','A-12':'–',
 'B-15':'„Redaktion: eigenen Beitrag ausblenden“','C-01':'„C-01: Notruf (W-Fragen) und Rettungsgasse“','C-05':'– (Soll)','C-06':'– (Kann)',
-'D-01':'„Alarm simulieren führt zur Freigabe“','D-03':'–','D-05':'„Termin-Sync meldet Übernahme“, „Zweiter Sync legt nichts doppelt an“','D-06':'„Diagnose: neuer Schlüssel … wird nicht angezeigt“','D-07':'„Statistik zählt neuen Einsatz mit“',
+'D-01':'„Alarm simulieren führt zur Freigabe“','D-03':'–','D-05':'„Termin-Sync meldet Übernahme“, „Zweiter Sync legt nichts doppelt an“','D-06':'„Diagnose: neuer Schlüssel … wird nicht angezeigt“','D-07':'„D-07 entfällt: keine Einsatzzahlen auf der Einsatzseite“',
 'E-13':'– (Mail)','E-24':'– (Mail)','E-25':'Login zeigt „Auf diesem Gerät angemeldet bleiben“','E-28':'– (Laientest)',
 'F-10':'„Recht/Impressum enthält …“, „Recht/Datenschutz enthält …“','F-13':'– (Soll, Joomla-Umzug)','F-14':'– (Kann)',
 'I-02':'„Instagram-Kachel erscheint“','I-03':'–','I-04':'„Wartbarkeit: Instagram mit einem Klick neu verbinden“','I-05':'– (Kann)',
@@ -45,7 +45,7 @@ server={'F':'Playwright gegen die Testseite (übertragene Demo-Prüfungen)','D':
 special={'A-09':'Laientest mit drei Mitgliedern (Phase 7)','A-08':'Übergabe-Übung mit Wiederherstellung','A-12':'Reparatur-Probe nach der Anleitung (unter 2 Stunden)','A-07':'Checkliste: Verträge und Tresor','A-05':'Plugin-Liste in docs/plugins.md prüfen','A-02':'Redaktion versucht Farben oder Layout zu ändern – gesperrt','A-04':'Auto-Update und Backup im Monatsbericht sichtbar','N-04':'Lighthouse mobil ≥ 90','N-06':'Wiederherstellung auf der Testseite proben','N-07':'Kostenaufstellung beim Go-live','N-12':'Sitemap und strukturierte Daten prüfen','D-06':'Code-Suche: Schlüssel nur in wp-config.php; Diagnosebericht ohne Schlüssel','E-28':'Laientest mit drei Mitgliedern und einem Kommandanten'}
 
 out=['# Testabdeckung: Lastenheft-IDs → Prüfungen','',
-'Stand 11.12.2026 · Lastenheft 1.61 · Demo v37 · `test_app.py` (%d Prüfungen) und `test_security.py` (%d Prüfungen)' % tuple(len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'demo', f), encoding='utf-8'))) for f in ('test_results.json', 'security_results.json')),'',
+'Stand 11.12.2026 · Lastenheft 1.62 · Demo v38 · `test_app.py` (%d Prüfungen) und `test_security.py` (%d Prüfungen)' % tuple(len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'demo', f), encoding='utf-8'))) for f in ('test_results.json', 'security_results.json')),'',
 'So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.','',
 '| ID | Prio | Anforderung | Demo | Echte Website |','| --- | --- | --- | --- | --- |']
 cnt=[0,0]
