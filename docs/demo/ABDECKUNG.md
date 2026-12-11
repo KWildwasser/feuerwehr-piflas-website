@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 11.12.2026 · Lastenheft 1.73 · Demo v49 · `test_app.py` (962 Prüfungen) und `test_security.py` (77 Prüfungen)
+Stand 11.12.2026 · Lastenheft 1.74 · Demo v50 · `test_app.py` (972 Prüfungen) und `test_security.py` (77 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -22,7 +22,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-14 | Muss | Postausgang im System-Bereich (nur Admins, Lastenheft 1.66): alle Mail… | 2× direkt, z. B. „A-14: Filter „Fehlgeschlagen“ zeigt nur fehlgeschlagene“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-15 | Muss | Zuverlässige Zustellung (Lastenheft 1.67): Alle Mails der Website gehe… | 2× direkt, z. B. „Wartbarkeit: Zustands-Ampel mit 7 Punkten (A-15: E-Mail“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Vorname,… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 14× direkt, z. B. „B-02: Schritt 2 – vier Rollen als Karten mit dem, was s“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 19× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und Kommandanten und für Vor… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -191,7 +191,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-04 | Muss | Ohne Pflicht-Häkchen keine Veröffentlichung, serverseitig geprüft. Bei… | Bereich „Formulare“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-05 | Muss | Warnhinweis bei technischer Hilfe: Gibt es Verletzte oder Tote, wird e… | 1× direkt, z. B. „W-05/L-04: Warnhinweis bei technischer Hilfe“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-06 | Muss | Häkchen „Auch auf Instagram“, getrennt von der Veröffentlichung auf de… | 1× direkt, z. B. „W-06: eigenes Häkchen „Auch auf Instagram“ je Einreichu“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
-| W-07 | Muss | Einsätze lassen sich verwerfen, Beiträge und Änderungen „Zurück zur Üb… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
+| W-07 | Muss | Einsätze lassen sich verwerfen, Beiträge und Änderungen „Zurück zur Üb… | 5× direkt, z. B. „W-07 (1.74): Hinweisfeld anfangs nicht sichtbar – nur „“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 

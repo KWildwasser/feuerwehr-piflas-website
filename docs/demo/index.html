@@ -1710,8 +1710,9 @@ const qKind = q => q.kind === 'einsatz' ? ['Neuer Einsatzbericht', 'e', q.hand ?
       ${q.kind === 'news' && !q.of ? `<label class="chk"><input type="checkbox" id="ig-${q.id}" ${q.ig ? 'checked' : ''}><span class="ct">Auch auf Instagram posten</span></label>` : ''}
       <label class="chk"><input type="checkbox" id="ok-${q.id}" ${q.ok ? 'checked' : ''}><span class="ct">${qOkTxt(q)}</span></label>
       <p class="err" id="e-${q.id}"></p>
-      <div class="pb"><button class="btn" data-act="publish" data-id="${q.id}">${q.kind === 'change' ? 'Übernehmen' : 'Veröffentlichen'}</button><button class="btn o" data-act="drop" data-id="${q.id}" style="color:var(--ink)">${q.kind === 'einsatz' ? 'Verwerfen' : 'Zurück zur Überarbeitung'}</button></div>
-      ${q.kind === 'einsatz' ? '' : f('Hinweis bei Rückgabe (optional)', `<input id="note-${q.id}" maxlength="300" placeholder="z. B. Bitte noch Datum ergänzen">`)}</div>`;
+      <div class="pb"><button class="btn" data-act="publish" data-id="${q.id}">${q.kind === 'change' ? 'Übernehmen' : 'Veröffentlichen'}</button><button class="btn o" data-act="${q.kind === 'einsatz' ? 'drop' : 'drop-ask'}" data-id="${q.id}" style="color:var(--ink)"${q.kind !== 'einsatz' ? ` aria-expanded="${S.qdrop === q.id}"` : ''}>${q.kind === 'einsatz' ? 'Verwerfen' : 'Zurück zur Überarbeitung'}</button></div>
+      ${q.kind === 'einsatz' || S.qdrop !== q.id ? '' : `<div class="stat stack qdrop" id="qdrop-${q.id}" style="gap:8px">${f('Hinweis an ' + esc(q.von) + ' (optional)', `<input id="note-${q.id}" maxlength="300" placeholder="z. B. Bitte noch Datum ergänzen">`)}<div class="row2"><button class="btn" data-act="drop" data-id="${q.id}">Zurückgeben</button><button class="btn o" data-act="drop-no" data-id="${q.id}" style="color:var(--ink)">Abbrechen</button></div></div>`}</div>`;
+/* Lastenheft 1.74 (W-07): Hinweisfeld klappt erst nach „Zurück zur Überarbeitung“ an der Stelle auf (kein Popup, N-15) */
   const qCard = q => { const [lab, cls, sub] = qKind(q);
     const head = `<div class="qh"><span class="qk qk-${cls}">${esc(lab)}</span><span class="mini">${esc(sub)}</span></div>`;
     if (q.kind === 'einsatz') return `
@@ -2337,7 +2338,7 @@ const rmFmt = (k) => { const ta = $('#f-rm [name=t]'); if (!ta) return; const a 
 V.einladen = () => sec(`<a class="btn o sm" href="#mitglieder" style="align-self:flex-start;color:var(--ink)">← Zur Übersicht</a>
   <form class="card" id="f-invite" novalidate data-s="1"><h1 style="font-size:34px">Einladen</h1><div class="mschr" aria-hidden="true"><span class="an"></span><span></span><span></span></div><span class="mini" id="ew-n">Schritt 1 von 3</span>
     <fieldset class="ms" data-s="1"><legend>Wen lädst du ein?</legend><div class="row2 nmz">${f('Vorname', '<input name="vn" required autocomplete="off" maxlength="40">')}${f('Nachname', '<input name="nn" required autocomplete="off" maxlength="40">')}</div>${f('E-Mail', '<input name="m" type="email" required autocomplete="off" maxlength="120">')}<div class="row2"><button class="btn" type="button" data-act="ew-weiter">Weiter: Rolle</button></div></fieldset>
-    <fieldset class="ms" data-s="2" hidden><legend>Welche Rolle bekommt <span id="ew-vn">die Person</span>?</legend>${ROPT.map(([v, l]) => `<label class="mrk"><input type="radio" name="r" value="${v}"${v === 'Mitglied' ? ' checked' : ''}><span><b>${esc(RL[v])}</b><span class="mini">${esc(RTXT_D[v])}</span></span></label>`).join('')}
+    <fieldset class="ms" data-s="2" hidden><legend>Welche Rolle bekommt <span id="ew-vn">die Person</span>?</legend>${ROPT.map(([v, l]) => `<label class="mrk"><input type="radio" name="r" value="${v}"><span><b>${esc(RL[v])}</b><span class="mini">${esc(RTXT_D[v])}</span></span></label>`).join('')}
       <label class="chk"><input type="checkbox" name="akt" checked><span class="ct">Aktiver Feuerwehrdienst – zählt im Lernstand</span></label><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="button" data-act="ew-weiter">Weiter: Prüfen</button></div></fieldset>
     <fieldset class="ms" data-s="3" hidden><legend>Prüfen und senden</legend><div class="stat" id="ew-pruefen" style="font-size:15px"></div><span class="mini">Link 7 Tage gültig; die Person legt ihr Passwort selbst fest. Kommandanten und Admins richten beim ersten Anmelden die 2-Faktor-Anmeldung ein (Pflicht).</span><div class="row2"><button class="btn o" type="button" data-act="ew-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Einladung senden</button></div></fieldset>
     <p class="err" id="e-invite"></p></form>`);
@@ -3218,7 +3219,9 @@ document.addEventListener('click', e => {
       else { const d = new Date(); n = {id: 'n' + (S.nid++), y: d.getFullYear(), d: `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.`, by: S.user.name, cat: v.cat, entw: true, ph: 'Foto folgt', ...editVals(v), ab: pv.ab || undefined, hv: pv.hv};
         S.news.unshift(n); hNew('n', n, 'Als Entwurf gespeichert'); }
       S.draft = []; S.ed = null; done('Entwurf gespeichert – alle in der Redaktion können ihn weiter bearbeiten', u, null); go(lkHome()); window.scrollTo(0, 0); break; }
-    case 'drop': { syncQ(); const nt = $('#note-' + id); dropQ(id, nt ? nt.value.trim() : ''); render({keep:true}); break; }
+    case 'drop': { syncQ(); const nt = $('#note-' + id); S.qdrop = null; dropQ(id, nt ? nt.value.trim() : ''); render({keep:true}); break; }
+    case 'drop-ask': { syncQ(); S.qdrop = id; render({keep:true}); const nt = $('#note-' + id); if (nt) nt.focus(); break; }
+    case 'drop-no': { syncQ(); S.qdrop = null; render({keep:true}); const x = document.querySelector(`[data-act=drop-ask][data-id="${id}"]`); if (x) x.focus(); break; }
     case 'q-restore': { const i = +b.dataset.i, d = S.dropped[i]; if (!d) break; const u = snapAll(); S.dropped.splice(i, 1);
       if (d.q.kind === 'einsatz') { S.queue.unshift(d.q); S.step = 2; } else S.queue.push(d.q);
       done('Wiederhergestellt – wartet wieder auf Freigabe', u); render({keep:true}); break; }
@@ -3331,6 +3334,7 @@ document.addEventListener('click', e => {
       if (act === 'ew-zurueck') { ewSchritt(fm, n - 1); break; }
       if (n === 1 && (!val(fm, 'vn') || !val(fm, 'nn') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(fm, 'm')))) { e.textContent = 'Bitte Vorname, Nachname und gültige E-Mail-Adresse angeben.'; (!val(fm, 'vn') ? fm.elements.vn : !val(fm, 'nn') ? fm.elements.nn : fm.elements.m).focus(); break; }
       if (n === 1) $('#ew-vn').textContent = val(fm, 'vn');
+      if (n === 2 && !fm.elements.r.value) { e.textContent = 'Bitte eine Rolle wählen.'; fm.querySelector('[name=r]').focus(); break; }
       if (n === 2) { const r = fm.elements.r.value; $('#ew-pruefen').innerHTML = `<b>${esc(val(fm, 'vn') + ' ' + val(fm, 'nn'))}</b> (${esc(val(fm, 'm'))}) bekommt eine Einladung als <b>${esc(RL[r])}</b>${fm.elements.akt.checked ? ', im aktiven Feuerwehrdienst' : ''}.<br><span class="mini">${esc(RTXT_D[r])}</span>`; }
       ewSchritt(fm, n + 1); break; }
     case 'm-drop-no': S.mdrop = null; render({keep:true}); break;
@@ -3415,6 +3419,8 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const fm = e.target;
   if (denied(NEEDF[fm.id])) return;
+  /* Lastenheft 1.74 (B-02): Enter in Schritt 1 und 2 wirkt wie „Weiter“, abgeschickt wird nur aus Schritt 3 */
+  if (fm.id === 'f-invite' && fm.dataset.s !== '3') { const w = fm.querySelector(`.ms[data-s="${fm.dataset.s}"] [data-act=ew-weiter]`); if (w) w.click(); return; }
   /* Doppelt abgeschickt (Doppeltipp, langsames Netz)? Dasselbe Formular mit gleichen Eingaben innerhalb 1,5 s zählt nur einmal. Echte Website: Nonce je Formular. */
   if (ONCE.includes(fm.id)) { const now = Date.now(), sig = JSON.stringify([...new FormData(fm)].filter(([, v]) => typeof v === 'string')) + JSON.stringify(S.draft || []), l = LASTSUB[fm.id]; if (l && l.sig === sig && now - l.at < 1500) return; LASTSUB[fm.id] = {sig, at: now}; }
   switch (fm.id) {
@@ -3600,7 +3606,7 @@ document.addEventListener('submit', e => {
       const u = snapAll(), alt = m.n; m.vn = vn; m.nn = nn; m.n = vn + ' ' + nn; S.nch = null;
       done('Name geändert: ' + alt + ' → ' + m.n, u); render({keep:true}); break; }
     case 'f-invite': {
-      if (!check(fm, 'e-invite')) return; S.rch = null; const u = snapAll();
+      if (!check(fm, 'e-invite')) return; if (!val(fm, 'r')) { $('#e-invite').textContent = 'Bitte eine Rolle wählen.'; ewSchritt(fm, 2); return; } S.rch = null; const u = snapAll();
       S.members.push({n: val(fm,'vn') + ' ' + val(fm,'nn'), vn: val(fm,'vn'), nn: val(fm,'nn'), m: val(fm,'m'), r: val(fm,'r'), s:'Eingeladen · Link 7 Tage gültig', inv:true, akt: fm.elements.akt.checked});
       paLog('Einladung', [val(fm,'m')], 1, 'Einladung zum Mitgliederbereich der Feuerwehr Piflas');
       done('Einladung an ' + val(fm,'m') + ' gesendet (Demo)', u); go('mitglieder'); window.scrollTo(0, 0); break;
