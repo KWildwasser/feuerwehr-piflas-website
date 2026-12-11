@@ -44,7 +44,7 @@ ACTS = {
     'rm-new':'rm', 'rm-tpl':'rm', 'rm-send-ok':'rm', 'rm-del':'rm', 'rm-wieder':'frei',
     'edit':'schreib', 'new':'schreib', 'hide':'schreib', 'h-restore':'schreib', 's-new':'schreib', 's-del-ok':'frei',
 }
-FORMS = {'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-name':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
+FORMS = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-name':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
 def may(role, need):
     return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied', 'rm': role in ('Administrator','Freigeber','Vorstand'), 'tm': role in ('Administrator','Freigeber','Vorstand')}[need]
 

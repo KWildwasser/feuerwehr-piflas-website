@@ -1188,7 +1188,7 @@ const nwSeed = () => { const z = {}, now = new Date(), P = [[1,0,1,1],[0,1,0,1],
     z[k] = m; }
   return z; };
 const nwAuf = () => { if (!S.nw) S.nw = nwSeed(); const y = new Date().getFullYear(), ks = nwMonate('jahr'), n = NW_ART.map(([a]) => nwSum(ks, a)), ges = n.reduce((t, x) => t + x, 0);
-  return `<details class="card nwauf" id="nw-auf"${S.nwOpen ? ' open' : ''}><summary><span><b>Nachwuchs über die Website</b><small>${y}: ${ges} ${ges === 1 ? 'Anfrage' : 'Anfragen'} · ${n[0]} Einsatzdienst · ${n[1]} Jugendfeuerwehr · ${n[2]} Fördermitglied · ${n[3]} reinschnuppern</small></span><i>${ges}</i></summary>${nwHtml(true)}</details>`; };
+  return `<details class="card nwauf" id="nw-auf"${S.nwOpen ? ' open' : ''}><summary><span><b>Mitmach-Anfragen</b><small>${y}: ${ges} ${ges === 1 ? 'Anfrage' : 'Anfragen'} · ${n[0]} Einsatzdienst · ${n[1]} Jugendfeuerwehr · ${n[2]} Fördermitglied · ${n[3]} reinschnuppern</small></span><i>${ges}</i></summary>${nwHtml(true)}</details>`; };
 const nwZaehlen = (thema, quelle) => { if (!S.nw) S.nw = nwSeed(); const k = nwKey(new Date()), a = nwArt(thema || ''), m = S.nw[k] || (S.nw[k] = {}), v = m[a] || (m[a] = [0, 0]); v[quelle === 'start' ? 0 : 1]++; };
 const nwMonate = (z, zurueck) => { const now = new Date(), y = now.getFullYear(), r = [];
   if (z === 'alle') return zurueck ? [] : Object.keys(S.nw).sort();
@@ -1204,7 +1204,7 @@ const nwHtml = innen => { if (!S.nw) S.nw = nwSeed(); const z = S.nwz || 'jahr',
   const kach = NW_ART.map(([a, l, f]) => { const n = nwSum(ks, a), d = n - nwSum(vk, a);
     return `<div class="nw-k" data-art="${a}" style="--f:${f}"><b>${n}</b><span class="l">${l}</span>${hatV ? `<span class="v">${vl} ${n - d} · <span class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}</span></span>` : ''}</div>`; }).join('');
   const sum = cols.map(c => `${c.l} ${c.v.reduce((t, n) => t + n, 0)}`).join(', ');
-  return `<div class="${innen ? 'nw nw-in' : 'card nw'}" id="nw">${innen ? '' : '<h2 style="font-size:24px">Nachwuchs über die Website</h2>'}
+  return `<div class="${innen ? 'nw nw-in' : 'card nw'}" id="nw">${innen ? '' : '<h2 style="font-size:24px">Mitmach-Anfragen</h2>'}
     <div class="chips" role="group" aria-label="Zeitraum">${[['jahr', String(y)], ['12', 'Letzte 12 Monate'], ['alle', 'Seit Start']].map(([v, l]) => `<button class="chip" data-act="nwz" data-v="${v}" aria-pressed="${z === v}">${l}</button>`).join('')}</div>
     <p class="nw-ges" id="nw-ges"><b>${ges}</b><span>${ges === 1 ? 'Person will' : 'Leute wollen'} ${wann} mitmachen</span>${hatV ? `<small>${vl}: ${vges}</small>` : ''}</p>
     <div class="nw-kacheln" id="nw-kacheln">${kach}</div>
@@ -2139,16 +2139,19 @@ const GR_D = [['Freigeber', 'Kommandanten'], ['Vorstand', 'Vorstand'], ['Autor',
 const kz = n => String(n).split(/\s+/).slice(0, 2).map(x => x.charAt(0).toUpperCase()).join('');
 const mAsk = (m, i) => `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
 const mRow = (m, i) => { const ich = m.n === S.user.name, adm = m.r === 'Administrator', darf = !ich && !adm, zieh = darf && !m.inv && !m.off;
-  const auf = S.mmore === i || S.rch === i || S.nch === i || S.moff === i, rmAus = S.rm.aus.includes(m.m);
+  const auf = S.mmore === i || S.rch === i || S.nch === i || S.ech === i || S.moff === i, rmAus = S.rm.aus.includes(m.m);
   const bd = (/Pflicht/.test(m.s || '') && !m.inv ? '<i class="mbd">2-Faktor fehlt</i>' : '') + (m.inv ? `<i class="mbd e">${esc(String(m.s).replace(/^Eingeladen · /, ''))}</i>` : '') + (rmAus ? '<i class="mbd g">Rundmails abbestellt</i>' : '');
   const unter = esc(m.m) + (m.off ? ' · ' + esc(m.s) : m.inv ? ' · ' + esc(RL[m.r] || m.r) : m.akt === false ? '' : ' · Einsatzdienst');
   const btns = m.inv ? `<button class="btn o sm" data-act="resend" data-i="${i}" style="color:var(--ink)">Erneut senden</button>` : m.off ? `<button class="btn o sm" data-act="m-on" data-i="${i}" style="color:var(--ink)">Wieder aktivieren</button>` : '';
-  const nmb = darf && !m.off ? `<button class="btn o sm" data-act="n-edit" data-i="${i}" aria-expanded="${S.nch === i}" style="color:var(--ink)">Name ändern</button>` : '';
+  const nmb = darf && !m.off ? `<button class="btn o sm" data-act="n-edit" data-i="${i}" aria-expanded="${S.nch === i}" style="color:var(--ink)">Name ändern</button><button class="btn o sm" data-act="e-edit" data-i="${i}" aria-expanded="${S.ech === i}" style="color:var(--ink)">E-Mail ändern</button>` : '';
   const rb = darf && !m.off ? `<button class="btn o sm" data-act="r-edit" data-i="${i}" aria-expanded="${S.rch === i}" style="color:var(--ink)">Rolle ▸</button>` : '';
   const panel = S.rch === i && darf ? `<div class="mpanel">${roleEd(m, i)}<div class="row2">${rmAus ? `<button class="btn o sm" data-act="rm-wieder" data-i="${i}" style="color:var(--ink)">Rundmails wieder zulassen (auf Wunsch)</button>` : ''}${m.inv ? `<button class="btn o sm" data-act="revoke" data-i="${i}" style="color:var(--rot-d)">Zurückziehen</button>` : `<button class="btn o sm" data-act="m-off" data-i="${i}" style="color:var(--rot-d)">Austritt: deaktivieren</button>`}</div></div>` : '';
   const hinweis = (ich ? '<span class="mini">Deine eigene Rolle ändert jemand anderes.</span>' : adm ? '<span class="mini adm-hint">Admin-Konto – die Rolle Admin vergibt oder entzieht ein Admin nur im WordPress-Backend.</span>' : '');
   const menue = auf ? `<div class="mpanel mmenu"><span class="mmeta"><span class="pill r-${esc(m.r)}">${esc(RL[m.r] || m.r)}</span><span class="mini ${m.inv ? 'st-wait' : 'st-ok'}">${esc(m.s)}</span></span>${hinweis}${nmb || rb || m.inv ? `<div class="row2">${nmb}${rb}${m.inv ? `<button class="btn o sm" data-act="inv-mail" data-m="${esc(m.m)}" style="color:var(--ink)">Einladungsmail ansehen</button>` : ''}</div>` : ''}${adm && isAdm() && !ich && !m.off ? offEd(m, i) : ''}</div>` : '';
-  return `<div class="mkonto" data-n="${esc(m.n)}" data-i="${i}" data-r="${esc(m.r)}"${zieh ? ' draggable="true"' : ''}><span class="mav r-${esc(m.r)}" aria-hidden="true">${esc(kz(m.n))}</span><span class="mzt"><span class="mnz"><b>${esc(m.n)}${ich ? ' (du)' : ''}</b>${bd}</span><span class="mmail">${unter}</span>${m.akt === false && !m.off ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : ''}</span>${btns ? `<span class="mbtns">${btns}</span>` : ''}<button type="button" class="mmehr" data-act="m-mehr" data-i="${i}" aria-expanded="${auf}" aria-label="Mehr zu ${esc(m.n)}" title="Name ändern, Rolle, Verlauf">⋯</button>${menue}${S.nch === i && darf ? nameEd(m) : ''}${panel}${S.moff === i ? mAsk(m, i) : ''}</div>`; };
+  return `<div class="mkonto" data-n="${esc(m.n)}" data-i="${i}" data-r="${esc(m.r)}"${zieh ? ' draggable="true"' : ''}><span class="mav r-${esc(m.r)}" aria-hidden="true">${esc(kz(m.n))}</span><span class="mzt"><span class="mnz"><b>${esc(m.n)}${ich ? ' (du)' : ''}</b>${bd}</span><span class="mmail">${unter}</span>${m.akt === false && !m.off ? '<span class="mini">Nicht im aktiven Feuerwehrdienst – zählt nicht im Lernstand</span>' : ''}</span>${btns ? `<span class="mbtns">${btns}</span>` : ''}<button type="button" class="mmehr" data-act="m-mehr" data-i="${i}" aria-expanded="${auf}" aria-label="Mehr zu ${esc(m.n)}" title="Name ändern, Rolle, Verlauf">⋯</button>${menue}${S.nch === i && darf ? nameEd(m) : ''}${S.ech === i && darf ? mailEd(m) : ''}${panel}${S.moff === i ? mAsk(m, i) : ''}</div>`; };
+/* B-42 (Lastenheft 1.73): E-Mail-Adresse ändern – zugleich Benutzername; bei offener Einladung geht sie neu an die neue Adresse */
+const mailEd = m => `<form id="f-mail" class="mpanel stack" style="gap:8px" novalidate>${f('Neue E-Mail-Adresse', `<input name="m" type="email" required maxlength="100" autocomplete="off" value="${esc(m.m)}">`)}
+  <p class="err" id="e-mail"></p><span class="mini">${m.inv ? 'Die Einladung geht sofort neu an die neue Adresse, der alte Link gilt nicht mehr.' : 'Ab sofort meldet sich die Person mit der neuen Adresse an. Alte und neue Adresse bekommen eine Sicherheitsmail.'}</span><div class="row2"><button class="btn sm" type="submit">Speichern</button><button class="btn o sm" type="button" data-act="e-no" style="color:var(--ink)">Abbrechen</button></div></form>`;
 const nameEd = m => `<form id="f-name" class="mpanel stack" style="gap:8px" novalidate><div class="row2 nmz">${f('Vorname', `<input name="vn" required maxlength="40" autocomplete="off" value="${esc(vnOf(m))}">`)}${f('Nachname', `<input name="nn" required maxlength="40" autocomplete="off" value="${esc(nnOf(m))}">`)}</div>
   <p class="err" id="e-name"></p><span class="mini">Gilt sofort überall auf der Website, z. B. bei einem Tippfehler oder nach einer Heirat.</span><div class="row2"><button class="btn sm" type="submit">Speichern</button><button class="btn o sm" type="button" data-act="n-no" style="color:var(--ink)">Abbrechen</button></div></form>`;
 const mGruppe = (id, titel, liste, rolle, zu, kurz) => `<details class="mgr" id="mg-${id}"${rolle ? ` data-rolle="${rolle}"` : ''}${zu && !(S.mgOpen || {})[id] ? '' : ' open'}><summary>${esc(titel)} <span class="mini">(${liste.length})</span>${kurz ? `<span class="mkurz">${esc(kurz)}</span>` : ''}</summary>${S.mdrop && S.mdrop.r === rolle ? (() => { const m = S.members[S.mdrop.i]; return `<div class="mdrop" id="m-drop"><p style="margin:0"><b>${esc(m.n)}</b> wird <b>${esc(RL[rolle])}</b>?</p><span class="mini">${esc(RTXT_D[rolle])}</span><div class="row2"><button class="btn sm" data-act="m-drop-ja" data-i="${S.mdrop.i}" data-r="${rolle}">Ja, Rolle ändern</button><button class="btn o sm" data-act="m-drop-no" style="color:var(--ink)">Abbrechen</button></div></div>`; })() : ''}${liste.map(([m, i]) => mRow(m, i)).join('') || '<p class="leer" style="margin:6px 0">Niemand.</p>'}</details>`;
@@ -2171,7 +2174,7 @@ V.mitglieder = () => { if (isVor()) return sec(`<div class="row2" style="align-i
   <div class="stack" id="konten" style="gap:10px"><div class="mrollen">${GR_D.map(([r, t]) => mGruppe(r, t, aktiv.filter(([m]) => m.r === r), r)).join('')}</div>
   ${ein.length ? mGruppe('eingeladen', 'Eingeladen', ein) : ''}${mGruppe('admin', 'Admins', admins, null, true, namen(admins))}${mGruppe('aus', 'Ausgetreten', aus, null, true, aus.length ? namen(aus) : 'niemand')}</div>
   ${nwAuf()}
-  <p class="mini" style="margin:0">„⋯“ am Konto: Name ändern, Rolle und Verlauf. Am Rechner: ein Konto in eine andere Spalte ziehen ändert die Rolle – nach einer Nachfrage. Die Rolle Admin vergibt ein Admin nur im WordPress-Backend.</p>`); };
+  <p class="mini" style="margin:0">„⋯“ am Konto: Name oder E-Mail ändern, Rolle und Verlauf. Am Rechner: ein Konto in eine andere Spalte ziehen ändert die Rolle – nach einer Nachfrage. Die Rolle Admin vergibt ein Admin nur im WordPress-Backend.</p>`); };
 
 /* ---------- Rundmails (Lastenheft 1.56, B-31 bis B-33): eigene Mails im Design der Website ---------- */
 const RM_TPL = [
@@ -3063,7 +3066,7 @@ const NEED = {'tm-new':'tm', 'tm-edit':'tm', 'tm-mehr':'tm', 'tm-del':'tm', 'tm-
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
   'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
-const NEEDF = {'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
+const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
@@ -3170,7 +3173,7 @@ document.addEventListener('click', e => {
       const u = snapAll(); t.st = on ? 'aktiv' : 'aus'; done(on ? 'Wieder eingeblendet' : 'Ausgeblendet – Mitglieder sehen das Thema nicht mehr, Ergebnisse bleiben', u); render({keep:true}); break; }
     case 'ls-sel': S.lsel = id; render({keep:true}); break;
     case 'demo-lern': loginAs(b.dataset.v === 'm' ? 'Mitglied' : 'Freigeber'); sheet(false); toast('Angemeldet als ' + S.user.name + ' · ' + ROLES[S.user.role].label + ' (Demo)'); go(b.dataset.v === 'm' ? 'lernen' : 'lernstand'); break;
-    case 'logout': closeAll(); UNDO = null; S.user = null; S.mmore = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
+    case 'logout': closeAll(); UNDO = null; S.user = null; S.mmore = null; S.ech = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
     case 'undo': undo(); break;
     case 'view': { const k = b.dataset.k, v = b.dataset.id; $('#toast').classList.remove('on');
       if (k === 'e') { const e = S.einsaetze.find(x => x.id === +v); if (e) { S.year = e.y; S.detail = e.id; } go('einsaetze'); }
@@ -3290,10 +3293,12 @@ document.addEventListener('click', e => {
     case 'tm-del-ok': { const i = S.termine.findIndex(x => x.id === b.dataset.id); if (i < 0 || S.termine[i].div) break; const u = snapAll(), t = S.termine.splice(i, 1)[0]; S.ttrash.unshift(t); S.tdel = null; S.tmx = null; done('„' + t.t + '“ gelöscht – 30 Tage unter „Gelöscht“', u); render({keep:true}); break; }
     case 'tm-restore': { const i = S.ttrash.findIndex(x => x.id === b.dataset.id); if (i < 0) break; const u = snapAll(), t = S.ttrash.splice(i, 1)[0]; S.termine.push(t); done('„' + t.t + '“ wiederhergestellt', u); render({keep:true}); break; }
     case 'udd': { const d = b.closest('.udd'), o = !d.classList.contains('auf'); d.classList.toggle('auf', o); b.setAttribute('aria-expanded', String(o)); break; }
-    case 'm-mehr': { const i = +b.dataset.i, war = S.mmore === i || S.rch === i || S.nch === i || S.moff === i; S.mmore = war ? null : i; S.rch = null; S.nch = null; S.moff = null; render({keep:true}); break; }
+    case 'm-mehr': { const i = +b.dataset.i, war = S.mmore === i || S.rch === i || S.nch === i || S.ech === i || S.moff === i; S.mmore = war ? null : i; S.rch = null; S.nch = null; S.ech = null; S.moff = null; render({keep:true}); break; }
     case 'm-zu-ein': { const g = document.getElementById('mg-eingeladen'); if (g) { g.open = true; g.scrollIntoView({block:'start', behavior:'smooth'}); } break; }
     case 'n-edit': S.nch = S.nch === +b.dataset.i ? null : +b.dataset.i; S.rch = null; S.moff = null; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-name [name=vn]'); if (x) x.focus(); }, 30); break;
     case 'n-no': S.nch = null; render({keep:true}); break;
+    case 'e-edit': S.ech = S.ech === +b.dataset.i ? null : +b.dataset.i; S.nch = null; S.rch = null; S.moff = null; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-mail [name=m]'); if (x) { x.focus(); x.select(); } }, 30); break;
+    case 'e-no': S.ech = null; render({keep:true}); break;
     case 'r-edit': S.nch = null; S.rch = +b.dataset.i; render({keep:true}); setTimeout(() => { const x = document.querySelector('#f-role select'); if (x) x.focus(); }, 30); break;
     case 'r-no': S.rch = null; render({keep:true}); break;
     /* Rundmails (B-31, B-32) */
@@ -3581,6 +3586,14 @@ document.addEventListener('submit', e => {
       const u = snapAll(), [y, m, dd] = d.split('-').map(Number), neu = {y, m: m - 1, d: dd, t: tt, o: (z ? z + ' Uhr' : '') + (z && o ? ' · ' : '') + o, k: TKAT.includes(k) ? k : 'Übung', priv};
       if (cur) Object.assign(cur, neu); else S.termine.push({...neu, id: 't' + (S.nid++)});
       S.tmed = null; S.tw = d < isoDay(new Date()) ? 'v' : 'k'; done(cur ? 'Termin gespeichert' + (priv ? '' : ' – sofort auf der Website') : 'Termin angelegt' + (priv ? ' – nur intern' : ' – sofort auf der Website'), u); go('mtermine'); break; }
+    case 'f-mail': { const m = S.members[S.ech]; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.off) return; const neu = val(fm, 'm').toLowerCase(), e = $('#e-mail');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(neu)) { e.textContent = 'Bitte eine gültige E-Mail-Adresse angeben.'; fm.elements.m.focus(); return; }
+      if (neu === m.m) { S.ech = null; render({keep:true}); break; }
+      if (S.members.some(x => x !== m && x.m.toLowerCase() === neu)) { e.textContent = 'Diese Adresse hat schon ein anderes Konto.'; fm.elements.m.focus(); return; }
+      const u = snapAll(), alt = m.m; m.m = neu; S.ech = null;
+      if (m.inv) { m.s = 'Eingeladen · Link 7 Tage gültig'; paLog('Einladung', [neu], 1, 'Einladung zum Mitgliederbereich der Feuerwehr Piflas'); done('E-Mail geändert: ' + alt + ' → ' + neu + '. Neue Einladung gesendet, der alte Link gilt nicht mehr.', u); }
+      else { paLog('Sicherheitshinweis', [alt, neu], 2, 'Sicherheitshinweis: E-Mail-Adresse geändert'); done('E-Mail geändert: ' + alt + ' → ' + neu + '. Anmelden ab jetzt mit der neuen Adresse.', u); }
+      render({keep:true}); break; }
     case 'f-name': { const m = S.members[S.nch]; if (!m || m.n === S.user.name || m.r === 'Administrator' || m.off) return; const vn = val(fm, 'vn'), nn = val(fm, 'nn');
       if (!vn || !nn) { $('#e-name').textContent = 'Bitte Vorname und Nachname angeben.'; (vn ? fm.elements.nn : fm.elements.vn).focus(); return; }
       if (vn === vnOf(m) && nn === nnOf(m)) { S.nch = null; render({keep:true}); break; }

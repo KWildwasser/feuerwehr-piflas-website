@@ -352,7 +352,7 @@ async def main():
             rec('aktive Konten' in kp and gr[:4] == ['Kommandanten (3)', 'Vorstand (1)', 'Redaktion (3)', 'Mitglieder (5)'] and any(g.startswith('Admins (2)') for g in gr), 'B-02 (1.55): Kennzahlen und Konten nach Rollen – 3 Kommandanten, Vorstand, Redaktion, Mitglieder, 2 Admins', str(gr))
             # ---------- Nachwuchs (Lastenheft 1.63, B-36; 1.71: ganz unten, zugeklappt) ----------
             zu = await pg.evaluate("[!document.querySelector('#nw-auf').open, document.querySelector('#nw-auf > summary').innerText]")
-            rec(zu[0] and 'Nachwuchs über die Website' in zu[1] and 'Anfragen' in zu[1], 'B-36 (1.71): Nachwuchs ganz unten zugeklappt, mit Kurzfassung', zu[1].replace('\n', ' ')[:90])
+            rec(zu[0] and 'Mitmach-Anfragen' in zu[1] and 'Nachwuchs' not in zu[1] and 'Anfragen' in zu[1], 'B-36 (1.73): „Mitmach-Anfragen“ ganz unten zugeklappt, mit Kurzfassung', zu[1].replace('\n', ' ')[:90])
             await pg.click('#nw-auf > summary'); await pg.wait_for_timeout(100)
             nw = await pg.evaluate("""(() => { const d = new Date(), y = d.getFullYear(), k = y + '-' + String(d.getMonth() + 1).padStart(2, '0'), z = window.__demo.state().nw;
               const s = a => Object.keys(z).filter(x => x.startsWith(y + '-')).reduce((t, x) => t + (z[x][a] ? z[x][a][0] + z[x][a][1] : 0), 0);
@@ -1358,6 +1358,26 @@ async def main():
             await pg.select_option('#f-role [name=r]', 'Vorstand'); await pg.click('#f-role button[type=submit]'); await pg.wait_for_timeout(120)
             rec('2FA beim nächsten Anmelden Pflicht' not in await pg.inner_text('#mg-Vorstand .mkonto:has-text("Mia Muster")') and 'Vorstand (2)' in (await pg.inner_text('#mg-Vorstand > summary')).replace('\n', ' ') and 'ohne 2-Faktor' in await pg.inner_text('#m-kpi'), 'B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflicht-2FA')
             await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
+            # ---------- B-42 (Lastenheft 1.73): E-Mail ändern
+            await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
+            await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=e-edit]'); await pg.wait_for_timeout(100)
+            rec(await pg.locator('#konten .mkonto:has-text("Ben Muster") #f-mail [name=m]').count() == 1 and await pg.locator('dialog[open]').count() == 0, 'B-42/N-15: „E-Mail ändern“ klappt am Konto auf, kein Popup')
+            await pg.fill('#f-mail [name=m]', 'kaputt'); await pg.click('#f-mail [type=submit]'); await pg.wait_for_timeout(60)
+            rec('gültige' in await pg.inner_text('#e-mail'), 'B-42: ungültige Adresse abgefangen')
+            await pg.fill('#f-mail [name=m]', 'anna@beispiel.de'); await pg.click('#f-mail [type=submit]'); await pg.wait_for_timeout(60)
+            rec('anderes Konto' in await pg.inner_text('#e-mail'), 'B-42: Adresse eines anderen Kontos abgelehnt')
+            await pg.fill('#f-mail [name=m]', 'ben.neu@beispiel.de'); await pg.click('#f-mail [type=submit]'); await pg.wait_for_timeout(120)
+            t = await toast()
+            rec('ben.neu@beispiel.de' in t and await pg.evaluate("window.__demo.state().members.find(m => m.n === 'Ben Muster').m") == 'ben.neu@beispiel.de' and await pg.evaluate("window.__demo.state().pa.some(x => /E-Mail-Adresse geändert/.test(x.b) && x.an.includes('ben@beispiel.de') && x.an.includes('ben.neu@beispiel.de'))"), 'B-42: neue Adresse gilt sofort, Sicherheitsmail an alte und neue Adresse', t)
+            await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
+            rec(await pg.evaluate("window.__demo.state().members.find(m => m.n === 'Ben Muster').m") == 'ben@beispiel.de', 'B-17/B-42: E-Mail-Änderung rückgängig')
+            await pg.click('#konten .mkonto:has-text("Lena Probe") [data-act=m-mehr]'); await pg.wait_for_timeout(80)
+            await pg.click('#konten .mkonto:has-text("Lena Probe") [data-act=e-edit]'); await pg.wait_for_timeout(100)
+            await pg.fill('#f-mail [name=m]', 'lena.richtig@beispiel.de'); await pg.click('#f-mail [type=submit]'); await pg.wait_for_timeout(120)
+            t = await toast()
+            rec('Neue Einladung' in t and 'alte Link' in t and await pg.evaluate("window.__demo.state().pa.some(x => x.art === 'Einladung' && x.an.includes('lena.richtig@beispiel.de'))"), 'B-42: offene Einladung geht neu an die neue Adresse, alter Link ungültig', t)
+            await pg.click('#undo-bar [data-act=undo]'); await pg.wait_for_timeout(120)
+            await pg.evaluate("(() => { const d = window.__demo; d.state().mmore = null; d.render(); })()"); await pg.wait_for_timeout(120)
             # Am Rechner: Konto in eine andere Spalte ziehen – mit Nachfrage
             await pg.set_viewport_size({'width': 1280, 'height': 900}); await pg.evaluate("location.hash='system'"); await pg.wait_for_timeout(80); await pg.evaluate("location.hash='mitglieder'"); await pg.wait_for_timeout(150)
             rec(await pg.evaluate("getComputedStyle(document.querySelector('.mrollen')).display") == 'grid', 'B-02: am Rechner stehen die Rollen als Spalten nebeneinander')
