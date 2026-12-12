@@ -306,8 +306,8 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .danm a{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 16px 0;padding:14px;border-radius:12px;background:var(--hell);color:var(--ink);font-weight:600;text-decoration:none;min-height:52px}
 /* B-06/B-23 (1.60): Kopf für Angemeldete */
 .mtop .wrap{justify-content:flex-start;gap:18px}
-/* B-43 (Lastenheft 1.76, nur Testphase): Feedback-Knopf links oben, Feld klappt unter dem Kopf auf (kein Popup, N-15) */
-.mtop .fbk{flex:none;margin-right:-8px;color:var(--ink)}.mtop .fbk[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* B-43 (Lastenheft 1.76/1.83, nur Testphase): Feedback-Knopf rechts neben dem Logo, Feld klappt unter dem Kopf auf (kein Popup, N-15) */
+.mtop .fbk{flex:none;width:auto;gap:6px;padding:0 12px;color:var(--ink);font:600 14px/1 inherit}.mtop .fbk svg{width:22px;height:22px}@media(max-width:599px){.mtop .fbk{width:44px;padding:0}.mtop .fbk .fbt{display:none}}.mtop .fbk[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .fbp{background:#F4F2EE;border-bottom:1px solid #D9D7D2;padding:16px 0 18px}.fbp .wrap{max-width:720px}.fbp h2{font-size:20px;margin:0 0 4px}.fbp .fbh{margin:0 0 12px;color:var(--g2);font-size:15px}
 .fbp fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}.fbp legend{font-weight:700;margin-bottom:6px;padding:0}
 .fbp .fbart label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D7D2;border-radius:22px;background:#fff;cursor:pointer}.fbp .fbart label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -322,7 +322,7 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .mtop .mhb{color:var(--ink);align-items:center;justify-content:center;min-width:44px;height:44px;text-decoration:none}.mtop .mhb svg{width:17px;height:20px;flex:none}.mtop .mhb{gap:5px;font-weight:600;white-space:nowrap}
 @media(min-width:1100px){.mtop .mwer,.mtop .dnav{display:flex}.mtop .tr{margin-left:0}.mtop .mab,.mtop .mhb{display:inline-flex}.mtop .hbm{display:none}}
 /* B-43: Platz für den Feedback-Knopf links oben (nur Testphase) */
-@media(min-width:1100px){.mtop .wrap{gap:12px}.mtop .fbk{margin-right:-4px}.mtop .dnav{column-gap:14px}.mtop .tr{gap:12px}}
+@media(min-width:1100px){.mtop .wrap{gap:12px}.mtop .dnav{column-gap:14px}.mtop .tr{gap:12px}}
 .drawer .dlogin:has(.dwer){flex-direction:column;align-items:stretch;gap:12px}
 .dwer{display:flex;align-items:center;gap:10px;font-size:16px}.dwer a{color:var(--ink);display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}.dwer svg{width:28px;height:30px}
 body.bk{background:var(--hell)}
@@ -961,7 +961,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I = {
-  fb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v4"/><path d="M12 14.5v.01"/></svg>',
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>',
@@ -1328,7 +1328,7 @@ const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo 
   <span class="mini">© 2026 Feuerwehr Piflas e.V. · Demo-Version mit Beispielinhalten · Fotos: Feuerwehr Piflas</span></div></footer>`;
 /* B-06/B-23 (Lastenheft 1.60): Kopf für Angemeldete wie die öffentliche Seite – Logo, Name, Menü, „Abmelden“, Handbuch; unter 1100 px Logo und ☰ */
 const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.role].label;
-  return jubStrip() + `<header class="top mtop"><div class="wrap"><button type="button" class="ib fbk" id="fb-knopf" data-act="fb-open" aria-label="Rückmeldung geben (Testphase)" title="Rückmeldung geben (Testphase)" aria-expanded="${S.fb ? 'true' : 'false'}" aria-controls="fb-panel">${I.fb}</button><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
+  return jubStrip() + `<header class="top mtop"><div class="wrap"><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a><button type="button" class="ib fbk" id="fb-knopf" data-act="fb-open" aria-label="Feedback" title="Feedback geben (Testphase)" aria-expanded="${S.fb ? 'true' : 'false'}" aria-controls="fb-panel">${I.fb}<span class="fbt">Feedback</span></button>
   <a class="mwer" id="who" href="#meinkonto" title="Mein Konto" style="text-decoration:none"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></a>
   <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
   <div class="tr"><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}<span class="mhb-t">Handbuch</span></a><button class="btn dk sm mab" data-act="logout">Abmelden</button><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
