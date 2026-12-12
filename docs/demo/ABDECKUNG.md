@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.79 · Demo v53 · `test_app.py` (1028 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.80 · Demo v54 · `test_app.py` (1030 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -29,7 +29,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 4× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-08 | Muss | Bei Austritt deaktiviert ein Admin oder Kommandant das Konto nach Nach… | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-09 | Muss | Ein Beitrag besteht aus Titel, Kategorie (Verein, Übung, Jugendfeuerwe… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-09 | Muss | Ein Beitrag besteht aus Titel, Kategorie (Verein, Übung, Jugendfeuerwe… | 1× direkt, z. B. „B-09 (1.80): Vorstand reicht einen Beitrag zur Freigabe“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-10 | Muss | Nach dem Speichern oder Veröffentlichen bleibt man angemeldet in der b… | 4× direkt, z. B. „B-10: nach dem Veröffentlichen bleibt man in „Inhalte“,“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-11 | Muss | Fotos (alle Rollen): mehrere aus Kamera oder Galerie, vor dem Absenden… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-12 |  | Entfällt (Lastenheft 1.55): keine eigene Seite „Fotos“ mehr. Fotos wer… | 2× direkt, z. B. „B-12 (1.55): kein Link mehr auf eine Seite „Fotos““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -151,7 +151,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | L-08 | Muss | DSGVO Art. 13, 26, 28: Datenschutzerklärung (Hosting, Formulare, Konte… | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-09 | Muss | TDDDG § 25: Keine Cookies beim Besuch, keine Drittanbieter | 1× direkt, z. B. „N-01/L-09: während aller Sicherheitstests keine Anfrage“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-10 | Muss | Festlegung des Projekts (Satzung § 12 lässt Spenden zu), AO: Keine Spe… | 1× direkt, z. B. „L-10: keine Spendenannahme über die Website“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
-| L-11 | Muss | Jugendschutz: Hinweis für unter 16-Jährige, Jugendfotos nur mit Einwil… | 1× direkt, z. B. „F-07/L-11: Jugendfeuerwehr mit „Schnuppern“, Fotos nur “ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
+| L-11 | Muss | Jugendschutz: Hinweis für unter 18-Jährige (bis 1.79: 16), Jugendfotos… | 1× direkt, z. B. „F-07/L-11: Jugendfeuerwehr mit „Schnuppern“, Fotos nur “ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-12 | Muss | BFSG / BayBITV: Vermutlich nicht verpflichtend; Ziel trotzdem WCAG 2.2… | Seitenrundgang „Barrierefreiheit-Basics“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-13 | Muss | Haftung für Links: Externe Links erkennbar, Hinweis im Impressum | „Recht/Impressum: Hinweis zu externen Links“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-14 | Muss | Urheberrecht (UrhG): Lehrmaterial der Feuerwehrschulen, der DGUV und a… | „E-04: Lernbar nur als Link“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |

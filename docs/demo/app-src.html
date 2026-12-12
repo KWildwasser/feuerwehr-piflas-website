@@ -1286,7 +1286,7 @@ const restoreImg = () => { Object.keys(IMG).forEach(k => { if (!(k in IMG0)) del
 const ROLES = {
   'Freigeber': {label:'Kommandant', tabs:['redaktion','meinsaetze','beitraege','lernen','mitglieder']}, /* Lastenheft 1.64: „Einsätze“ eigener Bereich (B-37), „Seiten“ unter „Inhalte“ (B-38) */
   'Administrator': {label:'Admin', tabs:['redaktion','meinsaetze','beitraege','lernen','mitglieder','system']},
-  'Vorstand': {label:'Vorstand', tabs:['mtermine','lernen','mitglieder']}, /* Lastenheft 1.64: „Inhalte“ (Termine, Seiten) */ /* Lastenheft 1.63: „Mitglieder“ nur mit Nachwuchs und Rundmails (B-36) */
+  'Vorstand': {label:'Vorstand', tabs:['beitraege','lernen','mitglieder']}, /* Lastenheft 1.80: „Inhalte“ (Beiträge, Termine, Seiten) */ /* Lastenheft 1.63: „Mitglieder“ nur mit Nachwuchs und Rundmails (B-36) */
   'Autor': {label:'Redaktion', tabs:['beitraege','lernen']},
   /* E-01: nur lesen und lernen – keine Schreib- oder Bearbeitungsrechte */
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
@@ -1334,7 +1334,7 @@ const todo = k => {
   if (!S.user) return [0, ''];
   if (k === 'redaktion') return [S.queue.filter(q => q.kind !== 'einsatz').length, 'warten auf Freigabe'];
   if (k === 'meinsaetze') return [S.queue.filter(q => q.kind === 'einsatz').length, 'zu prüfen'];
-  if (k === 'beitraege') { const n = isRed() ? S.dropped.filter(d => d.q.by === S.user.name && d.q.kind !== 'einsatz').length : 0; return [n, 'zurück an dich']; }
+  if (k === 'beitraege') { const n = isEinr() ? S.dropped.filter(d => d.q.by === S.user.name && d.q.kind !== 'einsatz').length : 0; return [n, 'zurück an dich']; }
   if (k === 'lernen') { const cur = lVisible()[0]; let n = cur && lState(S.user.name, cur.id) !== 'ok' ? 1 : 0;
     if (isKdt()) n += [curM(), nextM(curM())].filter(m => !S.topics.some(t => t.m === m && t.st === 'aktiv')).length; return [n, 'zu tun']; }
   if (k === 'system') return [['div', 'ig'].filter(x => S.iface[x].st !== 'ok').length, 'Hinweise'];
@@ -1530,7 +1530,7 @@ V.mitmachen = () => { const u = nextUebung(); return sec(`<h1>Mach mit!</h1>
   ${f('Dein Name', '<input name="name" required autocomplete="name" maxlength="80">')}
   ${f('Telefon oder E-Mail', '<input name="kontakt" required autocomplete="tel" maxlength="120">')}
   ${f('Interesse', '<select name="thema"><option>Aktiv im Einsatzdienst</option><option>Jugendfeuerwehr</option><option>Fördermitglied</option><option>Erst mal reinschnuppern</option><option>Brandschutzerziehung anfragen</option></select>')}
-  <p class="mini" style="font-size:14px">Du bist unter 16? Dann melde dich bitte gemeinsam mit einem Elternteil.</p>
+  <p class="mini" style="font-size:14px">Du bist unter 18? Dann melde dich bitte gemeinsam mit einem Elternteil.</p>
   <label class="chk"><input type="checkbox" name="ds" required><span class="ct">Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> gelesen.</span></label>
   <p class="err" id="e-kontakt"></p><button class="btn wl" type="submit">Ich bin interessiert</button></form>
   ${u ? `<div class="stat" style="font-size:17px;max-width:640px"><b>Oder komm einfach vorbei:</b> Nächster Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2. Ohne Anmeldung.</div>` : ''}
@@ -1598,6 +1598,8 @@ V.login = () => {
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
 const isRed = () => !!S.user && S.user.role === 'Autor';
+/* Lastenheft 1.80: Beiträge reichen Redaktion und Vorstand zur Freigabe ein; Seiten ändert der Vorstand direkt (isRed gilt nur für die Redaktion) */
+const isEinr = () => isRed() || isVor();
 const isVor = () => !!S.user && S.user.role === 'Vorstand';
 /* Lastenheft 1.46: Redaktion sieht und bearbeitet alle Beiträge (über die Freigabe), Einsatzberichte nur Kommandant und Admin */
 const canEdit = n => !!S.user;
@@ -1653,7 +1655,7 @@ function saveC(k, o, vals, x = {}) {
 const hEv = (k, o, act) => { hInit(k, o); hLog(k, o, act); };
 const changed = (k, a, b) => KINDS[k].f.filter(x => JSON.stringify(nz(a[x])) !== JSON.stringify(nz(b[x]))).map(x => FLAB[x] || x).filter((v, i, l) => l.indexOf(v) === i);
 const histHtml = (k, o) => {
-  const h = hInit(k, o), cur = sj(k, o), red = isRed(), may = k === 'e' ? !red : k === 'n' ? canEdit(o) : true;
+  const h = hInit(k, o), cur = sj(k, o), red = isEinr(), may = k === 'e' ? !red : k === 'n' ? canEdit(o) : true;
   const li = h.map((x, i) => { const prev = i ? JSON.parse(h[i - 1].snap) : null, now = JSON.parse(x.snap), ch = prev ? changed(k, prev, now) : [], last = i === h.length - 1;
     return `<li class="${last ? 'cur' : ''}"><div class="hrow"><span class="hdot" aria-hidden="true"></span><span><b>${esc(x.act)}</b>${x.n > 1 ? ` <span class="mini">(${x.n} Änderungen zusammengefasst)</span>` : ''}${last ? ' <span class="tag hnow">aktuell</span>' : ''}<span class="mini" style="display:block">${fmtTs(x.ts)} · ${esc(x.by)}${x.ok ? ' · freigegeben von ' + esc(x.ok) : ''}</span></span></div>
       ${ch.length ? `<span class="mini">Geändert: ${esc(ch.join(', '))}</span>` : ''}${x.note ? `<span class="hnote">„${esc(x.note)}“</span>` : ''}
@@ -1787,7 +1789,7 @@ V.redaktion = () => {
 const pdd = s => { const m = /^(\d\d)\.(\d\d)\./.exec(s || ''); return m ? +m[2] * 100 + +m[1] : 0; };
 const rowsAll = () => {
   const ns = S.lk === 'e' ? [] : S.news.filter(canEdit).map((n, i) => ({k:'n', o:n, y:n.y || 2026, key:(n.y || 2026) * 1e4 + (pdd(n.d) || 1300 - i), typ: n.cat === 'Übung' ? 'uebung' : 'bericht', lab: n.cat || 'Verein'}));
-  const es = isRed() || S.lk !== 'e' ? [] : S.einsaetze.map(e => ({k:'e', o:e, y:e.y, key:e.y * 1e4 + pdd(e.d), typ:'e', lab:'Einsatz · ' + ART[e.typ][0]}));
+  const es = isEinr() || S.lk !== 'e' ? [] : S.einsaetze.map(e => ({k:'e', o:e, y:e.y, key:e.y * 1e4 + pdd(e.d), typ:'e', lab:'Einsatz · ' + ART[e.typ][0]}));
   return ns.concat(es).sort((a, b) => b.key - a.key);
 };
 const rowMatch = (r, ohneSt) => { const F = S.flt, o = r.o, q = F.q.trim().toLowerCase();
@@ -1797,10 +1799,10 @@ const rowMatch = (r, ohneSt) => { const F = S.flt, o = r.o, q = F.q.trim().toLow
   return !q || [o.t, o.txt, (o.body || []).join(' '), o.by, o.cat, o.fz, o.d, r.y].join(' ').toLowerCase().includes(q); };
 /* B-18: Zeile der Arbeitsliste – Titelbild, Status-Farbe, „⋯“ klappt die Aktionen direkt darunter auf (kein Popup, N-15) */
 const kurzTs = ts => { const d = new Date(ts); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}. ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
-const zAkt = r => { const o = r.o, k = r.k, id = esc(o.id), key = k + ':' + o.id, may = k === 'n' ? canEdit(o) : !isRed(), plan = !!(o.ab && o.ab > Date.now()), live = !o.hid && !o.entw && !plan;
+const zAkt = r => { const o = r.o, k = r.k, id = esc(o.id), key = k + ':' + o.id, may = k === 'n' ? canEdit(o) : !isEinr(), plan = !!(o.ab && o.ab > Date.now()), live = !o.hid && !o.entw && !plan;
   const b = (act, txt, rot) => `<button class="btn o sm" data-act="${act}" data-k="${k}" data-id="${id}" style="color:${rot ? 'var(--rot-d)' : 'var(--ink)'}">${txt}</button>`;
   let h = b('open', 'Bearbeiten') + (live ? b(k === 'e' ? 'detail' : 'article', 'Ansehen') : k === 'n' ? b('article', 'Vorschau') : '');
-  if (k === 'n' && plan && !isRed()) h += b('z-sofort', 'Sofort veröffentlichen');
+  if (k === 'n' && plan && !isEinr()) h += b('z-sofort', 'Sofort veröffentlichen');
   if (k === 'n' && (plan || o.entw) && may) h += b('z-termin', 'Termin ändern');
   if (k === 'n' && plan && may) h += b('to-draft', 'Zurück in den Entwurf');
   h += b('z-verlauf', 'Verlauf');
@@ -1825,7 +1827,7 @@ const resHtml = () => { const hit = rowsAll().filter(r => rowMatch(r)), n = S.fl
 const ST_R = [['alle', 'Alle'], ['draft', 'Entwürfe'], ['wait', 'Wartet'], ['plan', 'Geplant'], ['on', 'Online'], ['off', 'Ausgeblendet']];
 const breitD = () => window.matchMedia('(min-width:1100px)').matches;
 /* B-18: Suche, Status-Reiter mit Anzahl, Art-Chips, weitere Filter */
-const listeKopf = () => { const red = isRed(), F = S.flt, all = rowsAll(), years = [...new Set(all.map(r => r.y))].sort((a, b) => b - a), z = {alle: 0};
+const listeKopf = () => { const red = isEinr(), F = S.flt, all = rowsAll(), years = [...new Set(all.map(r => r.y))].sort((a, b) => b - a), z = {alle: 0};
   all.filter(r => rowMatch(r, true)).forEach(r => { z.alle++; const c = stOf(r.k, r.o)[1]; z[c] = (z[c] || 0) + 1; });
   const types = S.lk === 'e' ? [] : [['alle','Alle'], ['uebung','Übungen'], ['bericht','Berichte']];
   return `<div class="isuch" role="search"><input type="search" id="q" value="${esc(F.q)}" aria-label="Suchen" placeholder="${S.lk === 'e' ? 'Suchen: Titel, Ort, Fahrzeug, Text' : 'Suchen: Titel, Text, Ort, Fahrzeug, Name'}" autocomplete="off" maxlength="80"></div>
@@ -1842,7 +1844,7 @@ const neuKnoepfe = () => S.lk === 'e' ? '' : `<div class="row2"><button class="b
 const listeTeil = () => `${S.lk === 'e' ? '<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Einsätze</h1><button class="btn" id="ne-fab" data-act="new" data-k="e">+ Einsatz</button></div>' : '<h1 style="font-size:40px">Inhalte</h1>' + inhSeg('beitraege')}${neuKnoepfe()}${listeKopf()}<div class="stack" id="ires" style="gap:10px">${resHtml()}</div>`;
 const splitHtml = (liste, rechts) => `<section class="band"><div class="wrap split"><aside class="split-liste">${liste}</aside><div class="split-ed stack">${rechts}</div></div></section>`;
 V.beitraege = () => { S.lk = 'n'; if (S.flt.typ === 'e') S.flt.typ = 'alle';
-  const red = isRed(), trash = S.trash.filter(x => x.k === 'n');
+  const red = isEinr(), trash = S.trash.filter(x => x.k === 'n');
   const inner = `<h1 style="font-size:40px">Inhalte</h1>${inhSeg('beitraege')}${neuKnoepfe()}
     <a class="btn o sm" href="#planung" id="to-plan" style="color:var(--ink);align-self:flex-start">Redaktionsplan</a>
     ${fuerDich()}${listeKopf()}
@@ -1904,7 +1906,7 @@ V.mtermin = () => { const t = S.tmed === 'neu' ? null : S.termine.find(x => x.id
   <p class="err" id="e-termin"></p><div class="row2"><button class="btn" type="submit">${t ? 'Speichern' : 'Termin anlegen'}</button><a class="btn o" href="#mtermine" style="color:var(--ink)">Abbrechen</a></div></form>`); };
 
 /* ---------- Editor für Beiträge und Einsatzberichte (B-19, D-09) ---------- */
-const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isRed();
+const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isEinr();
   return `<div class="card" id="aktionen"><h2 style="font-size:22px">Weitere Aktionen</h2>
     ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${k === 'n' && o.ab && o.ab > Date.now() && !o.hid && canEdit(o) ? `<button class="btn o sm" data-act="to-draft" data-id="${esc(o.id)}" style="color:var(--ink)">Zurück in den Entwurf</button>` : ''}${o.hid || o.entw || (o.ab && o.ab > Date.now()) ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
     <span class="mini">Ausgeblendet = nicht mehr öffentlich, bleibt aber erhalten. Jede Aktion lässt sich rückgängig machen.</span></div>
@@ -1947,7 +1949,7 @@ const planVals = fm => { let ab = 0; const now = Date.now();
     if (hv > isoDay(new Date(base + 60 * 864e5))) return {err: 'Hervorheben geht höchstens 60 Tage ab dem Erscheinen.'}; }
   return {ab, hv}; };
 const planInfo = q => (q.ab && q.ab > Date.now()) || q.hv ? `<p class="mini plan-info">${q.ab && q.ab > Date.now() ? `<b>Erscheint am ${fmtTs(q.ab)}</b> – bis dahin nicht öffentlich.` : ''}${q.hv ? ` Auf der Startseite hervorgehoben bis ${dmyIso(q.hv)}.` : ''}</p>` : '';
-const newsForm = (ed, pre) => { const red = isRed(), src = ed || pre, entw = !!(ed && ed.entw); if (entw) { pre = ed; ed = null; }
+const newsForm = (ed, pre) => { const red = isEinr(), src = ed || pre, entw = !!(ed && ed.entw); if (entw) { pre = ed; ed = null; }
   const cats = ['Verein','Übung','Ausbildung','Jugendfeuerwehr','Bürgertipp']; if (src && src.cat && !cats.includes(src.cat)) cats.unshift(src.cat);
   const btn = ed ? (red ? 'Änderung zur Freigabe einreichen' : 'Änderungen speichern') : (red ? 'Zur Freigabe einreichen' : 'Veröffentlichen');
   const planAm = ed && ed.ab && ed.ab > Date.now() ? fmtTs(ed.ab).replace(', ', ' um ') : '';
@@ -2147,7 +2149,7 @@ V.system = () => {
 const INV = {
   Mitglied: {zfa:'', los:'Öffne das aktuelle Monatsthema und mach den kurzen Test.', kann:['jeden Monat ein neues Lernthema anschauen – in etwa zehn Minuten, gern auch am Handy.', 'dein Wissen mit fünf kurzen Fragen testen. Ab vier richtigen hast du bestanden.', 'jederzeit sehen, welche Themen du schon gemacht hast. Deine Ergebnisse sehen nur du und die Kommandanten.']},
   Autor: {zfa:'empfohlen', los:'Schreib deinen ersten Beitrag, zum Beispiel über die letzte Übung.', kann:['Beiträge mit Fotos schreiben – über Übungen, Feste oder Lehrgänge. Ein Kommandant schaut drüber und stellt sie online.', 'Änderungen an Fahrzeugen, Chronik und Verein vorschlagen.', 'bei den monatlichen Lernthemen mitmachen.']},
-  Vorstand: {zfa:'empfohlen', los:'Schau unter „Inhalte“ → „Seiten“, ob Verein, Vorstandschaft und Chronik noch stimmen.', kann:['den Verein mit der Vorstandschaft, die Chronik und die Fahrzeuge auf der Website pflegen – deine Änderungen sind sofort online.', 'neue Fahrzeuge mit Foto vorstellen, etwa als „Neu im Fuhrpark“.', 'bei den monatlichen Lernthemen mitmachen.']},
+  Vorstand: {zfa:'empfohlen', los:'Schau unter „Inhalte“ → „Seiten“, ob Verein, Vorstandschaft und Chronik noch stimmen.', kann:['Beiträge mit Fotos schreiben – ein Kommandant schaut drüber und stellt sie online.', 'den Verein mit der Vorstandschaft, die Chronik und die Fahrzeuge auf der Website pflegen – deine Änderungen sind sofort online.', 'neue Fahrzeuge mit Foto vorstellen, etwa als „Neu im Fuhrpark“.', 'bei den monatlichen Lernthemen mitmachen.']},
   Freigeber: {zfa:'pflicht', los:'Schau in die Freigabe – dort wartet, was die Redaktion eingereicht hat.', kann:['Beiträge, Einsatzberichte und Änderungen freigeben. Wartet etwas, bekommst du eine kurze Mail.', 'selbst schreiben, Einsätze von Hand anlegen und alle Seiten pflegen.', 'Lernthemen mit dem Assistenten anlegen und im Lernstand sehen, welche Themen sich für den Übungsabend lohnen.']},
   Administrator: {zfa:'pflicht', los:'Schau im Bereich System auf die Ampel und die Prüfliste.', kann:['Mitglieder einladen, Rollen vergeben und Konten verwalten.', 'Inhalte freigeben, bearbeiten und nach Nachfrage löschen.', 'im Bereich System Zustand, Prüfliste und Backup im Blick behalten.']}};
 /* Lastenheft 1.49: Benutzername = E-Mail-Adresse */
@@ -2167,7 +2169,7 @@ const invMail = m => { const r = INV[m.r] || INV.Mitglied, von = S.user ? S.user
 const invBox = () => { const m = S.imail && S.members.find(x => x.m === S.imail && x.inv); return m ? `<div class="tip" style="background:#E8EEF7;padding:12px"><span style="font-size:15px"><b>Nur Demo:</b> So sieht die Einladungsmail an ${esc(m.n)} aus. Die echte Website verschickt sie beim Einladen und bei „Erneut senden“.</span></div>${invMail(m)}` : ''; };
 const cntR = r => S.members.filter(m => m.r === r && !m.inv && !m.off).length;
 /* B-02 (Lastenheft 1.55): Benutzerverwaltung nach Rollen – Kennzahlen, Zu tun, Gruppen, Rolle am Konto, Ziehen am Rechner */
-const RTXT_D = {Mitglied:'Lesen und lernen – die meisten Aktiven.', Autor:'Beiträge schreiben und einreichen, alle Beiträge bearbeiten (über die Freigabe), lernen.', Vorstand:'Verein, Chronik und Fahrzeuge pflegen, Rundmails schreiben, lernen.', Freigeber:'Freigeben, Mitglieder verwalten, Lernthemen anlegen, Seiten pflegen. 2-Faktor-Anmeldung ist Pflicht.', Administrator:'Alles, dazu System und Einstellungen.'};
+const RTXT_D = {Mitglied:'Lesen und lernen – die meisten Aktiven.', Autor:'Beiträge schreiben und einreichen, alle Beiträge bearbeiten (über die Freigabe), lernen.', Vorstand:'Beiträge schreiben und einreichen, Verein, Chronik und Fahrzeuge pflegen, Rundmails schreiben, lernen.', Freigeber:'Freigeben, Mitglieder verwalten, Lernthemen anlegen, Seiten pflegen. 2-Faktor-Anmeldung ist Pflicht.', Administrator:'Alles, dazu System und Einstellungen.'};
 const GR_D = [['Freigeber', 'Kommandanten'], ['Vorstand', 'Vorstand'], ['Autor', 'Redaktion'], ['Mitglied', 'Mitglieder']];
 const kz = n => String(n).split(/\s+/).slice(0, 2).map(x => x.charAt(0).toUpperCase()).join('');
 const mAsk = (m, i) => `<div class="stat warnbox stack" style="gap:8px;font-size:15px" id="moff-ask"><span><b>${esc(m.n)} deaktivieren?</b> Anmelden geht dann nicht mehr. Beiträge und Verlauf bleiben erhalten, Lernergebnisse werden gelöscht (E-11). Du kannst das Konto später wieder aktivieren.</span><div class="row2"><button class="btn sm" data-act="m-off-ok" data-i="${i}">Ja, deaktivieren</button><button class="btn o sm" data-act="m-off-no" style="color:var(--ink)">Abbrechen</button></div></div>`;
@@ -3062,7 +3064,7 @@ const sortE = () => S.einsaetze.sort((a, b) => ekey(b) - ekey(a));
 
 function alarm() {
   if (S.queue.some(q => q.kind === 'einsatz')) return;
-  if (!S.user || isRed()) loginAs('Freigeber');
+  if (!S.user || isEinr()) loginAs('Freigeber');
   if (S.iface.div.st === 'bad' || S.iface.div.man) { toast('DIVERA ist gestört – es kommt kein Entwurf. Lege den Einsatz bei Bedarf von Hand an.'); go('meinsaetze'); return; }
   const a = ALARME[S.alarmNr % ALARME.length]; S.alarmNr++;
   const t = roundNow(), ab = new Date(t.getTime() + 7200e3);
@@ -3132,7 +3134,7 @@ function dropQ(id, note) {
   done(q.kind === 'einsatz' ? 'Entwurf verworfen – nichts veröffentlicht' : 'Zur Überarbeitung zurückgeschickt', u); return true;
 }
 const openEd = (k, id, re) => { const o = id ? getC(k, id) : null; S.edWerte = null; S.edVerworfen = false;
-  if ((id && !o) || (k === 'e' && isRed()) || (k === 'n' && o && !canEdit(o))) return;
+  if ((id && !o) || (k === 'e' && isEinr()) || (k === 'n' && o && !canEdit(o))) return;
   S.ed = {k, id: id || null}; if (re !== undefined) S.ed.re = re; S.cdel = null;
   if (o) { S.ed.fremd = fremd(k, o); S.seen = S.seen || {}; S.seen[hk(k, id)] = Date.now(); }
   S.draft = o ? (k === 'n' ? nImgs(o) : (o.imgs || [])).slice() : (re !== undefined ? (S.dropped[re].q.imgs || []).slice() : []);
@@ -3287,7 +3289,7 @@ document.addEventListener('click', e => {
     case 'zmenu': S.zmenu = S.zmenu === b.dataset.wk ? null : b.dataset.wk; S.zdel = null; updRes(); break;
     case 'z-del': S.zdel = b.dataset.k + ':' + id; updRes(); break;
     case 'z-del-no': S.zdel = null; updRes(); break;
-    case 'z-sofort': { const n = getC('n', id); if (!n || isRed() || !(n.ab && n.ab > Date.now())) break; const u = snapAll();
+    case 'z-sofort': { const n = getC('n', id); if (!n || isEinr() || !(n.ab && n.ab > Date.now())) break; const u = snapAll();
       delete n.ab; n.pub = Date.now(); const d = new Date(); n.d = `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.`; n.y = d.getFullYear(); hEv('n', n, 'Sofort veröffentlicht (Termin vorgezogen)');
       S.zmenu = null; done('Veröffentlicht – der Termin wurde vorgezogen', u, ['n', n.id]); render({keep:true}); break; }
     case 'z-termin': S.zmenu = null; openEd('n', id); setTimeout(() => { const p = $('#plan'); if (p) p.scrollIntoView({block:'start'}); }, 60); break;
@@ -3298,7 +3300,7 @@ document.addEventListener('click', e => {
     case 'w-del-no': S.wdel = false; updRes(); break;
     case 'w-was': { const was = b.dataset.was, keys = Object.keys(S.wahl || {}); if (!keys.length) break; const u = snapAll(); let n = 0;
       keys.forEach(key => { const [k, ...r] = key.split(':'), c = getC(k, r.join(':')); if (!c) return;
-        if (was === 'hide' && (k === 'n' ? canEdit(c) : !isRed()) && !c.entw && !c.hid) { c.hid = true; hEv(k, c, 'Ausgeblendet'); n++; }
+        if (was === 'hide' && (k === 'n' ? canEdit(c) : !isEinr()) && !c.entw && !c.hid) { c.hid = true; hEv(k, c, 'Ausgeblendet'); n++; }
         if (was === 'draft' && k === 'n' && canEdit(c) && c.ab && c.ab > Date.now()) { c.entw = true; delete c.ab; delete c.pub; hEv(k, c, 'Zurück in den Entwurf genommen (ohne Termin)'); n++; }
         if (was === 'del' && (isAdm() || isKdt())) { const i = (k === 'e' ? S.einsaetze : S.news).indexOf(c); hEv(k, c, 'Gelöscht (Papierkorb, 30 Tage)');
           if (k === 'e') S.einsaetze = S.einsaetze.filter(x => x !== c); else S.news = S.news.filter(x => x !== c); S.trash.unshift({k, item:c, i}); n++; } });
@@ -3330,7 +3332,7 @@ document.addEventListener('click', e => {
     /* Inhalte: Übersicht und Editor */
     case 'open': openEd(b.dataset.k, id); break;
     case 'edit': openEd('n', id); break;
-    case 'new': if (b.dataset.k === 'e' && isRed()) break; openEd(b.dataset.k, null); setTimeout(() => { const t = $('#main form input:not([type=hidden])'); if (t) t.focus({preventScroll:true}); }, 30); break;
+    case 'new': if (b.dataset.k === 'e' && isEinr()) break; openEd(b.dataset.k, null); setTimeout(() => { const t = $('#main form input:not([type=hidden])'); if (t) t.focus({preventScroll:true}); }, 30); break;
     case 're-edit': openEd('n', null, +b.dataset.i); break;
     case 'edit-cancel': S.ed = null; S.draft = []; S.cdel = null; S.edWerte = null; S.edVerworfen = false; go(lkHome()); break;
     case 'flt': S.flt[b.dataset.f] = b.dataset.v; S.flt.n = 20; render({keep:true}); break;
@@ -3339,7 +3341,7 @@ document.addEventListener('click', e => {
     case 'draft-rm': S.draft.splice(+b.dataset.i, 1); $('#thumbs-post').innerHTML = thumbs(); break;
     case 'draft-first': { const k = S.draft.splice(+b.dataset.i, 1)[0]; S.draft.unshift(k); $('#thumbs-post').innerHTML = thumbs(); toast('Neues Titelbild gewählt'); break; }
     case 'h-show': { S.hOpen = b.dataset.key; render({keep:true}); setTimeout(() => { const v = document.querySelector('.vl'); if (v) { v.open = true; const d = v.querySelector('.hd'); if (d) d.open = true; v.scrollIntoView({block:'start'}); } }, 30); break; }
-    case 'hide': { const k = b.dataset.k, c = getC(k, id); if (!c || (k === 'n' ? !canEdit(c) : isRed())) break; const u = snapAll();
+    case 'hide': { const k = b.dataset.k, c = getC(k, id); if (!c || (k === 'n' ? !canEdit(c) : isEinr())) break; const u = snapAll();
       c.hid = !c.hid; hEv(k, c, c.hid ? 'Ausgeblendet' : 'Wieder eingeblendet');
       done(c.hid ? 'Ausgeblendet – nicht mehr öffentlich sichtbar' : 'Wieder eingeblendet – jetzt öffentlich', u, [k, c.id]); render({keep:true}); break; }
     case 'c-del': if (!(isAdm() || isKdt())) break; S.cdel = b.dataset.k + id; render({keep:true}); break;
@@ -3356,8 +3358,8 @@ document.addEventListener('click', e => {
       done('Wiederhergestellt', u, [x.k, x.item.id]); render({keep:true}); break; }
     case 'h-restore': { const k = b.dataset.k, o = getC(k, id), hh = S.hist[hk(k, id)], x = hh && hh[+b.dataset.i]; if (!o || !x) break;
       const vals = JSON.parse(x.snap); S.hOpen = hk(k, id);
-      if (k === 'e' && isRed()) break;
-      if (isRed()) { if (!rateOk()) break; const u = snapAll(); S.queue = S.queue.filter(q => !(q.kind === 'change' && q.k === k && String(q.tid) === String(o.id) && q.by === S.user.name)); S.queue.push({kind:'change', id:'c' + (S.nid++), k, tid:o.id, vals, note:'Fassung vom ' + fmtTs(x.ts) + ' wiederherstellen', von:von(), by:S.user.name}); done('Zur Freigabe eingereicht', u); render({keep:true}); break; }
+      if (k === 'e' && isEinr()) break;
+      if (k === 'n' ? isEinr() : isRed()) { if (!rateOk()) break; const u = snapAll(); S.queue = S.queue.filter(q => !(q.kind === 'change' && q.k === k && String(q.tid) === String(o.id) && q.by === S.user.name)); S.queue.push({kind:'change', id:'c' + (S.nid++), k, tid:o.id, vals, note:'Fassung vom ' + fmtTs(x.ts) + ' wiederherstellen', von:von(), by:S.user.name}); done('Zur Freigabe eingereicht', u); render({keep:true}); break; }
       const u = snapAll(); if (!saveC(k, o, vals, {act:'Fassung vom ' + fmtTs(x.ts) + ' wiederhergestellt'})) break;
       if (S.ed && S.ed.id === o.id) S.draft = (k === 'n' ? nImgs(o) : (o.imgs || [])).slice();
       done('Fassung wiederhergestellt – jetzt online', u, [k, o.id]); render({keep:true}); break; }
@@ -3502,11 +3504,11 @@ document.addEventListener('click', e => {
     case 'alarm': sheet(false); alarm(); break;
     case 'demo-publish': { sheet(false); const q = S.queue.find(x => x.kind === 'einsatz'); if (q) { if (route() !== 'meinsaetze') go('meinsaetze'); setTimeout(() => { q.ok = true; publish(q.id, true); go('start'); }, 50); } break; }
     case 'demo-result': sheet(false); go('start'); setTimeout(() => { const el = document.querySelector('.li.neu') || document.querySelector('.list'); if (el) el.scrollIntoView({block:'center'}); }, 60); break;
-    case 'demo-freigabe': sheet(false); if (!S.user || isRed()) loginAs('Freigeber'); go(isAdm() || isKdt() ? 'redaktion' : 'beitraege'); break;
+    case 'demo-freigabe': sheet(false); if (!S.user || isEinr()) loginAs('Freigeber'); go(isAdm() || isKdt() ? 'redaktion' : 'beitraege'); break;
     case 'demo-submit': { sheet(false); const mia = S.members.find(m => m.n === 'Mia Muster');
       S.queue.push({kind:'news', id:'n' + (S.nid++), cat:'Übung', t:'Übungsabend: Löschangriff aus dem Hydranten', txt:'[Bericht folgt: Wer war dabei, was wurde geübt?]', von:mia.n + ' (Redaktion)', by:mia.n, ig:true, imgs:[]});
       loginAs('Freigeber'); push('Neuer Beitrag von Mia Muster wartet auf Freigabe'); go('redaktion'); break; }
-    case 'demo-manual': sheet(false); if (!S.user || isRed()) loginAs('Freigeber'); openEd('e', null); break;
+    case 'demo-manual': sheet(false); if (!S.user || isEinr()) loginAs('Freigeber'); openEd('e', null); break;
     case 'demo-mail': sheet(false); S.mview = null; go('postfach'); break;
     case 'demo-remind': { sheet(false); if (!S.queue.length) { toast('Nichts offen – keine Erinnerung'); break; }
       const m = {id:'m' + (S.nid++), at:Date.now(), typ:'erinnerung', qs:S.queue.map(qCopy)}; S.mails.unshift(m); S.mview = m.id;
@@ -3607,7 +3609,7 @@ document.addEventListener('submit', e => {
         if (sj('n', n) === sj('n', {...n, ...editVals(v, n)}) && !planNeu) { toast('Keine Änderung – nichts gespeichert'); return; }
         if (!rateOk()) return;
         const u = snapAll();
-        if (isRed()) {
+        if (isEinr()) {
           const item = {kind:'news', id:'n' + (S.nid++), of, ...v, note, von: von(), by: S.user.name, ig:false};
           S.queue = S.queue.filter(q => q.of !== of); S.queue.push(item);
           done('Änderung zur Freigabe eingereicht', u, null, ['q', item.id]);
@@ -3620,13 +3622,13 @@ document.addEventListener('submit', e => {
       const item = {kind:'news', id:'n' + (S.nid++), cat: v.cat, t: v.t, txt: v.txt, von: von(), by: S.user.name, ig: fm.elements.ig.checked, imgs: v.imgs, alt: v.alt, ab: v.ab, hv: v.hv};
       if (S.ed && S.ed.re !== undefined && S.dropped[S.ed.re]) S.dropped.splice(S.ed.re, 1);
       S.draft = []; S.ed = null; S.queue.push(item);
-      if (isRed()) done('Zur Freigabe eingereicht' + (item.ab ? ' – erscheint nach der Freigabe am ' + fmtTs(item.ab) : ''), u, null, ['q', item.id]);
+      if (isEinr()) done('Zur Freigabe eingereicht' + (item.ab ? ' – erscheint nach der Freigabe am ' + fmtTs(item.ab) : ''), u, null, ['q', item.id]);
       else { item.ok = true; publish(item.id, true, true, u); }
       go(lkHome()); window.scrollTo(0, 0);
       break;
     }
     case 'f-einsatz': {
-      if (isRed() || !check(fm, 'e-einsatz')) return;
+      if (isEinr() || !check(fm, 'e-einsatz')) return;
       const err = $('#e-einsatz'), dt = val(fm, 'dt'), [hh, mm] = val(fm, 'zt').split(':').map(Number);
       const mins = Math.min(23 * 60 + 45, Math.round((hh * 60 + mm) / 15) * 15), z = p2(Math.floor(mins / 60)) + ':' + p2(mins % 60);
       const al = new Date(dt + 'T' + z + ':00');
