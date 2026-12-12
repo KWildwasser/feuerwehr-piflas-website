@@ -118,7 +118,7 @@ async def main():
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(250)
             bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), b = getComputedStyle(e, '::before'), af = getComputedStyle(e, '::after'), rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
               const p = e.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p), inhalt = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight), ili = pr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
-              return {txt: e.textContent.trim().slice(0, 22), fb: e.classList.contains('fb'), links: !e.classList.contains('rv') && (e.classList.contains('fb') || (b.left === '0px' && b.transform === 'none')), h: Math.round(r.height), w: parseFloat(b.width), bh: parseFloat(b.height), svg: b.backgroundImage.includes('svg'), tr: b.transform,
+              return {txt: e.textContent.trim().slice(0, 22), fb: e.classList.contains('fb'), links: !e.classList.contains('rv') && (e.classList.contains('fb') || (b.left === '0px' && b.transform === 'none')), h: Math.round(r.height), w: parseFloat(b.width), bh: parseFloat(b.height), svg: e.classList.contains('fb') ? b.backgroundImage.includes('svg') : /svg/.test(b.maskImage || b.webkitMaskImage || ''), tr: b.transform,
                       links: r.left, viertel: ili + (inhalt - ili) / 4, pad: parseFloat(getComputedStyle(e).paddingLeft), rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, karte: !!e.closest('form.card'), ende: e.closest('form.card') ? Math.min(document.documentElement.clientWidth, e.closest('form.card').getBoundingClientRect().right + 24) : document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
             vw = await pg.evaluate('document.documentElement.clientWidth')
             rec(len(bl) >= 2 and len({x['h'] for x in bl}) == 1 and bl[0]['h'] == 48, f'[{vname}] N-14: alle Balken-Elemente einer Seite gleich hoch (48 px)', str([x['h'] for x in bl]))
@@ -130,6 +130,25 @@ async def main():
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
             nf = [x for x in bl if not x['fb']]
             rec(nf and all(abs(x['links'] - x['viertel']) <= 2 or (x['links'] < x['viertel'] and abs(x['textR'] - (x['vw'] - 16)) <= 2) for x in nf), f'[{vname}] N-14: Fransen bei einem Viertel der Inhaltsbreite (sonst Text 16 px vor dem Rand)', str([(x['txt'], round(x['links']), round(x['viertel']), round(x['textR'])) for x in nf]))
+            # F-11/N-14 (1.77): „Mitmachen“ mit Glut + Lichtreflex, keine Naht zwischen Fransen und Balken
+            MM = """(sel => { const l = document.querySelector(sel); if (!l || !l.getClientRects().length) return null; const b = getComputedStyle(l, '::before'), a = getComputedStyle(l, '::after'), an = l.getAnimations().filter(x => x.animationName), r = l.getBoundingClientRect();
+              return {maske: /svg/.test(b.maskImage || b.webkitMaskImage || ''), filter: b.filter === 'none' && a.filter === 'none', farbe: b.backgroundColor === a.backgroundColor, skew: a.transform, namen: an.map(x => x.animationName), it: an.filter(x => x.animationName === 'ff-ruhe').map(x => x.effect.getTiming().iterations),
+                t: (an.find(x => x.animationName === 'ff-ruhe') || {}).currentTime || 0, glow: getComputedStyle(l).filter, gh: getComputedStyle(l).getPropertyValue('--ff-gh'), box: [r.left, r.top, r.width, r.height]}; })"""
+            m0 = await pg.evaluate(MM, '.hero .hrow .btn.wl')
+            rec(m0 and m0['maske'] and m0['filter'] and m0['farbe'] and m0['skew'] == 'none', f'[{vname}] N-14 (1.77): Fransen als Maske, Balken unverzerrt, gleiche Farbe, kein Filter je Teil (keine Naht)', str(m0))
+            rec(m0 and m0['it'] == [3], f'[{vname}] F-11 (1.77): „Mitmachen“ in Ruhe mit Glut + Lichtreflex, höchstens 3×', str(m0 and m0['it']))
+            await pg.hover('.hero .hrow .btn.wl'); await pg.wait_for_timeout(120)
+            m1 = await pg.evaluate(MM, '.hero .hrow .btn.wl')
+            rec('ff-licht' in m1['namen'] and m1['t'] >= m0['t'] and 'drop-shadow' in m1['glow'] and all(abs(x - y) < .5 for x, y in zip(m0['box'], m1['box'])), f'[{vname}] F-11 (1.77): Darüberfahren – Knopf glüht, Licht einmal schnell, kein Layout-Springen, Ruhe startet nicht neu', str(m1))
+            await pg.mouse.move(2, 2)
+            km = await pg.evaluate(MM, '.top .mitm' if not mobile else '#dr-mit')
+            if mobile and km is None:
+                await pg.click('[data-act=menu-open]'); await pg.wait_for_timeout(350); km = await pg.evaluate(MM, '#dr-mit'); await pg.click('#drawer [data-act=menu-close]'); await pg.wait_for_timeout(300)
+            rec(km and km['it'] == [3], f'[{vname}] F-11 (1.77): „Mitmachen“ im Kopf bzw. Menü mit Glut + Lichtreflex', str(km))
+            await pg.emulate_media(reduced_motion='reduce'); await pg.wait_for_timeout(80)
+            r0 = await pg.evaluate(MM, '.hero .hrow .btn.wl'); await pg.hover('.hero .hrow .btn.wl'); await pg.wait_for_timeout(80); r1 = await pg.evaluate(MM, '.hero .hrow .btn.wl')
+            rec(not r0['namen'] and not r1['namen'] and r1['gh'] != r0['gh'] and r1['skew'] == 'none', f'[{vname}] F-11 (1.77): „Bewegung reduzieren“ – nur Farbwechsel', str([r0['namen'], r1['namen'], r0['gh'], r1['gh']]))
+            await pg.emulate_media(reduced_motion='no-preference'); await pg.mouse.move(2, 2)
             nb = await pg.evaluate("[...document.querySelectorAll('.jubchip, .tag.hl, .jahre-rahmen')].filter(e => getComputedStyle(e, '::before').backgroundImage.includes('svg')).length")
             rec(nb == 0, f'[{vname}] N-14: Balken nur für Buttons (Festjahr, Jahreszahlen, Etiketten ohne Balken)', nb)
             if vname in ('360', '390'):

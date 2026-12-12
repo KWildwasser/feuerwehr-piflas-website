@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.76 · Demo v51 · `test_app.py` (980 Prüfungen) und `test_security.py` (78 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.77 · Demo v52 · `test_app.py` (1000 Prüfungen) und `test_security.py` (78 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -123,7 +123,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-08 | Muss | Verein & Chronik: Vorstandschaft, Mitgliedschaft und Chronik ab Gründu… | 1× direkt, z. B. „F-08: Vorstandschaft mit allen Ämtern laut Satzung § 8“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-09 | Muss | Partnerfeuerwehren: Eigene Seite. Je Wehr (Ergolding, Oberglaim) eine … | Bereich „Navigation“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-10 | Muss | Bürgerinfos, Fördermitglied, Impressum/Datenschutz: Siehe 2.7, 2.8 und… | „Recht/Impressum enthält …“, „Recht/Datenschutz enthält …“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-11 | Muss | Navigation: Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 ste… | 6× direkt, z. B. „[1280] F-11: Anmelden am Rechner ganz rechts im Kopf“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-11 | Muss | Navigation: Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 ste… | 10× direkt, z. B. „[vname] F-11 (1.77): „Mitmachen“ in Ruhe mit Glut + Lic“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-12 | Muss | Fußzeile: Adresse, E-Mail, Telefon (nicht ständig besetzt), Impressum,… | 1× direkt, z. B. „F-12: Telefon mit Hinweis „nicht ständig besetzt““ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-13 | Soll | Archiv: Ausgewählte alte Einsatzberichte aus Joomla übernehmen, alte A… | – (Soll, Joomla-Umzug) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-14 | Kann | Suche: Volltextsuche. | – (Kann) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -175,7 +175,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-11 | Muss | Tests | Diese Liste | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-14 | Muss | Balken-Grafik | 12× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-14 | Muss | Balken-Grafik | 13× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-15 | Muss | Anmeldeseite | 8× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
