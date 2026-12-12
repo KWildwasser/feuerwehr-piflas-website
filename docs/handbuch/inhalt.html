@@ -347,6 +347,7 @@
 <li><b>Prüfen:</b> Der Bestand ist gleich geblieben (markierte Beispiele kommen dazu), die Prüfliste ist grün.</li>
 </ol>
 <div class="box"><b>Umzug auf www.feuerwehr-piflas.de</b><br>Die Testseite wird zur echten Website – nichts wird neu aufgebaut. Der Hoster lässt www auf diese Installation zeigen, die gespeicherten Adressen werden von neu. auf www umgeschrieben, neu. leitet auf www weiter. Danach: Bestand vergleichen, Stichproben (Beitrag mit Foto, Einsatzbericht, Lernthema), Anmelden mit 2-Faktor, Test-Mail. Die bisherige Website bleibt mit Backup bestehen, bis alles abgenommen ist. Den Umzug übernimmt die Technik zusammen mit einem Admin (Lastenheft A-13).</div>
+<div class="box"><b>Beim Start: „Auffindbar für Suchmaschinen“ einschalten</b><br>In der Testphase sperrt die Website Google und andere Suchmaschinen aus. Beim offiziellen Start: WordPress-Backend → Werkzeuge → <b>Feuerwehr Piflas</b> → „Auffindbar für Suchmaschinen“ → Haken setzen → <b>Speichern</b>. Damit gilt alles zusammen: Suchmaschinen dürfen die Seiten aufnehmen, es gibt ein Verzeichnis aller Seiten (Sitemap), jede Seite bekommt eine kurze Beschreibung und ein Vorschaubild – das sieht man z. B., wenn jemand einen Link in WhatsApp teilt. Der Mitgliederbereich und Beispiele bleiben gesperrt. Die Prüfliste zeigt danach „Auffindbar für Suchmaschinen eingeschaltet“ grün. Haken wieder weg = alles wie vorher.</div>
 <h3>10.5 E-Mails: ansehen, testen, Texte ändern</h3>
 <p>Alle Mails der Website haben dasselbe Design wie die Einladung. Unter <b>„System“ → „E-Mails“</b> steht jede Mail-Art – Einladung, Lernen, Freigabe, Test-Mail und Mitmach-Anfrage. Bei jeder: <b>„Vorschau“</b>, <b>„Test-Mail an mich“</b> und <b>„Texte bearbeiten“</b> (Betreff, Einleitung, Hinweis; Platzhalter wie {vorname} setzt die Website ein). <b>„Standardtexte“</b> stellt den Ausgangstext wieder her. Darunter schaltest du die tägliche Erinnerung an offene Freigaben ein oder aus und stellst die Uhrzeit ein.</p>
 <h3>10.6 Postausgang: Welche Mails sind rausgegangen?</h3>
@@ -372,6 +373,15 @@
 <li><b>Fertig:</b> Die Website prüft den Schlüssel bei GitHub. Passt etwas nicht, steht dort in Klartext, was zu ändern ist. Danach zeigt die Prüfliste „Feedback-Knopf: aktiv“.</li>
 </ol>
 <p class="note">Der Schlüssel wird nach dem Speichern nie wieder angezeigt – nur „endet auf …“. Mit „Ersetzen“ trägst du einen neuen ein, mit „Entfernen“ schaltest du den Knopf ab. Bildschirmfotos sehen nur Admins und Kommandanten; nach 90 Tagen löscht die Website sie. <b>Vor dem Umzug auf www den Schlüssel entfernen</b> (Kapitel 10.4).</p>
+<h3>10.9 Schnelle Website: Seiten-Cache und Fotos</h3>
+<p>Die Website merkt sich fertige Seiten für Besucherinnen und Besucher <b>ohne Anmeldung</b> (Seiten-Cache). Dann kommen die Seiten viel schneller. Fotos gehen in einem kleineren Format raus (WebP), wenn der Browser es kann – sonst wie bisher als JPG. Du musst dafür nichts tun.</p>
+<ul>
+<li><b>Angemeldet</b> siehst du immer den aktuellen Stand.</li>
+<li><b>Jede Änderung</b> (Beitrag, Foto, Seite, Menü, Einstellung) leert den Cache sofort. Spätestens nach einer Stunde ist ohnehin alles neu.</li>
+<li><b>Sieht ein Gast trotzdem etwas Altes?</b> WordPress-Backend → Werkzeuge → <b>Feuerwehr Piflas</b> → „Seiten-Cache für Gäste“ → <b>„Cache jetzt leeren“</b>.</li>
+<li>Unter „Stand“ steht, ob der Webserver die Seiten selbst ausliefert (am schnellsten) oder PHP (langsamer, aber sicher). Unter „Bilder“ steht, ob alle Fotos eine WebP-Kopie haben. Ältere Fotos holt die Website stündlich nach.</li>
+<li>Bei Problemen den Haken bei „Seiten-Cache einschalten“ entfernen und speichern. Dann läuft alles wie vorher.</li>
+</ul>
 <h2>11. Regelmäßige Aufgaben und Notfall <span class="r ad">Admin</span></h2>
 <h3>11.1 Monatlich und jährlich</h3>
 <table><thead><tr><th>Wann</th><th>Was</th><th>Dauer</th></tr></thead><tbody>
