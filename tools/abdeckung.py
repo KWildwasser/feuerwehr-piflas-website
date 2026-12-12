@@ -63,4 +63,10 @@ out+=['',f'**Summe:** {len(desc)} Anforderungen. {cnt[0]} prüft die Demo, {cnt[
 '- **Anmeldung (B-01, B-05, B-08):** keine Meldung verrät, ob es ein Konto gibt; Sperre nach 5 Fehlversuchen, auch beim 2-Faktor-Code; „Passwort vergessen“ antwortet immer gleich; Austritt deaktiviert statt löscht, Beiträge bleiben; eigenes Konto und zweiter Admin geschützt.',
 '- **Ausfall (D-08, A-10, A-11, I-01):** beide Schnittstellen gestört – öffentliche Seiten laufen ohne Fehlermeldung; geänderte DIVERA-Antwort übernimmt nichts; Doppelklick und doppeltes Absenden erzeugen nichts doppelt; 60 wilde Adressen; 1.000 Beiträge.',
 '','**In WordPress zusätzlich:** Nonce je Formular, `current_user_can()` je Aktion, PHPCS mit WordPress-Sicherheitsregeln (Escaping, Sanitizing), Security-Header-Scan, Login-Drosselung auf dem Server, Backup-Wiederherstellung auf der Testseite.']
+_d=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+_n=[len(json.load(open(os.path.join(_d, 'demo', f), encoding='utf-8'))) for f in ('test_results.json', 'security_results.json')]
+_ix=os.path.join(_d, 'index.html')
+_t=open(_ix, encoding='utf-8').read()
+_t2=re.sub(r'<!--PRUEF-->.*?<!--/PRUEF-->', '<!--PRUEF-->%d Demo-Prüfungen plus %d Sicherheits- und Ausfalltests<!--/PRUEF-->' % tuple(_n), _t)
+if _t2!=_t: open(_ix, 'w', encoding='utf-8').write(_t2)  # Projektseite: Zahlen kommen aus den Testergebnissen
 open('demo/ABDECKUNG.md','w').write('\n'.join(out)+'\n'); print(cnt)

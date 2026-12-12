@@ -42,7 +42,7 @@ pip install playwright pillow markdown pypdf && python -m playwright install chr
 cd docs/demo
 python build.py        # baut index.html aus app-src.html und ../assets
 python test_app.py     # 747 Prüfungen, Exit-Code 1 bei Fehlern
-python test_security.py  # 68 Sicherheits- und Ausfallprüfungen
+python test_security.py  # Sicherheits- und Ausfallprüfungen
 ```
 
 Bei jedem Push prüft GitHub Actions die Demo automatisch ([Workflow](.github/workflows/demo-tests.yml)). Reihenfolge bei Änderungen: Lastenheft (ID) → Demo → Prüfung → Handbuch → PDFs.
