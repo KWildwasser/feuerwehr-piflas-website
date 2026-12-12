@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.84 · Demo v57 · `test_app.py` (1038 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.85 · Demo v58 · `test_app.py` (1038 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -66,6 +66,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 8× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 | Muss | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, Wunsch aus der Rückm… | 6× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85): im Beitrag Pille „✎ Bearbeiten“ für alle, “ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -125,7 +126,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-08 | Muss | Verein & Chronik: Vorstandschaft, Mitgliedschaft und Chronik ab Gründu… | 1× direkt, z. B. „F-08: Vorstandschaft mit allen Ämtern laut Satzung § 8“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-09 | Muss | Partnerfeuerwehren: Eigene Seite. Je Wehr (Ergolding, Oberglaim) eine … | Bereich „Navigation“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-10 | Muss | Bürgerinfos, Fördermitglied, Impressum/Datenschutz: Siehe 2.7, 2.8 und… | „Recht/Impressum enthält …“, „Recht/Datenschutz enthält …“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-11 | Muss | Navigation: Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 ste… | 11× direkt, z. B. „[vname] F-11 (1.79): Kopf bleibt beim Scrollen oben“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-11 | Muss | Navigation: Kopf mit Logo und Menü, ohne Notruf-Button (Notruf 112 ste… | 11× direkt, z. B. „[vname] F-11 (1.85): Kopf bleibt beim Scrollen oben, de“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-12 | Muss | Fußzeile: Adresse, E-Mail, Telefon (nicht ständig besetzt), Impressum,… | 1× direkt, z. B. „F-12: Telefon mit Hinweis „nicht ständig besetzt““ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-13 | Soll | Archiv: Ausgewählte alte Einsatzberichte aus Joomla übernehmen, alte A… | – (Soll, Joomla-Umzug) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-14 | Kann | Suche: Volltextsuche. | – (Kann) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
@@ -198,7 +199,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 191 Anforderungen. 162 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 192 Anforderungen. 163 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

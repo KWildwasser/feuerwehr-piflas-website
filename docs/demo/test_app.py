@@ -130,11 +130,11 @@ async def main():
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
             nf = [x for x in bl if not x['fb']]
             rec(nf and all(abs(x['links'] - x['viertel']) <= 2 or (x['links'] < x['viertel'] and abs(x['textR'] - (x['vw'] - 16)) <= 2) for x in nf), f'[{vname}] N-14: Fransen bei einem Viertel der Inhaltsbreite (sonst Text 16 px vor dem Rand)', str([(x['txt'], round(x['links']), round(x['viertel']), round(x['textR'])) for x in nf]))
-            # F-11 (1.79): am Rechner bleibt der Kopf beim Scrollen oben
-            if not mobile:
-                await pg.evaluate('window.scrollTo(0, 600)'); await pg.wait_for_timeout(120)
-                tt = await pg.evaluate("(() => { const r = document.querySelector('.top').parentElement.getBoundingClientRect(); return [Math.round(r.top), scrollY]; })()")
-                rec(tt[1] > 300 and tt[0] == 0, f'[{vname}] F-11 (1.79): Kopf bleibt beim Scrollen oben', str(tt)); await pg.evaluate('window.scrollTo(0, 0)')
+            # F-11 (1.79, 1.85): am Rechner und am Handy bleibt der Kopf beim Scrollen oben, der Jubiläumsstreifen scrollt weg
+            await pg.mouse.move(2, 2)  # Zeiger aus dem Inhalt, sonst steht er nach dem Scrollen über einem Knopf (Hover)
+            await pg.evaluate('window.scrollTo(0, 600)'); await pg.wait_for_timeout(120)
+            tt = await pg.evaluate("(() => { const r = document.querySelector('.top').getBoundingClientRect(), j = document.querySelector('#jubstrip'); return [Math.round(r.top), scrollY, j ? Math.round(j.getBoundingClientRect().bottom) : -1]; })()")
+            rec(tt[1] > 300 and tt[0] == 0 and tt[2] <= 0, f'[{vname}] F-11 (1.85): Kopf bleibt beim Scrollen oben, der Jubiläumsstreifen scrollt weg', str(tt)); await pg.evaluate('window.scrollTo(0, 0)')
             # F-11/N-14 (1.77): „Mitmachen“ mit Glut + Lichtreflex, keine Naht zwischen Fransen und Balken
             MM = """(sel => { const l = document.querySelector(sel); if (!l || !l.getClientRects().length) return null; const b = getComputedStyle(l, '::before'), a = getComputedStyle(l, '::after'), an = l.getAnimations().filter(x => x.animationName), r = l.getBoundingClientRect();
               return {maske: /svg/.test(b.maskImage || b.webkitMaskImage || ''), filter: b.filter === 'none' && a.filter === 'none', farbe: b.backgroundColor === a.backgroundColor, skew: a.transform, namen: an.map(x => x.animationName), it: an.filter(x => x.animationName === 'ff-ruhe').map(x => x.effect.getTiming().iterations),
@@ -935,6 +935,8 @@ async def main():
             pb = await pg.evaluate("(() => { const p = document.querySelector('main .pb'); if (!p) return null; const r = p.getBoundingClientRect(); return [Math.round(r.width / r.height * 100) / 100, p.querySelectorAll('.pb-bars i').length, !!p.querySelector('h1'), p.querySelector('.pb-kat').textContent, p.querySelector('.pb-wer').textContent, innerWidth]; })()")
             soll = 1.78 if pb and pb[5] >= 900 else 0.8
             rec(pb and abs(pb[0] - soll) < 0.03 and pb[1] == 3 and pb[2] and 'Feuerwehr Piflas' in pb[4], 'F-15 (1.59): Foto-Bühne mit Balken je Foto, Logo, Datum, Kategorie und Titel im Bild (16:9 am Rechner, 4:5 am Handy)', str(pb))
+            pl = await pg.evaluate("(() => { const b = document.querySelector('main #art-bearbeiten'); return b ? [b.textContent.trim(), Math.round(b.getBoundingClientRect().height), getComputedStyle(b).borderRadius] : null; })()")
+            rec(pl and pl[0] == '✎ Bearbeiten' and pl[1] >= 44 and pl[2].startswith('999'), 'B-46 (1.85): im Beitrag Pille „✎ Bearbeiten“ für alle, die ändern dürfen (hier Vorstand), Tippziel ≥ 44 px', str(pl))
             rec(await pg.locator('main .pb-t').count() == 3 and await pg.locator('main .pb-t.an').count() == 1 and '#' in await pg.inner_text('main .pb-tags'), 'F-15: Vorschaubilder („3 Fotos“), das gezeigte ist markiert, Kategorie als #Schlagwort')
             vw0, vh0 = await pg.evaluate('[innerWidth, innerHeight]')
             hoch_vorher = await pg.evaluate("document.querySelector('main .pb-bild').classList.contains('ganz')")

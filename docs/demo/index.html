@@ -56,7 +56,8 @@ button{cursor:pointer}
 
 /* Kopf */
 /* F-11 (1.79): am Rechner klebt der Rahmen des Kopfes, sonst bleibt nichts oben stehen */
-@media(min-width:960px){#chrome{position:sticky;top:0;z-index:40}}
+#chrome{display:contents}/* F-11 (1.85): am PC und am Handy klebt nur der Kopf, der Jubiläumsstreifen scrollt weg */
+.pill-bearb{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--rot);border-radius:999px;background:#fff;color:var(--rot);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}.pill-bearb:hover,.pill-bearb:focus-visible{background:var(--rot);color:#fff}
 .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:4px solid var(--rot);padding-top:var(--sat)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
 .top .logo{width:150px;height:41px}
@@ -667,7 +668,7 @@ ins{background:#DDF3E1;color:#14532D;text-decoration:underline;text-decoration-c
 .zakt{flex-basis:100%;padding:10px 6px 6px;border-top:1px solid var(--linie);margin-top:8px;cursor:default;display:flex;flex-direction:column;gap:10px}
 .zakt .row2{gap:8px;flex-wrap:wrap}
 .owahl{display:none;width:22px;height:22px;margin:0 8px 0 4px;accent-color:var(--ink)}
-.wahlleiste{position:sticky;top:8px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px}
+.wahlleiste{position:sticky;top:72px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:15px}
 .wahlleiste .lnk{color:#fff}
 .wahlleiste[hidden]{display:none!important}
 .wahlleiste .wx{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
@@ -1464,7 +1465,7 @@ V.aktuelles = () => {
   if (pq) a = {...pq, d:'Entwurf', body:[pq.txt], img:(pq.imgs || [])[0], ph:'Foto folgt', preview:true};
   const pn = !a && S.article && S.user && S.news.find(n => n.id === S.article);
   if (pn) a = {...pn, img: nImgs(pn)[0], preview:true, vtxt: pn.entw ? 'Das ist ein Entwurf – noch nicht eingereicht.' : pn.hid ? 'Der Beitrag ist ausgeblendet.' : 'Geplant: erscheint am ' + fmtTs(pn.ab) + '.'};
-  if (a) return sec(`<div class="row2"><button class="btn o sm" data-act="article-close" style="align-self:flex-start">← Alle Berichte</button>${S.user ? '<a class="btn o sm" href="#beitraege" style="color:var(--ink)">Zur Redaktion</a>' : ''}${S.user && !a.preview && S.news.includes(S.news.find(n => n.id === a.id)) && canEdit(a) ? `<button class="btn o sm" data-act="edit" data-id="${a.id}" style="color:var(--ink)">Bearbeiten</button>` : ''}</div>
+  if (a) return sec(`<div class="row2"><button class="btn o sm" data-act="article-close" style="align-self:flex-start">← Alle Berichte</button>${S.user ? '<a class="btn o sm" href="#beitraege" style="color:var(--ink)">Zur Redaktion</a>' : ''}${S.user && !a.preview && S.news.includes(S.news.find(n => n.id === a.id)) && PERM.schreib() ? `<button class="pill-bearb" id="art-bearbeiten" data-act="edit" data-id="${a.id}" aria-label="Beitrag bearbeiten"><span aria-hidden="true">✎</span> Bearbeiten</button>` : ''}</div>
     ${a.preview ? `<div class="stat" id="vorschau" style="font-size:16px"><b>Vorschau – noch nicht öffentlich.</b> ${a.vtxt ? esc(a.vtxt) : a.of ? 'Deine Änderung wartet auf die Freigabe durch den Kommandanten. Bis dahin bleibt die bisherige Fassung online.' : 'Dein Beitrag wartet auf die Freigabe durch den Kommandanten.'}</div>` : ''}
     ${aFotos(a).length ? pbHtml(aFotos(a), a.cat || 'Verein', a.t, a.d) : `<div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">${esc(a.ph || 'Foto folgt')}</div>
     <div><span class="tag t-news">${esc(a.cat || 'Verein')}</span> <span class="mini">${esc(a.d)}</span></div><h1 style="font-size:40px">${esc(a.t)}</h1>`}
