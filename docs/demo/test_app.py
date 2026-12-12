@@ -130,6 +130,11 @@ async def main():
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
             nf = [x for x in bl if not x['fb']]
             rec(nf and all(abs(x['links'] - x['viertel']) <= 2 or (x['links'] < x['viertel'] and abs(x['textR'] - (x['vw'] - 16)) <= 2) for x in nf), f'[{vname}] N-14: Fransen bei einem Viertel der Inhaltsbreite (sonst Text 16 px vor dem Rand)', str([(x['txt'], round(x['links']), round(x['viertel']), round(x['textR'])) for x in nf]))
+            # F-11 (1.79): am Rechner bleibt der Kopf beim Scrollen oben
+            if not mobile:
+                await pg.evaluate('window.scrollTo(0, 600)'); await pg.wait_for_timeout(120)
+                tt = await pg.evaluate("(() => { const r = document.querySelector('.top').parentElement.getBoundingClientRect(); return [Math.round(r.top), scrollY]; })()")
+                rec(tt[1] > 300 and tt[0] == 0, f'[{vname}] F-11 (1.79): Kopf bleibt beim Scrollen oben', str(tt)); await pg.evaluate('window.scrollTo(0, 0)')
             # F-11/N-14 (1.77): „Mitmachen“ mit Glut + Lichtreflex, keine Naht zwischen Fransen und Balken
             MM = """(sel => { const l = document.querySelector(sel); if (!l || !l.getClientRects().length) return null; const b = getComputedStyle(l, '::before'), a = getComputedStyle(l, '::after'), an = l.getAnimations().filter(x => x.animationName), r = l.getBoundingClientRect();
               return {maske: /svg/.test(b.maskImage || b.webkitMaskImage || ''), filter: b.filter === 'none' && a.filter === 'none', farbe: b.backgroundColor === a.backgroundColor, skew: a.transform, namen: an.map(x => x.animationName), it: an.filter(x => x.animationName === 'ff-ruhe').map(x => x.effect.getTiming().iterations),

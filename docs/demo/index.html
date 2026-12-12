@@ -55,6 +55,8 @@ button{cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 
 /* Kopf */
+/* F-11 (1.79): am Rechner klebt der Rahmen des Kopfes, sonst bleibt nichts oben stehen */
+@media(min-width:960px){#chrome{position:sticky;top:0;z-index:40}}
 .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:4px solid var(--rot);padding-top:var(--sat)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px}
 .top .logo{width:150px;height:41px}
