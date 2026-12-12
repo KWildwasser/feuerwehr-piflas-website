@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.86 · Demo v58 · `test_app.py` (1042 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.87 · Demo v59 · `test_app.py` (1088 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -66,7 +66,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 8× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 | Muss | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, Wunsch aus der Rückm… | 6× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85): im Beitrag Pille „✎ Bearbeiten“ für alle, “ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -178,9 +178,10 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-11 | Muss | Tests | Diese Liste | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-14 | Muss | Balken-Grafik | 13× direkt, z. B. „[vname] N-14: alle Balken-Elemente einer Seite gleich h“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-14 | Muss | Balken-Grafik | 14× direkt, z. B. „[vname] N-17/N-14: #r – Fransenbalken unverändert“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-15 | Muss | Anmeldeseite | 8× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-17 | Muss | Ecken und Listen (Stil 6 „Dezent + Magazin“) | 7× direkt, z. B. „[vname] N-17: #r – alle Ecken höchstens 4 px (außer Kre“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-03 | Muss | Beiträge zeitgesteuert veröffentlichen (B-29), auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
@@ -199,7 +200,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 192 Anforderungen. 163 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 193 Anforderungen. 164 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

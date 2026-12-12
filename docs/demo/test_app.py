@@ -26,7 +26,7 @@ TESTZEIT = datetime(2026, 11, 23, 12, 0)
 results = []
 def rec(ok, name, detail=''):
     results.append((ok, name, detail))
-    print(('PASS ' if ok else 'FAIL ') + name + (' – ' + detail if detail else ''))
+    print(('PASS ' if ok else 'FAIL ') + name + (' – ' + str(detail) if detail else ''))
 
 A11Y_JS = r'''() => {
   const out = [];
@@ -68,6 +68,36 @@ async def main():
                 rec(bool(h1.strip()), f'[{vname}] #{r} hat Überschrift', h1.strip()[:40])
                 hard = [x for x in a11y if not x.startswith('small-targets')]
                 rec(not hard, f'[{vname}] #{r} Barrierefreiheit-Basics', '; '.join(hard)[:300])
+            # ---------- N-17 (Lastenheft 1.87): Stil 6 – Listen randlos, sonst höchstens 4 px Ecken, Fransenbalken bleiben
+            if vname in ('390', '1280'):
+                n17_radien = """(() => { const aus = []; for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+                  const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+                  const e = ['borderTopLeftRadius','borderTopRightRadius','borderBottomRightRadius','borderBottomLeftRadius'].map(k => { const v = cs[k]; return v.endsWith('%') ? parseFloat(v) / 100 * Math.min(r.width, r.height) : (parseFloat(v) || 0); });
+                  if (Math.max(...e) <= 4.5) continue; if (Math.abs(r.width - r.height) <= 2 && e.every(x => x >= Math.min(r.width, r.height) / 2 - 1)) continue;
+                  aus.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + [...el.classList].slice(0, 2).join('.')) + ' ' + Math.round(Math.max(...e)) + 'px'); } return [...new Set(aus)].slice(0, 10); })()"""
+                n17_listen = """[...document.querySelectorAll('.nk > article, .tl > li, .list > *')].filter(e => e.getClientRects().length).map(el => { const c = getComputedStyle(el), u = getComputedStyle(el.parentElement);
+                  return [c.boxShadow === 'none' && (c.backgroundColor === 'rgba(0, 0, 0, 0)' || el.parentElement.classList.contains('list')), parseFloat(u.borderTopWidth) >= 1 && u.borderTopColor === 'rgb(31, 35, 40)' || /linear-gradient\\(rgb\\(31, 35, 40\\)/.test(u.backgroundImage)]; })"""
+                for r in ('start', 'jubilaeum', 'aktuelles', 'einsaetze', 'mitmachen'):
+                    await pg.evaluate(f"location.hash = '{r}'"); await pg.wait_for_timeout(120)
+                    zr = await pg.evaluate(n17_radien)
+                    rec(not zr, f'[{vname}] N-17: #{r} – alle Ecken höchstens 4 px (außer Kreise)', zr)
+                    li = await pg.evaluate(n17_listen)
+                    if r in ('jubilaeum', 'aktuelles', 'einsaetze'):
+                        rec(li and all(a and b for a, b in li), f'[{vname}] N-17: #{r} – Liste randlos (ohne Kasten und Schatten), oben eine Linie in Textfarbe', li[:3])
+                    bm = await pg.evaluate("[...document.querySelectorAll('.btn.wl:not(.fb), .btn.wr:not(.fb)')].filter(e => e.getClientRects().length).map(e => { const b = getComputedStyle(e, '::before'); return /svg/.test(b.maskImage || b.webkitMaskImage || b.backgroundImage || ''); })")
+                    rec(all(bm), f'[{vname}] N-17/N-14: #{r} – Fransenbalken unverändert', bm)
+                if vname == '1280':
+                    await pg.evaluate("location.hash = 'aktuelles'"); await pg.wait_for_timeout(120)
+                    sp = await pg.evaluate("[...document.querySelectorAll('.nk > article')].slice(0, 3).map(e => { const r = e.getBoundingClientRect(), i = e.querySelector('img, .ph').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.top), Math.round(i.height), getComputedStyle(e).borderLeftWidth]; })")
+                    rec(len(sp) == 3 and len({x[1] for x in sp}) == 1 and max(x[0] for x in sp) - min(x[0] for x in sp) <= 2 and len({x[2] for x in sp}) == 1 and all(x[3] == '1px' for x in sp), '[1280] N-17: Aktuelles – drei gleich breite Spalten, Bilder gleich hoch, feine Linien dazwischen', sp)
+                    await pg.focus('.nk > article .btn'); fo = await pg.evaluate("(() => { const c = getComputedStyle(document.activeElement); return [c.outlineStyle, parseFloat(c.outlineWidth)]; })()")
+                    rec(fo[0] != 'none' and fo[1] >= 2, '[1280] N-17: Tastaturfokus in der randlosen Liste deutlich sichtbar', fo)
+                await pg.goto(URL + '#login'); await pg.wait_for_timeout(150); await pg.click('#quick [data-role="Administrator"]'); await pg.wait_for_timeout(250)
+                for r in ('redaktion', 'beitraege', 'editor', 'meinsaetze', 'mitglieder', 'system', 'lernen', 'meinkonto', 'seiten'):
+                    await pg.evaluate(f"location.hash = '{r}'"); await pg.wait_for_timeout(150)
+                    zr = await pg.evaluate(n17_radien)
+                    rec(not zr, f'[{vname}] N-17: Mitgliederbereich #{r} – alle Ecken höchstens 4 px (außer Kreise)', zr)
+                await pg.evaluate("(() => { const d = window.__demo, S = d.state(); S.user = null; location.hash = 'start'; d.render(); })()"); await pg.wait_for_timeout(150)
                 soft = [x for x in a11y if x.startswith('small-targets')]
                 if soft: rec(False, f'[{vname}] #{r} Tippziele ≥44px', soft[0][:300])
                 if vname in ('390', '1280'):
@@ -332,7 +362,7 @@ async def main():
             cv = await pg.get_attribute('main [data-act=ncat] >> nth=2', 'data-v')
             await pg.click('main [data-act=ncat] >> nth=2'); await pg.wait_for_timeout(100)
             cats = await pg.eval_on_selector_all('main article .tag', 'els => els.map(e => e.innerText)')
-            rec(cats and all(c == cv for c in cats), 'Aktuelles: nach Kategorie filtern', cv + ' ' + str(cats[:3]))
+            rec(cats and all(c.casefold() == cv.casefold() for c in cats), 'Aktuelles: nach Kategorie filtern', cv + ' ' + str(cats[:3]))
             await pg.click('main [data-act=ncat][data-v="Alle"]'); await pg.wait_for_timeout(100)
             await pg.click('main article >> nth=1 >> [data-act=article]'); await pg.wait_for_timeout(100)
             rec('Dorffest' in await pg.inner_text('h1'), 'Weiterlesen öffnet Dorffest-Artikel')
@@ -936,7 +966,7 @@ async def main():
             soll = 1.78 if pb and pb[5] >= 900 else 0.8
             rec(pb and abs(pb[0] - soll) < 0.03 and pb[1] == 3 and pb[2] and 'Feuerwehr Piflas' in pb[4], 'F-15 (1.59): Foto-Bühne mit Balken je Foto, Logo, Datum, Kategorie und Titel im Bild (16:9 am Rechner, 4:5 am Handy)', str(pb))
             pl = await pg.evaluate("(() => { const b = document.querySelector('main #art-bearbeiten'); return b ? [b.textContent.trim(), Math.round(b.getBoundingClientRect().height), getComputedStyle(b).borderRadius] : null; })()")
-            rec(pl and pl[0] == '✎ Bearbeiten' and pl[1] >= 44 and pl[2].startswith('999'), 'B-46 (1.85): im Beitrag Pille „✎ Bearbeiten“ für alle, die ändern dürfen (hier Vorstand), Tippziel ≥ 44 px', str(pl))
+            rec(pl and pl[0] == '✎ Bearbeiten' and pl[1] >= 44 and pl[2] == '4px', 'B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für alle, die ändern dürfen (hier Vorstand), Tippziel ≥ 44 px', str(pl))
             rec(await pg.locator('main .pb-t').count() == 3 and await pg.locator('main .pb-t.an').count() == 1 and '#' in await pg.inner_text('main .pb-tags'), 'F-15: Vorschaubilder („3 Fotos“), das gezeigte ist markiert, Kategorie als #Schlagwort')
             vw0, vh0 = await pg.evaluate('[innerWidth, innerHeight]')
             hoch_vorher = await pg.evaluate("document.querySelector('main .pb-bild').classList.contains('ganz')")

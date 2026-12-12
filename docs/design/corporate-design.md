@@ -62,7 +62,7 @@ Kontraste nach WCAG 2.2 AA (N-02) werden in der Testsuite geprüft. Die Logo-Dat
 
 - **Mobile first** ab 360 px, Tippziele mindestens 44 px, keine seitlichen Scrollbalken, lange Wörter brechen um (N-03).
 - **Große Fotos** von Übungen und Vereinsleben als Blickfang. Keine erkennbaren Einsatzbetroffenen, Kennzeichen oder Adressen. Wo möglich ganz unterschiedliche Leute zeigen (N-13).
-- **Klare Karten** mit hellem Hintergrund, abgerundete Ecken, wenig Linien.
+- **Stil 6 „Dezent + Magazin“** (Lastenheft N-17, 12.12.2026): Listen wie Aktuelles, Einsätze und Festjahr randlos wie ein Magazin – keine Kästen, oben eine 1-px-Linie in Textfarbe, feine senkrechte Linien (#d0d7de) zwischen gleich breiten Spalten, Bilder 4:3. Alles andere hat einheitlich **4 px Ecken** (`--ffp-radius`), auch im Mitgliederbereich. Die roten Fransenbalken (N-14) und Kreise bleiben, wie sie sind.
 - **Notruf 112** immer gut sichtbar (Startseite): Feld im Vereinsrot, 112 und Text weiß, die Balken-Grafik hell und gedreht als Wasserzeichen oben rechts (im Seitenverhältnis, nicht gestaucht).
 - **Ein Hauptaufruf je Abschnitt**, „Mitmachen“ und „Fördermitglied werden“ prominent.
 - **Ansprache** durchgehend in Du-Form, kurze Sätze; alle gleichermaßen (N-09, N-13).
