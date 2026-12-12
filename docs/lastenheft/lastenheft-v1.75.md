@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-11.12.2026 · Korbinian · Version 1.74 (WordPress) · Referenz: Demo v50 und Handbuch 1.50
+11.12.2026 · Korbinian · Version 1.75 (WordPress) · Referenz: Demo v50 und Handbuch 1.50
 
 ## 0. Auf einen Blick
 
@@ -328,7 +328,7 @@ Es ist davon auszugehen, dass nicht alle Mitglieder gern Weiterbildungen machen 
 | N-02 | Barrierefreiheit | WCAG 2.2 AA als Ziel: Kontraste, Alt-Texte, Tastaturbedienung mit Sprunglink „Zum Inhalt“, Tippziele mindestens 44 px. |
 | N-03 | Mobile first | Voll bedienbar ab 360 px Breite, ohne seitliches Scrollen, auch bei langen Wörtern und Adressen. |
 | N-04 | Performance | Lighthouse ≥ 90 mobil, Bilder als WebP/AVIF in mehreren Größen, Seiten-Cache. |
-| N-05 | Sicherheit | 2FA, Login-Drosselung, Zugangsschlüssel in wp-config.php, HTTPS, Security-Header. Eingaben werden immer als Text ausgegeben, nie als HTML oder Skript. Jede schreibende Aktion prüft Rolle und Nonce auf dem Server, auch wenn kein Knopf dafür sichtbar ist (B-03). Externe Links nur mit https://, geprüft beim Speichern und bei der Ausgabe. Begrenzung von Änderungen: höchstens 30 Speichervorgänge je Person in 10 Minuten, danach Hinweis „Bitte warte ein paar Minuten“; Höchstlängen der Felder (B-20). |
+| N-05 | Sicherheit | 2FA, Login-Drosselung, Zugangsschlüssel in wp-config.php, HTTPS, Security-Header. Kein Datei-Editor im WordPress-Backend (Theme- und Plugin-Editor gesperrt, `DISALLOW_FILE_EDIT`; das Plugin setzt die Sperre selbst, falls sie nicht in wp-config.php steht) – Code ändert sich nur über die Repos und die CI (Lastenheft 1.75). Eingaben werden immer als Text ausgegeben, nie als HTML oder Skript. Jede schreibende Aktion prüft Rolle und Nonce auf dem Server, auch wenn kein Knopf dafür sichtbar ist (B-03). Externe Links nur mit https://, geprüft beim Speichern und bei der Ausgabe. Begrenzung von Änderungen: höchstens 30 Speichervorgänge je Person in 10 Minuten, danach Hinweis „Bitte warte ein paar Minuten“; Höchstlängen der Felder (B-20). |
 | N-06 | Betrieb | Tägliches Backup auf externen Speicher, Wiederherstellung regelmäßig getestet. |
 | N-07 | Kosten | Keine laufenden Kosten über das Hosting hinaus, ggf. wenige Euro für Backup-Speicher. Ausnahme: Variante B (4.3). |
 | N-08 | Design | Vereinsfarben Rot #C50E1F, Gelb #EEE544, Grau #4B4B4D (Corporate Identity), Logo aus dem Briefpapier, Roboto bzw. Roboto Condensed. Die Demo ist freigegebene Grundlage (Projektdokument „Corporate Design“). Buttons haben die Form des schrägen Balkens (`balken-schraeg.svg`, 20,6°), die Schrift bleibt gerade. Wichtige Buttons und Hervorhebungen siehe N-14. |
@@ -686,3 +686,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.72 | 11.12.2026 | Neu B-41: eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich – Passkey oder Authenticator-App in Schritten, QR-Code lokal, Schlüssel erst nach richtigem Code, Versuchsgrenze, Sicherheitsmail bei jeder Änderung; B-39 (8) verweist darauf. Demo v48, Handbuch 1.48. |
 | 1.73 | 11.12.2026 | Neu B-42: „E-Mail ändern“ am Konto (⋯) – neue Adresse ist zugleich Benutzername, offene Einladung geht neu an die neue Adresse (alter Link ungültig), Sicherheitsmail an alte und neue Adresse, rückgängig machbar. B-36: „Nachwuchs“ heißt jetzt „Mitmach-Anfragen“ (dort stehen auch Fördermitglieder und Schnupper-Interessierte), Funktion unverändert. Demo v49, Handbuch 1.49. |
 | 1.74 | 11.12.2026 | W-07: In „Zur Freigabe“ klappt das Hinweisfeld erst nach „Zurück zur Überarbeitung“ auf, mit „Zurückgeben“ und „Abbrechen“. B-02: „+ Einladen“ – Enter in Schritt 1 und 2 wirkt wie „Weiter“, keine Rolle vorausgewählt, abgeschickt wird nur aus Schritt 3; der Server lehnt eine fehlende Rolle ab. Demo v50, Handbuch 1.50. |
+| 1.75 | 11.12.2026 | N-05: Datei-Editor im WordPress-Backend gesperrt (Theme- und Plugin-Editor), damit ein übernommenes Admin-Konto keinen Code ändern kann; Prüfliste zeigt die Sperre. |
