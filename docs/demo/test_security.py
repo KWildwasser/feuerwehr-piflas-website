@@ -301,6 +301,15 @@ async def main():
         await go('aktuelles'); n_vis = await pg.locator('main .nk article, main article').count()
         rec(0 < n_vis <= 30, 'Robustheit: 1000 Beiträge – Aktuelles zeigt seitenweise, nicht alles auf einmal', str(n_vis))
 
+        # B-43 (1.76): Feedback-Knopf nur angemeldet; Text bleibt Text, auch nach erneutem Zeichnen
+        await fresh(); await logout(); fb_gast = await pg.locator('#fb-knopf').count()
+        await act({'act': 'fb-open'}); fb_gast_feld = await pg.locator('#fb-panel').count()
+        await login('Mitglied'); await pg.click('#fb-knopf'); await pg.wait_for_timeout(120)
+        await pg.fill('#fb-text', '<img src=x onerror="window.__fbx2=1"><b>fett</b>'); await pg.click('#fb-senden'); await pg.wait_for_timeout(150)
+        await pg.click('#fb-knopf'); await pg.wait_for_timeout(120)
+        rec(fb_gast == 0 and fb_gast_feld == 0 and not await pg.evaluate('window.__fbx2') and await pg.locator('#fb-panel b:has-text("fett")').count() == 0, 'B-43/N-05: Feedback-Knopf nur angemeldet, eingegebenes HTML wird nie ausgeführt')
+        await act({'act': 'fb-close'}); await logout()
+
         # ================= 5. Inhalte, die bisher nur indirekt geprüft waren =================
         await fresh()
         await go('termine'); rec(await pg.locator('[data-act=ical]').count() == 1 and await pg.locator('[data-act=vormerken]').count() > 0, 'F-04: Termine mit „Vormerken“ und Kalender-Abo')

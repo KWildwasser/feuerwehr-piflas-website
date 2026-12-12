@@ -305,12 +305,23 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .danm a{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 16px 0;padding:14px;border-radius:12px;background:var(--hell);color:var(--ink);font-weight:600;text-decoration:none;min-height:52px}
 /* B-06/B-23 (1.60): Kopf für Angemeldete */
 .mtop .wrap{justify-content:flex-start;gap:18px}
+/* B-43 (Lastenheft 1.76, nur Testphase): Feedback-Knopf links oben, Feld klappt unter dem Kopf auf (kein Popup, N-15) */
+.mtop .fbk{flex:none;margin-right:-8px;color:var(--ink)}.mtop .fbk[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fbp{background:#F4F2EE;border-bottom:1px solid #D9D7D2;padding:16px 0 18px}.fbp .wrap{max-width:720px}.fbp h2{font-size:20px;margin:0 0 4px}.fbp .fbh{margin:0 0 12px;color:var(--g2);font-size:15px}
+.fbp fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}.fbp legend{font-weight:700;margin-bottom:6px;padding:0}
+.fbp .fbart label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D7D2;border-radius:22px;background:#fff;cursor:pointer}.fbp .fbart label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fbp textarea{width:100%;box-sizing:border-box;min-height:120px;font:inherit;padding:10px;border:1px solid #B9B6B0;border-radius:10px}.fbp .fbz{display:block;text-align:right;font-size:13px;color:var(--g2)}
+.fbp .fbbild{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.fbp .fbbild input{width:22px;height:22px}
+.fbp .fbvor{display:flex;align-items:center;justify-content:center;width:160px;height:100px;border:1px solid #D9D7D2;border-radius:8px;background:#fff;color:var(--g2);font-size:13px;text-align:center;margin:4px 0}.fbp .fbvor[hidden]{display:none}
+.fbp .fbwarn{font-size:14px;color:var(--g2);margin:4px 0 12px}.fbp .fbbtn{display:flex;flex-wrap:wrap;gap:10px}.fbp .err{color:#B3261E;font-weight:600;margin:8px 0 0}
 .mtop .mwer{display:none;flex-direction:column;line-height:1.2;font-size:15px;white-space:nowrap;color:var(--ink)}.mtop .mwer b{font-weight:700}.mtop .mwer span{color:var(--g2)}
 .mtop .dnav{display:none;margin-left:auto;gap:4px 24px}
 .mtop .tr{margin-left:auto;gap:18px}
 .mtop .mab,.mtop .mhb{display:none}.mtop .mab{--bf:#3A3F45;min-height:44px}
 .mtop .mhb{color:var(--ink);align-items:center;justify-content:center;min-width:44px;height:44px;text-decoration:none}.mtop .mhb svg{width:17px;height:20px;flex:none}.mtop .mhb{gap:5px;font-weight:600;white-space:nowrap}
 @media(min-width:1100px){.mtop .mwer,.mtop .dnav{display:flex}.mtop .tr{margin-left:0}.mtop .mab,.mtop .mhb{display:inline-flex}.mtop .hbm{display:none}}
+/* B-43: Platz für den Feedback-Knopf links oben (nur Testphase) */
+@media(min-width:1100px){.mtop .wrap{gap:12px}.mtop .fbk{margin-right:-4px}.mtop .dnav{column-gap:14px}.mtop .tr{gap:12px}}
 .drawer .dlogin:has(.dwer){flex-direction:column;align-items:stretch;gap:12px}
 .dwer{display:flex;align-items:center;gap:10px;font-size:16px}.dwer a{color:var(--ink);display:flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}.dwer svg{width:28px;height:30px}
 body.bk{background:var(--hell)}
@@ -921,6 +932,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I = {
+  fb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M12 8v4M12 15.5v.01"/></svg>',
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>',
@@ -1291,7 +1303,7 @@ const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo 
   <span class="mini">© 2026 Feuerwehr Piflas e.V. · Demo-Version mit Beispielinhalten · Fotos: Feuerwehr Piflas</span></div></footer>`;
 /* B-06/B-23 (Lastenheft 1.60): Kopf für Angemeldete wie die öffentliche Seite – Logo, Name, Menü, „Abmelden“, Handbuch; unter 1100 px Logo und ☰ */
 const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.role].label;
-  return jubStrip() + `<header class="top mtop"><div class="wrap"><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
+  return jubStrip() + `<header class="top mtop"><div class="wrap"><button type="button" class="ib fbk" id="fb-knopf" data-act="fb-open" aria-label="Rückmeldung geben (Testphase)" title="Rückmeldung geben (Testphase)" aria-expanded="${S.fb ? 'true' : 'false'}" aria-controls="fb-panel">${I.fb}</button><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
   <div class="mwer" id="who"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></div>
   <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
   <div class="tr"><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}<span class="mhb-t">Handbuch</span></a><button class="btn dk sm mab" data-act="logout">Abmelden</button><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
@@ -2878,6 +2890,27 @@ function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pic
     {ts:S.t0 + 864e5, by:'Jonas Beispiel', act:'Bearbeitet', n:2, note:'Dank ergänzt', ok:'Max Mustermann', snap:JSON.stringify({...b, body:a2.body.map(x => x.replace('10:30', '10:00'))})},
     {ts:S.t0 + 2 * 864e5, by:'Max Mustermann', act:'Bearbeitet', n:1, note:'Uhrzeit korrigiert', ok:'', snap:JSON.stringify(b)}]; }
 let lastRoute = null;
+/* B-43 (Lastenheft 1.76, nur Testphase – vor dem Umzug A-13 entfernen): Rückmeldung mit Art, Text und Bildschirmfoto */
+const FB_ART = [['fehler', 'Fehler'], ['wunsch', 'Wunsch'], ['frage', 'Frage']];
+function fbPanel() { const f = S.fb; if (!f || !S.user) return '';
+  return `<section class="fbp" id="fb-panel" aria-labelledby="fb-h"><div class="wrap"><form id="f-fb" novalidate>
+  <h2 id="fb-h">Rückmeldung geben</h2><p class="fbh">Nur in der Testphase: Fehler, Wünsche und Fragen gehen direkt an das Team der Website.</p>
+  <fieldset class="fbart"><legend>Worum geht es?</legend>${FB_ART.map(([k, n]) => `<label><input type="radio" name="art" value="${k}"${f.art === k ? ' checked' : ''}> ${n}</label>`).join('')}</fieldset>
+  <label for="fb-text"><b>Was ist passiert oder was wünschst du dir?</b></label>
+  <textarea id="fb-text" name="text" maxlength="4000" rows="5" required aria-describedby="fb-zahl e-fb">${esc(f.text || '')}</textarea><span class="fbz" id="fb-zahl">${(f.text || '').length} / 4000</span>
+  <label class="fbbild"><input type="checkbox" id="fb-bild" name="bild"${f.bild ? ' checked' : ''}> Bildschirmfoto mitschicken</label>
+  <div class="fbvor" id="fb-vorschau"${f.bild ? '' : ' hidden'}>Vorschau: Bildschirmfoto dieser Seite (Demo)</div>
+  <p class="fbwarn">Das Bildschirmfoto kann persönliche Daten zeigen. Nimm das Häkchen weg, wenn du das nicht willst.</p>
+  <div class="fbbtn"><button type="submit" class="btn" id="fb-senden">Senden</button><button type="button" class="btn o" data-act="fb-close">Abbrechen</button></div>
+  <p class="err" id="e-fb" role="alert">${esc(f.err || '')}</p></form></div></section>`; }
+function fbLesen() { const fm = $('#f-fb'); if (!fm || !S.fb) return; S.fb.text = fm.text.value; S.fb.bild = fm.bild.checked; const a = fm.querySelector('[name=art]:checked'); if (a) S.fb.art = a.value; }
+function fbSenden() { fbLesen(); const f = S.fb, t = (f.text || '').trim();
+  if (!t) { f.err = 'Bitte schreib kurz, worum es geht.'; render({keep:true}); const ta = $('#fb-text'); if (ta) ta.focus(); return; }
+  S.fbGesendet = (S.fbGesendet || []).concat([{art: f.art, text: t.slice(0, 4000), bild: f.bild, ansicht: '#' + route(), rolle: ROLES[S.user.role].label}]);
+  S.fb = null; render({keep:true}); toast('Danke für deine Rückmeldung!'); }
+document.addEventListener('submit', e => { if (e.target.id === 'f-fb') { e.preventDefault(); e.stopImmediatePropagation(); fbSenden(); } });
+document.addEventListener('input', e => { if (e.target.id === 'fb-text') { const z = $('#fb-zahl'); if (z) z.textContent = e.target.value.length + ' / 4000'; } });
+document.addEventListener('change', e => { if (e.target.id === 'fb-bild') { const v = $('#fb-vorschau'); if (v) v.hidden = !e.target.checked; } });
 function render(opts = {}) {
   if (S.seedH) { S.seedH = false; seedHist(); S.mailed = S.queue.map(q => q.id); S.mails = S.queue.map((q, i) => ({id:'m' + i, at:Date.now() - (i + 1) * 3600e3, typ:'neu', qs:[qCopy(q)]})); }
   syncMails();
@@ -2898,7 +2931,7 @@ function render(opts = {}) {
   $('#chrome').innerHTML = S.user ? backHead(r) : pubHead(r);
   $('#main').className = bk ? 'bm' : '';
   { const sl = document.querySelector('#slide'); if (sl) sl.remove(); }
-  $('#main').innerHTML = undoBar() + zfHinweis(r) + V[r]() + (S.user && r !== 'zweifaktor' ? backTabs(r) : '');
+  $('#main').innerHTML = fbPanel() + undoBar() + zfHinweis(r) + V[r]() + (S.user && r !== 'zweifaktor' ? backTabs(r) : '');
   pbAlle();
   { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) {
     dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : '<a class="btn" id="dr-mit" href="#mitmachen">Mitmachen</a>'; }
@@ -3174,7 +3207,10 @@ document.addEventListener('click', e => {
       const u = snapAll(); t.st = on ? 'aktiv' : 'aus'; done(on ? 'Wieder eingeblendet' : 'Ausgeblendet – Mitglieder sehen das Thema nicht mehr, Ergebnisse bleiben', u); render({keep:true}); break; }
     case 'ls-sel': S.lsel = id; render({keep:true}); break;
     case 'demo-lern': loginAs(b.dataset.v === 'm' ? 'Mitglied' : 'Freigeber'); sheet(false); toast('Angemeldet als ' + S.user.name + ' · ' + ROLES[S.user.role].label + ' (Demo)'); go(b.dataset.v === 'm' ? 'lernen' : 'lernstand'); break;
-    case 'logout': closeAll(); UNDO = null; S.user = null; S.mmore = null; S.ech = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
+    case 'fb-open': if (!S.user) { S.fb = null; break; } if (S.fb) { fbLesen(); S.fb = null; render({keep:true}); break; }
+      S.fb = {art: 'fehler', text: '', bild: true, err: ''}; render({keep:true}); window.scrollTo(0, 0); { const ta = $('#fb-text'); if (ta) ta.focus({preventScroll: true}); } break;
+    case 'fb-close': S.fb = null; render({keep:true}); { const k = $('#fb-knopf'); if (k) k.focus(); } break;
+    case 'logout': closeAll(); UNDO = null; S.user = null; S.fb = null; S.mmore = null; S.ech = null; S.ted = null; S.qres = null; S.rch = null; S.quiz = null; S.draft = []; S.ed = null; S.cdel = null; S.sed = null; S.sdel = null; S.keyForm = null; toast('Abgemeldet'); go('start'); break;
     case 'undo': undo(); break;
     case 'view': { const k = b.dataset.k, v = b.dataset.id; $('#toast').classList.remove('on');
       if (k === 'e') { const e = S.einsaetze.find(x => x.id === +v); if (e) { S.year = e.y; S.detail = e.id; } go('einsaetze'); }

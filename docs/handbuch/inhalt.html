@@ -64,6 +64,16 @@
 <li><b>Abmelden:</b> Am Rechner oben rechts auf <b>„Abmelden“</b>, am Handy und Tablet zuerst das Menü (drei Striche) öffnen – „Abmelden“ steht dort ganz oben. Bitte immer abmelden, wenn du ein fremdes Gerät benutzt.</li>
 <li><b>Handy verloren?</b> Sofort einen Admin informieren – das Konto wird gesperrt und die 2-Faktor-Anmeldung zurückgesetzt.</li></ul>
 
+<h3>3.4 Rückmeldung geben (nur in der Testphase)</h3>
+<p>Dir fällt ein Fehler auf, du hast einen Wunsch oder eine Frage? Tippe oben links auf die <b>Sprechblase</b>. Direkt unter dem Kopf klappt ein Feld auf.</p>
+<ol class="steps">
+<li><b>Worum geht es?</b> Tippe <b>Fehler</b>, <b>Wunsch</b> oder <b>Frage</b>.</li>
+<li><b>Schreib kurz, was los ist</b> – zum Beispiel, was du gemacht hast und was dann passiert ist.</li>
+<li><b>Bildschirmfoto:</b> Die Website hängt ein Bild der Seite an, die du gerade gesehen hast. Darauf können persönliche Daten zu sehen sein. Willst du das nicht, nimm das Häkchen weg.</li>
+<li><b>„Senden“</b> – fertig. Du siehst sofort „Danke für deine Rückmeldung!“.</li>
+</ol>
+<figure class="shot sm"><img src="img/40-feedback.png" alt=""><figcaption>Rückmeldung geben: Art, Text und Bildschirmfoto</figcaption></figure>
+<p class="note">Klappt das Senden nicht (zum Beispiel ohne Netz), bleibt dein Text stehen. Tippe dann später auf <b>„Nochmal senden“</b>. Pro Tag gehen bis zu 50 Rückmeldungen je Person.</p>
 <h2>4. Inhalte: Beiträge und Einsatzberichte <span class="r a">Alle</span></h2>
 <h3>4.1 Neuen Beitrag schreiben</h3>
 <div class="two"><div><ol class="steps">
@@ -324,6 +334,15 @@
 <li><b>Prüfen:</b> Im Mitgliederbereich unter „System“ eine <b>Test-Mail</b> an dich schicken. Sie muss im <b>Posteingang</b> ankommen (nicht im Spam), im <b>Postausgang</b> steht „Gesendet“, und die Ampel zeigt bei „E-Mail-Versand“ Grün.</li></ol>
 <p class="note">Das Passwort tippt nur ein Admin selbst ein – es steht nie in einer Mail, im Handbuch oder im Code. Ändert sich das Postfach-Passwort bei IONOS, muss es auch in WP Mail SMTP geändert werden; sonst zeigt der Postausgang „Fehlgeschlagen“.</p>
 
+<h3>10.8 Feedback-Knopf einschalten (einmalig, nur Testphase)</h3>
+<p>Rückmeldungen über die Sprechblase (Kapitel 3.4) landen als Eintrag („Issue“) im privaten Projekt bei GitHub. Dafür braucht die Website einen <b>Schlüssel</b> von GitHub. Ohne Schlüssel ist der Knopf unsichtbar.</p>
+<ol class="steps">
+<li><b>Schlüssel anlegen:</b> Bei GitHub anmelden → Settings → Developer settings → <b>Fine-grained tokens</b> → „Generate new token“.</li>
+<li><b>Nur das Nötigste erlauben:</b> Repository access → „Only select repositories“ → <b>feuerwehr-piflas-wordpress</b>. Permissions → nur <b>„Issues: Read and write“</b>. Ablaufdatum: Ende der Testphase.</li>
+<li><b>Eintragen:</b> Im WordPress-Backend → Werkzeuge → <b>Feuerwehr Piflas</b> → „GitHub-Zugang für den Feedback-Knopf“. Schlüssel einfügen, <b>„Prüfen und speichern“</b>.</li>
+<li><b>Fertig:</b> Die Website prüft den Schlüssel bei GitHub. Passt etwas nicht, steht dort in Klartext, was zu ändern ist. Danach zeigt die Prüfliste „Feedback-Knopf: aktiv“.</li>
+</ol>
+<p class="note">Der Schlüssel wird nach dem Speichern nie wieder angezeigt – nur „endet auf …“. Mit „Ersetzen“ trägst du einen neuen ein, mit „Entfernen“ schaltest du den Knopf ab. Bildschirmfotos sehen nur Admins und Kommandanten; nach 90 Tagen löscht die Website sie. <b>Vor dem Umzug auf www den Schlüssel entfernen</b> (Kapitel 10.4).</p>
 <h2>11. Regelmäßige Aufgaben und Notfall <span class="r ad">Admin</span></h2>
 <h3>11.1 Monatlich und jährlich</h3>
 <table><thead><tr><th>Wann</th><th>Was</th><th>Dauer</th></tr></thead><tbody>
