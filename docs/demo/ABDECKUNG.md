@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.77 · Demo v52 · `test_app.py` (1000 Prüfungen) und `test_security.py` (78 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.78 · Demo v53 · `test_app.py` (1027 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -25,7 +25,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 19× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und Kommandanten und für Vor… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 4× direkt, z. B. „B-05: nach 5 Fehlversuchen ist die Anmeldung gesperrt“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 5× direkt, z. B. „B-44: nach 5 Fehlversuchen 15 Minuten Pause (wie B-05)“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 4× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-08 | Muss | Bei Austritt deaktiviert ein Admin oder Kommandant das Konto nach Nach… | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -59,11 +59,12 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-36 | Muss | Mitmach-Anfragen (Admins, Kommandanten, Vorstand; bis Lastenheft 1.72 … | 7× direkt, z. B. „B-36 (1.73): „Mitmach-Anfragen“ ganz unten zugeklappt, “ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-37 | Muss | Bereich „Einsätze“ (Kommandanten und Admins, Lastenheft 1.64): Einsatz… | 6× direkt, z. B. „B-37/B-18: Einsätze – über 300 Einsatzberichte, seitenw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-38 | Muss | „Inhalte“ bündelt alles, was auf der Website steht (Lastenheft 1.64): … | 1× direkt, z. B. „B-38: „Seiten“ liegt unter „Inhalte“ (Leiste bleibt auf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-39 | Muss | Ersteinrichtung und Passwort – verlässlich auch ohne IT-Erfahrung (Las… | 1× direkt, z. B. „B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Da“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-39 | Muss | Ersteinrichtung und Passwort – verlässlich auch ohne IT-Erfahrung (Las… | 2× direkt, z. B. „B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Da“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-40 | Muss | Konto endgültig löschen (Lastenheft 1.68, nur Admins, im WordPress-Bac… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 9× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 10× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-42 | Muss | E-Mail-Adresse eines Kontos ändern (Lastenheft 1.73, Admins und Komman… | 6× direkt, z. B. „B-42/N-15: „E-Mail ändern“ klappt am Konto auf, kein Po“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 7× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -166,7 +167,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-02 | Muss | Barrierefreiheit | Bereich „Seitenrundgang in 360/390/430/1280 px“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-03 | Muss | Mobile first | Bereich „Seitenrundgang in 360/390/430/1280 px“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-04 | Muss | Performance | – | Lighthouse mobil ≥ 90 |
-| N-05 | Muss | Sicherheit | 10× direkt, z. B. „B-03/N-05: role – verbotene Aktionen ändern nichts, auc“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-05 | Muss | Sicherheit | 11× direkt, z. B. „B-03/N-05: role – verbotene Aktionen ändern nichts, auc“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-06 | Muss | Betrieb | – | Wiederherstellung auf der Testseite proben |
 | N-07 | Muss | Kosten | – | Kostenaufstellung beim Go-live |
 | N-08 | Muss | Design | 2× direkt, z. B. „[vname] N-08: Buttons als schräger Balken (balken-schra“ | Lighthouse, axe, Security-Header-Scan, Playwright |
@@ -196,7 +197,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 189 Anforderungen. 160 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 190 Anforderungen. 161 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

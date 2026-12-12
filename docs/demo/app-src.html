@@ -313,7 +313,7 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 .fbp .fbbild{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.fbp .fbbild input{width:22px;height:22px}
 .fbp .fbvor{display:flex;align-items:center;justify-content:center;width:160px;height:100px;border:1px solid #D9D7D2;border-radius:8px;background:#fff;color:var(--g2);font-size:13px;text-align:center;margin:4px 0}.fbp .fbvor[hidden]{display:none}
 .fbp .fbwarn{font-size:14px;color:var(--g2);margin:4px 0 12px}.fbp .fbbtn{display:flex;flex-wrap:wrap;gap:10px}.fbp .err{color:#B3261E;font-weight:600;margin:8px 0 0}
-.mtop .mwer{display:none;flex-direction:column;line-height:1.2;font-size:15px;white-space:nowrap;color:var(--ink)}.mtop .mwer b{font-weight:700}.mtop .mwer span{color:var(--g2)}
+.mtop .mwer{display:none;flex-direction:column;line-height:1.2;font-size:15px;white-space:nowrap;color:var(--ink)}.mtop .mwer b{font-weight:700}.mtop .mwer span{color:var(--g2)}a.mwer:hover b,a.mwer:focus-visible b{text-decoration:underline}
 .mtop .dnav{display:none;margin-left:auto;gap:4px 24px}
 .mtop .tr{margin-left:auto;gap:18px}
 .mtop .mab,.mtop .mhb{display:none}.mtop .mab{--bf:#3A3F45;min-height:44px}
@@ -1304,7 +1304,7 @@ const pubList = () => jubActive() ? [PUB[0], ['jubilaeum','125 Jahre'], ...PUB.s
 const BACK = {redaktion:['Freigabe',I.check], meinsaetze:['Einsätze',I.alarm], beitraege:['Inhalte',I.doc], seiten:['Seiten',I.img], planung:['Planung',I.cal], lernen:['Lernen',I.cap], mitglieder:['Mitglieder',I.ppl], rundmail:['Rundmail',I.mail], mtermine:['Termine',I.cal], system:['System',I.gear]};
 /* Unterseiten ohne eigenen Tab: werden dem Tab zugeordnet */
 const TABOF = {editor:'beitraege', einladen:'mitglieder', planung:'beitraege', thema:'lernen', lthema:'lernen', lernstand:'lernen', lplan:'lernen', linhalte:'lernen', lversionen:'lernen', ldruck:'lernen', lerinnerungen:'lernen'};
-const TITLE = {zweifaktor:'2-Faktor-Anmeldung', mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
+const TITLE = {meinkonto:'Mein Konto', zweifaktor:'2-Faktor-Anmeldung', mtermine:'Termine', mtermin:'Termin', editor:'Bearbeiten', einladen:'Einladen', rundmail:'Rundmails', rmedit:'Rundmail', thema:'Thema', lthema:'Thema bearbeiten', lernstand:'Lernstand', lplan:'Themenplan', linhalte:'Lerninhalte', lversionen:'Versionen', ldruck:'Druckansicht', lerinnerungen:'Erinnerungen'};
 
 /* ---------- Bausteine ---------- */
 const route = () => (location.hash || '#start').slice(1);
@@ -1322,7 +1322,7 @@ const pubFoot = () => `<footer class="foot"><div class="wrap"><span class="logo 
 /* B-06/B-23 (Lastenheft 1.60): Kopf für Angemeldete wie die öffentliche Seite – Logo, Name, Menü, „Abmelden“, Handbuch; unter 1100 px Logo und ☰ */
 const backHead = r => { const [vn, nn] = nmT(S.user.name), rl = ROLES[S.user.role].label;
   return jubStrip() + `<header class="top mtop"><div class="wrap"><button type="button" class="ib fbk" id="fb-knopf" data-act="fb-open" aria-label="Rückmeldung geben (Testphase)" title="Rückmeldung geben (Testphase)" aria-expanded="${S.fb ? 'true' : 'false'}" aria-controls="fb-panel">${I.fb}</button><a href="#start" class="mlogo" aria-label="Zur öffentlichen Website"><span class="logo" role="img" aria-label="Feuerwehr Piflas"></span></a>
-  <div class="mwer" id="who"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></div>
+  <a class="mwer" id="who" href="#meinkonto" title="Mein Konto" style="text-decoration:none"><b>${esc(vn)}</b> <b>${esc(nn)}</b> <span>${esc(rl)}</span></a>
   <nav class="dnav" aria-label="Hauptmenü">${navHtml(r)}</nav>
   <div class="tr"><a class="mhb" id="hb-link" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen" title="Handbuch (PDF)">${I.book}<span class="mhb-t">Handbuch</span></a><button class="btn dk sm mab" data-act="logout">Abmelden</button><button class="ib menu hbm" data-act="menu-open" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div></div></header>`; };
 const tabOf = r => r === 'seiten' ? (S.user && ROLES[S.user.role].tabs.includes('beitraege') ? 'beitraege' : 'mtermine') : r === 'editor' && S.ed && S.ed.k === 'e' ? 'meinsaetze' : r === 'mtermine' || r === 'mtermin' ? (S.user && ROLES[S.user.role].tabs.includes('mtermine') ? 'mtermine' : 'beitraege') : r === 'rundmail' || r === 'rmedit' ? (S.user && ROLES[S.user.role].tabs.includes('rundmail') ? 'rundmail' : 'mitglieder') : (TABOF[r] || r);
@@ -2280,6 +2280,51 @@ V.zweifaktor = () => { const z = S.zf || (S.zf = {s: 0}), h = zfHandy(), fertig 
       <div class="row2"><button class="btn o" type="button" data-act="zf-zurueck" style="color:var(--ink)">Zurück</button><button class="btn" type="submit">Bestätigen und fertig</button></div></form>`;
   else k = `<div class="card ok" id="zf-fertig"><h2 style="font-size:22px">✓ Fertig – 2-Faktor-Anmeldung ist eingerichtet</h2><p>Ab jetzt beim Anmelden: E-Mail-Adresse, Passwort und ${z.weg === 'passkey' ? 'dein Passkey (Fingerabdruck, Gesicht oder PIN)' : 'die 6 Ziffern aus der App'}.</p><p class="mini">Du bekommst dazu eine Sicherheitsmail. Neues Handy oder App gelöscht? Melde dich bei einem Admin – der setzt die 2-Faktor-Anmeldung zurück.</p><div class="row2"><button class="btn" data-act="zf-ende">Zum Mitgliederbereich</button></div></div>`;
   return sec(`<div class="stack zf">${kopf}${balken}${k}</div>`); };
+
+/* Lastenheft 1.78 (B-44): „Mein Konto“ – Passwort, 2-Faktor-Methoden, eigene E-Mail-Adresse. Alle Rollen, kein Popup. */
+const MK_FRISCH = 10 * 60e3;
+const mkSt = () => { const n = S.user.name; S.mks = S.mks || {}; return S.mks[n] || (S.mks[n] = {zfAt: Date.now(), pwAm: '02.11.2026', meth: [{t: 'Passkey', name: 'iPhone', am: '11.12.2026', pk: 1}, {t: 'Authenticator-App', am: '03.10.2026'}]}); };
+const mkIch = () => S.members.find(x => x.n === S.user.name) || {n: S.user.name, m: 'du@beispiel.de'};
+const mkFrisch = () => !mkSt().meth.length || Date.now() - mkSt().zfAt <= MK_FRISCH;
+const mkPflicht = () => zfPflicht();
+const pwFehler = p => { const f = []; if (p.length < 8) f.push('mindestens 8 Zeichen'); if (!/\p{Lu}/u.test(p) || !/\p{Ll}/u.test(p)) f.push('Groß- und Kleinbuchstaben'); if (!/[^\p{L}\p{N}\s]/u.test(p)) f.push('ein Sonderzeichen (z. B. ! ? # -)'); return f.length ? 'Dein Passwort braucht noch: ' + f.join(', ') + '.' : ''; };
+const mkGesperrt = k => (k.sperre || 0) > Date.now();
+const mkFalsch = k => { k.fehl = (k.fehl || 0) + 1; if (k.fehl >= 5) { k.sperre = Date.now() + 15 * 60e3; k.fehl = 0; return 'Zu viele Fehlversuche. Bitte warte 15 Minuten und versuche es dann noch einmal.'; } return 'Das aktuelle Passwort stimmt nicht. Bitte prüfe es noch einmal.'; };
+V.meinkonto = () => { const k = mkSt(), m = mkIch(), pflicht = mkPflicht(), meth = k.meth, ink = 'style="color:var(--ink)"';
+  const zeile = (t, wert, knopf, act, offen) => `<div class="row2" style="align-items:center;justify-content:space-between;gap:10px"><span><b style="display:block">${t}</b><span class="mini">${wert}</span></span>${offen ? '' : `<button class="btn o sm" data-act="${act}" ${ink}>${knopf}</button>`}</div>`;
+  const regeln = `<ul class="mini" id="mk-regeln" style="margin:0;padding-left:20px"><li>mindestens 8 Zeichen</li><li>Groß- und Kleinbuchstaben</li><li>ein Sonderzeichen, z. B. ! ? # -</li><li>beide Eingaben gleich</li></ul>`;
+  const pwf = n => `<input name="${n}" type="password" autocomplete="${n === 'alt' ? 'current-password' : 'new-password'}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">`;
+  const pw = `<div class="card" id="mk-pw"><h2 style="font-size:22px">Passwort</h2>${zeile('Passwort', 'zuletzt geändert am ' + esc(k.pwAm), 'Passwort ändern', 'mk-pw', k.pw)}
+    ${k.pw ? `<form class="stack" id="f-mkpw" style="gap:10px" novalidate>${f('Aktuelles Passwort', pwf('alt'))}${f('Neues Passwort', pwf('neu'))}${f('Neues Passwort wiederholen', pwf('neu2'))}
+      <label class="chk"><input type="checkbox" data-act="mk-zeigen"><span class="ct">Passwort anzeigen</span></label>${regeln}
+      <p class="mini" style="margin:0">Danach bleibst du auf diesem Gerät angemeldet. Auf allen anderen Geräten wirst du abgemeldet. Du bekommst eine Sicherheitsmail. <b>Nur Demo:</b> Jedes aktuelle Passwort gilt, außer „falsch“.</p>
+      <p class="err" id="e-mkpw" role="alert"></p>
+      <div class="row2"><button class="btn o" type="button" data-act="mk-pw-zu" ${ink}>Abbrechen</button><button class="btn" type="submit">Neues Passwort speichern</button></div></form>` : ''}</div>`;
+  const bestaetigen = `<div class="stat warnbox stack" id="mk-frisch" style="gap:8px;font-size:15px"><span><b>Bitte kurz bestätigen, dass du es bist.</b> Deine Anmeldung ist länger als 10 Minuten her. Nimm deinen Passkey oder die 6 Ziffern aus der App.</span><div class="row2"><button class="btn sm" type="button" data-act="mk-frisch-pk">Mit Passkey bestätigen</button></div>
+    <form class="stack" id="f-mkcode" style="gap:8px" novalidate><label class="f">Oder Code aus der App<input name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9"></label><p class="err" id="e-mkcode" role="alert"></p><p class="mini" style="margin:0"><b>Nur Demo:</b> Jeder 6-stellige Code gilt, „000000“ zeigt die Fehlermeldung.</p><div class="row2"><button class="btn o sm" type="button" data-act="mk-frisch-zu" ${ink}>Abbrechen</button><button class="btn sm" type="submit">Code bestätigen</button></div></form></div>`;
+  const letzte = pflicht && meth.length <= 1;
+  const box = i => k.frage && k.frage.i === i ? bestaetigen
+    : k.weg === i ? `<div class="stat warnbox stack" id="mk-weg" style="gap:8px;font-size:15px"><span><b>„${esc(meth[i].t)}“ wirklich entfernen?</b> ${meth.length > 1 ? 'Danach geht die Anmeldung nur noch mit der anderen Methode.' : 'Danach meldest du dich nur noch mit E-Mail-Adresse und Passwort an.'}</span><div class="row2"><button class="btn sm" type="button" data-act="mk-weg-ok" data-i="${i}">Ja, entfernen</button><button class="btn o sm" type="button" data-act="mk-weg-zu" ${ink}>Abbrechen</button></div></div>`
+    : k.ren === i ? `<form class="stack" id="f-mkren" data-i="${i}" style="gap:8px" novalidate>${f('Name für diesen Passkey', `<input name="name" maxlength="40" value="${esc(meth[i].name || '')}">`)}<p class="err" id="e-mkren" role="alert"></p><div class="row2"><button class="btn o sm" type="button" data-act="mk-ren-zu" ${ink}>Abbrechen</button><button class="btn sm" type="submit">Name speichern</button></div></form>` : '';
+  const zf = `<div class="card" id="mk-zf"><h2 style="font-size:22px">2-Faktor-Anmeldung</h2><p class="mini" style="margin:0">${pflicht ? 'Für Kommandanten und Admins Pflicht. Eine Methode muss immer bleiben.' : 'Empfohlen. Du kannst sie auch ganz ausschalten.'}</p>
+    ${meth.length ? '' : '<p style="margin:0" id="mk-zf-aus">Die 2-Faktor-Anmeldung ist ausgeschaltet.</p>'}
+    ${meth.map((x, i) => `<div class="stack mk-meth" style="gap:8px;border-top:1px solid var(--linie);padding-top:10px"><span><b style="display:block">${esc(x.t)}</b><span class="mini">${x.pk ? esc(x.name) + ' · angelegt am ' : 'eingerichtet am '}${esc(x.am)}</span></span><div class="row2">${x.pk ? `<button class="btn o sm" type="button" data-act="mk-ren" data-i="${i}" ${ink}>Umbenennen</button>` : `<button class="btn o sm" type="button" data-act="mk-app" data-i="${i}" ${ink}>Neues Handy: App neu einrichten</button>`}${letzte ? '' : `<button class="btn o sm" type="button" data-act="mk-weg" data-i="${i}" ${ink}>Entfernen</button>`}</div>${box(i)}</div>`).join('')}
+    <div class="stack" style="gap:8px;border-top:1px solid var(--linie);padding-top:10px"><div class="row2"><button class="btn o sm" type="button" data-act="mk-mehr" data-i="-1" ${ink}>+ Weitere Methode hinzufügen</button></div>${box(-1)}</div>
+    <p class="mini" style="margin:0">Handy und Passkey verloren? Melde dich bei einem Admin.</p></div>`;
+  const mail = `<div class="card" id="mk-mail"><h2 style="font-size:22px">E-Mail-Adresse</h2>${zeile('E-Mail-Adresse', esc(m.m) + ' · damit meldest du dich an', 'E-Mail ändern', 'mk-mail', k.mail || k.wartet)}
+    ${k.wartet ? `<div class="stat warnbox stack" id="mk-wartet" style="gap:8px;font-size:15px"><span><b>Wartet auf Bestätigung:</b> ${esc(k.wartet)}</span><span>Wir haben dir einen Link an die neue Adresse geschickt. Tippe ihn innerhalb von 24 Stunden an. Bis dahin gilt weiter ${esc(m.m)}.</span><div class="row2"><button class="btn o sm" type="button" data-act="mk-mail-erneut" ${ink}>Link erneut senden</button><button class="btn o sm" type="button" data-act="mk-mail-ab" ${ink}>Abbrechen</button></div><button class="lnk" type="button" data-act="mk-mail-link" style="font-size:14px;align-self:flex-start">Nur Demo: Link in der Mail antippen</button></div>`
+    : k.mail ? `<form class="stack" id="f-mkmail" style="gap:10px" novalidate>${f('Neue E-Mail-Adresse', '<input name="mail" type="email" autocomplete="email" autocapitalize="none" maxlength="100">')}${f('Dein aktuelles Passwort', '<input name="pw" type="password" autocomplete="current-password" maxlength="200">')}<p class="mini" style="margin:0">Die neue Adresse gilt erst, wenn du den Link in der Mail an die neue Adresse antippst. Danach meldest du dich mit der neuen Adresse an.</p><p class="err" id="e-mkmail" role="alert"></p><div class="row2"><button class="btn o" type="button" data-act="mk-mail-zu" ${ink}>Abbrechen</button><button class="btn" type="submit">Bestätigungslink senden</button></div></form>` : ''}</div>`;
+  return sec(`<div class="stack" id="mk" style="max-width:640px;gap:16px"><h1 style="font-size:36px">Mein Konto</h1><p class="unter" style="margin:0">${esc(S.user.name)} · ${esc(ROLES[S.user.role].label)}</p>${pw}${zf}${mail}</div>`); };
+/* Änderungen an der 2-Faktor-Anmeldung brauchen eine frische Bestätigung (höchstens 10 Minuten alt). */
+const mkTun = (act, i) => { const k = mkSt(), meth = k.meth; k.weg = k.ren = null;
+  if (!mkFrisch()) { k.frage = {act, i}; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkcode [name=code]'); if (c) c.focus(); }, 30); return; }
+  k.frage = null;
+  if (act === 'mk-weg') { if (mkPflicht() && meth.length <= 1) { toast('Eine Methode muss bleiben – für Kommandanten und Admins ist die 2-Faktor-Anmeldung Pflicht.'); return; } k.weg = i; render({keep:true}); return; }
+  if (act === 'mk-ren') { k.ren = i; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkren [name=name]'); if (c) c.select(); }, 30); return; }
+  if (act === 'mk-app') { S.zf = {s: 1, weg: 'app', von: 'meinkonto'}; go('zweifaktor'); return; }
+  if (act === 'mk-mehr') { S.zf = {s: 0, von: 'meinkonto'}; go('zweifaktor'); return; }
+};
+const mkSicher = (betreff, an) => paLog('Sicherheitshinweis', [an || mkIch().m], 1, 'Sicherheitshinweis: ' + betreff);
 V.rundmail = () => { const L = S.rm.list, g = L.filter(x => x.st === 'geplant'), e = L.filter(x => x.st === 'entwurf'), v = L.filter(x => x.st === 'verschickt').sort((a, b) => b.sent - a.sent);
   const box = (id, t, inner) => `<div class="card" id="${id}" style="gap:6px"><h2 style="font-size:24px">${t}</h2>${inner}</div>`;
   return sec(`<div class="row2" style="align-items:center;justify-content:space-between"><h1 style="font-size:40px">Rundmails</h1><button class="btn" data-act="rm-new" id="rm-fab">+ Rundmail</button></div>
@@ -2899,9 +2944,9 @@ V.lernstand = () => {
 
 
 /* ---------- Rendering ---------- */
-const BACKR = ['zweifaktor','mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
+const BACKR = ['meinkonto','zweifaktor','mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => r === 'zweifaktor' || ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => r === 'zweifaktor' || r === 'meinkonto' || ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -2952,7 +2997,7 @@ function render(opts = {}) {
   $('#main').innerHTML = fbPanel() + undoBar() + zfHinweis(r) + V[r]() + (S.user && r !== 'zweifaktor' ? backTabs(r) : '');
   pbAlle();
   { const dlb = document.querySelector('.drawer .dlogin'); if (dlb) {
-    dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><span><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}</span></div>` : '<a class="btn" id="dr-mit" href="#mitmachen">Mitmachen</a>'; }
+    dlb.innerHTML = S.user ? `<button class="btn" id="dr-login" data-act="logout">Abmelden</button><div class="dwer" id="dr-wer"><a id="dr-hb" href="handbuch.pdf" target="_blank" rel="noopener" aria-label="Handbuch (PDF) öffnen">${I.book}</a><a href="#meinkonto" id="dr-konto" style="display:block;min-width:0;justify-content:flex-start"><b>${esc(S.user.name)}</b> · ${esc(ROLES[S.user.role].label)}<br><u>Mein Konto</u></a></div>` : '<a class="btn" id="dr-mit" href="#mitmachen">Mitmachen</a>'; }
     const da = document.querySelector('#dr-anm'); if (da) da.innerHTML = S.user ? '' : `<a id="dr-login" href="#login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Anmelden für Mitglieder</span></a>`; }
   $('#footer').innerHTML = bk ? '' : pubFoot();
   $('#mnav').innerHTML = menuHtml(r);
@@ -3120,7 +3165,7 @@ const NEED = {'tm-new':'tm', 'tm-edit':'tm', 'tm-mehr':'tm', 'tm-del':'tm', 'tm-
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
 const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
-const LASTSUB = {}, ONCE = ['f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
+const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
@@ -3405,14 +3450,36 @@ document.addEventListener('click', e => {
     case 'm-on': { const m = S.members[+b.dataset.i]; if (!m) break; const u = snapAll(); m.off = false; m.s = m.s0 || 'Aktiv'; done(m.n + ' wieder aktiv', u); render({keep:true}); break; }
     case 'pw-forgot': S.pwf = !S.pwf; render({keep:true}); break;
     case 'inv-mail': S.imail = S.imail === b.dataset.m ? null : b.dataset.m; render({keep:true}); setTimeout(() => { const x = document.querySelector('#imail'); if (x) x.scrollIntoView({block:'start'}); }, 30); break;
-    case 'zf-weg': S.zf = {s: b.dataset.w === 'app' ? 1 : 1, weg: b.dataset.w}; render(); window.scrollTo(0, 0); break;
+    case 'zf-weg': S.zf = {s: 1, weg: b.dataset.w, von: S.zf && S.zf.von}; render(); window.scrollTo(0, 0); break;
     case 'zf-weiter': S.zf.s++; S.zf.anders = false; render(); window.scrollTo(0, 0); if (S.zf.s === 3) setTimeout(() => { const c = document.querySelector('#f-zf [name=code]'); if (c) c.focus(); }, 30); break;
     case 'zf-zurueck': S.zf.s = S.zf.weg === 'passkey' || S.zf.s <= 1 ? 0 : S.zf.s - 1; if (!S.zf.s) S.zf.weg = null; S.zf.anders = false; render(); break;
     case 'zf-anders': S.zf.anders = !S.zf.anders; render({keep:true}); break;
     case 'zf-kopieren': try { navigator.clipboard.writeText(ZF_KEY.replace(/ /g, '')); } catch (x) {} toast('Schlüssel kopiert – in der App „Schlüssel eingeben“ und einfügen'); break;
     case 'zf-oeffnen': toast('Nur Demo: Hier öffnet sich die Authenticator-App mit „Feuerwehr Piflas“.'); break;
     case 'zf-passkey': S.zf.s = 4; (S.zfOk || (S.zfOk = {}))[S.user.name] = 'passkey'; paLog('Sicherheitshinweis', [(S.members.find(x => x.n === S.user.name) || {m: 'du@beispiel.de'}).m], 1, 'Sicherheitshinweis: 2-Faktor-Anmeldung eingerichtet (Passkey)'); toast('Nur Demo: Passkey angelegt'); render(); break;
-    case 'zf-ende': S.zf = null; go(ROLES[S.user.role].tabs[0]); break;
+    case 'zf-ende': { const z = S.zf || {}; S.zf = null;
+      if (z.von === 'meinkonto') { const k = mkSt(), heute = new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'}); k.zfAt = Date.now();
+        if (z.weg === 'passkey') k.meth.unshift({t: 'Passkey', name: 'Passkey ' + heute, am: heute, pk: 1}); else { k.meth = k.meth.filter(x => x.pk); k.meth.push({t: 'Authenticator-App', am: heute}); } go('meinkonto'); break; }
+      go(ROLES[S.user.role].tabs[0]); break; }
+    /* Lastenheft 1.78 (B-44): Mein Konto */
+    case 'mk-pw': mkSt().pw = true; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkpw [name=alt]'); if (c) c.focus(); }, 30); break;
+    case 'mk-pw-zu': mkSt().pw = false; render({keep:true}); break;
+    case 'mk-zeigen': document.querySelectorAll('#f-mkpw input[name]').forEach(x => { x.type = b.checked ? 'text' : 'password'; }); break;
+    case 'mk-weg': case 'mk-ren': case 'mk-app': case 'mk-mehr': mkTun(act, +b.dataset.i); break;
+    case 'mk-weg-zu': mkSt().weg = null; render({keep:true}); break;
+    case 'mk-ren-zu': mkSt().ren = null; render({keep:true}); break;
+    case 'mk-frisch-zu': mkSt().frage = null; render({keep:true}); break;
+    case 'mk-frisch-pk': { const k = mkSt(), q = k.frage; k.zfAt = Date.now(); toast('Nur Demo: Passkey bestätigt'); if (q) mkTun(q.act, q.i); break; }
+    case 'mk-weg-ok': { const k = mkSt(), i = +b.dataset.i, x = k.meth[i]; if (!x) break; if (!mkFrisch()) { mkTun('mk-weg', i); break; }
+      if (mkPflicht() && k.meth.length <= 1) { toast('Eine Methode muss bleiben – für Kommandanten und Admins ist die 2-Faktor-Anmeldung Pflicht.'); break; }
+      k.meth.splice(i, 1); k.weg = null; mkSicher('2-Faktor-Anmeldung geändert (entfernt: ' + x.t + ')'); toast(k.meth.length ? x.t + ' entfernt. Du bekommst eine Sicherheitsmail.' : '2-Faktor-Anmeldung ausgeschaltet. Du bekommst eine Sicherheitsmail.'); render({keep:true}); break; }
+    case 'mk-mail': mkSt().mail = true; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkmail [name=mail]'); if (c) c.focus(); }, 30); break;
+    case 'mk-mail-zu': mkSt().mail = false; render({keep:true}); break;
+    case 'mk-mail-erneut': { const k = mkSt(); if (!k.wartet) break; paLog('E-Mail bestätigen', [k.wartet], 1, 'Bitte bestätige deine neue E-Mail-Adresse'); toast('Link erneut gesendet an ' + k.wartet + '. Der alte Link gilt nicht mehr.'); break; }
+    case 'mk-mail-ab': { const k = mkSt(); k.wartet = null; toast('Änderung abgebrochen. Es gilt weiter ' + mkIch().m + '.'); render({keep:true}); break; }
+    case 'mk-mail-link': { const k = mkSt(), m = mkIch(), alt = m.m, neu = k.wartet; if (!neu) break;
+      if (S.members.some(x => x !== m && x.m.toLowerCase() === neu.toLowerCase())) { k.wartet = null; toast('Diese Adresse hat inzwischen ein anderes Konto. Deine Adresse bleibt ' + alt + '.'); render({keep:true}); break; }
+      m.m = neu; k.wartet = null; mkSicher('E-Mail-Adresse geändert', alt); toast('Deine neue E-Mail-Adresse gilt: ' + neu + '. Ab jetzt meldest du dich damit an.'); render({keep:true}); break; }
     case 'zf-spaeter': S.zfSpaeter = true; toast('Erinnerung ausgeblendet – du findest es jederzeit im Handbuch, Kapitel 3'); render({keep:true}); break;
     case 'demo-2fa': sheet(false); if (!S.user || !zfPflicht()) loginAs('Freigeber'); S.zf = {s: 0}; go('zweifaktor'); break;
     case 'inv-demo': toast('Nur Demo: Der Link führt zum Festlegen des Passworts.'); break;
@@ -3484,6 +3551,31 @@ document.addEventListener('submit', e => {
     case 'f-login': { if (locked()) return; if (!check(fm, 'e-login')) return; const m = S.members.find(x => x.m.toLowerCase() === val(fm, 'mail').toLowerCase() && !x.inv && !x.off);
       if (!m || !ROLES[m.r]) { if (failed()) return; $('#e-login').textContent = 'E-Mail oder Passwort stimmt nicht. Demo: Nutze eine der Beispiel-Adressen unten.'; return; }
       S.pending2fa = {name: m.n, role: m.r}; render(); setTimeout(() => { const c = document.querySelector('#f-2fa input'); if (c) c.focus(); }, 30); break; }
+    case 'f-mkpw': { const k = mkSt(), e = $('#e-mkpw'), alt = fm.alt.value, neu = fm.neu.value, neu2 = fm.neu2.value;
+      if (mkGesperrt(k)) { e.textContent = 'Zu viele Fehlversuche. Bitte warte 15 Minuten und versuche es dann noch einmal.'; break; }
+      if (!alt) { e.textContent = 'Bitte gib dein aktuelles Passwort ein.'; fm.alt.focus(); break; }
+      if (alt === 'falsch') { e.textContent = mkFalsch(k); fm.alt.select(); break; }
+      const rf = pwFehler(neu); if (rf) { e.textContent = rf; fm.neu.focus(); break; }
+      if (neu !== neu2) { e.textContent = 'Die beiden neuen Passwörter sind nicht gleich. Bitte tippe es noch einmal.'; fm.neu2.select(); break; }
+      if (neu === alt) { e.textContent = 'Das neue Passwort ist dasselbe wie das alte. Bitte nimm ein anderes.'; fm.neu.select(); break; }
+      k.fehl = 0; k.pw = false; k.pwAm = new Date().toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit', year: 'numeric'}); mkSicher('Passwort geändert');
+      toast('Neues Passwort gespeichert. Auf allen anderen Geräten bist du abgemeldet.'); render({keep:true}); break; }
+    case 'f-mkcode': { const k = mkSt(), e = $('#e-mkcode'), c = (fm.code.value || '').replace(/\s+/g, '');
+      if ((k.zfSperre || 0) > Date.now()) { e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; break; }
+      if (!/^\d{6}$/.test(c) || c === '000000') { k.zfFehl = (k.zfFehl || 0) + 1; if (k.zfFehl >= 5) { k.zfSperre = Date.now() + 15 * 60e3; k.zfFehl = 0; e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; } else e.textContent = 'Code stimmt nicht – nimm die aktuellen 6 Ziffern bei „Feuerwehr Piflas“.'; fm.code.select(); break; }
+      const q = k.frage; k.zfAt = Date.now(); k.zfFehl = 0; toast('Bestätigt – du kannst jetzt 10 Minuten lang ändern.'); if (q) mkTun(q.act, q.i); else render({keep:true}); break; }
+    case 'f-mkren': { const k = mkSt(), i = +fm.dataset.i, n = fm.name.value.trim(), e = $('#e-mkren');
+      if (!n) { e.textContent = 'Bitte gib einen Namen ein, z. B. „iPhone“.'; break; } if (n.length > 40) { e.textContent = 'Höchstens 40 Zeichen.'; break; }
+      if (!mkFrisch()) { mkTun('mk-ren', i); break; } k.meth[i].name = n; k.ren = null; toast('Passkey umbenannt: ' + n); render({keep:true}); break; }
+    case 'f-mkmail': { const k = mkSt(), e = $('#e-mkmail'), neu = fm.mail.value.trim().toLowerCase(), m = mkIch();
+      if (mkGesperrt(k)) { e.textContent = 'Zu viele Fehlversuche. Bitte warte 15 Minuten und versuche es dann noch einmal.'; break; }
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(neu) || neu.length > 100) { e.textContent = 'Bitte eine gültige E-Mail-Adresse angeben.'; fm.mail.focus(); break; }
+      if (neu === m.m.toLowerCase()) { e.textContent = 'Das ist schon deine Adresse.'; fm.mail.select(); break; }
+      if (!fm.pw.value) { e.textContent = 'Bitte gib dein aktuelles Passwort ein.'; fm.pw.focus(); break; }
+      if (fm.pw.value === 'falsch') { e.textContent = mkFalsch(k); fm.pw.select(); break; }
+      if (S.members.some(x => x !== m && x.m.toLowerCase() === neu)) { e.textContent = 'Diese Adresse hat schon ein anderes Konto.'; fm.mail.select(); break; }
+      k.fehl = 0; k.mail = false; k.wartet = neu; paLog('E-Mail bestätigen', [neu], 1, 'Bitte bestätige deine neue E-Mail-Adresse');
+      toast('Bestätigungslink gesendet an ' + neu + '. Bis du ihn antippst, gilt weiter ' + m.m + '.'); render({keep:true}); break; }
     case 'f-zf': { const e = document.getElementById('e-zf'), c = (fm.code.value || '').replace(/\s+/g, '');
       if ((S.zf.sperre || 0) > Date.now()) { e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; break; }
       if (!/^\d{6}$/.test(c) || c === '000000') { S.zf.fehl = (S.zf.fehl || 0) + 1; if (S.zf.fehl >= 5) { S.zf.sperre = Date.now() + 15 * 60e3; S.zf.fehl = 0; e.textContent = 'Zu viele falsche Codes. Bitte warte 15 Minuten und versuche es dann noch einmal.'; } else e.textContent = 'Code stimmt nicht – nimm die aktuellen 6 Ziffern bei „Feuerwehr Piflas“. Stimmt die Uhrzeit am Handy (automatisch)?'; fm.code.select(); break; }

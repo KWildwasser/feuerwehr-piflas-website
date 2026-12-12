@@ -41,6 +41,11 @@ async def main():
         await go('start'); await pg.click('#fb-knopf'); await pg.wait_for_timeout(200)
         await pg.fill('#fb-text', 'Beim Termin-Formular springt am Handy die Tastatur weg, wenn ich die Uhrzeit eingebe.')
         await el('#fb-panel', '40-feedback.png'); await pg.click('[data-act=fb-close]'); await pg.wait_for_timeout(150)
+        # B-44 (1.78): Mein Konto
+        await go('meinkonto'); await el('#mk', '41-meinkonto.png')
+        await pg.evaluate("(() => { const S = window.__demo.state(), k = S.mks[S.user.name]; k.zfAt = Date.now() - 11 * 60e3; })()")
+        await pg.click('#mk-zf [data-act=mk-weg] >> nth=0'); await pg.wait_for_timeout(150); await el('#mk-zf', '42-meinkonto-bestaetigen.png')
+        await pg.evaluate("(() => { const S = window.__demo.state(); delete S.mks[S.user.name]; })()")
         # Beitrag
         await go('beitraege'); await pg.add_style_tag(content='#fab,.btabs{display:none!important}'); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'17-inhalte.png'), clip={'x':0,'y':0,'width':390,'height':1150}, full_page=True)
         await pg.click('[data-act=new][data-k=n]'); await pg.wait_for_timeout(250)

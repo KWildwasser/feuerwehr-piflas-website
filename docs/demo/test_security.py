@@ -310,6 +310,15 @@ async def main():
         rec(fb_gast == 0 and fb_gast_feld == 0 and not await pg.evaluate('window.__fbx2') and await pg.locator('#fb-panel b:has-text("fett")').count() == 0, 'B-43/N-05: Feedback-Knopf nur angemeldet, eingegebenes HTML wird nie ausgeführt')
         await act({'act': 'fb-close'}); await logout()
 
+        # B-44 (1.78): „Mein Konto“ nur angemeldet; neue Adresse und Passkey-Name bleiben Text
+        await fresh(); await logout(); await go('meinkonto'); mk_gast = await pg.locator('#mk').count()
+        await login('Mitglied'); await go('meinkonto'); await pg.click('[data-act=mk-mail]'); await pg.wait_for_timeout(100)
+        await pg.fill('#f-mkmail [name=mail]', '"><img src=x onerror="window.__mkx=1">@x.de'); await pg.fill('#f-mkmail [name=pw]', 'Geheim-1!'); await pg.click('#f-mkmail [type=submit]'); await pg.wait_for_timeout(120)
+        await pg.click('#mk-zf [data-act=mk-ren]'); await pg.wait_for_timeout(100)
+        await pg.fill('#f-mkren [name=name]', '<img src=x onerror="window.__mkx=1">'); await pg.click('#f-mkren [type=submit]'); await pg.wait_for_timeout(120)
+        rec(mk_gast == 0 and not await pg.evaluate('window.__mkx') and await pg.locator('#mk img').count() == 0, 'B-44/N-05: „Mein Konto“ nur angemeldet, Eingaben werden nie als HTML ausgeführt')
+        await logout()
+
         # ================= 5. Inhalte, die bisher nur indirekt geprüft waren =================
         await fresh()
         await go('termine'); rec(await pg.locator('[data-act=ical]').count() == 1 and await pg.locator('[data-act=vormerken]').count() > 0, 'F-04: Termine mit „Vormerken“ und Kalender-Abo')
