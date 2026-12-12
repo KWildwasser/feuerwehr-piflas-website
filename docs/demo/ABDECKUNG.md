@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 12.12.2026 · Lastenheft 1.80 · Demo v54 · `test_app.py` (1030 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 12.12.2026 · Lastenheft 1.81 · Demo v55 · `test_app.py` (1030 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -63,7 +63,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-40 | Muss | Konto endgültig löschen (Lastenheft 1.68, nur Admins, im WordPress-Bac… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 10× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-42 | Muss | E-Mail-Adresse eines Kontos ändern (Lastenheft 1.73, Admins und Komman… | 6× direkt, z. B. „B-42/N-15: „E-Mail ändern“ klappt am Konto auf, kein Po“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 7× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 8× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |

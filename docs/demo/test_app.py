@@ -1961,6 +1961,7 @@ async def main():
             await pg.goto(URL + '#login'); await pg.wait_for_timeout(150); await pg.click('#quick [data-role="Mitglied"]'); await pg.wait_for_timeout(250)
             kb = await pg.locator('#fb-knopf').bounding_box(); lb = await pg.locator('.mtop .mlogo').bounding_box()
             rec(kb is not None and kb['width'] >= 44 and kb['height'] >= 44 and kb['x'] < lb['x'] and kb['y'] < 80, 'B-43: Mitglied sieht den Feedback-Knopf links oben im Kopf, Tippziel ≥ 44 px', str(kb))
+            rec(await pg.locator('#fb-knopf svg path').count() == 2 and 'M8.5 10h7' in (await pg.get_attribute('#fb-knopf svg path:nth-child(2)', 'd') or ''), 'B-43: Symbol ist eine Sprechblase mit zwei Textzeilen')
             await pg.click('#fb-knopf'); await pg.wait_for_timeout(200)
             hb = await pg.locator('header.mtop').bounding_box(); pb = await pg.locator('#fb-panel').bounding_box()
             rec(pb is not None and pb['y'] >= hb['y'] + hb['height'] - 1 and await pg.locator('dialog[open]').count() == 0 and await pg.get_attribute('#fb-knopf', 'aria-expanded') == 'true', 'B-43/N-15: Feld klappt unter dem Kopf auf, kein Popup')
