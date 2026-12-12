@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-12.12.2026 · Korbinian · Version 1.83 (WordPress) · Referenz: Demo v56 und Handbuch 1.57
+12.12.2026 · Korbinian · Version 1.84 (WordPress) · Referenz: Demo v57 und Handbuch 1.58
 
 ## 0. Auf einen Blick
 
@@ -405,6 +405,8 @@ WordPress auf dem Vereins-Hosting ist das Herzstück. Dort pflegen die Mitgliede
 
 **Entwicklung:** Möglich lokal oder auf einer eigenen VM, die als Werkbank und Testserver dient. Der Code liegt trotzdem auf GitHub. Auf der VM laufen keine echten Mitgliederdaten, die Testseite ist passwortgeschützt und nicht für Suchmaschinen sichtbar. Die echte Website läuft nie auf der VM.
 
+**Tests und Hochladen (CI):** Bei jeder Änderung prüft die CI zuerst alle Tests und lädt dann Theme und Plugin per SFTP auf die Testseite. Die Tests laufen auf einem eigenen Runner auf der VM (`ffp-vm`, eigener Benutzer ohne Zugriff auf die Projekte, eigene Test-WordPress `ffp-ci` auf Port 8087, danach wieder gelöscht). Das spart GitHub-Minuten. Das Hochladen bleibt bei GitHub: Das SFTP-Passwort kommt so nie auf die VM. Rückfallschalter: Steht die Repo-Variable `CI_RUNNER` auf `"ubuntu-latest"`, laufen auch die Tests wieder bei GitHub (Lastenheft 1.84).
+
 ### 4.2 Referenz-Demo, Handbuch und Dokumente
 
 Bei Widersprüchen gilt das Lastenheft. Demo und Handbuch werden dann angepasst.
@@ -698,3 +700,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.81 | 12.12.2026 | B-43: Das Symbol des Feedback-Knopfs ist eine Sprechblase mit zwei Textzeilen; die Rückmeldung nennt zusätzlich die E-Mail-Adresse des Kontos (Datenschutz-Hinweis: nur im privaten Repo). Demo v55, Handbuch 1.56. |
 | 1.82 | 12.12.2026 | Neu B-45: Bildausschnitt beim Foto-Upload – nach dem Hochladen auf die wichtige Stelle tippen (roter Kreis), Vorschau breit (16:9) und als Kachel (4:3), „Ausschnitt übernehmen“; später änderbar über „Ausschnitt“ an der Foto-Kachel im Formular; die Website beschneidet Fotos um diese Stelle statt um die Mitte, das Foto bleibt unverändert. Demo v56, Handbuch 1.57. |
 | 1.83 | 12.12.2026 | B-43: Feedback-Knopf neu gestaltet (Entscheidung Eigentümer) – eckige Sprechblase mit Ausrufezeichen, rechts neben dem Logo, am Rechner mit Text „Feedback“, am Handy nur das Symbol. |
+| 1.84 | 12.12.2026 | Abschnitt 4.1: Tests der CI laufen auf einem eigenen Runner auf der VM (`ffp-vm`, eigene Test-WordPress `ffp-ci`, Port 8087), Hochladen bleibt bei GitHub (SFTP-Passwort nie auf der VM); Rückfallschalter über die Repo-Variable `CI_RUNNER`. |
