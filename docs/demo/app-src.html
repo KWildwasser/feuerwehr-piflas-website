@@ -473,6 +473,11 @@ th{background:var(--hell)}
 .toast .tb{background:none;border:0;color:#FFC9C9;font-weight:700;text-decoration:underline;min-height:44px;padding:0 6px;cursor:pointer;flex:none}
 .tb1{position:absolute;left:0;right:0;bottom:0;min-height:44px;border:0;background:rgba(14,18,32,.66);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0}
 .tb1.on{background:var(--rot)}
+.th .as1{position:absolute;left:0;top:0;width:66px;min-height:44px;border:0;background:none;color:#fff;font-size:11px;font-weight:700;padding:0;z-index:1}.th .as1::before{content:'';position:absolute;inset:8px 0 8px 6px;border-radius:999px;background:rgba(0,0,0,.65);z-index:-1}.th .as1{isolation:isolate}
+.as{margin-top:10px}.as-gross{position:relative;margin:10px 0;border-radius:10px;overflow:hidden;cursor:crosshair;line-height:0;touch-action:manipulation}.as-gross img{width:100%;height:auto;display:block}
+.as-punkt{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:4px solid var(--rot);border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;left:50%;top:50%}
+.as-vor{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}.as-vor figure{margin:0;flex:1 1 140px}.as-vor figcaption{font-size:13px;color:var(--g2);margin-top:4px}
+.as-v{border-radius:8px;overflow:hidden;background:#E9E7E2}.as-v.w{aspect-ratio:16/9}.as-v.k{aspect-ratio:4/3}.as-v img{width:100%;height:100%;object-fit:cover;display:block}
 .orow .dt small{display:block;font-weight:400;color:var(--g2);font-size:13px}
 .st-wait{color:#8A5A00!important}
 .fsel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -1726,7 +1731,8 @@ function undo() {
 }
 
 /* ---------- Bausteine Mitgliederbereich ---------- */
-const thumbs = () => S.draft.map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Foto ${i + 1}${i === 0 ? ' (Titelbild)' : ''}">${i ? `<button type="button" class="tb1" data-act="draft-first" data-i="${i}" aria-label="Foto ${i + 1} als Titelbild">Titelbild</button>` : '<span class="tb1 on" aria-hidden="true">Titelbild</span>'}<button type="button" class="ib sm" data-act="draft-rm" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
+const fokPos = k => { const f = (S.fok || {})[k]; return f ? ` style="object-position:${f[0]}% ${f[1]}%"` : ''; };
+const thumbs = () => S.draft.map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Foto ${i + 1}${i === 0 ? ' (Titelbild)' : ''}"${fokPos(k)}><button type="button" class="as1" data-act="as-auf" data-i="${i}" aria-label="Bildausschnitt von Foto ${i + 1} festlegen">Ausschnitt</button>${i ? `<button type="button" class="tb1" data-act="draft-first" data-i="${i}" aria-label="Foto ${i + 1} als Titelbild">Titelbild</button>` : '<span class="tb1 on" aria-hidden="true">Titelbild</span>'}<button type="button" class="ib sm" data-act="draft-rm" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
 const qThumbs = q => (q.imgs || []).map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Einsatzfoto ${i + 1}"><button type="button" class="ib sm" data-act="q-img-rm" data-id="${q.id}" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
 const delBox = (k, id, what) => `<div class="stat" style="font-size:15px;padding:10px 12px" id="del-box"><b>${what} wirklich löschen?</b> Er verschwindet sofort von der Website. 30 Tage lang kannst du ihn im Papierkorb wiederherstellen. Ein Instagram-Post bleibt bestehen – den bitte in Instagram löschen.</div><div class="row2"><button class="btn sm" data-act="c-del-ok" data-k="${k}" data-id="${esc(id)}">Ja, löschen</button><button class="btn o sm" data-act="c-del-no" style="color:var(--ink)">Abbrechen</button></div>`;
 const pending = (k, o) => S.queue.some(q => (k === 'n' && q.of === o.id) || (q.kind === 'change' && q.k === k && String(q.tid) === String(o.id)));
@@ -1911,7 +1917,7 @@ const actBox = (k, o) => { const may = k === 'n' ? canEdit(o) : !isEinr();
     ${S.cdel === k + o.id ? delBox(k, o.id, k === 'e' ? 'Einsatzbericht' : 'Beitrag') : `<div class="row2">${k === 'n' && o.ab && o.ab > Date.now() && !o.hid && canEdit(o) ? `<button class="btn o sm" data-act="to-draft" data-id="${esc(o.id)}" style="color:var(--ink)">Zurück in den Entwurf</button>` : ''}${o.hid || o.entw || (o.ab && o.ab > Date.now()) ? '' : `<button class="btn o sm" data-act="${k === 'e' ? 'detail' : 'article'}" data-id="${esc(o.id)}" style="color:var(--ink)">Auf der Website ansehen</button>`}${may ? `<button class="btn o sm" data-act="hide" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--ink)">${o.hid ? 'Wieder einblenden' : 'Ausblenden'}</button>` : ''}${isAdm() || isKdt() ? `<button class="btn o sm" data-act="c-del" data-k="${k}" data-id="${esc(o.id)}" style="color:var(--rot-d)">Löschen</button>` : ''}</div>`}
     <span class="mini">Ausgeblendet = nicht mehr öffentlich, bleibt aber erhalten. Jede Aktion lässt sich rückgängig machen.</span></div>
     ${histHtml(k, o)}`; };
-const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div>
+const photoBox = () => `<div class="f">Fotos (optional)<div class="thumbs" id="thumbs-post">${thumbs()}</div><div id="as-post"></div>
     <label class="btn o sm upl" style="color:var(--ink)">${I.img}Fotos hinzufügen<input class="vh" type="file" accept="image/*" multiple data-up="post"></label>
     <span class="mini">Das erste Foto ist das Titelbild – „Titelbild“ tippen, um ein anderes nach vorn zu holen. Fotos werden verkleinert, Standortdaten automatisch entfernt.</span></div>`;
 /* B-19: Eingaben laufend auf dem Gerät sichern und nach Abbruch wieder anbieten */
@@ -3171,6 +3177,20 @@ const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei'
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
+/* B-45 (Lastenheft 1.82): Bildausschnitt – auf die wichtige Stelle tippen, Vorschau breit (16:9) und Kachel (4:3) */
+const asVor = () => { const h = $('#as-post'); if (!h || !S.as) return; const p = S.as.x + '% ' + S.as.y + '%';
+  h.querySelectorAll('.as-v img').forEach(im => { im.style.objectPosition = p; }); const pk = h.querySelector('.as-punkt'); pk.style.left = S.as.x + '%'; pk.style.top = S.as.y + '%'; };
+const asAuf = (i, neu) => { const k = S.draft[i], h = $('#as-post'); if (!k || !h) return; const f = (S.fok || {})[k] || [50, 50];
+  S.as = {k, i, x: f[0], y: f[1]}; const u = IMG[k];
+  h.innerHTML = `<div class="card as"><b>Bildausschnitt</b><p class="mini">${neu ? 'Das Foto ist hochgeladen. ' : ''}Tippe auf die wichtige Stelle, zum Beispiel das Fahrzeug. Ohne Tippen bleibt es in der Mitte.</p>
+    <div class="as-gross"><img src="${u}" alt="Foto zum Antippen"><span class="as-punkt"></span></div>
+    <div class="as-vor"><figure><div class="as-v w"><img src="${u}" alt=""></div><figcaption>Breit (16:9)</figcaption></figure><figure><div class="as-v k"><img src="${u}" alt=""></div><figcaption>Kachel (4:3)</figcaption></figure></div>
+    <div class="row2"><button type="button" class="btn sm" data-act="as-ok">Ausschnitt übernehmen</button><button type="button" class="btn o sm" data-act="as-zu">Abbrechen</button></div></div>`;
+  asVor(); h.scrollIntoView({block: 'nearest'}); };
+document.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('.as-gross'); if (!g || !S.as) return;
+  const r = g.getBoundingClientRect(); S.as.x = Math.max(0, Math.min(100, Math.round((e.clientX - r.left) / r.width * 100))); S.as.y = Math.max(0, Math.min(100, Math.round((e.clientY - r.top) / r.height * 100))); asVor();
+});
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   if (a && a.id === 'skip') { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); return; }
@@ -3338,6 +3358,9 @@ document.addEventListener('click', e => {
     case 'flt': S.flt[b.dataset.f] = b.dataset.v; S.flt.n = 20; render({keep:true}); break;
     case 'flt-more': S.flt.n += 20; updRes(); break;
     case 'flt-reset': S.flt = {q:'', typ:'alle', y:'alle', st:'alle', n:20}; render({keep:true}); break;
+    case 'as-auf': asAuf(+b.dataset.i); break;
+    case 'as-zu': S.as = null; $('#as-post').innerHTML = ''; break;
+    case 'as-ok': if (S.as) { (S.fok = S.fok || {})[S.as.k] = [S.as.x, S.as.y]; S.as = null; $('#as-post').innerHTML = ''; $('#thumbs-post').innerHTML = thumbs(); toast('Ausschnitt gespeichert'); } break;
     case 'draft-rm': S.draft.splice(+b.dataset.i, 1); $('#thumbs-post').innerHTML = thumbs(); break;
     case 'draft-first': { const k = S.draft.splice(+b.dataset.i, 1)[0]; S.draft.unshift(k); $('#thumbs-post').innerHTML = thumbs(); toast('Neues Titelbild gewählt'); break; }
     case 'h-show': { S.hOpen = b.dataset.key; render({keep:true}); setTimeout(() => { const v = document.querySelector('.vl'); if (v) { v.open = true; const d = v.querySelector('.hd'); if (d) d.open = true; v.scrollIntoView({block:'start'}); } }, 30); break; }
@@ -3813,6 +3836,7 @@ document.addEventListener('change', async e => {
     urls.forEach(u => S.draft.push(add(u)));
     const th = $('#thumbs-post'); if (th) th.innerHTML = thumbs();
     if (urls.length) toast(urls.length === 1 ? 'Foto hinzugefügt' : urls.length + ' Fotos hinzugefügt');
+    if (urls.length === 1 && !S.as) asAuf(S.draft.length - 1, true);
   } else if (up === 'q') {
     syncQ(); const q = S.queue.find(x => x.id === inp.dataset.id);
     if (q && urls.length) { q.imgs = (q.imgs || []).concat(urls.map(add)); toast(urls.length === 1 ? 'Foto hinzugefügt, Standortdaten entfernt' : urls.length + ' Fotos hinzugefügt, Standortdaten entfernt'); render({keep:true}); }
