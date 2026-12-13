@@ -932,10 +932,11 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
 .plan{border:1px solid var(--linie,#e3e0da);border-radius:var(--ffp-radius,4px);padding:12px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .plan legend{font-weight:700;padding:0 6px}
 .plan-info{background:#FFF6D6;border-radius:var(--ffp-radius,4px);padding:8px 10px;margin:0}
-/* Stil 6 „Dezent + Magazin“ (N-17, #39): Listen randlos, oben Linie in Textfarbe, feine Spaltenlinien; sonst 4 px Ecken */
-.nk{--mag:20px;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-inline:calc(-1*var(--mag));overflow:clip;background:linear-gradient(var(--ink),var(--ink)) var(--mag) 0/calc(100% - 2*var(--mag)) 1px no-repeat}
-.nk article,.nk article:hover{position:relative;margin-left:-1px;padding:20px var(--mag) 24px;border:0;border-left:1px solid var(--trenn);border-radius:0;background:none;box-shadow:none;transform:none;transition:none;overflow:visible}
+/* Stil 6 „Dezent + Magazin“ (N-17, #39): Listen randlos, oben und unten je Spalte eine helle Linie, feine Spaltenlinien; sonst 4 px Ecken */
+.nk{--mag:20px;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-inline:calc(-1*var(--mag));overflow:clip;padding-top:1px}
+.nk article,.nk article:hover{position:relative;margin:-1px 0 0 -1px;padding:20px var(--mag) 24px;border:0;border-left:1px solid var(--trenn);border-radius:0;background:none;box-shadow:none;transform:none;transition:none;overflow:visible}
 .nk article::after{content:"";position:absolute;left:var(--mag);right:var(--mag);bottom:0;border-bottom:1px solid var(--trenn)}
+.nk article::before,.tl li::before{content:"";position:absolute;left:var(--mag);right:var(--mag);top:0;border-top:1px solid var(--trenn)}
 .nk article img,.nk article .ph{aspect-ratio:4/3!important;border-radius:var(--ffp-radius)!important;margin-bottom:14px}
 .nk article .ph{background:var(--hell)!important;border:0!important}
 .nk article .b{padding:0;gap:4px}
@@ -947,9 +948,9 @@ del{background:#FDE7E7;color:#8A1014;border-radius:4px;padding:0 2px}ins{backgro
 .nk .b .btn::after{content:" →";color:var(--rot);white-space:pre}
 .nk .b .btn:hover{text-decoration:underline;text-underline-offset:3px}
 .nk .b .btn:focus-visible,.list>*:focus-visible,.tl a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.list{border-top:1px solid var(--ink)}
-.tl{--mag:16px;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-inline:calc(-1*var(--mag));overflow:clip;background:linear-gradient(var(--ink),var(--ink)) var(--mag) 0/calc(100% - 2*var(--mag)) 1px no-repeat}
-.tl li,.tl li.past,.tl li.nx{position:relative;margin-left:-1px;padding:16px var(--mag) 20px;border:0;border-left:1px solid var(--trenn);border-radius:0;background:none;box-shadow:none}
+.list{border-top:1px solid var(--trenn)}
+.tl{--mag:16px;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-inline:calc(-1*var(--mag));overflow:clip;padding-top:1px}
+.tl li,.tl li.past,.tl li.nx{position:relative;margin:-1px 0 0 -1px;padding:16px var(--mag) 20px;border:0;border-left:1px solid var(--trenn);border-radius:0;background:none;box-shadow:none}
 .tl li::after{content:"";position:absolute;left:var(--mag);right:var(--mag);bottom:0;border-bottom:1px solid var(--trenn)}
 </style>
 </head>
@@ -1650,6 +1651,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v65 (Lastenheft 1.98, N-17, #49): Listen mit heller Linie je Spalte oben und unten */
 /* Demo v64 (Lastenheft 1.96, B-07): Verlauf mit kurzer Änderungsinfo (chInfo) */
 /* Demo v63 (Lastenheft 1.95, B-45): Bildausschnitt als freier Rahmen mit Eckpunkten */
 /* Demo v62 (Lastenheft 1.94, E-05, #46): Lernthemen anlegen und bearbeiten dürfen Kommandanten und Admins; den Lernstand sieht nur der Kommandant (E-09) */

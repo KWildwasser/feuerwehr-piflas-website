@@ -76,14 +76,14 @@ async def main():
                   if (Math.max(...e) <= 4.5) continue; if (Math.abs(r.width - r.height) <= 2 && e.every(x => x >= Math.min(r.width, r.height) / 2 - 1)) continue;
                   aus.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + '.' + [...el.classList].slice(0, 2).join('.')) + ' ' + Math.round(Math.max(...e)) + 'px'); } return [...new Set(aus)].slice(0, 10); })()"""
                 n17_listen = """[...document.querySelectorAll('.nk > article, .tl > li, .list > *')].filter(e => e.getClientRects().length).map(el => { const c = getComputedStyle(el), u = getComputedStyle(el.parentElement);
-                  return [c.boxShadow === 'none' && (c.backgroundColor === 'rgba(0, 0, 0, 0)' || el.parentElement.classList.contains('list')), parseFloat(u.borderTopWidth) >= 1 && u.borderTopColor === 'rgb(31, 35, 40)' || /linear-gradient\\(rgb\\(31, 35, 40\\)/.test(u.backgroundImage)]; })"""
+                  return [c.boxShadow === 'none' && (c.backgroundColor === 'rgba(0, 0, 0, 0)' || el.parentElement.classList.contains('list')), (() => { const b = getComputedStyle(el, '::before'); const hell = (parseFloat(b.borderTopWidth) === 1 && b.borderTopColor === 'rgb(208, 215, 222)') || (parseFloat(u.borderTopWidth) >= 1 && u.borderTopColor === 'rgb(208, 215, 222)'); const dunkel = /linear-gradient\\(rgb\\(31, 35, 40\\)/.test(u.backgroundImage) || (parseFloat(u.borderTopWidth) >= 1 && u.borderTopColor === 'rgb(31, 35, 40)'); return hell && !dunkel; })()]; })"""
                 for r in ('start', 'jubilaeum', 'aktuelles', 'einsaetze', 'mitmachen'):
                     await pg.evaluate(f"location.hash = '{r}'"); await pg.wait_for_timeout(120)
                     zr = await pg.evaluate(n17_radien)
                     rec(not zr, f'[{vname}] N-17: #{r} – alle Ecken höchstens 4 px (außer Kreise)', zr)
                     li = await pg.evaluate(n17_listen)
                     if r in ('jubilaeum', 'aktuelles', 'einsaetze'):
-                        rec(li and all(a and b for a, b in li), f'[{vname}] N-17: #{r} – Liste randlos (ohne Kasten und Schatten), oben eine Linie in Textfarbe', li[:3])
+                        rec(li and all(a and b for a, b in li), f'[{vname}] N-17: #{r} – Liste randlos (ohne Kasten und Schatten), oben je Spalte eine helle Linie, keine durchgehende dunkle', li[:3])
                     bm = await pg.evaluate("[...document.querySelectorAll('.btn.wl:not(.fb), .btn.wr:not(.fb)')].filter(e => e.getClientRects().length).map(e => { const b = getComputedStyle(e, '::before'); return /svg/.test(b.maskImage || b.webkitMaskImage || b.backgroundImage || ''); })")
                     rec(all(bm), f'[{vname}] N-17/N-14: #{r} – Fransenbalken unverändert', bm)
                 if vname == '1280':
