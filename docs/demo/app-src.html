@@ -290,7 +290,7 @@ details.help ol,details.help ul{margin:0 0 14px;padding-left:20px;display:flex;f
 
 /* Backend */
 /* F-11 (1.61): flaches Menü, „Mitmachen“ rot, „Anmelden“ dezent, Jubiläumsstreifen */
-.jubstrip{display:block;background:var(--rot);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px;text-decoration:none;line-height:1.3}.jubstrip b{font-weight:800}
+.jubstrip{display:block;background:linear-gradient(100deg,#b98a26 0%,#e2c26a 32%,#f2dc95 48%,#d1a845 64%,#b98a26 100%);color:#1c1402;text-shadow:0 1px 0 rgba(255,255,255,.35);text-align:center;font-size:14px;font-weight:600;padding:9px 16px;text-decoration:none;line-height:1.3}.jubstrip b{font-weight:800}.jubstrip:hover{color:#1c1402;text-decoration:underline}.jubstrip:focus-visible{outline:3px solid #1c1402;outline-offset:-5px}
 .top .wrap{justify-content:flex-start;gap:24px}
 .top .dnav{display:none;margin-left:auto;gap:4px 26px;align-items:center}
 .top .tr{margin-left:auto;gap:16px}
@@ -783,7 +783,7 @@ h3{letter-spacing:-.005em}
 .cal b{font-family:FwCond,FwText,sans-serif;font-size:22px}
 .tip{border-radius:var(--ffp-radius,4px);box-shadow:inset 0 0 0 1px #F1E2B5}
 .warnb{border-width:1px;border-radius:var(--ffp-radius,4px)}
-.leer{border:1.5px dashed #D6D3CC;border-radius:var(--ffp-radius,4px);background:#fff}
+/* 1.91: alle Leer-Hinweise gleich (gestrichelt, 4 px) – keine zweite Form */
 /* Bühne */
 .hero{background:radial-gradient(120% 140% at 100% 0,#2C3238 0,#1F2328 60%);padding:32px 0 40px}
 @media(min-width:860px){.hero{padding:56px 0 64px}}
@@ -1317,9 +1317,9 @@ const ROLES = {
   'Mitglied': {label:'Mitglied', tabs:['lernen']}
 };
 const RL = {Administrator:'Admin', Freigeber:'Kommandant', Vorstand:'Vorstand', Autor:'Redaktion', Mitglied:'Mitglied'};
-const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren']];
+const PUB = [['start','Start'],['aktuelles','Aktuelles'],['einsaetze','Einsätze'],['termine','Termine'],['mitmachen','Mitmachen'],['foerdern','Fördermitglied werden'],['buerger','Bürgerinfos'],['fahrzeuge','Fahrzeuge & Technik'],['jugend','Jugendfeuerwehr'],['verein','Verein'],['partner','Partnerfeuerwehren'],['kontakt','Kontakt']];
 /* F-11 (Lastenheft 1.61): flaches Menü – die meistbesuchten Seiten direkt, nur „Über uns“ klappt auf; „Mitmachen“ als roter Knopf */
-const MENU_A = ['aktuelles','einsaetze','termine','buerger'], UEBER = ['verein','fahrzeuge','jugend','partner'];
+const MENU_A = ['aktuelles','einsaetze','termine','buerger'], UEBER = ['verein','fahrzeuge','jugend','partner','kontakt'];
 const MLAB = {mitmachen:'Aktiv mitmachen', verein:'Verein & Chronik'};
 const menuHtml = r => { const pl = Object.fromEntries(PUB); const a = k => `<a href="#${k}"${r===k?' aria-current="page"':''}>${MLAB[k] || pl[k]}</a>`;
   return `<div class="mtop">${MENU_A.map(a).join('')}</div><div class="mgr"><h3 class="mg">Über uns</h3><div class="mgl">${UEBER.map(a).join('')}</div></div>`; };
@@ -1582,6 +1582,9 @@ V.verein = () => {
   <ol class="chron" id="chronik-liste">${vr.chronik.map(c => `<li><b class="y">${esc(c.y)}</b><b>${esc(c.t)}</b>${c.x ? `<p>${esc(c.x)}</p>` : ''}</li>`).join('')}${rueck}</ol>
   <a class="card plink" href="#partner"><b>Unsere Partnerfeuerwehren</b><span>Ergolding und Oberglaim – gemeinsam für den Markt Ergolding</span></a>`);
 };
+V.kontakt = () => sec(`<h1>Kontakt</h1><p>So erreichst du uns. Im Notfall immer die 112, nicht diese Nummer.</p>
+  <div class="card"><h2 style="font-size:24px">Feuerwehr Piflas e.V.</h2><p>[Straße Hausnummer]<br>[PLZ] Ergolding / Piflas</p><p>Telefon: [Telefonnummer] (nicht ständig besetzt)<br>E-Mail: [E-Mail-Adresse]</p><p><b>Im Notfall immer die 112.</b></p></div>
+  <p>Du willst mitmachen? Dann geht es <a href="#mitmachen">hier zum Formular</a>.</p>`);
 V.impressum = () => sec(`<h1>Impressum</h1><p class="mini">Entwurf – vor Veröffentlichung rechtlich prüfen lassen</p>
   <h3>Angaben gemäß § 5 DDG</h3><p>Feuerwehr Piflas e.V.<br>Gartenstraße 2, 84030 Ergolding / Piflas<br>Telefon 0871 1433372 · info@feuerwehr-piflas.de</p>
   <h3>Vertreten durch</h3><p id="vertretung">[Name] (Vorsitz) und [Name] (stellvertretender Vorsitz). Laut Satzung vertritt jeweils eine dieser Personen den Verein zusammen mit einem weiteren Mitglied der Vorstandschaft.</p>
