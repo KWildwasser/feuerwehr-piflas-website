@@ -475,10 +475,13 @@ th{background:var(--hell)}
 .tb1{position:absolute;left:0;right:0;bottom:0;min-height:44px;border:0;background:rgba(14,18,32,.66);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0}
 .tb1.on{background:var(--rot)}
 .th .as1{position:absolute;left:0;top:0;width:66px;min-height:44px;border:0;background:none;color:#fff;font-size:11px;font-weight:700;padding:0;z-index:1}.th .as1::before{content:'';position:absolute;inset:8px 0 8px 6px;border-radius:var(--ffp-radius,4px);background:rgba(0,0,0,.65);z-index:-1}.th .as1{isolation:isolate}
-.as{margin-top:10px}.as-gross{position:relative;margin:10px 0;border-radius:var(--ffp-radius,4px);overflow:hidden;cursor:crosshair;line-height:0;touch-action:manipulation}.as-gross img{width:100%;height:auto;display:block}
-.as-punkt{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:4px solid var(--rot);border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;left:50%;top:50%}
+.as{margin-top:10px}.as-gross{position:relative;margin:10px 0;border-radius:var(--ffp-radius,4px);overflow:hidden;line-height:0;touch-action:none;user-select:none;--l:0%;--t:0%;--r:100%;--b:100%}.as-gross img{width:100%;height:auto;display:block;pointer-events:none}
+.as-schleier{position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,var(--l) var(--t),var(--l) var(--b),var(--r) var(--b),var(--r) var(--t),var(--l) var(--t))}
+.as-rahmen{position:absolute;left:var(--l);top:var(--t);width:calc(var(--r) - var(--l));height:calc(var(--b) - var(--t));border:3px solid #fff;box-shadow:0 0 0 2px var(--rot);box-sizing:border-box;cursor:move}.as-rahmen:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.as-gross .as-h{position:absolute;width:44px;height:44px;min-height:0;min-width:0;transform:translate(-50%,-50%);margin:0;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.as-h i{width:20px;height:20px;background:var(--rot);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #333}.as-h:focus-visible i{outline:3px solid var(--ink);outline-offset:2px}
+.as-gross .as-h.nw{left:var(--l);top:var(--t)}.as-gross .as-h.no{left:var(--r);top:var(--t)}.as-gross .as-h.sw{left:var(--l);top:var(--b)}.as-gross .as-h.so{left:var(--r);top:var(--b)}
 .as-vor{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}.as-vor figure{margin:0;flex:1 1 140px}.as-vor figcaption{font-size:13px;color:var(--g2);margin-top:4px}
-.as-v{border-radius:var(--ffp-radius,4px);overflow:hidden;background:#E9E7E2}.as-v.w{aspect-ratio:16/9}.as-v.k{aspect-ratio:4/3}.as-v img{width:100%;height:100%;object-fit:cover;display:block}
+.as-v{position:relative;border-radius:var(--ffp-radius,4px);overflow:hidden;background:#E9E7E2}.as-v.w{aspect-ratio:16/9}.as-v.k{aspect-ratio:4/3}.as-v img{position:absolute;max-width:none;display:block}
 .orow .dt small{display:block;font-weight:400;color:var(--g2);font-size:13px}
 .st-wait{color:#8A5A00!important}
 .fsel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -1642,6 +1645,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v63 (Lastenheft 1.95, B-45): Bildausschnitt als freier Rahmen mit Eckpunkten */
 /* Demo v62 (Lastenheft 1.94, E-05, #46): Lernthemen anlegen und bearbeiten dürfen Kommandanten und Admins; den Lernstand sieht nur der Kommandant (E-09) */
 const canLT = () => isKdt() || isAdm();
 const isRed = () => !!S.user && S.user.role === 'Autor';
@@ -1773,7 +1777,9 @@ function undo() {
 }
 
 /* ---------- Bausteine Mitgliederbereich ---------- */
-const fokPos = k => { const f = (S.fok || {})[k]; return f ? ` style="object-position:${f[0]}% ${f[1]}%"` : ''; };
+const fokPos = k => { const f = (S.fok || {})[k]; if (!f || (f[2] === 100 && f[3] === 100)) return '';
+  if (window.CSS && CSS.supports && CSS.supports('object-view-box', 'inset(0)')) return ` style="object-view-box:inset(${f[1]}% ${100 - f[0] - f[2]}% ${100 - f[1] - f[3]}% ${f[0]}%);object-position:50% 50%"`;
+  return ` style="object-position:${f[2] < 100 ? Math.round(f[0] / (100 - f[2]) * 100) : 50}% ${f[3] < 100 ? Math.round(f[1] / (100 - f[3]) * 100) : 50}%"`; };
 const thumbs = () => S.draft.map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Foto ${i + 1}${i === 0 ? ' (Titelbild)' : ''}"${fokPos(k)}><button type="button" class="as1" data-act="as-auf" data-i="${i}" aria-label="Bildausschnitt von Foto ${i + 1} festlegen">Ausschnitt</button>${i ? `<button type="button" class="tb1" data-act="draft-first" data-i="${i}" aria-label="Foto ${i + 1} als Titelbild">Titelbild</button>` : '<span class="tb1 on" aria-hidden="true">Titelbild</span>'}<button type="button" class="ib sm" data-act="draft-rm" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
 const qThumbs = q => (q.imgs || []).map((k, i) => `<span class="th"><img src="${IMG[k]}" alt="Einsatzfoto ${i + 1}"><button type="button" class="ib sm" data-act="q-img-rm" data-id="${q.id}" data-i="${i}" aria-label="Foto ${i + 1} entfernen">×</button></span>`).join('');
 const delBox = (k, id, what) => `<div class="stat" style="font-size:15px;padding:10px 12px" id="del-box"><b>${what} wirklich löschen?</b> Er verschwindet sofort von der Website. 30 Tage lang kannst du ihn im Papierkorb wiederherstellen. Ein Instagram-Post bleibt bestehen – den bitte in Instagram löschen.</div><div class="row2"><button class="btn sm" data-act="c-del-ok" data-k="${k}" data-id="${esc(id)}">Ja, löschen</button><button class="btn o sm" data-act="c-del-no" style="color:var(--ink)">Abbrechen</button></div>`;
@@ -3236,19 +3242,48 @@ const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei'
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
-/* B-45 (Lastenheft 1.82): Bildausschnitt – auf die wichtige Stelle tippen, Vorschau breit (16:9) und Kachel (4:3) */
-const asVor = () => { const h = $('#as-post'); if (!h || !S.as) return; const p = S.as.x + '% ' + S.as.y + '%';
-  h.querySelectorAll('.as-v img').forEach(im => { im.style.objectPosition = p; }); const pk = h.querySelector('.as-punkt'); pk.style.left = S.as.x + '%'; pk.style.top = S.as.y + '%'; };
-const asAuf = (i, neu) => { const k = S.draft[i], h = $('#as-post'); if (!k || !h) return; const f = (S.fok || {})[k] || [50, 50];
-  S.as = {k, i, x: f[0], y: f[1]}; const u = IMG[k];
-  h.innerHTML = `<div class="card as"><b>Bildausschnitt</b><p class="mini">${neu ? 'Das Foto ist hochgeladen. ' : ''}Tippe auf die wichtige Stelle, zum Beispiel das Fahrzeug. Ohne Tippen bleibt es in der Mitte.</p>
-    <div class="as-gross"><img src="${u}" alt="Foto zum Antippen"><span class="as-punkt"></span></div>
+/* B-45 (Lastenheft 1.95): Bildausschnitt – freier Rahmen über das Foto ziehen (Ecken, verschieben, neu aufziehen), Vorschau breit (16:9) und Kachel (4:3); Werte in Prozent x, y, w, h */
+const ASMIN = 10;
+const asVor = () => { const h = $('#as-post'); if (!h || !S.as) return; const a = S.as, g = h.querySelector('.as-gross');
+  g.style.setProperty('--l', a.x + '%'); g.style.setProperty('--t', a.y + '%'); g.style.setProperty('--r', (a.x + a.w) + '%'); g.style.setProperty('--b', (a.y + a.h) + '%');
+  const ar = a.ar || 1.5;
+  [['w', 16 / 9], ['k', 4 / 3]].forEach(([n, ca]) => { const im = h.querySelector('.as-v.' + n + ' img'), rb = a.w / 100 * ar, rh = a.h / 100, sk = Math.max(ca / rb, 1 / rh);
+    im.style.width = (ar * sk / ca * 100) + '%'; im.style.height = (sk * 100) + '%'; im.style.left = ((ca / 2 - (a.x + a.w / 2) / 100 * ar * sk) / ca * 100) + '%'; im.style.top = ((0.5 - (a.y + a.h / 2) / 100 * sk) * 100) + '%'; }); };
+const asAuf = (i, neu) => { const k = S.draft[i], h = $('#as-post'); if (!k || !h) return; const f = (S.fok || {})[k] || [0, 0, 100, 100];
+  S.as = {k, i, x: f[0], y: f[1], w: f[2], h: f[3], ar: 1.5}; const u = IMG[k];
+  h.innerHTML = `<div class="card as"><b>Bildausschnitt</b><p class="mini">${neu ? 'Das Foto ist hochgeladen. ' : ''}Ziehe den Rahmen auf den Teil, der zu sehen sein soll. Zum Ändern der Größe ziehst du an den vier Punkten in den Ecken. Ohne Änderung bleibt das ganze Foto zu sehen.</p>
+    <div class="as-gross"><img src="${u}" alt="Foto, auf dem du den Rahmen ziehst" draggable="false"><span class="as-schleier"></span><span class="as-rahmen" tabindex="0" role="group" aria-label="Rahmen. Mit den Pfeiltasten verschieben."></span>${[['nw', 'oben links'], ['no', 'oben rechts'], ['sw', 'unten links'], ['so', 'unten rechts']].map(([c, t]) => `<button type="button" class="as-h ${c}" data-h="${c}" aria-label="Rahmen ändern, Ecke ${t}. Mit den Pfeiltasten ziehen."><i></i></button>`).join('')}</div>
     <div class="as-vor"><figure><div class="as-v w"><img src="${u}" alt=""></div><figcaption>Breit (16:9)</figcaption></figure><figure><div class="as-v k"><img src="${u}" alt=""></div><figcaption>Kachel (4:3)</figcaption></figure></div>
-    <div class="row2"><button type="button" class="btn sm" data-act="as-ok">Ausschnitt übernehmen</button><button type="button" class="btn o sm" data-act="as-zu">Abbrechen</button></div></div>`;
+    <div class="row2"><button type="button" class="btn sm" data-act="as-ok">Ausschnitt übernehmen</button><button type="button" class="btn o sm" data-act="as-reset">Zurücksetzen (ganzes Foto)</button><button type="button" class="btn o sm" data-act="as-zu">Abbrechen</button></div></div>`;
+  const bild = h.querySelector('.as-gross img'), fertig = () => { if (S.as && bild.naturalHeight) { S.as.ar = bild.naturalWidth / bild.naturalHeight; asVor(); } };
+  if (bild.complete) fertig(); else bild.addEventListener('load', fertig);
   asVor(); h.scrollIntoView({block: 'nearest'}); };
-document.addEventListener('click', e => {
-  const g = e.target.closest && e.target.closest('.as-gross'); if (!g || !S.as) return;
-  const r = g.getBoundingClientRect(); S.as.x = Math.max(0, Math.min(100, Math.round((e.clientX - r.left) / r.width * 100))); S.as.y = Math.max(0, Math.min(100, Math.round((e.clientY - r.top) / r.height * 100))); asVor();
+const asSpanne = (p, f) => { let a, b; if (p < f) { a = Math.max(0, Math.min(p, f - ASMIN)); b = f; } else { a = f; b = Math.min(100, Math.max(p, f + ASMIN)); }
+  if (b - a < ASMIN) { if (a === 0) b = ASMIN; else { a = 100 - ASMIN; b = 100; } } return [a, b - a]; };
+const asSetzen = (x, y, w, h) => { w = Math.max(ASMIN, Math.min(100, w)); h = Math.max(ASMIN, Math.min(100, h)); const a = S.as; a.w = Math.round(w); a.h = Math.round(h); a.x = Math.round(Math.max(0, Math.min(100 - a.w, x))); a.y = Math.round(Math.max(0, Math.min(100 - a.h, y))); asVor(); };
+let asZug = null;
+const asPkt = (e, g) => { const r = g.getBoundingClientRect(); return [Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))]; };
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest && e.target.closest('.as-gross'); if (!g || !S.as || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const p = asPkt(e, g), a = S.as, hd = e.target.closest('[data-h]');
+  if (hd) { const k = hd.dataset.h; asZug = {m: 'ecke', fx: (k === 'nw' || k === 'sw') ? a.x + a.w : a.x, fy: (k === 'nw' || k === 'no') ? a.y + a.h : a.y}; }
+  else if (e.target.closest('.as-rahmen')) asZug = {m: 'schieb', px: p[0], py: p[1], x0: a.x, y0: a.y};
+  else { asZug = {m: 'ecke', fx: p[0], fy: p[1]}; const nx = asSpanne(p[0], p[0]), ny = asSpanne(p[1], p[1]); asSetzen(nx[0], ny[0], nx[1], ny[1]); }
+  asZug.g = g; try { g.setPointerCapture(e.pointerId); } catch (x) { /* egal */ } e.preventDefault();
+});
+document.addEventListener('pointermove', e => { if (!asZug || !S.as) return; const p = asPkt(e, asZug.g);
+  if (asZug.m === 'schieb') { asSetzen(asZug.x0 + p[0] - asZug.px, asZug.y0 + p[1] - asZug.py, S.as.w, S.as.h); return; }
+  const sx = asSpanne(p[0], asZug.fx), sy = asSpanne(p[1], asZug.fy); asSetzen(sx[0], sy[0], sx[1], sy[1]); });
+['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { asZug = null; }));
+document.addEventListener('keydown', e => {
+  const t = e.target, a = S.as; if (!a || !t.closest || !t.closest('.as-gross')) return;
+  const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (!d) return;
+  const n = e.shiftKey ? 5 : 1, dx = d[0] * n, dy = d[1] * n, k = t.dataset.h; e.preventDefault();
+  if (!k) { asSetzen(a.x + dx, a.y + dy, a.w, a.h); return; }
+  let l = a.x, o = a.y, r = a.x + a.w, u = a.y + a.h;
+  if (k === 'nw' || k === 'sw') l = Math.min(r - ASMIN, Math.max(0, l + dx)); else r = Math.max(l + ASMIN, Math.min(100, r + dx));
+  if (k === 'nw' || k === 'no') o = Math.min(u - ASMIN, Math.max(0, o + dy)); else u = Math.max(o + ASMIN, Math.min(100, u + dy));
+  asSetzen(l, o, r - l, u - o);
 });
 /* Demo v61 (Lastenheft 1.92, B-19): Tastatur offen (Fokus in einem Eingabefeld am Handy) = untere Leiste aus; „Mehr“ schließt beim Tipp daneben */
 const tippFeld = el => el && el.matches && el.matches('textarea, input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button])');
@@ -3444,8 +3479,9 @@ document.addEventListener('click', e => {
     case 'flt-more': S.flt.n += 20; updRes(); break;
     case 'flt-reset': S.flt = {q:'', typ:'alle', y:'alle', st:'alle', n:20}; render({keep:true}); break;
     case 'as-auf': asAuf(+b.dataset.i); break;
+    case 'as-reset': if (S.as) { Object.assign(S.as, {x: 0, y: 0, w: 100, h: 100}); asVor(); } break;
     case 'as-zu': S.as = null; $('#as-post').innerHTML = ''; break;
-    case 'as-ok': if (S.as) { (S.fok = S.fok || {})[S.as.k] = [S.as.x, S.as.y]; S.as = null; $('#as-post').innerHTML = ''; $('#thumbs-post').innerHTML = thumbs(); toast('Ausschnitt gespeichert'); } break;
+    case 'as-ok': if (S.as) { (S.fok = S.fok || {})[S.as.k] = [S.as.x, S.as.y, S.as.w, S.as.h]; S.as = null; $('#as-post').innerHTML = ''; $('#thumbs-post').innerHTML = thumbs(); toast('Ausschnitt gespeichert'); } break;
     case 'draft-rm': S.draft.splice(+b.dataset.i, 1); $('#thumbs-post').innerHTML = thumbs(); break;
     case 'draft-first': { const k = S.draft.splice(+b.dataset.i, 1)[0]; S.draft.unshift(k); $('#thumbs-post').innerHTML = thumbs(); toast('Neues Titelbild gewählt'); break; }
     case 'h-show': { S.hOpen = b.dataset.key; render({keep:true}); setTimeout(() => { const v = document.querySelector('.vl'); if (v) { v.open = true; const d = v.querySelector('.hd'); if (d) d.open = true; v.scrollIntoView({block:'start'}); } }, 30); break; }
