@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.103 · Demo v69 · `test_app.py` (1132 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.104 · Demo v70 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -113,7 +113,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-26 | Muss | Themenplan für Kommandanten und Admins: 12 Monate auf einen Blick (2 z… | 6× direkt, z. B. „E-05/E-26 (1.94): Admin plant Themen im Themenplan, ohn“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-27 | Muss | Hilfen beim Anlegen: Themenideen zum Antippen (setzen Titel und Symbol… | 4× direkt, z. B. „E-27: Themenideen zum Antippen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-28 | Muss | Abnahme mit Laien (wie A-09): Drei Mitglieder ohne Einweisung schaffen… | – (Laientest) | Laientest mit drei Mitgliedern und einem Kommandanten |
-| E-29 | Muss | Bilder und Skizzen: Je Abschnitt ein Bild, am besten eine einfache Ski… | 4× direkt, z. B. „E-29: Überblick zeigt die erste Skizze mit Bildbeschrei“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-29 | Muss | Bilder und Skizzen: Je Abschnitt ein Bild, am besten eine einfache Ski… | 5× direkt, z. B. „E-29: Überblick zeigt die erste Skizze mit Bildbeschrei“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-30 | Muss | Themen-Assistent für Kommandanten und Admins: Anlegen und Bearbeiten i… | 18× direkt, z. B. „E-30: Assistent mit 7 Schritten, nur der aktuelle Schri“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-31 | Muss | Übersicht „Lerninhalte“ für Kommandanten und Admins: alle Themen an ei… | 8× direkt, z. B. „E-26/E-31: Abbrechen führt zurück zu den Lerninhalten“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-32 | Muss | Versionen und Bearbeitungshistorie: Jedes Speichern ergibt eine Versio… | 14× direkt, z. B. „E-32: Hinweis „veröffentlicht“ und Versionsnummer im Ed“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |

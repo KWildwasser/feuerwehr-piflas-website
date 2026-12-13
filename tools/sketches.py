@@ -129,6 +129,61 @@ b += t(196, 216, 'Bei jeder Erkundung', 25, 800) + t(196, 246, 'durchgehen und s
 for i, w in enumerate(E): b += tile(32 + i * 148, 280, 'E', w, '#1D4F8C', '#E6EEF8')
 S['sk-gf-matrix'] = (svg(b), 'Übersicht als Kacheln: vier A für Atemgifte, Angstreaktion, Ausbreitung und atomare Gefahren; C für chemische Stoffe; vier E für Erkrankung oder Verletzung, Explosion, Elektrizität und Einsturz.')
 
+
+# 6 Verkehrsabsicherung – Reihenfolge
+b = kicker('Erst absichern, dann arbeiten')
+car_ = lambda: car(-30, -14)
+ic1 = f'<g transform="translate(0 6) rotate(-14)">{car(-30, -14)}</g>'
+ic2 = warn(0, 0, 1.0)
+ic3 = (f'<rect x="-22" y="-8" width="44" height="22" rx="8" fill="#2F6FD0"/><path d="M-34-12l-8-8M34-12l8-8M0-20v-12" stroke="#2F6FD0" stroke-width="4" stroke-linecap="round"/>')
+steps = [('Fahrzeug', 'schräg stellen', 'als Schutz', ic1), ('Warndreieck', 'aufstellen,', 'Vorwarnung', ic2), ('Kennleuchten', 'und Warnblink-', 'anlage an', ic3)]
+b += f'<path d="M140 168H500" stroke="{G3}" stroke-width="3"/>'
+for i, (ti, l1, l2, ic) in enumerate(steps):
+    cx = 120 + i * 200
+    b += (f'<circle cx="{cx}" cy="168" r="62" fill="#fff" stroke="{G3}" stroke-width="2"/><g transform="translate({cx} 168)">{ic}</g>'
+          f'<circle cx="{cx + 44}" cy="122" r="16" fill="{RED}"/>' + t(cx + 44, 129, str(i + 1), 18, 800, '#fff', 'middle')
+          + t(cx, 274, ti, 26, 800, INK, 'middle') + t(cx, 306, l1, 20, 500, G1, 'middle') + t(cx, 332, l2, 20, 500, G1, 'middle'))
+S['sk-vk-absichern'] = (svg(b), 'Skizze in drei Schritten: 1. Einsatzfahrzeug schräg zur Fahrbahn stellen, als Schutz für die Einsatzstelle. 2. Warndreieck aufstellen, Vorwarnung. 3. Kennleuchten und Warnblinkanlage einschalten.')
+
+# 7 Verkehrsabsicherung – regelmäßig üben
+b = kicker('Regelmäßig üben · Merkschema')
+rows = [('Unterweisung', 'mindestens einmal jährlich'), ('Warnschutzkleidung', 'vor dem Einsatz prüfen'), ('Vorwarnung', 'Abstände wiederholen'), ('Übung', 'Aufbau gemeinsam trainieren')]
+for i, (a1, a2) in enumerate(rows):
+    y = 74 + i * 72
+    b += f'<rect x="32" y="{y}" width="576" height="60" rx="14" fill="#fff" stroke="{G3}" stroke-width="2"/>' + check(68, y + 30)
+    b += t(100, y + 28, a1, 24, 800) + t(100, y + 51, a2, 18, 500, G1)
+S['sk-vk-ueben'] = (svg(b), 'Merkschema mit vier Häkchen: Unterweisung mindestens einmal jährlich, Warnschutzkleidung vor dem Einsatz prüfen, Abstände der Vorwarnung wiederholen, den Aufbau gemeinsam in der Übung trainieren.')
+
+# 8 Herz-Lungen-Wiederbelebung – Rufen (W-Fragen)
+b = kicker('Notruf 112 · Die W-Fragen')
+b += (f'<rect x="40" y="84" width="150" height="270" rx="26" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+      + t(115, 190, '112', 46, 800, RED, 'middle') + t(115, 230, 'Notruf', 20, 600, G1, 'middle') + f'<circle cx="115" cy="326" r="10" fill="{G3}"/>')
+qs = [('Wo', 'ist es passiert?'), ('Was', 'ist passiert?'), ('Wie viele', 'sind betroffen?'), ('Welche', 'Verletzungen oder Erkrankungen?'), ('Warten', 'auf Rückfragen')]
+for i, (q1, q2) in enumerate(qs):
+    y = 76 + i * 56
+    b += f'<rect x="224" y="{y}" width="384" height="46" rx="12" fill="{RED_L if i < 4 else "#fff"}" stroke="{G3}" stroke-width="2"/>' + f'<text x="240" y="{y + 31}" font-size="24" font-weight="800" fill="{RED if i < 4 else INK}">{q1}<tspan dx="10" font-size="19" font-weight="500" fill="{G1}">{q2}</tspan></text>'
+S['sk-eh-rufen'] = (svg(b), 'Skizze: Telefon mit Notruf 112 und die W-Fragen: Wo ist es passiert? Was ist passiert? Wie viele Personen sind betroffen? Welche Verletzungen oder Erkrankungen? Warten auf Rückfragen der Leitstelle.')
+
+# 9 Gefahren – C
+b = kicker('C · Chemische Stoffe')
+b += f'<rect x="32" y="72" width="170" height="270" rx="18" fill="#F7EBD3"/>' + t(117, 232, 'C', 150, 800, '#8A5A00', 'middle')
+items = ['Gefahrstoffe', 'Gefahrgut', 'Säuren und Laugen', 'Brennbare Flüssigkeiten']
+for i, it in enumerate(items):
+    y = 72 + i * 60
+    b += f'<rect x="226" y="{y}" width="382" height="48" rx="12" fill="#fff" stroke="{G3}" stroke-width="2"/>' + t(246, y + 32, it, 23, 700)
+b += f'<g transform="translate(244 332) rotate(45)"><rect x="-17" y="-17" width="34" height="34" fill="#F29B1D" stroke="{INK}" stroke-width="3"/></g>'
+b += t(278, 322, 'Gefahrgut-Kennzeichen', 19, 700) + t(278, 346, 'lesen, Abstand halten', 18, 500, G1)
+S['sk-gf-c'] = (svg(b), 'Skizze: großer Buchstabe C für chemische Stoffe, daneben Gefahrstoffe, Gefahrgut, Säuren und Laugen sowie brennbare Flüssigkeiten. Unten: Gefahrgut-Kennzeichen lesen und Abstand halten.')
+
+# 10 Gefahren – vier E
+b = kicker('E · Die vier E')
+EE = [('Erkrankung', 'Verletzung', 'Betroffene und wir'), ('Explosion', 'Gase, Stäube,', 'Druckbehälter'), ('Elektrizität', 'Leitungen, Anlagen,', 'Fahrzeuge, Akkus'), ('Einsturz', 'Gebäude, Bauteile,', 'Baugruben')]
+for i, (e1, e2, e3) in enumerate(EE):
+    x, y = 32 + (i % 2) * 296, 72 + (i // 2) * 138
+    b += f'<rect x="{x}" y="{y}" width="280" height="122" rx="16" fill="#E6EEF8"/>' + t(x + 18, y + 46, 'E', 36, 800, '#1D4F8C')
+    b += t(x + 60, y + 44, e1, 24, 800) + t(x + 18, y + 84, e2, 20, 600, G1) + t(x + 18, y + 108, e3, 20, 600, G1) if i != 0 else t(x + 60, y + 44, e1, 24, 800) + t(x + 18, y + 84, e2, 20, 600, G1) + t(x + 18, y + 108, e3, 20, 600, G1)
+S['sk-gf-e'] = (svg(b), 'Vier Kacheln für die vier E: Erkrankung und Verletzung für Betroffene und für uns, Explosion durch Gase, Stäube und Druckbehälter, Elektrizität aus Leitungen, Anlagen, Fahrzeugen und Akkus, Einsturz von Gebäuden, Bauteilen und Baugruben.')
+
 out = {k: 'data:image/svg+xml,' + urllib.parse.quote(v[0]) for k, v in S.items()}
 alts = {k: v[1] for k, v in S.items()}
 (ROOT / 'docs/demo/sketches.js').write_text('/* Eigene Skizzen für die Beispielthemen – erzeugt mit tools/sketches.py */\nconst SKETCH = '
