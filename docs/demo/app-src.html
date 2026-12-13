@@ -1568,18 +1568,19 @@ V.termine = () => {
 };
 
 V.buerger = () => sec(`<h1>Bürgerinfos</h1><p>Was du im Notfall wissen solltest – und wie Brände gar nicht erst entstehen.</p>
-  <div class="alert"><h2 style="font-size:28px">Notruf 112 richtig absetzen</h2><ol><li><b>Wo</b> ist es passiert? Ort, Straße, Hausnummer</li><li><b>Was</b> ist passiert?</li><li><b>Wie viele</b> Verletzte oder Betroffene?</li><li><b>Welche</b> Verletzungen oder Gefahren?</li><li><b>Warten</b> auf Rückfragen – nicht selbst auflegen.</li></ol></div>
+  <div class="alert" id="notruf"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px"><b style="font-family:'Roboto Condensed',sans-serif;font-size:64px;line-height:1">112</b><h2 style="font-size:24px;margin:0">Notruf richtig absetzen</h2></div><ol style="list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><li style="background:rgba(255,255,255,.12);padding:12px 14px;border-radius:4px"><b>Wo?</b><br>Ort, Straße, Hausnummer</li><li style="background:rgba(255,255,255,.12);padding:12px 14px;border-radius:4px"><b>Was?</b><br>Was ist passiert?</li><li style="background:rgba(255,255,255,.12);padding:12px 14px;border-radius:4px"><b>Wie viele?</b><br>Verletzte oder Betroffene</li><li style="background:rgba(255,255,255,.12);padding:12px 14px;border-radius:4px"><b>Welche?</b><br>Verletzungen oder Gefahren</li><li style="background:rgba(255,255,255,.12);padding:12px 14px;border-radius:4px"><b>Warten!</b><br>Auf Rückfragen – nicht selbst auflegen.</li></ol></div>
   <div class="grid">
-    <div class="card"><h3>Gewarnt sein</h3><p>Installiere eine Warn-App wie NINA. Sirene 1 Minute auf- und abschwellend: Warnung. 1 Minute Dauerton: Entwarnung.</p><a href="#buerger">Hochwasser: aktuelle Pegel der Isar</a></div>
-    <div class="card"><h3>Rauchmelder retten Leben</h3><p>In Bayern Pflicht in Schlafräumen, Kinderzimmern und Fluren dorthin. Mittig an der Decke montieren, einmal im Jahr testen.</p></div>
-    <div class="card"><h3>Rettungsgasse</h3><p>Bei Stau auf mehrspurigen Straßen: ganz links nach links, alle anderen nach rechts – schon bevor Einsatzfahrzeuge kommen.</p></div>
+    <div class="card" id="sirenen" style="grid-column:1/-1"><h2 style="font-size:22px">Sirenensignale</h2><div class="grid"><div><h3>Warnung</h3><p>1 Minute auf- und abschwellender Heulton.</p><p><b>Radio einschalten, Warn-App prüfen, Durchsagen beachten.</b></p></div><div><h3>Feueralarm</h3><p>1 Minute Dauerton mit zwei Unterbrechungen.</p><p><b>Alarm für die Feuerwehr – keine Gefahr für dich.</b></p></div><div><h3>Entwarnung</h3><p>1 Minute Dauerton.</p><p><b>Die Gefahr ist vorbei.</b></p></div></div><p><b>Tipp:</b> Warn-App NINA installieren – sie warnt auch, wenn du die Sirene nicht hörst.</p><a href="#buerger">Hochwasser: aktuelle Pegel der Isar</a></div>
+    <div class="card" id="brandfall"><h2 style="font-size:22px">Wenn es brennt</h2><ol style="margin:0;padding-left:22px"><li>Ruhe bewahren, Personen warnen</li><li>Raum verlassen, Tür schließen</li><li>Notruf 112 wählen</li><li>Nicht in verrauchte Räume oder Treppenhäuser – im Zweifel am Fenster bemerkbar machen</li></ol></div>
+    <div class="card"><h2 style="font-size:22px">Rauchwarnmelder retten Leben</h2><p>In Bayern Pflicht in Schlafräumen, Kinderzimmern und Fluren, die zu Aufenthaltsräumen führen. Mittig an die Decke, einmal im Jahr Prüfknopf drücken.</p></div>
+    <div class="card"><h2 style="font-size:22px">Rettungsgasse</h2><p>Bei Stau auf mehrspurigen Straßen: ganz links nach links, alle anderen nach rechts – schon bevor Einsatzfahrzeuge kommen.</p></div>
     ${(tp => `<div class="card" id="tip-buerger" style="background:${tp.sonder ? '#FBEAEA' : '#FFF6DB'};border-color:${tp.sonder ? '#F1C4C4' : '#F3E3B0'}"><h3>${esc(tp.t)}</h3><p>${esc(tp.x)}</p></div>`)(tipNow())}
   </div>
   <div class="card" id="warntage"><h2 style="font-size:26px">Warntage und Probealarm</h2>
     <p>Zweimal im Jahr werden die Warnsysteme getestet – jeweils um 11 Uhr. Dann heulen vielerorts die Sirenen, Handys melden sich per Cell Broadcast, Warn-Apps wie NINA zeigen eine Probewarnung. Es ist nur ein Test.</p>
     <div class="list">${WARNTAGE().slice(0, 2).map(w => `<div class="li"><span class="dt">${p2(w.d.getDate())}.${p2(w.d.getMonth() + 1)}.</span><span><b>${w.t}</b><small style="display:block;color:var(--grau)">${dLang(w.d)}, 11 Uhr${w.k === 'Probealarm' ? ' · jedes Jahr am 2. Donnerstag im März' : ' · jedes Jahr am 2. Donnerstag im September'}</small></span></div>`).join('')}</div>
-    <p class="mini">Signale: 1 Minute auf- und abschwellender Heulton = Warnung, Radio oder Warn-App einschalten. 1 Minute Dauerton = Entwarnung.</p></div>
-  <div class="card"><h3>Brandschutzerziehung</h3><p>Wir besuchen Kindergärten und Schulen in Ergolding und Piflas und zeigen spielerisch, wie man sich im Brandfall richtig verhält.</p><a class="btn dk sm" href="#mitmachen" style="align-self:flex-start">Besuch anfragen</a></div>`);
+    <p class="mini">Sirenen, Cell Broadcast und NINA werden getestet. Es ist nur eine Probe.</p></div>
+  <div class="card"><h2 style="font-size:22px">Brandschutzerziehung</h2><p>Wir besuchen Kindergärten und Schulen in Ergolding und Piflas und zeigen spielerisch, wie man sich im Brandfall richtig verhält.</p><a class="btn dk sm" href="#mitmachen" style="align-self:flex-start">Besuch anfragen</a></div>`);
 
 V.foerdern = () => `
 <section class="hero"><div class="wrap"><div class="stack"><h1>Werde Fördermitglied</h1><p class="l">Fördernde Mitglieder sind das Rückgrat unseres Vereins. Dein Jahresbeitrag unterstützt Kameradschaft, Ausbildung und Jugendarbeit der Feuerwehr Piflas. Der Feuerwehr Piflas e.V. ist gemeinnützig.</p></div></div></section>
@@ -1682,6 +1683,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v67 (Lastenheft 1.101, C-01 bis C-03, #51): Bürgerinfos mit Notruf-Block 112, Sirenensignalen, „Wenn es brennt“, Rauchwarnmelder */
 /* Demo v66 (Lastenheft 1.100, F-06, #50, #52): Mitmach-Band dunkel mit Wegen als Liste, Formular bündig, Balken bis zum Rand; Seite Mitmachen mit 3 Schritten */
 /* Demo v65 (Lastenheft 1.98, N-17, #49): Listen mit heller Linie je Spalte oben und unten */
 /* Demo v64 (Lastenheft 1.96, B-07): Verlauf mit kurzer Änderungsinfo (chInfo) */

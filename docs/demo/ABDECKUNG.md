@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.100 · Demo v66 · `test_app.py` (1118 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.101 · Demo v67 · `test_app.py` (1118 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -70,8 +70,8 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-47 | Muss | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 2× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-48 | Muss | „Was ist neu?“ (Lastenheft 1.97, geändert 1.99 #67, alle angemeldeten … | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
-| C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
-| C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
+| C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mi… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
+| C-03 | Muss | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht … | 1× direkt, z. B. „C-03: Rauchwarnmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-04 | Muss | Der Bürgertipp wechselt automatisch mit der Jahreszeit, aus einem pfle… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-05 | Soll | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular … | – (Soll) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-06 | Kann | Amtliche Warnungen für Ergolding, vom Server abgerufen, ohne Einbettun… | – (Kann) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |

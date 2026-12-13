@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-13.12.2026 · Korbinian · Version 1.100 (WordPress) · Referenz: Demo v66 und Handbuch 1.68
+13.12.2026 · Korbinian · Version 1.101 (WordPress) · Referenz: Demo v67 und Handbuch 1.68
 
 ## 0. Auf einen Blick
 
@@ -183,9 +183,9 @@ Voraussetzung: @feuerwehrpiflas ist ein professionelles Konto (Business). Eine F
 
 | ID | Inhalt | Prio |
 | --- | --- | --- |
-| C-01 | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der Feuerwehr, Rettungsgasse. | Muss |
-| C-02 | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link zu den Isar-Pegeln. | Muss |
-| C-03 | Rauchmelderpflicht und Brandschutz im Haushalt. | Muss |
+| C-01 | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der Feuerwehr, Rettungsgasse. Aufbau (Lastenheft 1.101, #51): Der Notruf steht zuerst, als roter Block über die volle Breite mit großer „112“ und fünf Kacheln (Wo? Was? Wie viele? Welche? Warten!), als geordnete Liste; am Handy untereinander. Darunter Themenkarten im Raster (2 Spalten, am Handy 1) mit Strich-Symbolen (Inline-SVG, ohne externe Quellen): Sirenensignale, „Wenn es brennt“ (4 Schritte), Rauchwarnmelder, Rettungsgasse, Warntage und Probealarm, Brandschutzerziehung. Alles sichtbar, nichts zum Aufklappen. Die Texte bleiben im Seiten-Editor pflegbar. Kontraste nach WCAG AA, Klickflächen mindestens 44 px, Überschriften H1 → H2. | Muss |
+| C-02 | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mit Verhalten (Warnung: auf- und abschwellender Heulton, Feueralarm: Dauerton mit zwei Unterbrechungen, Entwarnung: Dauerton), Link zu den Isar-Pegeln. | Muss |
+| C-03 | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht in Schlafräumen, Kinderzimmern und Fluren, die zu Aufenthaltsräumen führen). | Muss |
 | C-04 | Der Bürgertipp wechselt automatisch mit der Jahreszeit, aus einem pflegbaren Tipp-Kalender. Beispiele: Advent, Asche, Rauchmelder, Grillen, Unwetter, Trockenheit und Waldbrand, Herbststürme, Heizsaison. Dazu kommt ein Sonderhinweis für aktuelle Lagen: an/aus, Text und optionales Enddatum, rot hervorgehoben. Die Tipp-Texte gibt der Kommandant frei. | Muss |
 | C-05 | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular (Interesse „Brandschutzerziehung für Kita oder Schule“, F-06). | Soll |
 | C-06 | Amtliche Warnungen für Ergolding, vom Server abgerufen, ohne Einbettung. | Kann |
@@ -726,3 +726,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.98 | 13.12.2026 | N-17: Listen mit heller Linie je Spalte oben und unten statt durchgehender dunkler Linie oben (#49). Fehlerbehebungen ohne eigene Anforderung: Mitmachen-Knopf im Handymenü nach dem Antippen unverändert, ohne Kanten und graue Ecken (#58); Eckpunkte beim Bildausschnitt ganz sichtbar und deutlicher (#60). Demo v65, Handbuch 1.67. |
 | 1.99 | 13.12.2026 | B-48 „Was ist neu?“ kompakter (#67): ohne Filter und ohne Rollen-Marken, Datum links in fester Spalte (ohne Jahr), Listen mit roten Punkten bündig, kleine grüne Marke „NEU“. Demo unverändert (v65), Handbuch 1.68. |
 | 1.100 | 13.12.2026 | F-06: Mitmach-Band im neuen Aufbau (#50, #52): Startseite und Seite „Mitmachen“ mit dunklem Band, Wegen als Liste (Einsatzdienst neu als Weg), Formular bündig mit gleich hohen Feldern, kürzeren Fransen und Balken bis zum Fensterrand; Seite „Mitmachen“ mit Ablauf in 3 Schritten, ohne Karten. Demo v66, Handbuch 1.68. |
+| 1.101 | 13.12.2026 | C-01 bis C-03: Seite „Bürgerinfos“ im neuen Aufbau (#51, Variante A „Themenkarten“): roter Notruf-Block mit großer 112 und fünf Kacheln zuerst, danach sechs Themenkarten mit Symbolen (Sirenensignale mit drei Signalen und Verhalten, „Wenn es brennt“ neu, Rauchwarnmelder, Rettungsgasse, Warntage, Brandschutzerziehung); „Rauchwarnmelder“ statt „Rauchmelder“, Tippfehler „Fluren dorthin“ behoben. |

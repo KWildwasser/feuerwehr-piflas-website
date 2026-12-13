@@ -330,7 +330,7 @@ async def main():
         await go('buerger'); t = await pg.inner_text('main')
         rec(all(x in t for x in ['112', 'Wo', 'Rettungsgasse']), 'C-01: Notruf (W-Fragen) und Rettungsgasse')
         rec('NINA' in t and 'Sirene' in t and 'Pegel' in t, 'C-02: Warn-App, Sirenensignale, Pegel-Link')
-        rec('Rauchmelder' in t, 'C-03: Rauchmelderpflicht')
+        rec('Rauchwarnmelder' in t, 'C-03: Rauchwarnmelderpflicht')
         links = []
         for r in ['start', 'mitmachen', 'jubilaeum']:
             await go(r); links.append(await pg.locator('main a[href="#foerdern"]').count())
