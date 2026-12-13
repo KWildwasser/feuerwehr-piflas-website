@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.102 · Demo v68 · `test_app.py` (1130 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.103 · Demo v69 · `test_app.py` (1132 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -120,7 +120,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-33 | Muss | Erinnerungen an offene Lernthemen, verwaltet von den Kommandanten unte… | 5× direkt, z. B. „E-33: Standard ist eine Erinnerung am 1. des Monats“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | F-01 | Muss | Startseite: Von oben nach unten: (1) Bühne mit Foto und dem Balken „Mi… | 4× direkt, z. B. „[1280] F-01/N-14: nur „Mitmachen“ unter Bild und Text, “ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-02 | Muss | Aktuelles: Beiträge als Liste mit Foto, filterbar nach Kategorie; zuer… | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
-| F-03 | Muss | Einsätze: Liste der neuesten drei Jahre als Knöpfe, ältere Jahre über … | Bereich „Aktuelles und Einsätze“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-03 | Muss | Einsätze: Liste der Einsätze der letzten 3 Monate (Lastenheft 1.103, #… | 2× direkt, z. B. „F-03 (1.103): nur die Einsätze der letzten 3 Monate, ke“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-04 | Muss | Termine: Nicht-private DIVERA-Termine (D-05) und im Mitgliederbereich … | 2× direkt, z. B. „B-35/F-04: neuer Termin sofort auf der öffentlichen Sei“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-05 | Muss | Fahrzeuge & Technik: Neuestes Fahrzeug hervorgehoben. Je Fahrzeug eine… | „Fahrzeugseite zeigt alle Fotos inkl. Wechsellader“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-06 | Muss | Mitmachen: Formular ganz oben (Name, Telefon oder E-Mail, Interesse, D… | 5× direkt, z. B. „[vname] F-06 (1.100): Mitmachen – dunkles Band mit 3 We“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |

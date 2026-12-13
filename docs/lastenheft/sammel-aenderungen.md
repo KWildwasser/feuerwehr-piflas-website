@@ -4,4 +4,3 @@ Die nächste Lastenheft-Version übernimmt diese Zeilen in ihr Änderungsprotoko
 
 | Datum | Issue | Änderung |
 |---|---|---|
-| 13.12.2026 | #75 | Fransen am Knopf „Ich bin interessiert“ nicht mehr gestaucht (N-14); Prüfung tests/balken.py für alle Balken |

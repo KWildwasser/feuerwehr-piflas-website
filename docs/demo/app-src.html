@@ -1571,14 +1571,13 @@ V.einsaetze = () => {
       <div class="pb-zwei"><div class="stack"><div class="kv"><span>Datum</span><b>${e.d}${e.y}</b><span>Alarm</span><b>${e.z} Uhr (gerundet)</b><span>Einsatzart</span><b>${ART[e.typ][1]}</b><span>Fahrzeuge</span><b>${esc(e.fz)}</b></div>
       <p style="margin:0">${esc(e.txt)}</p>${pbTag(ART[e.typ][1])}<span class="mini">Beispielinhalt</span></div>${pbThumbs((e.imgs || []).map((k, i) => ({k, alt: 'Einsatzfoto' + (i ? ' ' + (i + 1) : '') + ': ' + e.t})))}</div>`);
   }
-  const yl = [...new Set(pubE().map(e => e.y))].sort((a, b) => b - a), recent = yl.slice(0, 3), older = yl.slice(3);
-  const list = pubE().filter(e => e.y === S.year), shown = list.filter(e => S.etyp === 'alle' || e.typ === S.etyp);
+  /* Lastenheft 1.103 (F-03, #55): nur die Einsätze der letzten 3 Monate, ohne Jahresknöpfe. Demo-„heute“ ist fest (14.12.2026). */
+  const list = pubE().filter(e => e.y * 10000 + pdd(e.d) >= DEMO_AB), shown = list.filter(e => S.etyp === 'alle' || e.typ === S.etyp);
   return sec(`<h1>Einsätze</h1>
-    <div class="chips" role="group" aria-label="Jahr wählen">${recent.map(y => `<button class="chip" data-act="year" data-y="${y}" aria-pressed="${S.year===y}">${y}</button>`).join('')}</div>
-    ${older.length ? `<label class="f" style="max-width:260px">Ältere Jahre<select id="ey"><option value="">Jahr wählen …</option>${older.map(y => `<option value="${y}"${S.year===y?' selected':''}>${y}</option>`).join('')}</select></label>` : ''}
     <div class="chips" role="group" aria-label="Einsatzart">${[['alle','Alle']].concat(Object.keys(ART).map(k => [k, ART[k][0]])).map(([k, l]) => `<button class="chip" data-act="etyp" data-v="${k}" aria-pressed="${S.etyp===k}">${l}</button>`).join('')}</div>
-    <div class="list">${shown.slice(0, S.pe).map(eRow).join('') || '<p class="leer">Keine Einsätze für diese Auswahl.</p>'}</div>
+    <div class="list">${shown.slice(0, S.pe).map(eRow).join('') || (list.length ? '<p class="leer">Keine Einsätze für diese Auswahl.</p>' : '<p class="leer">In den letzten 3 Monaten gab es keine Einsätze.</p>')}</div>
     ${shown.length > S.pe ? `<button class="btn o" data-act="emore" id="emore" style="align-self:center;color:var(--ink)">Weitere Einsätze anzeigen (noch ${shown.length - S.pe})</button>` : ''}
+    <span class="mini">Hier stehen die Einsätze der letzten 3 Monate.</span>
     <span class="mini">Uhrzeit auf Viertelstunden gerundet, Ort nur als Ortsteil. Tippen für Details.</span>`);
 };
 
@@ -1939,6 +1938,7 @@ V.redaktion = () => {
 };
 
 /* ---------- Inhalte: Übersicht mit Suche, Filtern und Seitenweise-Laden (B-18) ---------- */
+const DEMO_AB = 20260914; /* 3 Monate vor dem festen Demo-Tag 14.12.2026 */
 const pdd = s => { const m = /^(\d\d)\.(\d\d)\./.exec(s || ''); return m ? +m[2] * 100 + +m[1] : 0; };
 const rowsAll = () => {
   const ns = S.lk === 'e' ? [] : S.news.filter(canEdit).map((n, i) => ({k:'n', o:n, y:n.y || 2026, key:(n.y || 2026) * 1e4 + (pdd(n.d) || 1300 - i), typ: n.cat === 'Übung' ? 'uebung' : 'bericht', lab: n.cat || 'Verein'}));
@@ -2176,7 +2176,7 @@ const itemCard = (k, o) => { const key = hk(k, o.id), may = isAdm() || isKdt();
   if (S.sed === key) return itemForm(k, o);
   return `<div class="card sitem" data-key="${esc(key)}"><div style="display:flex;gap:12px;align-items:center">${o.img && IMG[o.img] ? `<img src="${IMG[o.img]}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:var(--ffp-radius,4px);flex:none">` : '<span class="ph" style="width:72px;height:72px;min-height:0;flex:none;font-size:12px;padding:4px">Foto folgt</span>'}<span style="min-width:0"><b>${esc(o.n)}</b>${o.neu ? ' <span class="tag" style="background:var(--rot);color:#fff">Neu</span>' : ''}<span class="mini" style="display:block">${esc(k === 'fz' ? (o.kurz || '') : o.alt || '')}${pending(k, o) ? ' · Änderung wartet auf Freigabe' : ''}</span></span></div>
     ${S.sdel === key ? `<div class="stat" style="font-size:15px;padding:10px 12px" id="sdel-box"><b>„${esc(o.n)}“ entfernen?</b> Verschwindet sofort von der Website. 30 Tage lang kannst du es unten wiederherstellen.</div><div class="row2"><button class="btn sm" data-act="s-del-ok" data-key="${esc(key)}">Ja, entfernen</button><button class="btn o sm" data-act="s-del-no" style="color:var(--ink)">Abbrechen</button></div>`
-      : `<div class="row2"><button class="btn o sm" data-act="s-edit" data-key="${esc(key)}" style="color:var(--ink)">Bearbeiten</button>${may ? `<button class="btn o sm" data-act="s-del" data-key="${esc(key)}" style="color:var(--rot-d)">Entfernen</button>` : ''}</div>`}
+      : `<div class="row2">${k === 'fz' && !isRed() ? (() => { const L = S.fz, i = L.indexOf(o); return `<button class="btn o sm" data-act="s-up" data-key="${esc(key)}" aria-label="Nach oben: ${esc(o.n)}" style="min-width:44px;min-height:44px;color:var(--ink)"${i === 0 ? ' disabled' : ''}>▲</button><button class="btn o sm" data-act="s-down" data-key="${esc(key)}" aria-label="Nach unten: ${esc(o.n)}" style="min-width:44px;min-height:44px;color:var(--ink)"${i === L.length - 1 ? ' disabled' : ''}>▼</button>`; })() : ''}<button class="btn o sm" data-act="s-edit" data-key="${esc(key)}" style="color:var(--ink)">Bearbeiten</button>${may ? `<button class="btn o sm" data-act="s-del" data-key="${esc(key)}" style="color:var(--rot-d)">Entfernen</button>` : ''}</div>`}
     ${histHtml(k, o)}</div>`; };
 const vereinForm = () => { const v = S.verein, rows = rowsOf('f-verein', v.vorstand), intro = S.tmp.intro !== undefined ? S.tmp.intro : v.intro;
   return `<form class="card" id="f-verein" novalidate><h2 style="font-size:24px">Verein</h2>
@@ -3623,6 +3623,8 @@ document.addEventListener('click', e => {
     case 's-edit': S.sed = b.dataset.key; S.sdraft = undefined; render({keep:true}); setTimeout(() => { const t = $('#f-item'); if (t) { t.scrollIntoView({block:'start'}); window.scrollBy(0, -70); } }, 30); break;
     case 's-cancel': S.sed = null; S.sdraft = undefined; render({keep:true}); break;
     case 's-img-rm': S.sdraft = null; sThumb(); break;
+    case 's-up': case 's-down': { if (isRed()) break; const [k, oid] = b.dataset.key.split(':'), c = getC(k, oid); if (k !== 'fz' || !c) break; const L = S.fz, i = L.indexOf(c), j = i + (b.dataset.act === 's-up' ? -1 : 1);
+      if (j < 0 || j >= L.length) break; const u = snapAll(); L.splice(i, 1); L.splice(j, 0, c); hEv(k, c, 'Reihenfolge geändert'); done('Reihenfolge geändert: „' + c.n + '“', u, [k, c.id]); render({keep:true}); break; }
     case 's-del': if (!(isAdm() || isKdt())) break; S.sdel = b.dataset.key; render({keep:true}); break;
     case 's-del-no': S.sdel = null; render({keep:true}); break;
     case 's-del-ok': { if (!(isAdm() || isKdt())) break; const [k, oid] = b.dataset.key.split(':'), c = getC(k, oid); S.sdel = null; if (!c) break; const u = snapAll();
