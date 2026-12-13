@@ -102,6 +102,8 @@ async def main():
         await pg.set_input_files('main article >> nth=0 >> input[data-up=q]', [find(ROOT/'assets'/'fotos'/'fz_wlf.jpg', '/home/claude/fotos/out/fz_wlf.jpg')]); await pg.wait_for_timeout(600)
         await el('article.card','13-freigabe-einsatz.png')
         await go('redaktion'); await el('article.card','14-freigabe-beitrag.png')
+        await el('#kacheln','43-heute.png')
+        await pg.click('main article.qc [data-act=q-korr] >> nth=0'); await pg.wait_for_timeout(200); await el('main article.qc.korr','44-korrigieren.png'); await pg.click('main article.qc.korr [data-act=q-korr-no]'); await pg.wait_for_timeout(150)
         # Lernen (Kapitel 12 und 13)
         await go('redaktion'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Mitglied]').click()"); await pg.wait_for_timeout(300)

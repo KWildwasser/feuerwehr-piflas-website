@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.91 · Demo v60 · `test_app.py` (1090 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.92 · Demo v61 · `test_app.py` (1101 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -39,7 +39,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 7× direkt, z. B. „B-35/B-16: Löschen fragt an der Stelle nach“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-17 | Muss | Rückgängig: Nach jeder Änderung (speichern, ausblenden, löschen, entfe… | 9× direkt, z. B. „B-35/B-17: Rückgängig nimmt das Wiederherstellen zurück“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-18 | Muss | Übersicht „Inhalte“ als Arbeitsliste, am Handy zuerst gedacht und ausg… | 11× direkt, z. B. „B-37/B-18: Einsätze – über 300 Einsatzberichte, seitenw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite (am Rechner re… | 8× direkt, z. B. „B-19: „Termin ändern“ springt direkt zur Veröffentlichu“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite (am Rechner re… | 12× direkt, z. B. „B-19: „Termin ändern“ springt direkt zur Veröffentlichu“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-20 | Muss | Grenzen gegen Missbrauch: Höchstlängen für alle Textfelder ohne Ausnah… | 1× direkt, z. B. „B-20: jedes Textfeld hat eine Höchstlänge“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-21 | Muss | Seiten pflegen (in „Inhalte“ unter „Seiten“, B-38; nur Kommandanten, V… | 2× direkt, z. B. „B-21 (1.55): Redaktion kommt nicht in „Seiten““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-22 | Muss | Zähler an den Bereichen: Ist etwas zu tun, zeigt das Symbol in der unt… | 5× direkt, z. B. „B-22/B-37: Zahl an „Einsätze“ zeigt zu prüfende Bericht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -67,6 +67,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 | Muss | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, Wunsch aus der Rückm… | 6× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-47 | Muss | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 2× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der Sirenensignale, Link z… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchmelderpflicht und Brandschutz im Haushalt. | 1× direkt, z. B. „C-03: Rauchmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -83,7 +84,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | D-07 |  | Entfällt (Lastenheft 1.62): keine Einsatzzahlen und keine Jahresstatis… | 1× direkt, z. B. „D-07 entfällt: keine Einsatzzahlen auf der Einsatzseite“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-08 | Muss | Fällt DIVERA aus, läuft die Website normal weiter. Der Fehler erschein… | 3× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-09 | Muss | Einsatz von Hand: Kommandant und Admins legen Einsätze ohne DIVERA an … | Bereich „Einsatz von Hand“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
-| E-01 | Muss | Rolle „Mitglied“: nur lesen und lernen. Die untere Leiste zeigt nur „L… | 3× direkt, z. B. „E-01: Mitglied landet in „Lernen“ und sieht nur diesen “ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-01 | Muss | Rolle „Mitglied“: nur lesen und lernen. Die untere Leiste zeigt nur „L… | 2× direkt, z. B. „E-01: Mitglied hat keinen Zugriff auf #r (keine Schreib“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-02 | Muss | Ein Thema besteht aus Titel, Monat, Symbol, Einleitung, Abschnitten (Ü… | 1× direkt, z. B. „E-02: „Das Wichtigste“ als eigene Seite“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-03 | Muss | Ein Thema je Monat. Am Monatsersten wird das geplante Thema automatisc… | 6× direkt, z. B. „E-03: Thema des Monats steht oben, Status „offen““ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-04 | Muss | Material der Staatlichen Feuerwehrschulen Bayern (Feuerwehr-Lernbar, M… | 8× direkt, z. B. „E-04: Lernbar nur als Link, kein Einbetten“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
@@ -193,14 +194,15 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-01 | Muss | Für jeden Einsatz-Entwurf und jeden eingereichten Beitrag oder jede ei… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-02 | Muss | Freigabe am Handy: Beiträge und Änderungen der Redaktion im Bereich „F… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-03 | Muss | Vor der Freigabe lassen sich Kurztext und Fotos ergänzen (Regeln wie B… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
-| W-04 | Muss | Ohne Pflicht-Häkchen keine Veröffentlichung, serverseitig geprüft. Bei… | Bereich „Formulare“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
+| W-04 | Muss | Ohne Pflicht-Häkchen keine Veröffentlichung, serverseitig geprüft. Bei… | 1× direkt, z. B. „W-04/W-10: Korrigiert veröffentlichen nur mit Häkchen“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-05 | Muss | Warnhinweis bei technischer Hilfe: Gibt es Verletzte oder Tote, wird e… | 1× direkt, z. B. „W-05/L-04: Warnhinweis bei technischer Hilfe“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-06 | Muss | Häkchen „Auch auf Instagram“, getrennt von der Veröffentlichung auf de… | 1× direkt, z. B. „W-06: eigenes Häkchen „Auch auf Instagram“ je Einreichu“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-07 | Muss | Einsätze lassen sich verwerfen, Beiträge und Änderungen „Zurück zur Üb… | 5× direkt, z. B. „W-07 (1.74): Hinweisfeld anfangs nicht sichtbar – nur „“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
+| W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 193 Anforderungen. 164 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 195 Anforderungen. 166 prüft die Demo, 29 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
