@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-12.12.2026 · Korbinian · Version 1.87 (WordPress) · Referenz: Demo v59 und Handbuch 1.61
+12.12.2026 · Korbinian · Version 1.88 (WordPress) · Referenz: Demo v59 und Handbuch 1.61
 
 ## 0. Auf einen Blick
 
@@ -411,6 +411,8 @@ WordPress auf dem Vereins-Hosting ist das Herzstück. Dort pflegen die Mitgliede
 
 **Tests und Hochladen (CI):** Bei jeder Änderung prüft die CI zuerst alle Tests und lädt dann Theme und Plugin per SFTP auf die Testseite. Die Tests laufen auf einem eigenen Runner auf der VM (`ffp-vm`, eigener Benutzer ohne Zugriff auf die Projekte, eigene Test-WordPress `ffp-ci` auf Port 8087, danach wieder gelöscht). Das spart GitHub-Minuten. Das Hochladen bleibt bei GitHub: Das SFTP-Passwort kommt so nie auf die VM. Rückfallschalter: Steht die Repo-Variable `CI_RUNNER` auf `"ubuntu-latest"`, laufen auch die Tests wieder bei GitHub (Lastenheft 1.84).
 
+**Schnellmodus der CI (befristet, Lastenheft 1.88):** Bis zum Datum in der Repo-Variable `CI_SCHNELL_BIS` (jetzt `2026-12-26`, Datum in Berlin) testet die CI bei einfachen Änderungen nur gezielt: `smoke` und die Tests der geänderten Bereiche, nach derselben Zuordnung wie der gezielte Lauf des Workers (`dev/testauswahl.sh` im Repo, von beiden genutzt). Verglichen wird mit dem letzten grünen Lauf auf `main`, so fehlt nichts aus einem roten Lauf. Einfach sind nur: CSS, Theme-Vorlagen (`templates/*.html`, `parts/*.html`, `theme.json`) und feste Theme-Dateien (Bilder, Schriften, Handbuch-PDF), Texte und Doku (`*.md`, `docs/`), Tests (`tests/*.py`), neue Teststufen in der CI-Datei (nur `- name:` und `run: … python tests/x.py`) und in `ff-piflas-connect.php` nur die beiden Versionszeilen. Alles andere führt zu allen Tests: jede andere PHP-Datei, JS, `dev/`, `tests/anmeldung.py`, Sicherheitsdateien (Hardening, Zugang, ZweiFaktor, Roles, Setup, Aufbau), sonstige Änderungen an der CI-Datei, Start von Hand und alles Unbekannte. Ist die Variable leer, fehlt sie oder ist das Datum vorbei, laufen immer alle Tests; ein Abschalten von Hand ist nicht nötig. Die CI schreibt in die Zusammenfassung „Schnellmodus (bis TT.MM.): N von M Tests – Grund“ oder „Volle Tests – Grund“. Hochgeladen wird weiter nur nach grünen Tests. Der Nachtlauf um 02:00 Uhr prüft weiter alles und legt bei Rot ein Issue `nachtlauf` an.
+
 ### 4.2 Referenz-Demo, Handbuch und Dokumente
 
 Bei Widersprüchen gilt das Lastenheft. Demo und Handbuch werden dann angepasst.
@@ -708,3 +710,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.85 | 12.12.2026 | Neu B-46: Pille „✎ Bearbeiten“ neben der Überschrift eines Beitrags oder Einsatzberichts für alle, die ihn ändern dürfen (Rückmeldung #10). F-11: Der Kopf bleibt auch am Handy beim Scrollen oben, der Jubiläumsstreifen scrollt weg (Rückmeldung #23). Demo v58, Handbuch 1.59. |
 | 1.86 | 12.12.2026 | Start-Technik (#30): N-04 Seiten-Cache für Gäste (Dateien, Auslieferung durch den Webserver per `.htaccess` mit Selbsttest, stündlich neu, leert sich bei jeder Änderung) und WebP-Kopien aller Fotos mit Rückfall auf JPG, Logo komprimiert; N-12 Go-live-Schalter „Auffindbar für Suchmaschinen“ (Index, Sitemap, Beschreibung, Open Graph, Twitter-Karte), neue Zeile in der Prüfliste; A-13 Schritt 4 nennt den Schalter; Abschnitt 4.1: Lösung und Risiken auf dem IONOS-Webspace. Aus dem Sammel-Änderungsprotokoll: B-43 Feedback-Knopf aufgeklappt sicher schwarz mit weißem Symbol (#27); N-02 Überschriften in richtiger Reihenfolge, „THL“-Schild am Handy schmal, „/kontakt/“ leitet auf das Impressum, „+ Beitrag“ verdeckt am Handy nichts (#29). Demo v58, Handbuch 1.60. |
 | 1.87 | 12.12.2026 | Neu N-17: Gestaltung Stil 6 „Dezent + Magazin“ (#39) – Listen (Aktuelles, Einsätze, Festjahr, Beitragskacheln) randlos mit Linie oben und feinen Spaltenlinien, Bilder 4:3; alles andere einheitlich 4 px Ecken (Token `--ffp-radius`), auch im Mitgliederbereich; rote Fransenbalken und Kreise bleiben. Corporate Design angepasst. Demo v59, Handbuch 1.61. |
+| 1.88 | 12.12.2026 | Abschnitt 4.1: befristeter Schnellmodus der CI bis `CI_SCHNELL_BIS` (2026-12-26, #41) – bei einfachen Änderungen (CSS, Vorlagen, Doku, Tests, Versionszeilen) nur gezielte Tests nach `dev/testauswahl.sh`, sonst und danach automatisch wieder alle; Nachtlauf prüft weiter alles. |
