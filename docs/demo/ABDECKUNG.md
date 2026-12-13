@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.104 · Demo v70 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.105 · Demo v70 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -184,6 +184,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-15 | Muss | Anmeldeseite | 9× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-17 | Muss | Ecken und Listen (Stil 6 „Dezent + Magazin“) | 7× direkt, z. B. „[vname] N-17: #r – alle Ecken höchstens 4 px (außer Kre“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-18 | Muss | Updates ohne Zwischenzustand | – | Trockenlauf dev/deploy-probe.sh (WP-Repo, lokaler SFTP-Server) und Abrufe während jedes Hochladens in der CI |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-03 | Muss | Beiträge zeitgesteuert veröffentlichen (B-29), auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
@@ -203,7 +204,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 196 Anforderungen. 166 prüft die Demo, 30 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 197 Anforderungen. 166 prüft die Demo, 31 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
