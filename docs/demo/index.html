@@ -1383,7 +1383,7 @@ const todo = k => {
   if (k === 'meinsaetze') return [S.queue.filter(q => q.kind === 'einsatz').length, 'zu prüfen'];
   if (k === 'beitraege') { const n = isEinr() ? S.dropped.filter(d => d.q.by === S.user.name && d.q.kind !== 'einsatz').length : 0; return [n, 'zurück an dich']; }
   if (k === 'lernen') { const cur = lVisible()[0]; let n = cur && lState(S.user.name, cur.id) !== 'ok' ? 1 : 0;
-    if (isKdt()) n += [curM(), nextM(curM())].filter(m => !S.topics.some(t => t.m === m && t.st === 'aktiv')).length; return [n, 'zu tun']; }
+    if (canLT()) n += [curM(), nextM(curM())].filter(m => !S.topics.some(t => t.m === m && t.st === 'aktiv')).length; return [n, 'zu tun']; }
   if (k === 'system') return [['div', 'ig'].filter(x => S.iface[x].st !== 'ok').length, 'Hinweise'];
   return [0, ''];
 };
@@ -1647,6 +1647,8 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v62 (Lastenheft 1.94, E-05, #46): Lernthemen anlegen und bearbeiten dürfen Kommandanten und Admins; den Lernstand sieht nur der Kommandant (E-09) */
+const canLT = () => isKdt() || isAdm();
 const isRed = () => !!S.user && S.user.role === 'Autor';
 /* Lastenheft 1.80: Beiträge reichen Redaktion und Vorstand zur Freigabe ein; Seiten ändert der Vorstand direkt (isRed gilt nur für die Redaktion) */
 const isEinr = () => isRed() || isVor();
@@ -2600,9 +2602,10 @@ V.lernen = () => {
   }
   const streak = lStreak(me), act = lActive(), okN = cur ? act.filter(m => lState(m.n, cur.id) === 'ok').length : 0;
   const card = t => `<button class="lcard" data-act="l-open" data-id="${t.id}">${lIcon(t)}<span class="stack" style="gap:2px;min-width:0;flex:1;text-align:left"><span class="mini">${mLab(t.m)}</span><b>${esc(t.t)}</b></span>${stIcon(lState(me, t.id))}</button>`;
-  const kdt = isKdt() ? (() => { const miss = lMiss(); return `<div class="card lkdt" id="l-kdt"><b>Für Kommandanten</b>
-      ${miss.length ? `<div class="stat warnbox" id="l-miss" style="font-size:15px;padding:12px"><b>Für ${miss.map(mLab).join(' und ')} ist noch kein Thema veröffentlicht.</b> Leg es im Themenplan an – es erscheint am Monatsersten von selbst.</div>` : ''}
-      <div class="row2"><a class="btn sm" href="#linhalte" id="to-linhalte">Lerninhalte</a><a class="btn o sm" href="#lplan" id="to-lplan" style="color:var(--ink)">Themenplan</a><a class="btn o sm" href="#lernstand" style="color:var(--ink)">Lernstand</a></div></div>`; })() : '';
+  const kdt = canLT() ? (() => { const miss = lMiss(), jetzt = miss.includes(curM()), rest = miss.filter(m => m !== curM()); return `<div class="card lkdt" id="l-kdt"><b>${isKdt() ? 'Für Kommandanten' : 'Für Admins'}</b>
+      ${jetzt ? `<div class="stat warnbox stack" id="l-leer" style="font-size:15px;padding:12px;gap:8px"><b>Für ${mLab(curM())} gibt es kein Thema.</b><div class="row2"><button class="btn o sm" data-act="lt-new" data-m="${curM()}" id="l-leer-neu" style="color:var(--ink)">+ Thema für ${MONL[+curM().split('-')[1] - 1]} anlegen</button></div></div>` : ''}
+      ${rest.length ? `<div class="stat warnbox" id="l-miss" style="font-size:15px;padding:12px"><b>Für ${rest.map(mLab).join(' und ')} ist noch kein Thema veröffentlicht.</b> Leg es im Themenplan an – es erscheint am Monatsersten von selbst.</div>` : ''}
+      <div class="row2"><a class="btn sm" href="#linhalte" id="to-linhalte">Lerninhalte</a><a class="btn o sm" href="#lplan" id="to-lplan" style="color:var(--ink)">Themenplan</a>${isKdt() ? '<a class="btn o sm" href="#lernstand" style="color:var(--ink)">Lernstand</a>' : ''}</div></div>`; })() : '';
   return sec(`<h1 style="font-size:40px" id="l-hi">Servus, ${esc(first)}!</h1>
     <p class="lead" id="l-sub">${esc(sub)}</p>
     ${hero}
@@ -2622,7 +2625,7 @@ V.lernen = () => {
 /* Thema in Schritten (E-17) mit Test, eine Frage pro Bildschirm (E-18) und Ergebnis (E-19) */
 V.thema = () => {
   const t = topic(S.lt);
-  if (!t || (!isKdt() && !(t.st === 'aktiv' && t.m <= curM()))) return sec('<h1>Thema nicht gefunden</h1><a class="btn o" href="#lernen" style="color:var(--ink);align-self:flex-start">← Zu „Lernen“</a>');
+  if (!t || (!canLT() && !(t.st === 'aktiv' && t.m <= curM()))) return sec('<h1>Thema nicht gefunden</h1><a class="btn o" href="#lernen" style="color:var(--ink);align-self:flex-start">← Zu „Lernen“</a>');
   const prev = t.st !== 'aktiv' || t.m > curM(), me = S.user.name, P = lPages(t), qa = lQuizAt(t), N = qa - 1 + Math.max(t.qs.length, 1);
   const res = S.qres && S.qres.tid === t.id ? S.qres : null;
   let step = res ? qa : Math.min(S.lprog[lk(t.id)] || 0, qa); if (!t.qs.length && step === qa) step = qa - 1;
@@ -2842,7 +2845,7 @@ const liRow = t => { const k = ltKat(t), v = ltVers(t), last = v[v.length - 1], 
     <div class="litn">${tn >= 0 ? `<span class="lbar" aria-hidden="true"><i style="width:${pct(tn, act.length)}%"></i></span><span class="mini">${tn}/${act.length} Teilnahme</span>` : '<span class="mini liohne">–</span>'}</div></div>
     <div class="liakt">${k === 'ausgeblendet' ? `<button class="btn o sm" data-act="lt-show" data-id="${t.id}" style="color:var(--ink)">Einblenden</button>` : `<button class="btn sm" data-act="lt-edit" data-id="${t.id}">Bearbeiten</button>`}<button class="btn o sm" data-act="lv-open" data-id="${t.id}" style="color:var(--ink)">Versionen</button>
       <details class="limehr"><summary aria-label="Weitere Aktionen für „${esc(t.t)}“">⋯</summary><div class="limenu">
-        <button type="button" data-act="l-open" data-id="${t.id}">Ansehen wie Mitglieder</button><button type="button" data-act="lt-copy" data-id="${t.id}">Kopieren</button><button type="button" data-act="li-move" data-id="${t.id}">In anderen Monat verschieben</button>${k === 'ausgeblendet' ? '' : `<button type="button" data-act="lt-hide" data-id="${t.id}">Ausblenden</button>`}${tn >= 0 ? `<button type="button" data-act="li-stand" data-id="${t.id}">Lernstand</button>` : ''}<button type="button" data-act="ld-open" data-id="${t.id}">Druckansicht / als PDF</button></div></details></div></li>`; };
+        <button type="button" data-act="l-open" data-id="${t.id}">Ansehen wie Mitglieder</button><button type="button" data-act="lt-copy" data-id="${t.id}">Kopieren</button><button type="button" data-act="li-move" data-id="${t.id}">In anderen Monat verschieben</button>${k === 'ausgeblendet' ? '' : `<button type="button" data-act="lt-hide" data-id="${t.id}">Ausblenden</button>`}${tn >= 0 && isKdt() ? `<button type="button" data-act="li-stand" data-id="${t.id}">Lernstand</button>` : ''}<button type="button" data-act="ld-open" data-id="${t.id}">Druckansicht / als PDF</button></div></details></div></li>`; };
 const liList = () => { const w = S.li.q.trim().toLowerCase().split(/\s+/).filter(Boolean), l = S.topics.slice().sort((a, b) => b.m.localeCompare(a.m)).filter(t => (S.li.f === 'alle' || ltKat(t) === S.li.f) && w.every(x => ltSuch(t).includes(x)));
   return l.length ? `<ul class="lilist">${l.map(liRow).join('')}</ul><p class="mini" id="li-n">${l.length} von ${S.topics.length} Themen</p>` : `<p class="stat" id="li-leer">${w.length ? 'Nichts gefunden für „' + esc(S.li.q) + '“.' : 'Keine Themen in dieser Auswahl.'}</p>`; };
 /* ---------- E-Mails im einheitlichen Design (B-27, B-28) und Erinnerungen an Lernthemen (E-33) ---------- */
@@ -2979,7 +2982,7 @@ V.lplan = () => {
     <div class="likopf"><h1 style="font-size:40px">Themenplan</h1>${liAns('plan')}</div>
     <p>Ein Thema pro Monat. Plane am besten zwei, drei Monate im Voraus – geplante Themen erscheinen am Monatsersten von selbst.</p>
     ${miss.length ? `<div class="stat warnbox" id="l-miss" style="font-size:15px"><b>Für ${miss.map(mLab).join(' und ')} ist noch kein Thema veröffentlicht.</b></div>` : ''}
-    <div class="row2"><button class="btn" data-act="lt-new">+ Neues Thema</button><a class="btn o" href="#lernstand" style="color:var(--ink)">Lernstand ansehen</a></div>
+    <div class="row2"><button class="btn" data-act="lt-new">+ Neues Thema</button>${isKdt() ? '<a class="btn o" href="#lernstand" style="color:var(--ink)">Lernstand ansehen</a>' : ''}</div>
     <div class="lplan" id="l-admin">${months.map(k => { const ts = S.topics.filter(t => t.m === k).sort((a, b) => (a.st === 'aktiv' ? -1 : 1) - (b.st === 'aktiv' ? -1 : 1));
       return `<section class="lpm${k === curM() ? ' now' : ''}" id="lpm-${k}"><h2>${mLab(k)}${k === curM() ? ' <span class="tag t-ok">jetzt</span>' : ''}</h2>
         ${ts.length ? ts.map(tcard).join('') : `<div class="lpempty"><span>Noch kein Thema</span><button class="btn o sm" data-act="lt-new" data-m="${k}" style="color:var(--ink)">+ Thema für ${MONL[+k.split('-')[1] - 1]}</button></div>`}</section>`; }).join('')}</div>
@@ -3017,7 +3020,7 @@ V.lernstand = () => {
 /* ---------- Rendering ---------- */
 const BACKR = ['meinkonto','zweifaktor','mtermine','mtermin','redaktion','meinsaetze','beitraege','editor','seiten','einladen','planung','mitglieder','rundmail','rmedit','system','lernen','thema','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'];
 /* Lernstand und Themen anlegen: nur Kommandanten (E-05, E-08) – auch Admins sehen keine Ergebnisse anderer */
-const mayRoute = r => r === 'zweifaktor' || r === 'meinkonto' || ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (!['lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || isKdt());
+const mayRoute = r => r === 'zweifaktor' || r === 'meinkonto' || ROLES[S.user.role].tabs.includes(tabOf(r)) && (r !== 'seiten' || canSeiten()) && (r !== 'einladen' || isAdm() || isKdt()) && (!['mtermine','mtermin'].includes(r) || canTm()) && (r !== 'mtermin' || !!S.tmed) && (r !== 'editor' || !!S.ed) && (r !== 'rmedit' || !!rmCur()) && (r !== 'lernstand' || isKdt()) && (!['lthema','lplan','linhalte','lversionen','ldruck','lerinnerungen'].includes(r) || canLT());
 /* Beispiel-Verlauf für „Dorffest“ (erste Fassung von Jonas, vom Kommandanten freigegeben) */
 function seedHist() { const a2 = getC('n', 'a2'); if (!a2) return; const b = pick('n', a2);
   S.hist['n:a2'] = [{ts:S.t0, by:'Jonas Beispiel', act:'Erstellt', n:1, note:'', ok:'Max Mustermann', snap:JSON.stringify({...b, t:'Dorffest 2026', body:a2.body.slice(0, 1)})},
@@ -3228,13 +3231,13 @@ function saveOrSubmit(k, o, vals, note) {
 
 /* Rechte je Aktion (B-03, N-05): Jede schreibende Aktion prüft die Rolle selbst – nicht nur, ob der Knopf sichtbar ist.
    Die echte Website prüft genauso auf dem Server (Capability je Aktion); die Demo-Steuerung meldet sich selbst passend an. */
-const PERM = {adm: () => isAdm(), kdt: () => isKdt(), frei: () => isAdm() || isKdt(), rm: () => isAdm() || isKdt() || isVor(), tm: () => canTm(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
+const PERM = {adm: () => isAdm(), kdt: () => isKdt(), lern: () => canLT(), frei: () => isAdm() || isKdt(), rm: () => isAdm() || isKdt() || isVor(), tm: () => canTm(), schreib: () => !!S.user && S.user.role !== 'Mitglied'};
 const NEED = {'tm-new':'tm', 'tm-edit':'tm', 'tm-mehr':'tm', 'tm-del':'tm', 'tm-del-ok':'tm', 'tm-restore':'tm', 'rm-new':'rm', 'rm-tpl':'rm', 'rm-open':'rm', 'rm-fmt':'rm', 'rm-weiter':'rm', 'rm-zurueck':'rm', 'rm-prev':'rm', 'rm-test':'rm', 'rm-send-ok':'rm', 'rm-ask-no':'rm', 'rm-att-rm':'rm', 'rm-jetzt':'rm', 'rm-entwurf':'rm', 'rm-stop':'rm', 'rm-copy':'rm', 'rm-tpl-save':'rm', 'rm-del':'rm', 'rm-wieder':'frei', publish:'frei', 'q-korr':'frei', 'q-korr-ok':'frei', 'q-vz':'frei', drop:'frei', 'q-restore':'frei', 'q-img-rm':'frei',
   'm-del':'adm', 'm-del-ok':'adm', 'm-drop-ja':'frei', 'ew-weiter':'frei', resend:'frei', 'inv-mail':'frei', revoke:'frei', 'r-edit':'frei', 'n-edit':'frei', 'm-off':'frei', 'm-off-ok':'frei', 'm-on':'frei',
   'if-key':'adm', 'if-man':'adm', 'if-test':'adm', 'if-copy':'adm', 'ig-reconnect':'adm', 'c-del':'frei', 'c-del-ok':'frei',
-  'lt-new':'kdt', 'lt-edit':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt', 'lt-add':'kdt', 'lt-del':'kdt', 'lt-idea':'kdt', 'lt-img-rm':'kdt', 'ls-sel':'kdt', 'lv-open':'kdt', 'lv-wieder':'kdt', 'li-move':'kdt', 'li-stand':'kdt', 'ld-open':'kdt', 'lt-drop':'kdt',
+  'lt-new':'lern', 'lt-edit':'lern', 'lt-copy':'lern', 'lt-hide':'lern', 'lt-show':'lern', 'lt-add':'lern', 'lt-del':'lern', 'lt-idea':'lern', 'lt-img-rm':'lern', 'ls-sel':'kdt', 'lv-open':'lern', 'lv-wieder':'lern', 'li-move':'lern', 'li-stand':'kdt', 'ld-open':'lern', 'lt-drop':'lern',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
-const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-limove':'kdt', 'f-erinn':'kdt', 'f-mtx':'adm',
+const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'lern', 'f-limove':'lern', 'f-erinn':'lern', 'f-mtx':'adm',
   'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
 const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };

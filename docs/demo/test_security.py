@@ -34,19 +34,19 @@ ALLOWED = {
     'Autor': {'beitraege','planung','lernen','zweifaktor'},
     'Vorstand': {'beitraege','planung','seiten','lernen','rundmail','mitglieder','zweifaktor'},
     'Freigeber': {'zweifaktor','redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','lernen','lthema','lernstand','lplan','linhalte','lversionen','ldruck','lerinnerungen'},
-    'Administrator': {'zweifaktor','redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen'},
+    'Administrator': {'zweifaktor','redaktion','meinsaetze','beitraege','seiten','planung','mitglieder','einladen','rundmail','system','lernen','lthema','lplan','linhalte','lversionen','ldruck','lerinnerungen'},  # Lastenheft 1.94 (E-05): Lernthemen auch für Admins, Lernstand nicht (E-09)
 }
 # Schreibende Aktionen mit der mindestens nötigen Rolle (wie NEED/NEEDF in app-src.html)
 ACTS = {
     'publish':'frei', 'drop':'frei', 'q-restore':'frei', 'm-del-ok':'adm', 'revoke':'frei', 'resend':'frei', 'm-off-ok':'frei', 'm-on':'frei',
-    'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'frei', 'lt-new':'kdt', 'lt-copy':'kdt', 'lt-hide':'kdt', 'lt-show':'kdt',
+    'if-man':'adm', 'ig-reconnect':'adm', 'c-del-ok':'frei', 'lt-new':'lern', 'lt-copy':'lern', 'lt-hide':'lern', 'lt-show':'lern',
     'tm-new':'tm', 'tm-del-ok':'tm', 'tm-restore':'tm',
     'rm-new':'rm', 'rm-tpl':'rm', 'rm-send-ok':'rm', 'rm-del':'rm', 'rm-wieder':'frei',
     'edit':'schreib', 'new':'schreib', 'hide':'schreib', 'h-restore':'schreib', 's-new':'schreib', 's-del-ok':'frei',
 }
-FORMS = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-name':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'kdt', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
+FORMS = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-name':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'lern', 'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'}
 def may(role, need):
-    return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied', 'rm': role in ('Administrator','Freigeber','Vorstand'), 'tm': role in ('Administrator','Freigeber','Vorstand')}[need]
+    return {'adm': role == 'Administrator', 'kdt': role == 'Freigeber', 'lern': role in ('Administrator','Freigeber'), 'frei': role in ('Administrator','Freigeber'), 'schreib': role != 'Mitglied', 'rm': role in ('Administrator','Freigeber','Vorstand'), 'tm': role in ('Administrator','Freigeber','Vorstand')}[need]
 
 XSS = ['<img src=x onerror="window.__x=1">', '"><svg onload="window.__x=1">', "'><script>window.__x=1</script>", '{{constructor.constructor("window.__x=1")()}}']
 SNAP = "JSON.stringify(window.__demo.state(), (k, v) => ['nid','toastT'].includes(k) ? undefined : v)"
