@@ -806,6 +806,28 @@ h3{letter-spacing:-.005em}
 .mosaic .phx{border:1px dashed rgba(255,255,255,.2);background:linear-gradient(160deg,#2E3339,#24282D)}
 .mit .opts a{border-radius:var(--ffp-radius,4px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px -14px rgba(0,0,0,.45);transition:transform .15s}
 .mit .opts a:hover{transform:translateY(-2px)}
+/* F-06/F-11 (Lastenheft 1.100, #50, #52): Mitmach-Band dunkel, Wege als Liste, Formular als weiße Karte */
+.mm{background:var(--ink);color:#E3E4E6}
+.mm h1,.mm h2{color:#fff;margin:0}
+.mm .mmg{display:grid;gap:28px;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.mm .mmg{grid-template-columns:1.1fr 1fr;gap:48px}}
+.mm .wege{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.mm .wege li{border-bottom:1px solid rgba(255,255,255,.22)}
+.mm .wege a{position:relative;display:block;min-height:44px;padding:12px 28px 12px 0;color:#E3E4E6;text-decoration:none}
+.mm .wege a::after{content:"\203A";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:28px;line-height:1;color:#FF7B7B}
+.mm .wege b{display:block;color:#FF7B7B;font-size:19px}
+.mm .wege a:focus-visible,.mm a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mm .ort{margin:0;padding-left:30px;position:relative}
+.mm .ort svg{position:absolute;left:0;top:.2em;color:#FF7B7B}
+.mm form.card{background:#fff;color:var(--ink);max-width:none!important;margin:0}
+.mm form.card h3,.mm form.card label{color:var(--ink)}
+.mm form.card input,.mm form.card select{height:48px;min-height:48px;box-sizing:border-box}
+.mm .btn.wl{--uz:150px}
+.mm .btn.wl::before{-webkit-mask:var(--ul) right top/auto 100% no-repeat;mask:var(--ul) right top/auto 100% no-repeat}
+@media(max-width:600px){.mm .btn.wl{--uz:96px}}
+.schritte .sg{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:760px){.schritte .sg{grid-template-columns:repeat(3,1fr)}}
+.schritte .zf{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--ffp-radius,4px);background:var(--rot);color:#fff;font-weight:800;font-size:22px;margin-bottom:8px}
 /* Jubiläum: leichter, feine Goldlinie */
 .jub{background:linear-gradient(180deg,#FFF9EE,#FFF4E0);border-top:1px solid #EAD6A6;border-bottom:1px solid #EAD6A6}
 .cd{border-color:#F0E2BF;border-radius:var(--ffp-radius,4px);box-shadow:0 1px 2px rgba(107,74,0,.06)}
@@ -1436,21 +1458,23 @@ ${hervorBand()}
   <div class="stack"><div class="sh"><h2>Letzte Einsätze</h2><a href="#einsaetze">Alle Einsätze</a></div><div class="list">${pubE().slice(0,3).map(eRow).join('')}</div></div>
 </div>
 ${sec(`<div class="sh"><h2>Aus dem Vereinsleben</h2><a href="#aktuelles">Alle Berichte</a></div><div class="mosaic">${allNews().slice(0,3).map(tile).join('')}</div>`)}
-<section class="band mit" id="mitmach"><div class="wrap stack">
-  <h2>Mach mit – wir suchen dich!</h2>
-  <p style="font-size:18px">Keine Vorkenntnisse nötig, wir bilden dich aus. Such dir aus, wie du dabei sein willst:</p>
-  <div class="opts">
-    <a href="#mitmachen"><b>Aktiv im Einsatzdienst</b><span>Helfen, wenn es darauf ankommt</span></a>
-    <a href="#jugend"><b>Jugendfeuerwehr</b><span>Technik, Teamgeist und Spaß</span></a>
-    <a href="#foerdern"><b>Fördermitglied</b><span>Unterstützen ohne Einsatzdienst.</span></a>
+<section class="band mm" id="mitmach"><div class="wrap mmg">
+  <div class="stack">
+    <h2>Mach mit – wir suchen dich!</h2>
+    <p style="font-size:18px">Keine Vorkenntnisse nötig, wir bilden dich aus. Such dir aus, wie du dabei sein willst:</p>
+    <ul class="wege">
+      <li><a href="#mitmachen"><b>Aktiv im Einsatzdienst</b><span>Helfen, wenn es darauf ankommt – ab 18 Jahren.</span></a></li>
+      <li><a href="#jugend"><b>Jugendfeuerwehr</b><span>Technik, Teamgeist und Spaß – ab 12 Jahren.</span></a></li>
+      <li><a href="#foerdern"><b>Fördermitglied</b><span>Keine Zeit für den Einsatzdienst? Unterstütze uns.</span></a></li>
+    </ul>
+    ${u ? `<p class="ort"><svg viewBox="0 0 24 24" width="20" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2. Ohne Anmeldung.</p>` : ''}
   </div>
-  <form class="card" id="f-quick" novalidate style="max-width:640px"><h3>In 30 Sekunden melden – wir rufen dich an</h3>
+  <form class="card" id="f-quick" novalidate><h3>In 30 Sekunden melden – wir rufen dich an</h3>
     ${f('Dein Name', '<input name="name" required autocomplete="name" maxlength="80">')}
     ${f('Telefon oder E-Mail', '<input name="kontakt" required autocomplete="tel" maxlength="120">')}
     ${f('Interesse', '<select name="int"><option>Aktiv mitmachen</option><option>Jugendfeuerwehr</option><option>Fördermitglied</option><option>Erst mal reinschnuppern</option></select>')}
     <label class="chk"><input type="checkbox" name="ds" required><span class="ct">Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> gelesen.</span></label>
     <p class="err" id="e-quick"></p><button class="btn wl" type="submit">Ich bin interessiert</button></form>
-  ${u ? `<div class="vorbei"><b>Oder komm einfach vorbei:</b> Nächster Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2.</div>` : ''}
 </div></section>
 ${(tp => sec(`<a class="tip${tp.sonder ? ' sonder' : ''}" id="tip" href="#buerger">${tp.sonder ? I.bell : I.bulb}<span><b style="display:block;font-size:15px">${esc(tp.t)}</b><span style="font-size:18px;font-weight:600" id="tip-text">${esc(tp.x)}</span><span style="display:block;margin-top:6px;font-weight:600;color:var(--rot-d)">Mehr Bürgerinfos</span></span></a>`))(tipNow())}
 ${S.iface.ig.st === 'bad' || S.iface.ig.man ? sec(`<div class="sh"><h2>Instagram</h2></div><p id="ig-fallback">Unsere neuesten Fotos und Geschichten findest du auf Instagram.</p><a class="btn o sm" href="https://www.instagram.com/feuerwehrpiflas/" style="align-self:flex-start">Zu @feuerwehrpiflas</a>`) : sec(`<div class="sh"><h2>Instagram</h2><a href="https://www.instagram.com/feuerwehrpiflas/">@feuerwehrpiflas</a></div><div class="ig">${S.posts.slice(0,9).map(p => `<div class="post">${esc(p)}<br>neu</div>`).join('')}${IGF.slice(0, Math.max(0,9-S.posts.length)).map(([k,a]) => `<div class="im"><img src="${IMG[k]}" alt="${esc(a)}"></div>`).join('')}</div><a class="btn o sm" href="https://www.instagram.com/feuerwehrpiflas/" style="align-self:flex-start">Auf Instagram folgen</a>`)}`;
@@ -1570,18 +1594,30 @@ ${sec(`<div class="grid">
 </div>`)}
 ${sec(`<h2>Danke an alle, die uns unterstützen</h2><div class="ig" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div style="aspect-ratio:2">Logo</div><div style="aspect-ratio:2">Logo</div><div style="aspect-ratio:2">Logo</div></div><p>Lust, beim Dorffest mit anzupacken? <a href="#mitmachen">Schreib uns.</a></p>`, 'g')}`;
 
-V.mitmachen = () => { const u = nextUebung(); return sec(`<h1>Mach mit!</h1>
-  <p style="font-size:18px">Keine Vorkenntnisse nötig – wir bilden dich aus. Bei uns sind alle willkommen. Melde dich in 30 Sekunden, wir rufen dich an.</p>
-  <form class="card" id="f-kontakt" novalidate style="max-width:640px">
+V.mitmachen = () => { const u = nextUebung(); return `<section class="band mm"><div class="wrap mmg">
+  <div class="stack">
+    <h1>Mach mit!</h1>
+    <p style="font-size:18px">Keine Vorkenntnisse nötig – wir bilden dich aus. Bei uns sind alle willkommen. Such dir aus, wie du dabei sein willst:</p>
+    <ul class="wege">
+      <li><a href="#mitmachen"><b>Aktiv im Einsatzdienst</b><span>Helfen, wenn es darauf ankommt – ab 18 Jahren.</span></a></li>
+      <li><a href="#jugend"><b>Jugendfeuerwehr</b><span>Technik, Teamgeist und Spaß – ab 12 Jahren.</span></a></li>
+      <li><a href="#foerdern"><b>Fördermitglied</b><span>Keine Zeit für den Einsatzdienst? Unterstütze uns.</span></a></li>
+    </ul>
+    ${u ? `<p class="ort"><svg viewBox="0 0 24 24" width="20" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2. Ohne Anmeldung.</p>` : `<p class="ort"><svg viewBox="0 0 24 24" width="20" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Übungsabend [Wochentag und Uhrzeit] im Gerätehaus, Gartenstraße 2. Ohne Anmeldung.</p>`}
+  </div>
+  <form class="card" id="f-kontakt" novalidate>
   ${f('Dein Name', '<input name="name" required autocomplete="name" maxlength="80">')}
   ${f('Telefon oder E-Mail', '<input name="kontakt" required autocomplete="tel" maxlength="120">')}
   ${f('Interesse', '<select name="thema"><option>Aktiv im Einsatzdienst</option><option>Jugendfeuerwehr</option><option>Fördermitglied</option><option>Erst mal reinschnuppern</option><option>Brandschutzerziehung anfragen</option></select>')}
   <p class="mini" style="font-size:14px">Du bist unter 18? Dann melde dich bitte gemeinsam mit einem Elternteil.</p>
   <label class="chk"><input type="checkbox" name="ds" required><span class="ct">Ich habe die <a href="#datenschutz">Datenschutzhinweise</a> gelesen.</span></label>
   <p class="err" id="e-kontakt"></p><button class="btn wl" type="submit">Ich bin interessiert</button></form>
-  ${u ? `<div class="stat" style="font-size:17px;max-width:640px"><b>Oder komm einfach vorbei:</b> Nächster Übungsabend am ${String(u.d).padStart(2,'0')}. ${MON[u.m]}, ${esc(u.o)}, Gartenstraße 2. Ohne Anmeldung.</div>` : ''}
-  <div class="grid"><a class="card" href="#jugend" style="text-decoration:none;color:var(--ink)"><h3>Jugendfeuerwehr</h3><p style="color:var(--grau)">Technik, Teamgeist und Spaß für Jugendliche.</p></a><a class="card" href="#foerdern" style="text-decoration:none;color:var(--ink)"><h3>Fördermitglied</h3><p style="color:var(--grau)">Keine Zeit für den Einsatzdienst? Unterstütze uns als Fördermitglied.</p></a></div>
-  <figure style="margin:0;max-width:760px"><img class="pic" src="${IMG.thl}" alt="Übung Technische Hilfeleistung: Pkw mit entfernten Türen" style="aspect-ratio:16/9"><figcaption class="cap">Technische Hilfeleistung – eine von vielen Übungen im Jahr</figcaption></figure>`); };
+</div></section>
+${sec(`<h2>So geht es weiter</h2><div class="sg">
+  <div><div class="zf">1</div><h3>Melden</h3><p>Formular ausfüllen oder Mail schreiben – dauert 30 Sekunden.</p></div>
+  <div><div class="zf">2</div><h3>Wir rufen an</h3><p>Wir melden uns in ein paar Tagen und beantworten deine Fragen.</p></div>
+  <div><div class="zf">3</div><h3>Reinschnuppern</h3><p>Komm zum Übungsabend und schau dir alles ohne Verpflichtung an.</p></div></div>
+  <p>Lieber per E-Mail? <a href="mailto:info@feuerwehr-piflas.de">info@feuerwehr-piflas.de</a> – wir melden uns bei dir.</p>`, 'schritte')}`; };
 
 V.fahrzeuge = () => { const ft = S.fz.find(f => f.neu && !f.hid), rest = S.fz.filter(f => f !== ft && !f.hid);
   const pic = (k, alt) => k && IMG[k] ? `<img src="${IMG[k]}" alt="${esc(alt)}">` : `<div class="ph" style="border-radius:0;aspect-ratio:4/3;min-height:0">Foto folgt</div>`;
@@ -1646,6 +1682,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v66 (Lastenheft 1.100, F-06, #50, #52): Mitmach-Band dunkel mit Wegen als Liste, Formular bündig, Balken bis zum Rand; Seite Mitmachen mit 3 Schritten */
 /* Demo v65 (Lastenheft 1.98, N-17, #49): Listen mit heller Linie je Spalte oben und unten */
 /* Demo v64 (Lastenheft 1.96, B-07): Verlauf mit kurzer Änderungsinfo (chInfo) */
 /* Demo v63 (Lastenheft 1.95, B-45): Bildausschnitt als freier Rahmen mit Eckpunkten */
@@ -4008,11 +4045,12 @@ const fitBalken = () => [...document.querySelectorAll('.btn.wl')].forEach(el => 
   const links = pr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), rechts = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
   const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect(), r = el.getBoundingClientRect();
   if (t.width > vw - 32) { el.classList.add('fb'); return; }
-  let dx = links + (rechts - links) / 4 - r.left;
+  const fk = el.closest('.mm form.card');
+  let dx = fk ? fk.getBoundingClientRect().left + parseFloat(getComputedStyle(fk).paddingLeft) - r.left : links + (rechts - links) / 4 - r.left;
   if (t.right + dx > vw - 16) dx -= t.right + dx - (vw - 16);
   el.style.setProperty('translate', Math.round(dx) + 'px 0');
   /* In einer Formularkarte reicht der Balken nur ein kleines Stück (24 px) über den rechten Kartenrand (N-14). */
-  const k = el.closest('form.card'); if (k) el.style.setProperty('--b-ende', Math.round(Math.min(vw, k.getBoundingClientRect().right + 24) - (r.right + dx)) + 'px');
+  const k = el.closest('form.card'); if (k) el.style.setProperty('--b-ende', Math.round((fk ? vw : Math.min(vw, k.getBoundingClientRect().right + 24)) - (r.right + dx)) + 'px');
 });
 new MutationObserver(() => requestAnimationFrame(fitBalken)).observe(document.body, {childList: true, subtree: true});
 addEventListener('resize', () => requestAnimationFrame(fitBalken));

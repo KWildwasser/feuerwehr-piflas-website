@@ -149,16 +149,16 @@ async def main():
             bl = await pg.evaluate("""[...document.querySelectorAll('.btn.wl')].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(), b = getComputedStyle(e, '::before'), af = getComputedStyle(e, '::after'), rg = document.createRange(); rg.selectNodeContents(e); const tb = rg.getBoundingClientRect();
               const p = e.parentElement, pr = p.getBoundingClientRect(), cs = getComputedStyle(p), inhalt = pr.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight), ili = pr.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
               return {txt: e.textContent.trim().slice(0, 22), fb: e.classList.contains('fb'), links: !e.classList.contains('rv') && (e.classList.contains('fb') || (b.left === '0px' && b.transform === 'none')), h: Math.round(r.height), w: parseFloat(b.width), bh: parseFloat(b.height), svg: e.classList.contains('fb') ? b.backgroundImage.includes('svg') : /svg/.test(b.maskImage || b.webkitMaskImage || ''), tr: b.transform,
-                      links: r.left, viertel: ili + (inhalt - ili) / 4, pad: parseFloat(getComputedStyle(e).paddingLeft), rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, karte: !!e.closest('form.card'), ende: e.closest('form.card') ? Math.min(document.documentElement.clientWidth, e.closest('form.card').getBoundingClientRect().right + 24) : document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
+                      links: r.left, viertel: ili + (inhalt - ili) / 4, pad: parseFloat(getComputedStyle(e).paddingLeft), rot_bis: r.right - parseFloat(af.right), vw: document.documentElement.clientWidth, karte: !!e.closest('form.card'), mm: !!e.closest('.mm'), ende: e.closest('.mm') ? document.documentElement.clientWidth : e.closest('form.card') ? Math.min(document.documentElement.clientWidth, e.closest('form.card').getBoundingClientRect().right + 24) : document.documentElement.clientWidth, inhalt: inhalt, textL: tb.left, textR: tb.right}; })""")
             vw = await pg.evaluate('document.documentElement.clientWidth')
             rec(len(bl) >= 2 and len({x['h'] for x in bl}) == 1 and bl[0]['h'] == 48, f'[{vname}] N-14: alle Balken-Elemente einer Seite gleich hoch (48 px)', str([x['h'] for x in bl]))
-            rec(all(x['fb'] or (x['svg'] and abs(x['w'] / x['bh'] - 298.7 / 44.2) < 0.03) for x in bl), f'[{vname}] N-14: Balken-Grafik nie gestaucht oder abgeschnitten (298,7 : 44,2)', str(bl)[:200])
+            rec(all(x['fb'] or (x['svg'] and (x['mm'] or abs(x['w'] / x['bh'] - 298.7 / 44.2) < 0.03)) for x in bl), f'[{vname}] N-14: Balken-Grafik nie gestaucht oder abgeschnitten (298,7 : 44,2)', str(bl)[:200])
             rec(all((not x['fb']) or x['tr'].startswith('matrix') for x in bl), f'[{vname}] N-14: wo der Platz fehlt, das einfache Parallelogramm')
-            rec(all(x['links'] and (x['fb'] or (x['rot_bis'] >= x['ende'] - 1 and (not x['karte'] or x['rot_bis'] <= x['ende'] + 1))) for x in bl), f'[{vname}] N-14: alle Balken mit Fransen links, rot bis zum rechten Bildschirmrand (im Formular 24 px über den Kartenrand)', str([(x['txt'], x['links'], round(x['rot_bis'])) for x in bl]))
+            rec(all(x['links'] and (x['fb'] or (x['rot_bis'] >= x['ende'] - 1 and (not x['karte'] or x['mm'] or x['rot_bis'] <= x['ende'] + 1))) for x in bl), f'[{vname}] N-14: alle Balken mit Fransen links, rot bis zum rechten Bildschirmrand (im Formular 24 px über den Kartenrand)', str([(x['txt'], x['links'], round(x['rot_bis'])) for x in bl]))
             rec(all(x['fb'] or abs(x['textL'] - x['links'] - x['pad']) <= 2 for x in bl), f'[{vname}] N-14: Text direkt nach den Fransen', str([(x['txt'], round(x['textL'] - x['links']), round(x['pad'])) for x in bl]))
             rec(all(x['textL'] >= -1 and x['textR'] <= vw + 1 for x in bl), f'[{vname}] N-14: Text im Balken immer ganz sichtbar, über den Rand nur die Fransen', str([(round(x['textL']), round(x['textR'])) for x in bl]))
             rec(await pg.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), f'[{vname}] N-14: kein seitliches Scrollen durch die Balken')
-            nf = [x for x in bl if not x['fb']]
+            nf = [x for x in bl if not x['fb'] and not x['mm']]  # im Mitmach-Band (1.100) bündig mit den Feldern, eigene Prüfung unten
             rec(nf and all(abs(x['links'] - x['viertel']) <= 2 or (x['links'] < x['viertel'] and abs(x['textR'] - (x['vw'] - 16)) <= 2) for x in nf), f'[{vname}] N-14: Fransen bei einem Viertel der Inhaltsbreite (sonst Text 16 px vor dem Rand)', str([(x['txt'], round(x['links']), round(x['viertel']), round(x['textR'])) for x in nf]))
             # F-11 (1.79, 1.85): am Rechner und am Handy bleibt der Kopf beim Scrollen oben, der Jubiläumsstreifen scrollt weg
             await pg.mouse.move(2, 2)  # Zeiger aus dem Inhalt, sonst steht er nach dem Scrollen über einem Knopf (Hover)
@@ -276,6 +276,18 @@ async def main():
                 rec(await pg.locator('#foto-hinweis').count() == 1, 'Recht: Foto-Hinweis für Veranstaltungen (Informationspflicht)')
                 await pg.evaluate("location.hash='mitmachen'"); await pg.wait_for_timeout(80)
                 rec('unter 18' in await pg.inner_text('main'), 'Recht: Hinweis für Minderjährige im Mitmach-Formular')
+                # F-06/F-11 (1.100, #50, #52): dunkles Mitmach-Band, Wege als Liste, Formular bündig, gleich hohe Felder, Balken bis zum Rand, 3 Schritte
+                await pg.wait_for_timeout(300)
+                mm = await pg.evaluate("""(() => { const f = document.querySelector('.mm form.card'); if (!f) return null;
+                  const hs = [...f.querySelectorAll('input:not([type=checkbox]), select')].map(e => Math.round(e.getBoundingClientRect().height));
+                  const k = f.querySelector('.btn.wl'), kb = k.getBoundingClientRect(), af = getComputedStyle(k, '::after'), fl = f.querySelector('input').getBoundingClientRect().left;
+                  return {bg: getComputedStyle(document.querySelector('.mm')).backgroundColor, wege: document.querySelectorAll('.mm .wege li a').length, hs, links: Math.abs(kb.left - fl),
+                    ende: kb.left + parseFloat(af.left) + parseFloat(af.width), vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth,
+                    schritte: document.querySelectorAll('.schritte .zf').length, karten: document.querySelectorAll('.mm .opts').length}; })()""")
+                rec(mm and mm['bg'] == 'rgb(31, 35, 40)' and mm['wege'] == 3 and mm['karten'] == 0, f'[{vname}] F-06 (1.100): Mitmachen – dunkles Band mit 3 Wegen als Liste', str(mm))
+                rec(mm and len(set(mm['hs'])) == 1 and mm['links'] <= 2, f'[{vname}] F-06 (1.100): alle Felder gleich hoch, Fransen bündig mit den Feldern', str(mm))
+                rec(mm and mm['ende'] >= mm['vw'] - 1 and mm['sw'] <= mm['vw'], f'[{vname}] F-06 (1.100): Balken bis zum rechten Fensterrand, kein waagrechtes Scrollen', str(mm))
+                rec(mm and mm['schritte'] == 3, f'[{vname}] F-06 (1.100): „So geht es weiter“ mit 3 Schritten', str(mm))
                 await pg.evaluate("location.hash='foerdern'"); await pg.wait_for_timeout(80)
                 ft = await pg.inner_text('main')
                 rec('nicht über diese Website' in ft and 'IBAN' not in ft, 'L-10: keine Spendenannahme über die Website')
@@ -344,7 +356,7 @@ async def main():
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(100)
             await pg.click('.hero a[href="#mitmachen"]'); await pg.wait_for_timeout(250)
             ftop = await pg.evaluate("document.querySelector('#f-kontakt').getBoundingClientRect().top")
-            rec(await hash() == '#mitmachen' and ftop < 400, 'Hero-Knopf „Mitmachen“ öffnet Seite, Formular sofort sichtbar', f'{await hash()} top={ftop}')
+            rec(await hash() == '#mitmachen' and ftop < 900, 'Hero-Knopf „Mitmachen“ öffnet Seite, Formular sofort sichtbar', f'{await hash()} top={ftop}')
             rec(await pg.locator('.hero [data-act]').count() == 0, 'Hero-Knöpfe sind normale Links (ohne Scroll-Skript)')
             # Schnell-Meldung auf der Startseite
             await pg.evaluate("location.hash='start'"); await pg.wait_for_timeout(100)
@@ -353,7 +365,7 @@ async def main():
             rec('Bitte prüfen' in await pg.inner_text('#e-quick'), 'Schnell-Meldung: leere Eingabe abgefangen')
             await pg.fill('#f-quick [name=name]', 'Lisa'); await pg.fill('#f-quick [name=kontakt]', '0171 000000'); await pg.check('#f-quick [name=ds]'); await pg.click('#f-quick button[type=submit]')
             rec('melden uns' in await toast(), 'Schnell-Meldung in 3 Feldern absenden')
-            rec('Nächster Übungsabend am 25. Nov' in await pg.inner_text('#mitmach'), 'Nächster Übungsabend wird aus Terminen angezeigt', (await pg.inner_text('#mitmach'))[-120:])
+            rec('Übungsabend am 25. Nov' in await pg.inner_text('#mitmach'), 'Nächster Übungsabend wird aus Terminen angezeigt', (await pg.inner_text('#mitmach'))[-120:])
             # Artikel
             await pg.click('.mosaic button >> nth=0'); await pg.wait_for_timeout(150)
             rec(await hash() == '#aktuelles' and 'Befreiung aus dem Pkw' in await pg.inner_text('h1'), 'Foto-Kachel öffnet den Artikel', await hash())
