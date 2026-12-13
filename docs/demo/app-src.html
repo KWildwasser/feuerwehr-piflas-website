@@ -1645,6 +1645,7 @@ V.login = () => {
 /* Rechte (B-01: jedes Konto hat genau eine Rolle) */
 const isAdm = () => !!S.user && S.user.role === 'Administrator';
 const isKdt = () => !!S.user && S.user.role === 'Freigeber';
+/* Demo v64 (Lastenheft 1.96, B-07): Verlauf mit kurzer Änderungsinfo (chInfo) */
 /* Demo v63 (Lastenheft 1.95, B-45): Bildausschnitt als freier Rahmen mit Eckpunkten */
 /* Demo v62 (Lastenheft 1.94, E-05, #46): Lernthemen anlegen und bearbeiten dürfen Kommandanten und Admins; den Lernstand sieht nur der Kommandant (E-09) */
 const canLT = () => isKdt() || isAdm();
@@ -1705,11 +1706,27 @@ function saveC(k, o, vals, x = {}) {
 }
 const hEv = (k, o, act) => { hInit(k, o); hLog(k, o, act); };
 const changed = (k, a, b) => KINDS[k].f.filter(x => JSON.stringify(nz(a[x])) !== JSON.stringify(nz(b[x]))).map(x => FLAB[x] || x).filter((v, i, l) => l.indexOf(v) === i);
+/* Kurze Änderungsinfo für den Verlauf (B-07): Feldnamen, bei langen Texten ein Auszug (höchstens ca. 60 Zeichen). */
+const chInfo = (k, a, b) => KINDS[k].f.filter(x => JSON.stringify(nz(a[x])) !== JSON.stringify(nz(b[x]))).map(x => {
+  const l = FLAB[x] || x, va = String(a[x] ?? ''), vb = String(b[x] ?? '');
+  if (!['body', 'txt', 'lang', 'intro'].includes(x) || typeof a[x] !== 'string' || typeof b[x] !== 'string') return l;
+  if (!va.trim()) return l + ' ergänzt';
+  if (!vb.trim()) return l + ' entfernt';
+  let p = 0; const m = Math.min(va.length, vb.length);
+  while (p < m && va[p] === vb[p]) p++;
+  let s = 0; while (s < m - p && va[va.length - 1 - s] === vb[vb.length - 1 - s]) s++;
+  const ein = vb.slice(p, vb.length - s).replace(/\s+/g, ' ').trim(), weg = va.slice(p, va.length - s).replace(/\s+/g, ' ').trim();
+  const kz = t => '„' + (t.length > 60 ? t.slice(0, 57).trim() + '…' : t) + '“';
+  if (ein && !weg) return l + ': ' + kz(ein) + ' ergänzt';
+  if (!ein && weg) return l + ': ' + kz(weg) + ' gelöscht';
+  return ein ? l + ': ' + kz(ein) + ' statt ' + kz(weg) : l + ' geändert';
+}).filter((v, i, l) => l.indexOf(v) === i);
+window.chInfo = chInfo; // für die Prüfung in test_app.py
 const histHtml = (k, o) => {
   const h = hInit(k, o), cur = sj(k, o), red = isEinr(), may = k === 'e' ? !red : k === 'n' ? canEdit(o) : true;
   const li = h.map((x, i) => { const prev = i ? JSON.parse(h[i - 1].snap) : null, now = JSON.parse(x.snap), ch = prev ? changed(k, prev, now) : [], last = i === h.length - 1;
     return `<li class="${last ? 'cur' : ''}"><div class="hrow"><span class="hdot" aria-hidden="true"></span><span><b>${esc(x.act)}</b>${x.n > 1 ? ` <span class="mini">(${x.n} Änderungen zusammengefasst)</span>` : ''}${last ? ' <span class="tag hnow">aktuell</span>' : ''}<span class="mini" style="display:block">${fmtTs(x.ts)} · ${esc(x.by)}${x.ok ? ' · freigegeben von ' + esc(x.ok) : ''}</span></span></div>
-      ${ch.length ? `<span class="mini">Geändert: ${esc(ch.join(', '))}</span>` : ''}${x.note ? `<span class="hnote">„${esc(x.note)}“</span>` : ''}
+      ${ch.length ? `<span class="mini" data-aend>Geändert: ${esc(chInfo(k, prev, now).join('; '))}</span>` : ''}${x.note ? `<span class="hnote">„${esc(x.note)}“</span>` : ''}
       ${ch.length ? `<details class="hd"><summary>Was wurde geändert?</summary>${legend}${diffHtml(k, prev, now)}</details>` : ''}
       ${may && x.snap !== cur ? `<button class="btn o sm" data-act="h-restore" data-k="${k}" data-id="${esc(o.id)}" data-i="${i}" style="color:var(--ink)">${red ? 'Diese Fassung zur Freigabe einreichen' : 'Diese Fassung wiederherstellen'}</button>` : ''}</li>`; }).reverse().join('');
   return `<details class="help vl" id="verlauf-${k}-${esc(o.id)}"${S.hOpen === hk(k, o.id) ? ' open' : ''}><summary>Verlauf (${h.length} ${h.length === 1 ? 'Eintrag' : 'Einträge'})</summary><p class="mini">Neueste Änderung oben. Jede Änderung wird mit Name und Zeit gespeichert; niemand kann Einträge ändern oder löschen. „Was wurde geändert?“ zeigt den Unterschied zur Fassung davor.</p><ol class="hist">${li}</ol></details>`;

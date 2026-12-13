@@ -815,6 +815,8 @@ async def main():
             await opn('n:a2')
             vt = await pg.text_content('.vl')
             rec('freigegeben von Max Mustermann' in vt and 'Jonas Beispiel' in vt and 'Titel freundlicher' in vt and 'Geändert: Titel' in vt, 'Verlauf: wer, wann, was – inklusive Freigabe und Notiz', vt[:200])
+            ci = await pg.evaluate("chInfo('n', {t: 'A', body: 'Hallo Welt'}, {t: 'B', body: 'Hallo Welt Indienststellung 2019'})")
+            rec(ci == ['Titel', 'Text: „Indienststellung 2019“ ergänzt'], 'B-07: Verlauf nennt kurz, was geändert wurde (Feld und Textauszug)', str(ci))
             rec(await pg.locator('#aktionen [data-act=c-del]').count() == 1, 'Kommandant: darf löschen, nach Nachfrage (B-16)')
             nh = await pg.locator('.vl .hist li').count()
             await pg.evaluate("document.querySelector('.vl').open = true"); await pg.click('.vl [data-act=h-restore] >> nth=-1'); await pg.wait_for_timeout(150)
