@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-13.12.2026 · Korbinian · Version 1.89 (WordPress) · Referenz: Demo v59 und Handbuch 1.62
+13.12.2026 · Korbinian · Version 1.90 (WordPress) · Referenz: Demo v59 und Handbuch 1.62
 
 ## 0. Auf einen Blick
 
@@ -328,7 +328,7 @@ Es ist davon auszugehen, dass nicht alle Mitglieder gern Weiterbildungen machen 
 
 | ID | Thema | Anforderung |
 | --- | --- | --- |
-| N-01 | Datenschutz | Keine externen Ressourcen: Schriften selbst gehostet, kein Google Analytics, keine Einbettungen von Social Media oder Karten. Damit ist kein Cookie-Banner nötig. |
+| N-01 | Datenschutz | Keine externen Ressourcen: Schriften selbst gehostet, kein Google Analytics, keine Einbettungen von Social Media oder Karten. Damit ist kein Cookie-Banner nötig. Der Mitgliederbereich speichert Entwürfe und den Lern-Zwischenstand nur im Browser des eigenen Geräts (Präfix „ffp-“); beim Abmelden wird dieser Speicher gelöscht (Lastenheft 1.90, Issue #35). |
 | N-02 | Barrierefreiheit | WCAG 2.2 AA als Ziel: Kontraste, Alt-Texte, Tastaturbedienung mit Sprunglink „Zum Inhalt“, Tippziele mindestens 44 px. |
 | N-03 | Mobile first | Voll bedienbar ab 360 px Breite, ohne seitliches Scrollen, auch bei langen Wörtern und Adressen. |
 | N-04 | Performance | Lighthouse ≥ 90 mobil, Bilder als WebP/AVIF in mehreren Größen, Seiten-Cache. Umsetzung (Lastenheft 1.86): (1) **Seiten-Cache für Gäste:** Fertige Seiten liegen als Datei im Ordner `wp-content/cache/ffp-seiten/<Stunde>/`; ein Block ganz oben in der `.htaccess` lässt den Webserver sie ohne PHP ausliefern. Nur GET ohne Abfrage, ohne Anmelde-Cookie, nur Status 200 und HTML; nie Angemeldete, Mitgliederbereich, Anmeldung, REST, Admin, Fehlerseiten, Suche, Seiten mit Nonce oder Cookie. Jede Stunde gilt ein neuer Ordner, ältere Seiten werden nie ausgeliefert. Jede Änderung an Inhalten, Fotos, Menü, Einstellungen und jedes Plugin-Update leert den Cache sofort; dazu ein Knopf „Cache jetzt leeren“. Das Mitmach-Formular holt seine Zeitmarke beim ersten Antippen frisch. Schalter und Stand unter Werkzeuge → Feuerwehr Piflas (an; in der lokalen Test-WordPress aus). (2) **Bilder:** Zu jedem Foto (Original und alle Größen) eine WebP-Kopie daneben (nur wenn kleiner); eine Weiche in `uploads/.htaccess` schickt sie Browsern, die WebP können, unter derselben Adresse, alle anderen bekommen das JPG. Ältere Fotos werden stündlich nachgeholt, beim Löschen eines Fotos verschwinden auch die Kopien. Größen je Gerät über `srcset`/`sizes`, das Bild oben mit `fetchpriority="high"`, Bilder weiter unten mit `loading="lazy"`. SVG-Dateien (Logo) gehen komprimiert raus. Beide `.htaccess`-Blöcke prüft die Website nach dem Schreiben selbst und nimmt sie bei Fehlern wieder heraus (dann Auslieferung über PHP bzw. JPG). Lösung und Risiken: Abschnitt 4.1. |
@@ -712,3 +712,4 @@ Fremd-Plugins vor. Am Ende: PR mit Checkliste der IDs.
 | 1.87 | 12.12.2026 | Neu N-17: Gestaltung Stil 6 „Dezent + Magazin“ (#39) – Listen (Aktuelles, Einsätze, Festjahr, Beitragskacheln) randlos mit Linie oben und feinen Spaltenlinien, Bilder 4:3; alles andere einheitlich 4 px Ecken (Token `--ffp-radius`), auch im Mitgliederbereich; rote Fransenbalken und Kreise bleiben. Corporate Design angepasst. Demo v59, Handbuch 1.61. |
 | 1.88 | 12.12.2026 | Abschnitt 4.1: befristeter Schnellmodus der CI bis `CI_SCHNELL_BIS` (2026-12-26, #41) – bei einfachen Änderungen (CSS, Vorlagen, Doku, Tests, Versionszeilen) nur gezielte Tests nach `dev/testauswahl.sh`, sonst und danach automatisch wieder alle; Nachtlauf prüft weiter alles. |
 | 1.89 | 13.12.2026 | N-05: Ins WordPress-Backend kommen nur Admins (#42). Kommandant, Vorstand, Redaktion und Mitglied landen bei `/wp-admin/` und allen Unterseiten im Mitgliederbereich; `admin-ajax.php` und `admin-post.php` bleiben offen (Passkeys, Feedback-Bild). Werkzeugleiste auf der Website nur für Admins. Handbuch 1.62. |
+| 1.90 | 13.12.2026 | N-01: Beim Abmelden wird der Browser-Speicher des Mitgliederbereichs (Entwürfe, Lern-Zwischenstand) gelöscht (Datenschutz, Issue #35). Demo und Handbuch unverändert. |
