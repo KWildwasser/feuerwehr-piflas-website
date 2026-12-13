@@ -70,6 +70,7 @@ async def main():
         await go('redaktion'); await el('main article[data-q=hb1]','23-freigabe-aenderung.png')
         await go('postfach'); await pg.click('#inbox .li >> nth=0'); await pg.wait_for_timeout(250); await el('#mail','24-mail.png')
         await go('seiten'); await pg.click('[data-act=sp][data-v=fz]'); await pg.wait_for_timeout(200); await el('#slist','20-seiten-fahrzeuge.png')
+        await pg.click('[data-act=sp-zu]'); await pg.wait_for_timeout(150)  # Lastenheft 1.102: am Handy zurück zur Liste der Seiten
         await pg.click('[data-act=sp][data-v=chronik]'); await pg.wait_for_timeout(200); await el('#f-chronik','21-chronik.png')
         # Mitglieder
         await go('mitglieder'); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'07-mitgliederliste.png'))
@@ -143,14 +144,15 @@ async def main():
         # Rundmails (Handbuch 8.4)
         await go('lernen'); await pg.evaluate("document.querySelector('[data-act=logout]').click()"); await pg.wait_for_timeout(200)
         await go('login'); await pg.evaluate("document.querySelector('#quick [data-role=Vorstand]').click()"); await pg.wait_for_timeout(300)
-        await go('rundmail'); await pg.evaluate("document.querySelector('#rm-vorlagen [data-act=rm-tpl]').click()"); await pg.wait_for_timeout(300)
+        await go('rundmail'); await pg.evaluate("document.querySelector('#rm-filter [data-v=vorlagen]').click()"); await pg.wait_for_timeout(150)
+        await pg.evaluate("document.querySelector('#rm-liste [data-act=rm-tpl]').click()"); await pg.wait_for_timeout(300)
         await pg.fill('#f-rm [name=s]', 'Einladung zur Monatsübung im Januar')
         await pg.fill('#f-rm [name=t]', 'Servus {vorname}!\n\nunsere Monatsübung ist am **Freitag, 9. Januar, um 19:30 Uhr** am Gerätehaus. Thema: Technische Hilfe mit dem neuen Rettungssatz.\n\nDen Dienstplan findest du im Anhang.')
         await pg.evaluate("(() => { const d = window.__demo, it = d.state().rm.list[0]; it.att = [{n:'Dienstplan-Januar.pdf', kb:240}]; d.render({keep:true}); })()"); await pg.wait_for_timeout(200)
         await pg.evaluate("document.querySelector('[data-act=rm-prev]').click()"); await pg.wait_for_timeout(200)
+        await pg.evaluate("document.querySelector('#rm-aktionen').style.position = 'static'")  # Ganzseiten-Bild: Leiste am Ende statt mitten im Bild
         await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'32-rundmail.png'), full_page=True)
-        await pg.evaluate("document.querySelector('[data-act=rm-weiter]').click()"); await pg.wait_for_timeout(200)
-        await pg.fill('#f-rm [name=extra]', 'jugendwart@beispiel.de\npartnerwehr@beispiel.de'); await pg.check('#f-rm [name=w][value=monat]', force=True); await pg.wait_for_timeout(150)
+        await pg.fill('#f-rm [name=extra]', 'jugendwart@beispiel.de\npartnerwehr@beispiel.de'); await pg.eval_on_selector('#f-rm [name=w][value=monat]', 'e => e.scrollIntoView({block: "center"})'); await pg.check('#f-rm [name=w][value=monat]', force=True); await pg.wait_for_timeout(150)
         await el('#f-rm', '33-rundmail-empfaenger.png')
         await b.close()
 asyncio.run(main())

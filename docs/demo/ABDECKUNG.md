@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.101 · Demo v67 · `test_app.py` (1118 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 13.12.2026 · Lastenheft 1.102 · Demo v68 · `test_app.py` (1130 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -22,11 +22,11 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-14 | Muss | Postausgang im System-Bereich (nur Admins, Lastenheft 1.66): alle Mail… | 2× direkt, z. B. „A-14: Filter „Fehlgeschlagen“ zeigt nur fehlgeschlagene“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-15 | Muss | Zuverlässige Zustellung (Lastenheft 1.67): Alle Mails der Website gehe… | 2× direkt, z. B. „Wartbarkeit: Zustands-Ampel mit 7 Punkten (A-15: E-Mail“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Vorname,… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 19× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 20× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und Kommandanten und für Vor… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 5× direkt, z. B. „B-44: nach 5 Fehlversuchen 15 Minuten Pause (wie B-05)“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 4× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-06 | Muss | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 5× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-08 | Muss | Bei Austritt deaktiviert ein Admin oder Kommandant das Konto nach Nach… | 6× direkt, z. B. „B-08: Deaktivieren fragt nach und sagt, dass Beiträge b“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-09 | Muss | Ein Beitrag besteht aus Titel, Kategorie (Verein, Übung, Jugendfeuerwe… | 1× direkt, z. B. „B-09 (1.80): Vorstand reicht einen Beitrag zur Freigabe“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -51,14 +51,14 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-28 | Muss | E-Mails verwalten (Admins, Bereich „System“ → „E-Mails“): jede Mail-Ar… | 3× direkt, z. B. „B-28: Karte „E-Mails“ mit allen acht Mail-Arten“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-29 | Muss | Geplant veröffentlichen und gemeinsam vorbereiten: Jeder Beitrag hat „… | 18× direkt, z. B. „B-29: „Sofort veröffentlichen“ ist Standard, dazu „Entw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-30 | Muss | Hervorhebung auf der Startseite: Mit dem Häkchen „Auf der Startseite h… | 8× direkt, z. B. „B-30: Häkchen zeigt „Hervorheben bis“, 14 Tage vorbeleg“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-31 | Muss | Rundmails (Vorstand, Kommandanten, Admins): eigene E-Mails im Design d… | 9× direkt, z. B. „B-31: Vorlage „Monatseinladung“ füllt Betreff und Text“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-32 | Muss | Empfänger und Versand der Rundmail: „An wen?“ – „Alle Benutzer“ (Stand… | 11× direkt, z. B. „B-32: Schritt 2 – „Alle Benutzer“ vorgewählt, mit Anzah“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-31 | Muss | Rundmails (Vorstand, Kommandanten, Admins): eigene E-Mails im Design d… | 13× direkt, z. B. „B-31: Chip „Geplant“ zeigt Termin und Wiederholung“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-32 | Muss | Empfänger und Versand der Rundmail: „An wen?“ – „Alle Benutzer“ (Stand… | 12× direkt, z. B. „B-31/B-32 (1.102): Inhalt, Empfänger, Versand und Vorsc“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-33 | Muss | Rundmail technisch: Versand über den Mail-Versand des Hosters (Kapitel… | 1× direkt, z. B. „B-33: verschickte Rundmail nur ansehen, als neue verwen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-34 | Muss | Vorname und Nachname: Jedes Konto hat Vorname und Nachname als getrenn… | 7× direkt, z. B. „B-34: ohne Nachname geht es nicht weiter, der Fokus spr“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-35 | Muss | Termine pflegen (Kommandanten, Vorstand, Admins), am Handy zuerst geda… | 16× direkt, z. B. „B-35: Chip „Termine“ in „Inhalte““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-35 | Muss | Termine pflegen (Kommandanten, Vorstand, Admins), am Handy zuerst geda… | 18× direkt, z. B. „B-35: Chip „Termine“ in „Inhalte““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-36 | Muss | Mitmach-Anfragen (Admins, Kommandanten, Vorstand; bis Lastenheft 1.72 … | 7× direkt, z. B. „B-36 (1.73): „Mitmach-Anfragen“ ganz unten zugeklappt, “ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-37 | Muss | Bereich „Einsätze“ (Kommandanten und Admins, Lastenheft 1.64): Einsatz… | 6× direkt, z. B. „B-37/B-18: Einsätze – über 300 Einsatzberichte, seitenw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-38 | Muss | „Inhalte“ bündelt alles, was auf der Website steht (Lastenheft 1.64): … | 1× direkt, z. B. „B-38: „Seiten“ liegt unter „Inhalte“ (Leiste bleibt auf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-38 | Muss | „Inhalte“ bündelt alles, was auf der Website steht (Lastenheft 1.64): … | 2× direkt, z. B. „B-38: „Seiten“ liegt unter „Inhalte“ (Leiste bleibt auf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-39 | Muss | Ersteinrichtung und Passwort – verlässlich auch ohne IT-Erfahrung (Las… | 2× direkt, z. B. „B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Da“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-40 | Muss | Konto endgültig löschen (Lastenheft 1.68, nur Admins, im WordPress-Bac… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 10× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -181,7 +181,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-14 | Muss | Balken-Grafik | 14× direkt, z. B. „[vname] N-17/N-14: #r – Fransenbalken unverändert“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-15 | Muss | Anmeldeseite | 8× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-15 | Muss | Anmeldeseite | 9× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-17 | Muss | Ecken und Listen (Stil 6 „Dezent + Magazin“) | 7× direkt, z. B. „[vname] N-17: #r – alle Ecken höchstens 4 px (außer Kre“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |

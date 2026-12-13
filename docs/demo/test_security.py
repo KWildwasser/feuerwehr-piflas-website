@@ -151,6 +151,7 @@ async def main():
                     if sub_.startswith('new-'):
                         await pg.click(f'[data-act=new][data-k={sub_[4:]}]'); await pg.wait_for_timeout(150)
                     elif base == 'seiten' and sub_:
+                        await pg.evaluate("(() => { window.__demo.state().spOffen = false; window.__demo.render(); })()")  # Lastenheft 1.102: am Handy erst die Liste
                         await pg.click(f'[data-act=sp][data-v={sub_}]'); await pg.wait_for_timeout(120)
                         if sub_ in ('chronik', 'fz') and await pg.locator('[data-act=s-new]').count(): await pg.click('[data-act=s-new] >> nth=0'); await pg.wait_for_timeout(120)
                     elif base == 'lthema':
