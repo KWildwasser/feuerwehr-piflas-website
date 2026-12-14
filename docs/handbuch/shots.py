@@ -80,6 +80,8 @@ async def main():
         # Mitglieder
         await go('mitglieder'); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'07-mitgliederliste.png'))
         await pg.click('#nw-auf > summary'); await pg.wait_for_timeout(200); await el('#nw-auf', '36-nachwuchs.png'); await pg.click('#nw-auf > summary'); await pg.wait_for_timeout(100)
+        await pg.add_style_tag(content='#mi-fab{display:none!important}'); await el('#ma .ma-k', '37-mitmach-karte.png')  # Lastenheft 1.109 (B-50)
+        await pg.evaluate("document.querySelectorAll('style').forEach(s=>{ if (s.textContent.startsWith('#mi-fab')) s.remove(); })")
         await go('einladen'); await pg.fill('#f-invite [name=vn]', 'Lena'); await pg.fill('#f-invite [name=nn]', 'Probe'); await pg.fill('#f-invite [name=m]', 'lena.neu@beispiel.de'); await pg.click('#f-invite [data-s="1"] [data-act=ew-weiter]'); await pg.wait_for_timeout(150); await el('#f-invite','06-einladen.png')
         await go('mitglieder'); await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=m-mehr]'); await pg.wait_for_timeout(100); await pg.click('#konten .mkonto:has-text("Ben Muster") [data-act=r-edit]'); await pg.wait_for_timeout(200); await el('#konten .mkonto:has(#f-role)','27-rolle.png'); await pg.evaluate("document.querySelector('[data-act=r-no]').click()"); await pg.wait_for_timeout(150)
         await pg.click('#konten .mkonto:has-text("Clara Probe") [data-act=m-mehr]'); await pg.wait_for_timeout(100); await pg.click('#konten .mkonto:has-text("Clara Probe") [data-act=n-edit]'); await pg.wait_for_timeout(200); await el('#konten .mkonto:has(#f-name)','34-name.png'); await pg.evaluate("document.querySelector('[data-act=n-no]').click()"); await pg.wait_for_timeout(150)

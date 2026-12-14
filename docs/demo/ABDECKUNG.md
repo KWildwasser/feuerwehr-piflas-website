@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 14.12.2026 · Lastenheft 1.108 · Demo v72 · `test_app.py` (1137 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 14.12.2026 · Lastenheft 1.109 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -22,7 +22,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-14 | Muss | Postausgang im System-Bereich (nur Admins, Lastenheft 1.66): alle Mail… | 2× direkt, z. B. „A-14: Filter „Fehlgeschlagen“ zeigt nur fehlgeschlagene“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | A-15 | Muss | Zuverlässige Zustellung (Lastenheft 1.67): Alle Mails der Website gehe… | 2× direkt, z. B. „Wartbarkeit: Zustands-Ampel mit 7 Punkten (A-15: E-Mail“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Vorname,… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 20× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 21× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins und Kommandanten und für Vor… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 5× direkt, z. B. „B-44: nach 5 Fehlversuchen 15 Minuten Pause (wie B-05)“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -48,7 +48,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-25 | Muss | Sicherung vor dem Löschen: Das Löschen nach B-24 geht erst, wenn (1) e… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-26 | Muss | Einladungsmail im Design der Website (B-01): Absender „Feuerwehr Pifla… | 4× direkt, z. B. „B-26/B-39 (1.68): Einladungsmail – Knopf, gültig bis Da“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-27 | Muss | Einheitliche E-Mails: Alle Mails der Website – Einladung (B-26), Lerne… | 2× direkt, z. B. „B-27/B-31 (1.65): Kopfband mit großem zweizeiligem Logo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-28 | Muss | E-Mails verwalten (Admins, Bereich „System“ → „E-Mails“): jede Mail-Ar… | 3× direkt, z. B. „B-28: Karte „E-Mails“ mit allen acht Mail-Arten“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-28 | Muss | E-Mails verwalten (Admins, Bereich „System“ → „E-Mails“): jede Mail-Ar… | 3× direkt, z. B. „B-28: Karte „E-Mails“ mit allen zehn Mail-Arten (1.109:“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-29 | Muss | Geplant veröffentlichen und gemeinsam vorbereiten: Jeder Beitrag hat „… | 18× direkt, z. B. „B-29: „Sofort veröffentlichen“ ist Standard, dazu „Entw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-30 | Muss | Hervorhebung auf der Startseite: Mit dem Häkchen „Auf der Startseite h… | 8× direkt, z. B. „B-30: Häkchen zeigt „Hervorheben bis“, 14 Tage vorbeleg“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-31 | Muss | Rundmails (Vorstand, Kommandanten, Admins): eigene E-Mails im Design d… | 13× direkt, z. B. „B-31: Chip „Geplant“ zeigt Termin und Wiederholung“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -67,9 +67,10 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 26× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 | Muss | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, freier Rahmen seit 1… | 17× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-47 | Muss | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 2× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-47 | Muss | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 3× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-48 | Muss | „Was ist neu?“ (Lastenheft 1.97, geändert 1.99 #67, alle angemeldeten … | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-49 | Muss | System-Bereich aufgeräumt (Lastenheft 1.108, #65, nur Admins; Funktion… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-50 | Muss | Mitmach-Anfragen bearbeiten (Lastenheft 1.109, #62; Freigabe Eigentüme… | 11× direkt, z. B. „B-50/B-47: Kachel „offene Mitmach-Anfragen“ vorn mit ro“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mi… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht … | 1× direkt, z. B. „C-03: Rauchwarnmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -153,7 +154,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | L-05 | Muss | DSGVO Art. 6, 13, 21; KUG: Fotos von Festen und Übungen: vorher inform… | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-06 | Muss | Urheberrecht: Nur Fotos mit geklärten Rechten | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-07 | Muss | § 5 DDG, § 18 MStV; Satzung § 9 Abs. 2: Vollständiges Impressum. „Vert… | 1× direkt, z. B. „L-07: Impressum nennt die Vertretung laut Satzung § 9“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
-| L-08 | Muss | DSGVO Art. 13, 26, 28: Datenschutzerklärung (Hosting, Formulare, Konte… | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
+| L-08 | Muss | DSGVO Art. 13, 26, 28: Datenschutzerklärung (Hosting, Formulare mit ge… | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-09 | Muss | TDDDG § 25: Keine Cookies beim Besuch, keine Drittanbieter | 1× direkt, z. B. „N-01/L-09: während aller Sicherheitstests keine Anfrage“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-10 | Muss | Festlegung des Projekts (Satzung § 12 lässt Spenden zu), AO: Keine Spe… | 1× direkt, z. B. „L-10: keine Spendenannahme über die Website“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-11 | Muss | Jugendschutz: Hinweis für unter 18-Jährige (bis 1.79: 16), Jugendfotos… | 1× direkt, z. B. „F-07/L-11: Jugendfeuerwehr mit „Schnuppern“, Fotos nur “ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
@@ -172,7 +173,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-02 | Muss | Barrierefreiheit | Bereich „Seitenrundgang in 360/390/430/1280 px“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-03 | Muss | Mobile first | Bereich „Seitenrundgang in 360/390/430/1280 px“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-04 | Muss | Performance | – | Lighthouse mobil ≥ 90 |
-| N-05 | Muss | Sicherheit | 11× direkt, z. B. „B-03/N-05: role – verbotene Aktionen ändern nichts, auc“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-05 | Muss | Sicherheit | 12× direkt, z. B. „B-03/N-05: role – verbotene Aktionen ändern nichts, auc“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-06 | Muss | Betrieb | – | Wiederherstellung auf der Testseite proben |
 | N-07 | Muss | Kosten | – | Kostenaufstellung beim Go-live |
 | N-08 | Muss | Design | 2× direkt, z. B. „[vname] N-08: Buttons als schräger Balken (balken-schra“ | Lighthouse, axe, Security-Header-Scan, Playwright |
@@ -182,7 +183,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-12 | Muss | SEO | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-14 | Muss | Balken-Grafik | 14× direkt, z. B. „[vname] N-17/N-14: #r – Fransenbalken unverändert“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-15 | Muss | Anmeldeseite | 9× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-15 | Muss | Anmeldeseite | 10× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-17 | Muss | Ecken und Listen (Stil 6 „Dezent + Magazin“) | 7× direkt, z. B. „[vname] N-17: #r – alle Ecken höchstens 4 px (außer Kre“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-18 | Muss | Updates ohne Zwischenzustand | – | Trockenlauf dev/deploy-probe.sh (WP-Repo, lokaler SFTP-Server) und Abrufe während jedes Hochladens in der CI |
@@ -205,7 +206,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 198 Anforderungen. 166 prüft die Demo, 32 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 199 Anforderungen. 167 prüft die Demo, 32 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 

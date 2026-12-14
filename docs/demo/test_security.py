@@ -320,6 +320,17 @@ async def main():
         rec(mk_gast == 0 and not await pg.evaluate('window.__mkx') and await pg.locator('#mk img').count() == 0, 'B-44/N-05: „Mein Konto“ nur angemeldet, Eingaben werden nie als HTML ausgeführt')
         await logout()
 
+        # B-50 (1.109): Mitmach-Anfrage mit Schadcode im Namen – in Karte und Verlauf nur Text; Gäste und Mitglieder sehen keine Anfragen
+        await fresh(); await logout(); await go('start')
+        await pg.fill('#f-quick [name=name]', '<img src=x onerror="window.__max=1">Eva'); await pg.fill('#f-quick [name=kontakt]', '0171 1234567'); await pg.check('#f-quick [name=ds]')
+        await pg.click('#f-quick button[type=submit]'); await pg.wait_for_timeout(150)
+        await go('mitglieder'); ma_gast = await pg.locator('#ma, .ma-k').count()
+        await login('Mitglied'); await go('mitglieder'); ma_mit = await pg.locator('#ma, .ma-k').count(); await logout()
+        await login('Vorstand'); await go('mitglieder'); await pg.wait_for_timeout(150)
+        ma_sicht = await pg.locator('#ma .ma-k:has-text("Eva")').count()
+        rec(ma_gast == 0 and ma_mit == 0 and ma_sicht == 1 and not await pg.evaluate('window.__max') and await pg.locator('#ma img, #ma svg').count() == 0, 'B-50/N-05: Mitmach-Anfragen nur mit Recht sichtbar, Name und Kontakt bleiben Text', f'{ma_gast} {ma_mit} {ma_sicht}')
+        await logout()
+
         # ================= 5. Inhalte, die bisher nur indirekt geprüft waren =================
         await fresh()
         await go('termine'); rec(await pg.locator('[data-act=ical]').count() == 1 and await pg.locator('[data-act=vormerken]').count() > 0, 'F-04: Termine mit „Vormerken“ und Kalender-Abo')
