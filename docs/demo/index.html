@@ -1698,7 +1698,7 @@ V.login = () => {
     <form class="card" id="f-login" novalidate>
       ${f('E-Mail', '<input name="mail" type="email" required autocomplete="username" maxlength="120">')}
       ${f('Passwort', '<input name="pw" type="password" required autocomplete="current-password" maxlength="200">')}
-      <label class="chk"><input type="checkbox" name="stay"><span class="ct">Auf diesem Gerät angemeldet bleiben</span></label><span class="mini" style="margin-top:-6px">Gilt nur für die Rolle „Mitglied“, bis zu 90 Tage (E-25). Auf fremden Geräten nicht anhaken.</span>
+      <label class="chk"><input type="checkbox" name="stay" checked><span class="ct">Auf diesem Gerät angemeldet bleiben</span></label><span class="mini" id="stay-hinweis" style="margin-top:-6px">Nicht auf fremden oder geteilten Geräten.</span>
       <p class="err" id="e-login"></p><button class="btn" type="submit">Anmelden</button>
       <button type="button" class="lnk" data-act="pw-forgot" aria-expanded="${!!S.pwf}">Passwort vergessen?</button>
       <span class="mini" id="demo-konten">Demo-Konten, Passwort beliebig: max@beispiel.de (Kommandant), erika@beispiel.de (Admin), jonas@beispiel.de (Redaktion), anna@beispiel.de (Mitglied)</span></form>
@@ -2486,7 +2486,18 @@ V.meinkonto = () => { const k = mkSt(), m = mkIch(), pflicht = mkPflicht(), meth
   const mail = `<div class="card" id="mk-mail"><h2 style="font-size:22px">E-Mail-Adresse</h2>${zeile('E-Mail-Adresse', esc(m.m) + ' · damit meldest du dich an', 'E-Mail ändern', 'mk-mail', k.mail || k.wartet)}
     ${k.wartet ? `<div class="stat warnbox stack" id="mk-wartet" style="gap:8px;font-size:15px"><span><b>Wartet auf Bestätigung:</b> ${esc(k.wartet)}</span><span>Wir haben dir einen Link an die neue Adresse geschickt. Tippe ihn innerhalb von 24 Stunden an. Bis dahin gilt weiter ${esc(m.m)}.</span><div class="row2"><button class="btn o sm" type="button" data-act="mk-mail-erneut" ${ink}>Link erneut senden</button><button class="btn o sm" type="button" data-act="mk-mail-ab" ${ink}>Abbrechen</button></div><button class="lnk" type="button" data-act="mk-mail-link" style="font-size:14px;align-self:flex-start">Nur Demo: Link in der Mail antippen</button></div>`
     : k.mail ? `<form class="stack" id="f-mkmail" style="gap:10px" novalidate>${f('Neue E-Mail-Adresse', '<input name="mail" type="email" autocomplete="email" autocapitalize="none" maxlength="100">')}${f('Dein aktuelles Passwort', '<input name="pw" type="password" autocomplete="current-password" maxlength="200">')}<p class="mini" style="margin:0">Die neue Adresse gilt erst, wenn du den Link in der Mail an die neue Adresse antippst. Danach meldest du dich mit der neuen Adresse an.</p><p class="err" id="e-mkmail" role="alert"></p><div class="row2"><button class="btn o" type="button" data-act="mk-mail-zu" ${ink}>Abbrechen</button><button class="btn" type="submit">Bestätigungslink senden</button></div></form>` : ''}</div>`;
-  return sec(`<div class="stack" id="mk" style="max-width:640px;gap:16px"><h1 style="font-size:36px">Mein Konto</h1><p class="unter" style="margin:0">${esc(S.user.name)} · ${esc(ROLES[S.user.role].label)}</p>${pw}${zf}${mail}</div>`); };
+  /* Demo v71 (Lastenheft 1.106, E-25, B-44): angemeldet bleiben je Rolle, auf allen Geräten abmelden, als App aufs Handy */
+  const tage = MK_TAGE[S.user.role] || 14, bis = new Date(Date.now() + tage * 864e5);
+  const sitz = `<div class="card" id="mk-sitzung"><h2 style="font-size:22px">Angemeldet bleiben</h2><p id="mk-bis" style="margin:0 0 6px">Auf diesem Gerät bleibst du bis ${bis.getDate()}.${bis.getMonth() + 1}.${bis.getFullYear()} angemeldet. Nutzt du die Seite, verlängert sich das von selbst.</p>
+    ${zeile('Angemeldet auf 2 Geräten', 'Handy verloren oder an einem fremden Gerät angemeldet? Dann melde dich überall ab.', 'Auf allen Geräten abmelden', 'mk-ueberall', k.ueberall)}
+    ${k.ueberall ? `<div class="stat warnbox stack" id="mk-ueberall-box" style="gap:8px;font-size:15px"><span><b>Wirklich auf allen Geräten abmelden?</b> Auch hier. Danach meldest du dich überall neu an.</span><div class="row2"><button class="btn sm" data-act="mk-ueberall-ok">Ja, überall abmelden</button><button class="btn o sm" data-act="mk-ueberall-zu">Abbrechen</button></div></div>` : ''}</div>`;
+  const app = `<details class="card" id="mk-app"><summary style="cursor:pointer;min-height:44px"><b style="font-size:20px">Als App aufs Handy</b><span class="mini" style="display:block">Ein Symbol auf dem Startbildschirm – ein Tipp und du bist im Mitgliederbereich.</span></summary>
+    <h3 style="font-size:17px;margin:12px 0 4px">iPhone</h3><ol style="margin:0;padding-left:22px"><li>Diese Seite in <b>Safari</b> öffnen.</li><li>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben).</li><li><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b>.</li></ol>
+    <h3 style="font-size:17px;margin:12px 0 4px">Android</h3><ol style="margin:0;padding-left:22px"><li>Diese Seite in <b>Chrome</b> öffnen.</li><li>Oben rechts auf <b>⋮</b> tippen.</li><li><b>App installieren</b> wählen (manchmal heißt es „Zum Startbildschirm hinzufügen“).</li></ol>
+    <p class="mini">Die App ist nur eine Abkürzung zur Website. Sie speichert keine Daten auf dem Handy.</p></details>`;
+  return sec(`<div class="stack" id="mk" style="max-width:640px;gap:16px"><h1 style="font-size:36px">Mein Konto</h1><p class="unter" style="margin:0">${esc(S.user.name)} · ${esc(ROLES[S.user.role].label)}</p>${pw}${zf}${mail}${sitz}${app}</div>`); };
+/* Lastenheft 1.106 (E-25): Tage mit „angemeldet bleiben“ je Rolle, bei Nutzung gleitend verlängert */
+const MK_TAGE = {Mitglied: 90, Autor: 30, Vorstand: 30, Freigeber: 14, Administrator: 14};
 /* Änderungen an der 2-Faktor-Anmeldung brauchen eine frische Bestätigung (höchstens 10 Minuten alt). */
 const mkTun = (act, i) => { const k = mkSt(), meth = k.meth; k.weg = k.ren = null;
   if (!mkFrisch()) { k.frage = {act, i}; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkcode [name=code]'); if (c) c.focus(); }, 30); return; }
@@ -3740,6 +3751,9 @@ document.addEventListener('click', e => {
       k.meth.splice(i, 1); k.weg = null; mkSicher('2-Faktor-Anmeldung geändert (entfernt: ' + x.t + ')'); toast(k.meth.length ? x.t + ' entfernt. Du bekommst eine Sicherheitsmail.' : '2-Faktor-Anmeldung ausgeschaltet. Du bekommst eine Sicherheitsmail.'); render({keep:true}); break; }
     case 'mk-mail': mkSt().mail = true; render({keep:true}); setTimeout(() => { const c = document.querySelector('#f-mkmail [name=mail]'); if (c) c.focus(); }, 30); break;
     case 'mk-mail-zu': mkSt().mail = false; render({keep:true}); break;
+    case 'mk-ueberall': mkSt().ueberall = true; render({keep:true}); break;
+    case 'mk-ueberall-zu': mkSt().ueberall = false; render({keep:true}); break;
+    case 'mk-ueberall-ok': mkSt().ueberall = false; closeAll(); UNDO = null; S.user = null; toast('Du bist jetzt auf allen Geräten abgemeldet.'); go('login'); break;
     case 'mk-mail-erneut': { const k = mkSt(); if (!k.wartet) break; paLog('E-Mail bestätigen', [k.wartet], 1, 'Bitte bestätige deine neue E-Mail-Adresse'); toast('Link erneut gesendet an ' + k.wartet + '. Der alte Link gilt nicht mehr.'); break; }
     case 'mk-mail-ab': { const k = mkSt(); k.wartet = null; toast('Änderung abgebrochen. Es gilt weiter ' + mkIch().m + '.'); render({keep:true}); break; }
     case 'mk-mail-link': { const k = mkSt(), m = mkIch(), alt = m.m, neu = k.wartet; if (!neu) break;

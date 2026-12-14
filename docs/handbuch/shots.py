@@ -45,6 +45,11 @@ async def main():
         await go('meinkonto'); await el('#mk', '41-meinkonto.png')
         await pg.evaluate("(() => { const S = window.__demo.state(), k = S.mks[S.user.name]; k.zfAt = Date.now() - 11 * 60e3; })()")
         await pg.click('#mk-zf [data-act=mk-weg] >> nth=0'); await pg.wait_for_timeout(150); await el('#mk-zf', '42-meinkonto-bestaetigen.png')
+        # E-25/B-44 (1.106): Angemeldet bleiben, auf allen Geräten abmelden, als App aufs Handy
+        await pg.evaluate("(() => { const S = window.__demo.state(), k = S.mks[S.user.name]; k.ueberall = true; })()"); await go('meinkonto')
+        await pg.evaluate("document.getElementById('mk-app').open = true"); await pg.wait_for_timeout(120)
+        await pg.evaluate("(() => { const b = document.createElement('div'); b.id = 'mk-shot'; b.className = 'stack'; b.style.gap = '16px'; b.append(document.getElementById('mk-sitzung').cloneNode(true), document.getElementById('mk-app').cloneNode(true)); document.getElementById('mk').append(b); })()")
+        await el('#mk-shot', '43-meinkonto-sitzung.png')
         await pg.evaluate("(() => { const S = window.__demo.state(); delete S.mks[S.user.name]; })()")
         # Beitrag
         await go('beitraege'); await pg.add_style_tag(content='#fab,.btabs{display:none!important}'); await pg.evaluate('window.scrollTo(0,0)'); await pg.screenshot(path=str(O/'17-inhalte.png'), clip={'x':0,'y':0,'width':390,'height':1150}, full_page=True)

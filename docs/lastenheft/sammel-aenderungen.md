@@ -4,4 +4,3 @@ Die nächste Lastenheft-Version übernimmt diese Zeilen in ihr Änderungsprotoko
 
 | Datum | Issue | Änderung |
 |---|---|---|
-| 14.12.2026 | #98 | Lernen: „Weiterlernen“ merkt sich den Schritt auch bei schnellem Weiterklicken (Fehlerbehebung) |

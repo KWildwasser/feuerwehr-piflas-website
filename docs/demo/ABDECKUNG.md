@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 13.12.2026 · Lastenheft 1.105 · Demo v70 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 14.12.2026 · Lastenheft 1.106 · Demo v71 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -64,7 +64,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-41 | Muss | Eigene Seite „2-Faktor-Anmeldung einrichten“ im Mitgliederbereich (Las… | 10× direkt, z. B. „B-41: eigene Seite – Wahl Passkey oder Authenticator-Ap“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-42 | Muss | E-Mail-Adresse eines Kontos ändern (Lastenheft 1.73, Admins und Komman… | 6× direkt, z. B. „B-42/N-15: „E-Mail ändern“ klappt am Konto auf, kein Po“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-43 | Muss | Feedback-Knopf (nur Testphase, Lastenheft 1.76 – vor dem Umzug A-13 en… | 8× direkt, z. B. „B-43: ohne Anmeldung kein Feedback-Knopf“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 24× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 26× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 | Muss | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, freier Rahmen seit 1… | 17× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-47 | Muss | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 2× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -109,7 +109,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-22 | Muss | Nachholen: offene frühere Themen stehen oben als Karten „Zum Nachholen… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-23 | Muss | Jedes Thema hat ein Symbol mit Farbe (Auswahl: Verkehr, Erste Hilfe, G… | 2× direkt, z. B. „E-16/E-23: Thema des Monats als große Karte mit Symbol,“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-24 | Soll | Erinnern ohne zu nerven: Erinnerungen nur nach dem Plan der Kommandant… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-25 | Soll | Leichter Zugang: Der Link in der Mail führt nach dem Anmelden direkt z… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-25 | Soll | Leichter Zugang: Der Link in der Mail führt nach dem Anmelden direkt z… | 2× direkt, z. B. „E-25 (1.106): „Auf diesem Gerät angemeldet bleiben“ vor“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-26 | Muss | Themenplan für Kommandanten und Admins: 12 Monate auf einen Blick (2 z… | 6× direkt, z. B. „E-05/E-26 (1.94): Admin plant Themen im Themenplan, ohn“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-27 | Muss | Hilfen beim Anlegen: Themenideen zum Antippen (setzen Titel und Symbol… | 4× direkt, z. B. „E-27: Themenideen zum Antippen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-28 | Muss | Abnahme mit Laien (wie A-09): Drei Mitglieder ohne Einweisung schaffen… | – (Laientest) | Laientest mit drei Mitgliedern und einem Kommandanten |
