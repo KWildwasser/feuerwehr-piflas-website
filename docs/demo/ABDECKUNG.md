@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 14.12.2026 · Lastenheft 1.106 · Demo v71 · `test_app.py` (1133 Prüfungen) und `test_security.py` (79 Prüfungen)
+Stand 14.12.2026 · Lastenheft 1.107 · Demo v72 · `test_app.py` (1137 Prüfungen) und `test_security.py` (79 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -41,7 +41,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-18 | Muss | Übersicht „Inhalte“ als Arbeitsliste, am Handy zuerst gedacht und ausg… | 11× direkt, z. B. „B-37/B-18: Einsätze – über 300 Einsatzberichte, seitenw“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-19 | Muss | Editor: Ein Eintrag öffnet sich auf einer eigenen Seite (am Rechner re… | 12× direkt, z. B. „B-19: „Termin ändern“ springt direkt zur Veröffentlichu“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-20 | Muss | Grenzen gegen Missbrauch: Höchstlängen für alle Textfelder ohne Ausnah… | 1× direkt, z. B. „B-20: jedes Textfeld hat eine Höchstlänge“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-21 | Muss | Seiten pflegen (in „Inhalte“ unter „Seiten“, B-38; nur Kommandanten, V… | 2× direkt, z. B. „B-21 (1.55): Redaktion kommt nicht in „Seiten““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-21 | Muss | Seiten pflegen (in „Inhalte“ unter „Seiten“, B-38; nur Kommandanten, V… | 3× direkt, z. B. „B-21 (1.55): Redaktion kommt nicht in „Seiten““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-22 | Muss | Zähler an den Bereichen: Ist etwas zu tun, zeigt das Symbol in der unt… | 5× direkt, z. B. „B-22/B-37: Zahl an „Einsätze“ zeigt zu prüfende Bericht“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-23 | Muss | Angemeldet bleiben auf der öffentlichen Seite: Wer angemeldet ist, sie… | 2× direkt, z. B. „B-23 (1.60): auf der öffentlichen Seite angemeldet blei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-24 | Muss | Testphase und offizieller Start: Leere Bereiche werden mit Platzhalter… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |

@@ -1343,7 +1343,7 @@ const fresh = () => { const t0 = Date.now() - 30 * 864e5; const st = {
   einsaetze: BASE_E.map(e => ({...e, imgs: []})).concat(ARCH.E.map(e => ({...e, imgs: []}))),
   news: NEWS.map(n => ({...n})).concat(ARCH.N.map(n => ({...n}))),
   fz: FZ.map(z => ({id: z.id || z.img, ...z})), ger: GER.map(([img, n, alt]) => ({id: img, img, n, alt})),
-  verein: {id:'verein', intro:'Der Feuerwehr Piflas e.V. stellt die Einsatzkräfte der Ortsfeuerwehr und pflegt Kameradschaft und Dorfleben.', vorstand:[['Vorsitz','[Name]'], ['Stellvertretender Vorsitz','[Name]'], ['Kommandant','[Name]'], ['Stellvertretende Kommandanten','[Namen]'], ['Schriftführung','[Name]'], ['Kasse','[Name]'], ['Jugendwart (Beisitz)','[Name]'], ['Vertretung der Mannschaft (Beisitz)','[2 Namen]'], ['Vertretung der Löschmeister (Beisitz)','[2 Namen]']], chronik:[{y:String(JUB.founded), t:'Gründung der Freiwilligen Feuerwehr Piflas', x:''}, {y:'[Jahr]', t:'[Weitere Meilensteine folgen: Fahrzeuge, Gerätehaus, Jubiläen]', x:''}]},
+  verein: {id:'verein', jugend:{intro:'Teamgeist, Technik und Spaß: In der Jugendfeuerwehr lernst du alles, was Feuerwehr ausmacht.', tag:'', von:'', bis:'', rhythmus:'', ort:'Gerätehaus', afrom:'', ato:'', funk:'Jugendwart', name:'', was:[]}, intro:'Der Feuerwehr Piflas e.V. stellt die Einsatzkräfte der Ortsfeuerwehr und pflegt Kameradschaft und Dorfleben.', vorstand:[['Vorsitz','[Name]'], ['Stellvertretender Vorsitz','[Name]'], ['Kommandant','[Name]'], ['Stellvertretende Kommandanten','[Namen]'], ['Schriftführung','[Name]'], ['Kasse','[Name]'], ['Jugendwart (Beisitz)','[Name]'], ['Vertretung der Mannschaft (Beisitz)','[2 Namen]'], ['Vertretung der Löschmeister (Beisitz)','[2 Namen]']], chronik:[{y:String(JUB.founded), t:'Gründung der Freiwilligen Feuerwehr Piflas', x:''}, {y:'[Jahr]', t:'[Weitere Meilensteine folgen: Fahrzeuge, Gerätehaus, Jubiläen]', x:''}]},
   posts: [], termine: TERMINE.map((t, i) => ({...t, id: 't' + i})).concat(JUB.events.map((e, i) => ({...e, id: 'tj' + i, k:'Jubiläum', priv:false, jub:true, div:true}))), synced: false, today: null, settings: {sonderOn:false, sonderT:'Hohe Waldbrandgefahr', sonderX:'Kein Feuer im Freien, nicht rauchen im Wald und Zufahrten für die Feuerwehr freihalten.', sonderBis:'', warnOn:true, jubOn:true, jubEnd:'2027-12-31', pE:'https://www.ff-ergolding.de/', pO:'https://oberglaim.feuerwehren.bayern/', mailOn:true, mailT:'07:00'},
   /* Schnittstellen (A-10 bis A-12): st ok|warn|bad, code aus ERR, man = Notbetrieb */
   iface: {div:{st:'ok', code:'', man:false}, ig:{st:'warn', code:'IG-EXP', man:false}},
@@ -1657,7 +1657,11 @@ V.fahrzeuge = () => { const ft = S.fz.find(f => f.neu && !f.hid), rest = S.fz.fi
 V.partner = () => sec(`<h1>Partnerfeuerwehren</h1><p>Gemeinsam für den Markt Ergolding: Bei Einsätzen, Übungen und Festen arbeiten wir eng mit unseren Nachbarwehren zusammen.</p>
   <div class="grid partner">${PARTNER().map(([n,u]) => `<div class="card"><h2 style="font-size:24px">${esc(n)}</h2><p>[Kurzbeschreibung, z. B. gemeinsame Übungen, Einsatzgebiet]</p>${u ? `<a class="btn o sm" href="${esc(u)}" rel="noopener" target="_blank" style="color:var(--ink);align-self:flex-start">Zur Website</a><small class="mini">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} – öffnet eine externe Seite</small>` : '<p class="mini">Link folgt</p>'}</div>`).join('')}</div>
   <p>Gemeinsame Veranstaltungen findest du unter <a href="#termine">Termine</a>.</p>`);
-V.jugend = () => sec(`<h1>Jugendfeuerwehr</h1><p>Teamgeist, Technik und Spaß: In der Jugendfeuerwehr lernst du alles, was Feuerwehr ausmacht.</p><div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Foto: Jugendgruppe bei der Übung (mit Einwilligung der Eltern)</div><div class="card"><h3>Gruppenstunde</h3><p>[Wochentag und Uhrzeit] im Gerätehaus. Ansprechperson: [Jugendwart].</p></div><a class="btn wl" href="#mitmachen" style="align-self:flex-start">Schnuppern kommen</a>`);
+V.jugend = () => { const j = S.verein.jugend, ok = x => String(x || '').replace(/\[[^\]]*\]/g, '').trim(); const rh = {w:'jede Woche', z:'alle 14 Tage'}[j.rhythmus] || '';
+  const wann = [ok(j.tag), ok(j.von) ? ok(j.von) + (ok(j.bis) ? '–' + ok(j.bis) : '') + ' Uhr' : '', rh].filter(Boolean).join(', ');
+  const zl = [wann ? 'Wann: ' + wann : '', ok(j.ort) ? 'Wo: ' + ok(j.ort) : '', ok(j.afrom) ? 'Alter: ab ' + ok(j.afrom) + ' Jahren' : '', ok(j.name) ? 'Ansprechperson (' + (ok(j.funk) || 'Jugendfeuerwehr') + '): ' + ok(j.name) : ''].filter(Boolean);
+  const was = (j.was || []).map(ok).filter(Boolean);
+  return sec(`<h1>Jugendfeuerwehr</h1><p>${esc(ok(j.intro))}</p><div class="ph" style="background:#E9E7E2;color:var(--g2);border-color:#C9C6BF">Foto: Jugendgruppe bei der Übung (mit Einwilligung der Eltern)</div>${zl.length ? `<div class="card" id="jf-karte"><h3>Gruppenstunde</h3><ul>${zl.map(x => '<li>' + esc(x) + '</li>').join('')}</ul></div>` : ''}${was.length ? `<h3>Was wir machen</h3><ul id="jf-was">${was.map(x => '<li>' + esc(x) + '</li>').join('')}</ul>` : ''}<p class="mini">Fotos von Kindern und Jugendlichen zeigen wir nur mit Einwilligung der Eltern.</p><a class="btn wl" href="#mitmachen" style="align-self:flex-start">Schnuppern kommen</a>`); };
 V.verein = () => {
   const y27 = today() >= new Date(2027, 0, 1);
   const rueck = jubOver() ? `<li id="chronik-2027"><b class="y">${JUB.founded + 125}</b><b>125 Jahre Feuerwehr Piflas – das Festjahr</b><p>Mit einer einmaligen Veranstaltungsreihe feierten wir unser Jubiläum:</p><ul style="margin:6px 0 0;padding-left:18px">${JUB.events.map(e => `<li><button class="btn o sm" data-act="article" data-id="r${e.id}" style="color:var(--ink);margin:4px 0">${esc(e.t)} (${dmy(e)})</button></li>`).join('')}</ul></li>`
@@ -1739,9 +1743,9 @@ const KINDS = {
   e: {l:'Einsatzbericht', list:() => S.einsaetze, f:['t','typ','d','y','z','fz','txt','imgs']},
   fz: {l:'Fahrzeug', list:() => S.fz, f:['n','kurz','d','lang','alt','img','neu']},
   g: {l:'Gerät', list:() => S.ger, f:['n','alt','img']},
-  v: {l:'Seite „Verein & Chronik“', list:() => [S.verein], f:['intro','vorstand','chronik']}
+  v: {l:'Seite „Verein & Chronik“', list:() => [S.verein], f:['intro','vorstand','chronik','jugend']}
 };
-const FLAB = {t:'Titel', cat:'Kategorie', d:'Datum/Beschreibung', body:'Text', txt:'Text', imgs:'Fotos', img:'Foto', alt:'Bildbeschreibung', typ:'Einsatzart', y:'Jahr', z:'Uhrzeit', fz:'Fahrzeuge', n:'Name', kurz:'Kurzname', lang:'Vorstellungstext', neu:'„Neu im Fuhrpark“', intro:'Einleitung', vorstand:'Vorstandschaft', chronik:'Chronik'};
+const FLAB = {t:'Titel', cat:'Kategorie', d:'Datum/Beschreibung', body:'Text', txt:'Text', imgs:'Fotos', img:'Foto', alt:'Bildbeschreibung', typ:'Einsatzart', y:'Jahr', z:'Uhrzeit', fz:'Fahrzeuge', n:'Name', kurz:'Kurzname', lang:'Vorstellungstext', neu:'„Neu im Fuhrpark“', intro:'Einleitung', vorstand:'Vorstandschaft', chronik:'Chronik', jugend:'Jugendfeuerwehr'};
 const getC = (k, id) => KINDS[k] && KINDS[k].list().find(x => String(x.id) === String(id));
 /* leere Werte (undefined, '', [], false) gelten als gleich – so erzeugt „Speichern ohne Änderung“ keinen Eintrag */
 const nz = v => v === undefined || v === '' || v === false || (Array.isArray(v) && !v.length) ? null : v;
@@ -2162,7 +2166,7 @@ V.editor = () => { S.lk = S.ed && S.ed.k === 'e' ? 'e' : 'n'; const E = S.ed, o 
 
 /* ---------- Seiten: Verein, Chronik, Fahrzeuge, Ausrüstung (C-…, F-05, F-08) ---------- */
 /* Ausrüstung zurzeit deaktiviert (Lastenheft 1.48) – Daten bleiben erhalten */
-const SP = [['verein','Verein','Einleitung und Vorstandschaft'], ['chronik','Chronik','Wichtige Jahre des Vereins'], ['fz','Fahrzeuge','Fahrzeuge mit Foto und Beschreibung']];
+const SP = [['verein','Verein','Einleitung und Vorstandschaft'], ['jugend','Jugendfeuerwehr','Gruppenstunde, Ansprechperson, Einleitung'], ['chronik','Chronik','Wichtige Jahre des Vereins'], ['fz','Fahrzeuge','Fahrzeuge mit Foto und Beschreibung']];
 const rowsOf = (fid, base) => S.tmp[fid] || base;
 const sBtn = () => isRed() ? 'Zur Freigabe einreichen' : 'Speichern';
 const sHint = () => isRed() ? 'Der Kommandant gibt deine Änderung frei. Bis dahin bleibt die bisherige Fassung online.' : 'Änderungen sind sofort online und lassen sich rückgängig machen.';
@@ -2190,6 +2194,19 @@ const vereinForm = () => { const v = S.verein, rows = rowsOf('f-verein', v.vorst
     <button type="button" class="btn o sm" data-act="row-add" data-f="f-verein" style="color:var(--ink);align-self:flex-start">+ Zeile</button></fieldset>
     ${f('Was hast du geändert? (optional)', '<input name="note" maxlength="200">')}
     <p class="err" id="e-verein"></p><button class="btn" type="submit">${sBtn()}</button><span class="mini">${sHint()}</span></form>`; };
+const jugendForm = () => { const j = S.verein.jugend, ow = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  return `<form class="card" id="f-jugend" novalidate><h2 style="font-size:24px">Jugendfeuerwehr</h2>
+    ${f('Einleitung', `<textarea name="intro" maxlength="600">${esc(j.intro)}</textarea>`)}
+    ${f('Wochentag', `<select name="tag"><option value="">– keiner –</option>${ow.map(t => `<option${t === j.tag ? ' selected' : ''}>${t}</option>`).join('')}</select>`)}
+    ${f('Beginn (z. B. 18:00)', `<input name="von" maxlength="5" value="${esc(j.von)}">`)}${f('Ende (z. B. 19:30)', `<input name="bis" maxlength="5" value="${esc(j.bis)}">`)}
+    ${f('Rhythmus', `<select name="rhythmus"><option value="">– nicht angeben –</option><option value="w"${j.rhythmus === 'w' ? ' selected' : ''}>jede Woche</option><option value="z"${j.rhythmus === 'z' ? ' selected' : ''}>alle 14 Tage</option></select>`)}
+    ${f('Ort', `<input name="ort" maxlength="60" value="${esc(j.ort)}">`)}${f('Alter ab (optional)', `<input name="afrom" maxlength="2" inputmode="numeric" value="${esc(j.afrom)}">`)}
+    ${f('Funktion der Ansprechperson', `<input name="funk" maxlength="60" value="${esc(j.funk)}">`)}${f('Name der Ansprechperson', `<input name="name" maxlength="80" value="${esc(j.name)}">`)}
+    <span class="mini">Bitte keine private Telefonnummer – nur mit ausdrücklichem Einverständnis der Person. Sonst führt der Knopf „Schnuppern kommen“ zum Formular.</span>
+    ${f('Was wir machen (bis zu 8 Punkte, je Zeile einer)', `<textarea name="was" rows="4" maxlength="640">${esc((j.was || []).join('\n'))}</textarea>`)}
+    <span class="mini">Fest: der Hinweis zu Fotos von Kindern und Jugendlichen und der Knopf „Schnuppern kommen“.</span>
+    ${f('Was hast du geändert? (optional)', '<input name="note" maxlength="200">')}
+    <p class="err" id="e-jugend"></p><button class="btn" type="submit">${sBtn()}</button><span class="mini">${sHint()}</span></form>`; };
 const chronikForm = () => { const rows = rowsOf('f-chronik', S.verein.chronik);
   return `<form class="card" id="f-chronik" novalidate><h2 style="font-size:24px">Chronik</h2><span class="mini">Wird nach Jahr sortiert. Der Rückblick auf das Jubiläum wird automatisch ergänzt.</span>
     ${rows.map((c, i) => `<fieldset class="f crow"><legend>Eintrag ${i + 1}</legend><div class="vrow">${f('Jahr', `<input name="cy" maxlength="8" value="${esc(c.y)}" inputmode="numeric">`)}${f('Titel', `<input name="ct" maxlength="120" value="${esc(c.t)}">`)}<button type="button" class="ib" data-act="row-rm" data-f="f-chronik" data-i="${i}" aria-label="Eintrag ${i + 1} entfernen">×</button></div>${f('Text (optional)', `<textarea name="cx" maxlength="1000">${esc(c.x || '')}</textarea>`)}</fieldset>`).join('')}
@@ -2200,6 +2217,7 @@ V.seiten = () => { const sp = S.sp, red = isRed();
   const tr = S.trash.filter(x => x.k === sp);
   const body = sp === 'verein' ? vereinForm() + histHtml('v', S.verein)
     : sp === 'chronik' ? chronikForm() + histHtml('v', S.verein)
+    : sp === 'jugend' ? jugendForm() + histHtml('v', S.verein)
     : `${`<button class="btn" data-act="s-new" data-k="${sp}" style="align-self:flex-start">+ ${sp === 'fz' ? 'Fahrzeug' : 'Gerät'} hinzufügen</button>`}
       ${S.sed === sp + ':new' ? itemForm(sp, null) : ''}
       <div class="stack" id="slist">${(sp === 'fz' ? S.fz : S.ger).map(o => itemCard(sp, o)).join('')}</div>
@@ -2486,6 +2504,7 @@ V.meinkonto = () => { const k = mkSt(), m = mkIch(), pflicht = mkPflicht(), meth
   const mail = `<div class="card" id="mk-mail"><h2 style="font-size:22px">E-Mail-Adresse</h2>${zeile('E-Mail-Adresse', esc(m.m) + ' · damit meldest du dich an', 'E-Mail ändern', 'mk-mail', k.mail || k.wartet)}
     ${k.wartet ? `<div class="stat warnbox stack" id="mk-wartet" style="gap:8px;font-size:15px"><span><b>Wartet auf Bestätigung:</b> ${esc(k.wartet)}</span><span>Wir haben dir einen Link an die neue Adresse geschickt. Tippe ihn innerhalb von 24 Stunden an. Bis dahin gilt weiter ${esc(m.m)}.</span><div class="row2"><button class="btn o sm" type="button" data-act="mk-mail-erneut" ${ink}>Link erneut senden</button><button class="btn o sm" type="button" data-act="mk-mail-ab" ${ink}>Abbrechen</button></div><button class="lnk" type="button" data-act="mk-mail-link" style="font-size:14px;align-self:flex-start">Nur Demo: Link in der Mail antippen</button></div>`
     : k.mail ? `<form class="stack" id="f-mkmail" style="gap:10px" novalidate>${f('Neue E-Mail-Adresse', '<input name="mail" type="email" autocomplete="email" autocapitalize="none" maxlength="100">')}${f('Dein aktuelles Passwort', '<input name="pw" type="password" autocomplete="current-password" maxlength="200">')}<p class="mini" style="margin:0">Die neue Adresse gilt erst, wenn du den Link in der Mail an die neue Adresse antippst. Danach meldest du dich mit der neuen Adresse an.</p><p class="err" id="e-mkmail" role="alert"></p><div class="row2"><button class="btn o" type="button" data-act="mk-mail-zu" ${ink}>Abbrechen</button><button class="btn" type="submit">Bestätigungslink senden</button></div></form>` : ''}</div>`;
+  /* Demo v72 (Lastenheft 1.107, B-21): Seite „Jugendfeuerwehr“ pflegbar (#63) */
   /* Demo v71 (Lastenheft 1.106, E-25, B-44): angemeldet bleiben je Rolle, auf allen Geräten abmelden, als App aufs Handy */
   const tage = MK_TAGE[S.user.role] || 14, bis = new Date(Date.now() + tage * 864e5);
   const sitz = `<div class="card" id="mk-sitzung"><h2 style="font-size:22px">Angemeldet bleiben</h2><p id="mk-bis" style="margin:0 0 6px">Auf diesem Gerät bleibst du bis ${bis.getDate()}.${bis.getMonth() + 1}.${bis.getFullYear()} angemeldet. Nutzt du die Seite, verlängert sich das von selbst.</p>
@@ -3365,8 +3384,8 @@ const NEED = {'tm-new':'tm', 'tm-edit':'tm', 'tm-mehr':'tm', 'tm-del':'tm', 'tm-
   'lt-new':'lern', 'lt-edit':'lern', 'lt-copy':'lern', 'lt-hide':'lern', 'lt-show':'lern', 'lt-add':'lern', 'lt-del':'lern', 'lt-idea':'lern', 'lt-img-rm':'lern', 'ls-sel':'kdt', 'lv-open':'lern', 'lv-wieder':'lern', 'li-move':'lern', 'li-stand':'kdt', 'ld-open':'lern', 'lt-drop':'lern',
   edit:'schreib', new:'schreib', 're-edit':'schreib', hide:'schreib', 'h-restore':'schreib', 's-edit':'schreib', 's-new':'schreib', 's-del':'frei', 's-del-ok':'frei'};
 const NEEDF = {'f-mail':'frei', 'f-termin':'tm', 'f-rm':'rm', 'f-einsatz':'frei', 'f-invite':'frei', 'f-role':'frei', 'f-settings':'adm', 'f-key':'adm', 'f-lthema':'lern', 'f-limove':'lern', 'f-erinn':'lern', 'f-mtx':'adm',
-  'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
-const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-settings'];
+  'f-post':'schreib', 'f-item':'schreib', 'f-verein':'schreib', 'f-jugend':'schreib', 'f-chronik':'schreib', 'f-plan':'schreib'};
+const LASTSUB = {}, ONCE = ['f-mkpw', 'f-mkmail', 'f-termin', 'f-post', 'f-einsatz', 'f-item', 'f-chronik', 'f-invite', 'f-plan', 'f-lthema', 'f-kontakt', 'f-quick', 'f-role', 'f-verein', 'f-jugend', 'f-settings'];
 const denied = need => { if (!need || PERM[need]()) return false; toast('Dafür fehlen dir die Rechte.'); return true; };
 /* B-45 (Lastenheft 1.95): Bildausschnitt – freier Rahmen über das Foto ziehen (Ecken, verschieben, neu aufziehen), Vorschau breit (16:9) und Kachel (4:3); Werte in Prozent x, y, w, h */
 const ASMIN = 10;
@@ -3936,6 +3955,14 @@ document.addEventListener('submit', e => {
         S.sed = null; S.sdraft = undefined; done('„' + it.n + '“ hinzugefügt – jetzt online', u, [k, it.id]); render({keep:true}); break; }
       if (!saveOrSubmit(k, o, vals, note)) return;
       S.sed = null; S.sdraft = undefined; render({keep:true}); break;
+    }
+    case 'f-jugend': {
+      const el = fm.elements, was = el.was.value.split('\n').map(x => x.trim()).filter(Boolean);
+      if (was.length > 8) { $('#e-jugend').textContent = 'Bei „Was wir machen“ sind höchstens 8 Punkte möglich.'; return; }
+      if (el.von.value && !/^([01]\d|2[0-3]):[0-5]\d$/.test(el.von.value.trim()) || el.bis.value && !/^([01]\d|2[0-3]):[0-5]\d$/.test(el.bis.value.trim())) { $('#e-jugend').textContent = 'Bitte eine Uhrzeit wie 18:00 eingeben.'; return; }
+      const vals = {jugend: {intro: el.intro.value.trim(), tag: el.tag.value, von: el.von.value.trim(), bis: el.bis.value.trim(), rhythmus: el.rhythmus.value, ort: el.ort.value.trim(), afrom: el.afrom.value.trim(), ato: '', funk: el.funk.value.trim(), name: el.name.value.trim(), was}};
+      if (!saveOrSubmit('v', S.verein, vals, val(fm, 'note'))) return;
+      render({keep:true}); break;
     }
     case 'f-verein': {
       if (!check(fm, 'e-verein')) return;
