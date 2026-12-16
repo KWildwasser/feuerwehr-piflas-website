@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 15.12.2026 · Lastenheft 1.118 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 16.12.2026 · Lastenheft 1.119 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -213,6 +213,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | U-13 | Soll | Vorübergehende Punkte. Zeitlich begrenzte Arbeit (z. B. Aktionstag, #6… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-14 | Muss | Regel für Erweiterungen. Neues wird so eingeordnet: 1. weitere Sorte v… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-15 | Kann | Öffentliche Ansicht. Eintrag im Kürzel-Menü, der den Seiteninhalt so z… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-16 | Muss | Liste und Arbeitsbereich (einheitliches Muster, Lastenheft 1.119, #154… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | W-01 | Muss | Für jeden Einsatz-Entwurf und jeden eingereichten Beitrag oder jede ei… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-02 | Muss | Freigabe am Handy: Beiträge und Änderungen der Redaktion im Bereich „F… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-03 | Muss | Vor der Freigabe lassen sich Kurztext und Fotos ergänzen (Regeln wie B… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
@@ -224,7 +225,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 217 Anforderungen. 167 prüft die Demo, 50 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 218 Anforderungen. 167 prüft die Demo, 51 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
