@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 16.12.2026 · Lastenheft 1.120 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 17.12.2026 · Lastenheft 1.121 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -139,6 +139,20 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-13 | Soll | Archiv: Ausgewählte alte Einsatzberichte aus Joomla übernehmen, alte A… | – (Soll, Joomla-Umzug) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-14 | Kann | Suche: Volltextsuche. | – (Kann) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-15 | Muss | Fotos in Beitrag und Einsatzbericht (Foto-Bühne): Beiträge und Einsatz… | 10× direkt, z. B. „F-15 (1.59): Foto-Bühne mit Balken je Foto, Logo, Datum“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| G-01 | Muss | Ort und Navigation. Der Verleih ist ein Modul im Bereich „Verein“ (U-1… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-02 | Muss | Rollen. Alle Rollen (auch Mitglied) sehen Bestand und Belegung und tra… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-03 | Muss | Bestand. Je Gerät: Name, Foto (B-11), Inventarnummer (z. B. `V-014`, a… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-04 | Muss | Ausleihe eintragen. Knopf „+ Ausleihe“: was und wie viele (mehrere Ger… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-05 | Muss | Liste „Ausleihen“. Umschalter „Ausleihen · Bestand“, Reiter Kommend · … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-06 | Muss | Ausgeben und zurückmelden. Beim Ausgeben: Menge, Zustand, optional Fot… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-07 | Muss | Gerät und Belegung. Die Gerätekarte zeigt Foto, Nummer, Art, Kategorie… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-08 | Muss | Verlauf und Rückgängig. Jede Änderung an Bestand und Ausleihen wird mi… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-09 | Muss | Einstellungen (System › Verleih, nur Admin). Hauptschalter, Puffertage… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-10 | Muss | Heute-Karten (U-05). „Heute abholen“, „Heute zurück“ und „Überfällig“ … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-11 | Soll | Erinnerungen und Mails (Paket 2). Mails im Design der Website (B-27): … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-12 | Muss | Datensparsamkeit. Vom Ausleiher nur Name, Telefon (oder E-Mail) und Zw… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-13 | Kann | QR-Etiketten, Prüffristen, Sets, Auswertung (Paket 3). QR-Etikett zum … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-14 | Muss | Bedienung. Am Handy zuerst gedacht (390 px), kein Popup (N-15), klare … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | I-01 | Muss | Vorschau mit den neuesten 9 Beiträgen, die der Server abruft und zwisc… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-02 | Muss | Freigegebene Einsätze und Beiträge mit Häkchen werden als Bild- oder K… | „Instagram-Kachel erscheint“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-03 | Muss | Die Bildunterschrift kommt aus einer Vorlage mit Text, „Link in Bio“ u… | – | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
@@ -226,7 +240,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 219 Anforderungen. 167 prüft die Demo, 52 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 233 Anforderungen. 167 prüft die Demo, 66 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
