@@ -98,6 +98,7 @@
 </ul>
 <h3>3.5 Mein Konto: Passwort, 2-Faktor, E-Mail-Adresse</h3>
 <p>Hier änderst du deine Zugangsdaten selbst. Tippe oben im Kopf auf dein <b>Kürzel</b> (deine Initialen im Kreis) und dann auf <b>„Mein Konto“</b>. Das geht am Rechner und am Handy gleich. Die Seite hat vier Teile für deine Zugangsdaten: Passwort, Anmelden mit Passkey, 2-Faktor-Anmeldung und E-Mail-Adresse. Darunter stehen „Angemeldet bleiben“ und „Als App aufs Handy“ (Abschnitt 3.6).</p>
+<p class="note"><b>„Zur Sicherheit: Bitte bestätige kurz, dass du es bist.“</b> Diesen Kasten siehst du, wenn deine Anmeldung länger als 10 Minuten her ist und du etwas ändern willst. Was du tun musst, steht im Kasten. Hast du nur die Authenticator-App, gibst du die 6 Ziffern ein. Hast du nur einen Passkey, tippst du auf „Mit Passkey bestätigen“. Hast du beides, wählst du eins davon. <b>Hast du nichts davon eingerichtet, gibst du dein Passwort ein.</b> Der Hauptknopf steht vorn, „Abbrechen“ danach. Frisch angemeldet? Dann fragt die Seite 10 Minuten lang nicht.</p>
 <div class="two"><div>
 <p><b>Passwort ändern</b></p>
 <ol class="steps">
@@ -154,6 +155,7 @@
 <li>Beim nächsten Anmelden tippst du auf <b>„Mit Passkey anmelden“</b>.</li></ol>
 <p>Tippst du auf „Später“, ist der Hinweis 30 Tage weg. Verlierst du das Gerät, melde dich mit dem Passwort an oder frage den Vorstand. Admins, Kommandanten und Jugendwarte: Ein Passkey zählt wie die Authenticator-App für die 2-Faktor-Pflicht. Wer nur einen Passkey hat, meldet sich mit „Mit Passkey anmelden“ an. Das Passwort allein reicht dann nicht.</p>
 <p class="note"><b>Alter Passkey?</b> Steht in „Mein Konto“ ein gelber Kasten „Bitte lege deinen Passkey einmal neu an“, lege den Passkey neu an oder richte die Authenticator-App ein. Der alte wird zu dem genannten Datum abgeschaltet.</p>
+<p class="note"><b>Meldung bei der Anmeldung:</b> Tippst du auf einen Passkey, der noch nicht für die Anmeldung ohne Passwort eingerichtet ist, steht dort „Dieser Passkey ist noch nicht für die Anmeldung ohne Passwort eingerichtet …“. Lege ihn dann unter „Mein Konto › Anmelden mit Passkey“ neu an. Brichst du den Dialog deines Geräts ab, kommt keine Meldung. Klappt etwas anderes nicht, steht dort „Das hat nicht geklappt. Bitte noch einmal versuchen …“.</p>
 <h2>4. Inhalte: Beiträge und Einsatzberichte <span class="r a">Alle</span></h2>
 <h3>4.1 Neuen Beitrag schreiben</h3>
 <div class="two"><div><ol class="steps">
@@ -331,6 +333,13 @@
 <li><b>Ändern:</b> Tippe auf „✎ Aktion bearbeiten“. Der gelbe Balken sagt: Änderungen wirken sofort auf die öffentliche Seite. Mit „✓ Fertig“ bist du fertig.</li>
 <li><b>Nächstes Jahr:</b> „Als Vorlage für nächstes Jahr“ übernimmt Texte und Einstellungen, aber keine Daten.</li></ol>
 <p>Eingeteilte Helfer sehen oben auf „Heute“ eine Karte zur Aktion. Admins können Aktionen löschen (mit Nachfrage, über den Papierkorb). Der Hauptschalter steht unter <b>System › Aktionen</b>: <b>Aus</b>, <b>Testbetrieb</b> (nur Admin und Planer sehen alles, öffentlich nur mit Vorschau-Link) und <b>An</b>. Im Testbetrieb zeigt die Seite das Band „TESTBETRIEB – Bestellungen sind nicht echt“. Die Online-Bestellung kommt später.</p>
+<h3>7.4 Vorbestellung bei Aktionen</h3>
+<p>Ist eine Aktion live, steht auf ihrer Seite (<code>/a/…</code>) das Formular <b>„Vorbestellen“</b>. So bestellen Gäste am Handy:</p>
+<ol><li>Eine <b>Abholzeit</b> antippen. Grün heißt frei, gelb heißt „nur noch wenige“, grau heißt ausgebucht.</li>
+<li><b>Menge</b> mit − und + wählen (Steckerlfisch und Brezen).</li>
+<li>Name, Telefon und E-Mail eintragen, Datenschutz-Häkchen setzen, „Zahlungspflichtig bestellen“ antippen. Bezahlt wird bar bei der Abholung.</li>
+<li>Es erscheint „Fast geschafft – jetzt E-Mail bestätigen!“. Der Link in der Mail macht die Bestellung fest und zeigt die <b>Abholnummer</b> (z. B. F-001). Eine zweite Mail bringt die Abholnummer und einen Link zum Stornieren. Stornieren geht bis zum Bestellschluss; die Seite fragt vorher nach.</li></ol>
+<p>Nach dem Bestellschluss, bei Pause oder wenn alles vergeben ist, gibt es kein Formular, sondern einen Hinweis mit der Telefonnummer. Planer sehen in der Aktion die Karte <b>„Vorbestellungen“</b> (bestätigt, Fische, Brezen, je Zeitfenster belegt). Im <b>Testbetrieb</b> sind alle Bestellungen über den Vorschau-Link nur Tests (orangenes Band, „[TEST]“ im Betreff). Mit <b>„Testdaten löschen“</b> räumst du sie weg; die Seite fragt vorher nach. Die drei Mails stehen unter <b>System › E-Mails</b> und sind änderbar.</p>
 <h2>8. Mitglieder verwalten <span class="r f">Kommandant</span> <span class="r ad">Admin</span></h2>
 <p class="note">Die Rolle <b>Admin</b> vergibt oder entzieht ein Admin nur im WordPress-Backend (Menü „Mitglieder“). Im Mitgliederbereich stehen Mitglied, Redaktion, Vorstand und Kommandant zur Wahl; Admin-Konten lassen sich dort nicht ändern.</p>
 <h3>8.1 Die Übersicht</h3>
@@ -503,6 +512,7 @@
 </ul>
 <h3>10.10 Module ein- und ausschalten</h3>
 <p>Unter <b>System › Module</b> schaltest du <b>Lernen, Rundmails, Jugend, Reichweite und Feedback</b> einzeln aus und wieder ein. Die Daten bleiben. Vorher kannst du sie als Datei sichern (JSON oder CSV). „Ausschalten“ fragt noch einmal nach. Steht bei einem Modul „Fehler“, gib die Zeile an die Technik weiter. Die Lernergebnisse stehen nie im Export.</p>
+<p><b>Daten eines Moduls löschen:</b> 1. Schalte das Modul aus. 2. Tippe auf <b>„Daten löschen“</b>. Die Seite sagt dir, was verschwindet. 3. Lade den Export mit <b>„Daten exportieren (JSON)“</b> herunter. Er darf höchstens 24 Stunden alt sein. 4. Tippe auf <b>„Ja, Daten löschen“</b>. Beiträge (Lernthemen, Rundmails) landen im Papierkorb, Zähl- und Ergebnistabellen sind endgültig leer. Die Abmelde-Liste der Rundmails bleibt, damit Abgemeldete keine Post bekommen. Die Inhalte der Seite bleiben.</p>
 <h3>10.11 Reichweite</h3>
 <p>Schalte die Zählung im WordPress-Backend ein. Sie braucht keine Cookies und speichert keine Personendaten. Unter <b>System › Reichweite</b> wählst du <b>7 Tage, 30 Tage oder 12 Monate</b>. Du siehst Seitenaufrufe, Klicks auf Instagram und Facebook, Anrufe und Mails im Vergleich zu vorher, die meistgelesenen Seiten, Herkunft und Geräte. Unter jedem Diagramm klappt eine Tabelle auf. Der Schlüssel für den Abruf steht unter „Technik“ und ist nur auf Klick sichtbar. „Neu erzeugen“ fragt vorher nach.</p>
 <h3>10.12 Altes Passkey-Plugin entfernen</h3>
