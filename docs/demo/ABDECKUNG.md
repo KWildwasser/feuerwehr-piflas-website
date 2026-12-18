@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 17.12.2026 · Lastenheft 1.123 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 18.12.2026 · Lastenheft 1.124 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -23,7 +23,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | A-15 | Muss | Zuverlässige Zustellung (Lastenheft 1.67): Alle Mails der Website gehe… | 2× direkt, z. B. „Wartbarkeit: Zustands-Ampel mit 7 Punkten (A-15: E-Mail“ | Abnahme von Hand bzw. Checkliste (Phase 7) |
 | B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Vorname,… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 21× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. … | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins, Kommandanten und für alle K… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 5× direkt, z. B. „B-44: nach 5 Fehlversuchen 15 Minuten Pause (wie B-05)“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 |  | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 5× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -67,21 +67,22 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-44 | Muss | Seite „Mein Konto“ im Mitgliederbereich (Lastenheft 1.78, alle Rollen)… | 26× direkt, z. B. „B-44: am Handy steht im Menü unter dem Namen „Mein Kont“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-45 |  | Bildausschnitt beim Foto-Upload (Lastenheft 1.82, freier Rahmen seit 1… | 17× direkt, z. B. „B-45: Ausschnitt-Feld ist zu, solange niemand eines öff“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-46 | Muss | Bearbeiten direkt im Beitrag (Lastenheft 1.85, Rückmeldung #10): Wer a… | 1× direkt, z. B. „B-46 (1.85/N-17): im Beitrag Pille „✎ Bearbeiten“ für a“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-47 |  | Startübersicht „Heute“ (Lastenheft 1.92, #31, Kommandant und Admin): D… | 3× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-47 |  | Startübersicht „Home“ (Lastenheft 1.92, #31, Kommandant und Admin): De… | 3× direkt, z. B. „B-47 (1.92): Kommandant – „Heute“ statt „Freigabe“, kei“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-48 | Muss | „Was ist neu?“ (Lastenheft 1.97, geändert 1.99 #67, alle angemeldeten … | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-49 | Muss | System-Bereich aufgeräumt (Lastenheft 1.108, #65, nur Admins; Funktion… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-50 | Muss | Mitmach-Anfragen bearbeiten (Lastenheft 1.109, #62; Freigabe Eigentüme… | 11× direkt, z. B. „B-50/B-47: Kachel „offene Mitmach-Anfragen“ vorn mit ro“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-51 | Muss | Handy-Editor in drei Schritten (Lastenheft 1.111, #71; Freigabe Eigent… | – (nur WordPress: Handy-Editor, tests/handyeditor.py) | Playwright tests/handyeditor.py (Handy 390 px mit Touch und Rechner): Schritte, Ausschnitt, Pinch, Sortieren, automatisch sichern, Arbeitsstand |
 | B-52 | Muss | Merkmal „Jugendwart“ (Lastenheft 1.112, #72): Keine eigene Rolle, sond… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-53 | Muss | Cockpit „Jugend“ (Lastenheft 1.118, #72, Mockup freigegeben 14.12.2026… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-54 | Muss | Liste importieren (Lastenheft 1.124, #175, Konzept und Mockup freigege… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-56 | Muss | Anmelden mit Passkey ohne Passwort (Lastenheft 1.120, #102; Plugin „Se… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mi… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht … | 1× direkt, z. B. „C-03: Rauchwarnmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
-| C-04 | Muss | Der Bürgertipp wechselt automatisch mit der Jahreszeit, aus einem pfle… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
+| C-04 | Muss | Der Bürgertipp auf der Startseite wechselt automatisch nach Datum aus … | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-05 | Soll | Brandschutzerziehung für Kitas und Schulen, Anfrage über das Formular … | – (Soll) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-06 | Kann | Amtliche Warnungen für Ergolding, vom Server abgerufen, ohne Einbettun… | – (Kann) | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
-| C-07 | Muss | Probealarm Bayern (2. Donnerstag im März) und Bundesweiter Warntag (2.… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
+| C-07 | Muss | Die Termine (2. Donnerstag im März: Probealarm Bayern; 2. Donnerstag i… | Bereich „Bürgerinfos“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | D-01 | Muss | Neue Alarme werden alle 15 Minuten abgerufen und als Entwurf „Ausstehe… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-02 | Muss | Übernommen werden nur Datum, Uhrzeit (auf die Viertelstunde gerundet),… | 1× direkt, z. B. „Einsatz von Hand: Straße oder Hausnummer im Einsatzort “ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-03 | Muss | Zuordnung DIVERA-Stichwort → öffentliche Einsatzart mit Symbol, im Bac… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
@@ -106,13 +107,13 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | E-13 | Soll | E-Mail zum neuen Thema nach dem Erinnerungsplan (E-33, Standard: am Mo… | – (Mail) | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-14 | Muss | Barrierefrei nach N-02: Tastatur und Vorlesesoftware, ab 360 px ohne s… | Bereich „Lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-15 | Muss | Messbare Ziele: vom Anmelden bis zum ersten Lerninhalt höchstens 2 Tip… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-16 | Muss | Startseite „Lernen“: persönliche Begrüßung („Servus, Anna!“) und ein S… | 3× direkt, z. B. „E-16: persönliche Begrüßung, Dauer des Themas genannt“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-16 | Muss | Startseite „Lernen“ ohne Scrollen (Rechner 1280 × 800, Handy 390 × 844… | 3× direkt, z. B. „E-16: persönliche Begrüßung, Dauer des Themas genannt“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-17 | Muss | Lernen in Schritten: je Abschnitt eine Seite, dann „Das Wichtigste“ mi… | 7× direkt, z. B. „E-16/E-17: „Los geht’s“ auf der Karte führt direkt zur “ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-18 | Muss | Test: eine Frage pro Bildschirm mit großen Antwortflächen. Nach „Antwo… | 3× direkt, z. B. „E-18: eine Frage pro Bildschirm“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-19 | Muss | Ergebnis: „Geschafft!“ mit kurzer Erfolgs-Animation (entfällt bei der … | 4× direkt, z. B. „E-06/E-19: 3 von 5 – nicht bestanden, ermutigend formul“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-20 | Muss | Persönlicher Fortschritt: „x von y Themen geschafft“ mit Balken und di… | 3× direkt, z. B. „E-20: Serie „2 Monate in Folge“ nur für die Person selb“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-21 | Soll | Gemeinsames Ziel: „x von y aus dem aktiven Feuerwehrdienst haben das T… | 1× direkt, z. B. „E-21: gemeinsames Ziel als anonyme Zahl“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
-| E-22 | Muss | Nachholen: offene frühere Themen stehen oben als Karten „Zum Nachholen… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-20 | Muss | Persönlicher Fortschritt kompakt: „x / y Themen“ mit Balken und „n Mon… | 3× direkt, z. B. „E-20: Serie „2 Monate in Folge“ nur für die Person selb“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-21 | Soll | Gemeinsames Ziel: „x von y aus dem aktiven Feuerwehrdienst haben es ge… | 1× direkt, z. B. „E-21: gemeinsames Ziel als anonyme Zahl“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
+| E-22 | Muss | Nachholen: offene frühere Themen als Zeilen „Zum Nachholen“ mit Symbol… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-23 | Muss | Jedes Thema hat ein Symbol mit Farbe (Auswahl: Verkehr, Erste Hilfe, G… | 2× direkt, z. B. „E-16/E-23: Thema des Monats als große Karte mit Symbol,“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-24 | Soll | Erinnern ohne zu nerven: Erinnerungen nur nach dem Plan der Kommandant… | Bereich „Gern und leicht lernen“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-25 | Soll | Leichter Zugang: Der Link in der Mail führt nach dem Anmelden direkt z… | 2× direkt, z. B. „E-25 (1.106): „Auf diesem Gerät angemeldet bleiben“ vor“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
@@ -140,6 +141,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | F-14 | Kann | Suche: Volltextsuche. | – (Kann) | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-15 | Muss | Fotos in Beitrag und Einsatzbericht (Foto-Bühne): Beiträge und Einsatz… | 10× direkt, z. B. „F-15 (1.59): Foto-Bühne mit Balken je Foto, Logo, Datum“ | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | F-16 | Muss | Mitmach-Seiten: (Lastenheft 1.122, #245, #263; Freigabe Eigentümer 16.… | – | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
+| F-17 | Soll | Rundgang: (#261, Freigabe Eigentümer 17.12.2026). Ganz unten auf jeder… | – | Playwright gegen die Testseite (übertragene Demo-Prüfungen) |
 | G-01 | Muss | Ort und Navigation. Der Verleih ist ein Modul im Bereich „Verein“ (U-1… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-02 | Muss | Rollen. Alle Rollen (auch Mitglied) sehen Bestand und Belegung und tra… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-03 | Muss | Bestand. Je Gerät: Name, Foto (B-11), Inventarnummer (z. B. `V-014`, a… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
@@ -149,12 +151,12 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | G-07 | Muss | Gerät und Belegung. Die Gerätekarte zeigt Foto, Nummer, Art, Kategorie… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-08 | Muss | Verlauf und Rückgängig. Jede Änderung an Bestand und Ausleihen wird mi… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-09 | Muss | Einstellungen (System › Verleih, nur Admin). Hauptschalter, Puffertage… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
-| G-10 | Muss | Heute-Karten (U-05). „Heute abholen“, „Heute zurück“ und „Überfällig“ … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-10 | Muss | Home-Karten (U-05). „Heute abholen“, „Heute zurück“ und „Überfällig“ (… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-11 | Soll | Erinnerungen und Mails (Paket 2). Mails im Design der Website (B-27): … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-12 | Muss | Datensparsamkeit. Vom Ausleiher nur Name, Telefon (oder E-Mail) und Zw… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-13 | Kann | QR-Etiketten, Prüffristen, Sets, Auswertung (Paket 3). QR-Etikett zum … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-14 | Muss | Bedienung. Am Handy zuerst gedacht (390 px), kein Popup (N-15), klare … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
-| I-01 | Muss | Vorschau mit den neuesten 9 Beiträgen, die der Server abruft und zwisc… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
+| I-01 | Muss | Die Startseite zeigt die neuesten 6 Instagram-Beiträge als Kacheln (PC… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-02 | Muss | Freigegebene Einsätze und Beiträge mit Häkchen werden als Bild- oder K… | „Instagram-Kachel erscheint“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-03 | Muss | Die Bildunterschrift kommt aus einer Vorlage mit Text, „Link in Bio“ u… | – | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-04 | Muss | Der Zugangsschlüssel (Token) erneuert sich automatisch. Bei Problemen … | „Wartbarkeit: Instagram mit einem Klick neu verbinden“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
@@ -211,11 +213,12 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | N-11 | Muss | Tests | Diese Liste | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-12 | Muss | SEO Die Sitemap `/wp-sitemap.xml` ist technisch immer vorhanden (auch … | – | Sitemap und strukturierte Daten prüfen |
 | N-13 | Muss | Alle ansprechen | 2× direkt, z. B. „Ansprache: N-13 – keine rein männlichen Formen, Ausnahm“ | Lighthouse, axe, Security-Header-Scan, Playwright |
-| N-14 | Muss | Balken-Grafik | 14× direkt, z. B. „[vname] N-17/N-14: #r – Fransenbalken unverändert“ | Lighthouse, axe, Security-Header-Scan, Playwright |
+| N-14 | Muss | Balken-Grafik Regeln für Knöpfe (Lastenheft 1.124, #223): Der große Ba… | 14× direkt, z. B. „[vname] N-17/N-14: #r – Fransenbalken unverändert“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-15 | Muss | Anmeldeseite | 10× direkt, z. B. „[vname] N-15: Anmeldeseite mit Foto, Balken „Mitglieder“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-16 | Muss | Einheitliche Bedienung | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-17 | Muss | Ecken und Listen (Stil 6 „Dezent + Magazin“) | 7× direkt, z. B. „[vname] N-17: #r – alle Ecken höchstens 4 px (außer Kre“ | Lighthouse, axe, Security-Header-Scan, Playwright |
 | N-18 | Muss | Updates ohne Zwischenzustand | – | Trockenlauf dev/deploy-probe.sh (WP-Repo, lokaler SFTP-Server) und Abrufe während jedes Hochladens in der CI |
+| N-19 | Muss | Übergabefähigkeit | – | Lighthouse, axe, Security-Header-Scan, Playwright |
 | R-01 | Muss | Plan im Mitgliederbereich mit Thema, Datum, zuständiger Person und Sta… | „Thema einplanen“ | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-02 | Soll | Feste Formate und Jahresanlässe (Hauptversammlung, Dorffest, Steckerlf… | – (Soll) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
 | R-03 | Muss | Beiträge zeitgesteuert veröffentlichen (B-29), auch auf Instagram. | „Einsatz von Hand: 2-Stunden-Regel …“ (gleiche Zeitsteuerung) | PHPUnit: Zeitsteuerung und Erinnerungen per Cron; Playwright |
@@ -225,18 +228,18 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | S-03 | Soll | Dank an alle, die uns unterstützen, Sponsoren mit Logo, nur mit deren … | – (Soll) | Playwright |
 | S-04 | Muss | Beitritt nur mit der unterschriebenen Beitrittserklärung (PDF), kein O… | 1× direkt, z. B. „S-04: Beitritt laut Satzung – Bestätigung, Beitrag, Kin“ | Playwright |
 | U-01 | Muss | Leiste je Rolle. Feste untere Leiste mit höchstens 5 festen Bereichen … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
-| U-02 | Muss | Reihenfolge und Rollen-Kombinationen. Eine feste Reihenfolge: Heute · … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-02 | Muss | Reihenfolge und Rollen-Kombinationen. Eine feste Reihenfolge: Home · I… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-03 | Muss | Reiter. Unterbereiche als gleich breite Reiter über die ganze Breite, … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-04 | Muss | Adressen. Jeder Reiter hat eine eigene Adresse (z. B. `#mitglieder/run… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
-| U-05 | Muss | Heute für alle. „Heute“ gibt es für jede Rolle: eigene offene Punkte (… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-05 | Muss | Home für alle. Home auf einer Seite (Lastenheft 1.124, #158; Design fr… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-06 | Muss | Kopf und Kürzel-Menü. Rechts im Kopf das Kürzel (Initialen im Kreis), … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
-| U-07 | Muss | Hilfe auffindbar. Zusätzlich zum Kürzel-Menü am Ende von „Heute“ und „… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-07 | Muss | Hilfe auffindbar. Zusätzlich zum Kürzel-Menü am Ende von „Home“ und „L… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-08 | Muss | Zähler. Zahlen nur für „wartet auf mich“ (Freigabe, Anfrage, Pflicht);… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-09 | Muss | Barrierefreiheit. Tippziele mindestens 44 px. Aktiver Punkt nicht nur … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-10 | Muss | Große Schrift und Zoom. Bei großer Schrift und Zoom dürfen Beschriftun… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-11 | Muss | Website, angemeldet. Auf öffentlichen Seiten dieselbe Leiste und derse… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-12 | Muss | PC. Dieselbe Struktur wie am Handy: gleiche Punkte, Reihenfolge und Re… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
-| U-13 | Muss | Zeitlich begrenzte Arbeit. Erscheint als Karte ganz oben auf „Heute“ u… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-13 | Muss | Zeitlich begrenzte Arbeit. Erscheint als Karte ganz oben auf „Home“ un… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-14 | Muss | Regel für Erweiterungen. 1. Weitere Sorte von Bestehendem → Reiter im … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-15 | Kann | Öffentliche Ansicht. Eintrag im Kürzel-Menü, der den Seiteninhalt so z… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-16 | Muss | Liste und Arbeitsbereich (einheitliches Muster, Lastenheft 1.119, #154… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
@@ -286,7 +289,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 279 Anforderungen. 167 prüft die Demo, 112 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 282 Anforderungen. 167 prüft die Demo, 115 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
