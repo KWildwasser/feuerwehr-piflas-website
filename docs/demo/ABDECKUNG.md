@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 18.12.2026 · Lastenheft 1.124 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 18.12.2026 · Lastenheft 1.125 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -178,6 +178,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | K-08 | Muss | Notbetrieb ohne eigenes Plugin: Ist das Plugin aus, liefern Startseite… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | K-09 | Muss | Unabhängig von der VM: Die CI läuft auf dem eigenen Rechner (spart Git… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | K-10 | Soll | Technik und Betrieb auf einen Blick (#111, #226): Eine druckbare A4-Se… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
+| K-11 | Soll | Nutzung je Funktion anonym messen (#227): Das System zählt je Modul un… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | L-01 | Muss | Art. 4, 5 BayFwG: Verein betreibt, Kommandant gibt frei, schriftlich m… | „Recht/Impressum enthält …“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-02 | Muss | Verschwiegenheit (Art. 20 GO, Merkblatt StMI): Keine vertraulichen Ein… | „E-Mail: nur Hinweis, keine Inhalte …“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-03 | Muss | DSGVO / BayDSG: Keine erkennbaren Personen, Kennzeichen oder Objekte; … | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
@@ -289,7 +290,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 282 Anforderungen. 167 prüft die Demo, 115 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 283 Anforderungen. 167 prüft die Demo, 116 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
