@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 19.12.2026 · Lastenheft 1.126 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 19.12.2026 · Lastenheft 1.127 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -157,6 +157,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | G-12 | Muss | Datensparsamkeit. Vom Ausleiher nur Name, Telefon (oder E-Mail) und Zw… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-13 | Kann | QR-Etiketten, Prüffristen, Sets, Auswertung (Paket 3). QR-Etikett zum … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-14 | Muss | Bedienung. Am Handy zuerst gedacht (390 px), kein Popup (N-15), klare … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-15 | Soll | Mails im Verleih (Paket 2, #219). Wer im Verleih einträgt, bekommt ein… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | I-01 | Muss | Die Startseite zeigt die neuesten 6 Instagram-Beiträge als Kacheln (PC… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-02 | Muss | Freigegebene Einsätze und Beiträge mit Häkchen werden als Bild- oder K… | „Instagram-Kachel erscheint“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-03 | Muss | Die Bildunterschrift kommt aus einer Vorlage mit Text, „Link in Bio“ u… | – | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
@@ -245,6 +246,11 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | U-14 | Muss | Regel für Erweiterungen. 1. Weitere Sorte von Bestehendem → Reiter im … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-15 | Kann | Öffentliche Ansicht. Eintrag im Kürzel-Menü, der den Seiteninhalt so z… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-16 | Muss | Liste und Arbeitsbereich (einheitliches Muster, Lastenheft 1.119, #154… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-17 | Muss | Skalen (#224). Schrift 13/16/18/22/28 px, Abstände 4/8/12/16/24/32 px … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-18 | Muss | Listen (#224). Oben die Suche und der Knopf „Filter“ (mit Zahl der akt… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-19 | Muss | Erklärtext (#224). Dauerhaft höchstens ein kurzer Satz, sonst ⓘ zum Au… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-20 | Muss | Leer-Zustände (#224). Leere Neben-Abschnitte (Papierkorb, Gelöscht, Zu… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-21 | Muss | Status-Etiketten (#224). Etiketten nur bei Abweichung (Entwurf, Wartet… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | V-01 | Muss | Eigener, nicht öffentlicher Datentyp „Aktion“: Titel (Pflicht, ≤ 80), … | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-02 | Muss | Anlegen, Bearbeiten und „Als Vorlage für nächstes Jahr“ (kopiert Texte… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-03 | Muss | Bearbeiten ist ein eigener Schritt: Die Ansicht einer Aktion zeigt Abl… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
@@ -291,7 +297,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 284 Anforderungen. 167 prüft die Demo, 117 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 290 Anforderungen. 167 prüft die Demo, 123 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
