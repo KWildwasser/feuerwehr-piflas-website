@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 18.12.2026 · Lastenheft 1.125 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 19.12.2026 · Lastenheft 1.126 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -76,6 +76,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-53 | Muss | Cockpit „Jugend“ (Lastenheft 1.118, #72, Mockup freigegeben 14.12.2026… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-54 | Muss | Liste importieren (Lastenheft 1.124, #175, Konzept und Mockup freigege… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-56 | Muss | Anmelden mit Passkey ohne Passwort (Lastenheft 1.120, #102; Plugin „Se… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-57 | Muss | Redaktions-Assistent (KI) (Lastenheft 1.126, #289): Ein KI-Assistent d… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mi… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht … | 1× direkt, z. B. „C-03: Rauchwarnmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -150,7 +151,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | G-06 | Muss | Ausgeben und zurückmelden. Beim Ausgeben: Menge, Zustand, optional Fot… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-07 | Muss | Gerät und Belegung. Die Gerätekarte zeigt Foto, Nummer, Art, Kategorie… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-08 | Muss | Verlauf und Rückgängig. Jede Änderung an Bestand und Ausleihen wird mi… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
-| G-09 | Muss | Einstellungen (System › Verleih, nur Admin). Hauptschalter, Puffertage… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-09 | Muss | Einstellungen (System › Module, Karte „Verleih“, nur Admin). Hauptscha… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-10 | Muss | Home-Karten (U-05). „Heute abholen“, „Heute zurück“ und „Überfällig“ (… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-11 | Soll | Erinnerungen und Mails (Paket 2). Mails im Design der Website (B-27): … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-12 | Muss | Datensparsamkeit. Vom Ausleiher nur Name, Telefon (oder E-Mail) und Zw… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
@@ -290,7 +291,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 283 Anforderungen. 167 prüft die Demo, 116 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 284 Anforderungen. 167 prüft die Demo, 117 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
