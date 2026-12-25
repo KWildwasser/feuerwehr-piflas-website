@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 24.12.2026 · Lastenheft 1.132 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 25.12.2026 · Lastenheft 1.133 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -81,6 +81,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-58 | Soll | Merkmal „KI-Assistent“ (Lastenheft 1.128, #364): Zusatz zu jeder Rolle… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-59 | Soll | Beitrag mit KI vorbereiten (#364): Wer das Merkmal hat, sieht in „Inha… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-60 | Soll | Datenschutz und Sicherheit der KI-Entwürfe (#364): Fotos werden neu ko… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-61 | Muss | Fragen & Antworten (#468). Im Kürzel-Menü steht direkt unter „Mein Kon… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | C-01 | Muss | Notruf richtig absetzen (W-Fragen), Verhalten bis zum Eintreffen der F… | Bereich „Inhalte (`test_security.py`)“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-02 | Muss | Gewarnt sein: Warn-Apps wie NINA, Bedeutung der drei Sirenensignale mi… | 1× direkt, z. B. „C-02: Warn-App, Sirenensignale, Pegel-Link“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
 | C-03 | Muss | Rauchwarnmelderpflicht und Brandschutz im Haushalt (in Bayern Pflicht … | 1× direkt, z. B. „C-03: Rauchwarnmelderpflicht“ | Playwright: Inhalte; jährliche Prüfung durch den Kommandanten |
@@ -161,7 +162,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | G-10 | Muss | Home-Karten (U-05). „Heute abholen“, „Heute zurück“ und „Überfällig“ (… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-11 | Soll | Erinnerungen und Mails (Paket 2). Mails im Design der Website (B-27): … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-12 | Muss | Datensparsamkeit. Vom Ausleiher nur Name, Telefon (oder E-Mail) und Zw… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
-| G-13 | Kann | QR-Etiketten, Prüffristen, Sets, Auswertung (Paket 3). QR-Etikett zum … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
+| G-13 | Soll | Prüffristen (#220). Je Gerät optional „Nächste Prüfung am“ (z. B. DGUV… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-14 | Muss | Bedienung. Am Handy zuerst gedacht (390 px), kein Popup (N-15), klare … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-15 | Soll | Mails im Verleih (Paket 2, #219). Wer im Verleih einträgt, bekommt ein… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | I-01 | Muss | Die Startseite zeigt die neuesten 6 Instagram-Beiträge als Kacheln (PC… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
@@ -186,7 +187,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | K-08 | Muss | Notbetrieb ohne eigenes Plugin: Ist das Plugin aus, liefern Startseite… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | K-09 | Muss | Unabhängig von der VM: Die CI läuft auf dem eigenen Rechner (spart Git… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | K-10 | Soll | Technik und Betrieb auf einen Blick (#111, #226): Eine druckbare A4-Se… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
-| K-11 | Soll | Nutzung je Funktion anonym messen (#227): Das System zählt je Modul un… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
+| K-11 | Soll | Nutzung je Funktion anonym messen (#227, #449): Das System zählt je Mo… | – | Playwright und PHP-Tests: Modulschalter, Notbetrieb (tests/modulschalter.py, tests/notbetrieb.py); Abnahme: Übergabe-Übung |
 | L-01 | Muss | Art. 4, 5 BayFwG: Verein betreibt, Kommandant gibt frei, schriftlich m… | „Recht/Impressum enthält …“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-02 | Muss | Verschwiegenheit (Art. 20 GO, Merkblatt StMI): Keine vertraulichen Ein… | „E-Mail: nur Hinweis, keine Inhalte …“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
 | L-03 | Muss | DSGVO / BayDSG: Keine erkennbaren Personen, Kennzeichen oder Objekte; … | Bereich „Recht“ | Prüfung durch Fachperson bzw. Markt; technische Teile per Test |
@@ -242,7 +243,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | U-04 | Muss | Adressen. Jeder Reiter hat eine eigene Adresse (z. B. `#mitglieder/run… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-05 | Muss | Home für alle. Home auf einer Seite (Lastenheft 1.124, #158; Design fr… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-06 | Muss | Kopf und Kürzel-Menü. Rechts im Kopf das Kürzel (Initialen im Kreis), … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
-| U-07 | Muss | Hilfe auffindbar. Zusätzlich zum Kürzel-Menü am Ende von „Home“ und „L… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
+| U-07 | Muss | Hilfe auffindbar. Zusätzlich zum Kürzel-Menü am Ende von „Home“, „Lern… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-08 | Muss | Zähler. Zahlen nur für „wartet auf mich“ (Freigabe, Anfrage, Pflicht);… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-09 | Muss | Barrierefreiheit. Tippziele mindestens 44 px. Aktiver Punkt nicht nur … | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
 | U-10 | Muss | Große Schrift und Zoom. Bei großer Schrift und Zoom dürfen Beschriftun… | – | Playwright gegen die Testseite je Rolle und Bildbreite (320, 375, 1280 px); Abnahme mit Laien |
@@ -277,7 +278,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | V-24 | Muss | Nur Planer (V-02): Online-Bestellung „pausieren / wieder starten“ (Tel… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-25 | Muss | Telefondienst und Ausgabe: eingeteilte Helfer (V-11), Planer, Kommanda… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-26 | Muss | Fischliste als PDF jederzeit für alle mit Zugriff (V-25) als Rückfalle… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
-| V-30 | Muss | Nach „Ende“ archiviert ein Cron die Aktion automatisch und löscht endg… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
+| V-30 | Muss | Nach „Ende“ kommt die Aktion ins Archiv. 7 Tage lang lässt sich das En… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-31 | Muss | Archivansicht: Kennzahlen, Hinweis „🔒 Personenbezogene Daten gelöscht … | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-32 | Muss | Datenschutzhinweis zur Vorbestellung (Zweck, Speicherdauer bis Aktions… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
 | V-40 | Muss | Honeypot-Feld (still verwerfen), Mindest-Ausfüllzeit 3 s, Rate-Limit ≤… | – | Playwright gegen die Testseite (tests/aktionen.py für Paket 1, V-01 bis V-08, V-60, V-61); übrige IDs folgen mit #199 bis #201 |
@@ -300,10 +301,10 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-06 | Muss | Häkchen „Auch auf Instagram“, getrennt von der Veröffentlichung auf de… | 1× direkt, z. B. „W-06: eigenes Häkchen „Auch auf Instagram“ je Einreichu“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-07 | Muss | Einsätze lassen sich verwerfen, Beiträge und Änderungen „Zurück zur Üb… | 5× direkt, z. B. „W-07 (1.74): Hinweisfeld anfangs nicht sichtbar – nur „“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-08 | Muss | Änderungen der Redaktion an Beiträgen erscheinen in der Freigabe als V… | 1× direkt, z. B. „W-08 (1.55): keine Seiten-Änderungen in der Freigabe – “ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
-| W-09 | Muss | E-Mail an die Kommandanten: Bei jeder neuen Einreichung (Einsatz-Entwu… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
+| W-09 | Muss | E-Mail an die Kommandanten: Solange etwas auf Freigabe wartet (Einsätz… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 296 Anforderungen. 168 prüft die Demo, 128 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 297 Anforderungen. 168 prüft die Demo, 129 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
