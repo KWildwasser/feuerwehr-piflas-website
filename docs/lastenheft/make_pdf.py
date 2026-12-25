@@ -15,7 +15,7 @@ def find(*c): return next(Path(x) for x in c if Path(x).exists())
 SRC = max(L.glob('lastenheft-v*.md'), key=lambda f: tuple(int(x) for x in re.findall(r'\d+', f.stem)))
 VER = '.'.join(re.findall(r'\d+', SRC.stem))
 src = SRC.read_text()
-REF = re.search(r'Referenz: (Demo \S+) und (Handbuch [\d.]+)', src); NTEST = re.search(r'Testsuite \((\d+) Prüfungen\)', src).group(1)
+REF = re.search(r'Referenz: (Demo v\d+)', src); NTEST = re.search(r'Testsuite \((\d+) Prüfungen\)', src).group(1)
 STAND = re.search(r'^(\d\d\.\d\d\.\d{4})', src.split('\n')[2]).group(1)
 T = Path(tempfile.mkdtemp())
 ROOT = L.parent
@@ -153,7 +153,7 @@ figcaption{{font-size:8.5pt;color:#6b6e73;margin-top:2mm}}
 doc = f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lastenheft Webpräsenz Feuerwehr Piflas v{VER}</title><style>{css}</style></head><body>
 <!--C--><section class="cover"><div class="bar"></div><img src="data:image/svg+xml;base64,{logo}" alt="Feuerwehr Piflas">
 <h1>Lastenheft &amp;<br>Umsetzungsplan</h1><p class="sub">Webpräsenz der Freiwilligen Feuerwehr Piflas<br>www.feuerwehr-piflas.de</p>
-<table class="meta"><tr><td>Version</td><td><b>{VER}</b> (WordPress)</td></tr><tr><td>Stand</td><td>{STAND}</td></tr><tr><td>Erstellt von</td><td>Korbinian</td></tr><tr><td>Referenz</td><td>{REF.group(1)} ({NTEST} Prüfungen), {REF.group(2).replace('Handbuch', 'Handbuch Mitgliederbereich')}</td></tr><tr><td>Status</td><td>Entwurf zur Abstimmung im Verein</td></tr></table>
+<table class="meta"><tr><td>Version</td><td><b>{VER}</b> (WordPress)</td></tr><tr><td>Stand</td><td>{STAND}</td></tr><tr><td>Erstellt von</td><td>Korbinian</td></tr><tr><td>Referenz</td><td>{REF.group(1)} ({NTEST} Prüfungen)</td></tr><tr><td>Status</td><td>Entwurf zur Abstimmung im Verein</td></tr></table>
 <div class="foot">Feuerwehr Piflas e.V. · Gartenstraße 2 · 84030 Ergolding / Piflas · VR 1115 AG Landshut</div></section><!--/C-->
 @@TOC@@<main>{html}</main></body></html>'''
 head, rest = doc.split('<!--C-->'); cover, body = rest.split('<!--/C-->')

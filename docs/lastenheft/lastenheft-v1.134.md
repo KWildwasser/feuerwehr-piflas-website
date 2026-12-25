@@ -1,6 +1,6 @@
 # Lastenheft & Umsetzungsplan – Webpräsenz Feuerwehr Piflas
 
-25.12.2026 · Korbinian · Version 1.134 (WordPress) · Referenz: Demo v73 und Handbuch 1.92
+25.12.2026 · Korbinian · Version 1.134 (WordPress) · Referenz: Demo v73
 
 ## 0. Auf einen Blick
 
@@ -751,7 +751,7 @@ Jede Phase endet mit einer Abnahme durch den Verein. Claude Code arbeitet in ein
 
 ## 7. Vorlagen für Claude Code
 
-Ins Repository gehören diese Vorlage als `CLAUDE.md`, das Lastenheft als `docs/lastenheft.md`, die Demo mit beiden Testsuiten und `ABDECKUNG.md` nach `docs/referenz-demo/`, die Arbeitspakete (`start/ARBEITSPAKETE.md`) nach `docs/start/` und das Handbuch nach `docs/handbuch/`.
+Ins Repository gehören diese Vorlage als `CLAUDE.md`, das Lastenheft als `docs/lastenheft.md`, die Demo mit beiden Testsuiten und `ABDECKUNG.md` nach `docs/referenz-demo/`, die Arbeitspakete (`start/ARBEITSPAKETE.md`) nach `docs/start/` und das Handbuch nach `docs/handbuch-neu/`.
 
 ```markdown
 # Website Feuerwehr Piflas e.V. (WordPress)
@@ -764,7 +764,7 @@ Nur eigener Code:
 Anforderungen: docs/lastenheft.md (IDs F-, D-, W-, I-, B-, M-, C-, S-, R-, J-,
 E-, A-, N-, L-). Vorlage: docs/referenz-demo/ (Abnahme: test_app.py und
 test_security.py; welche ID wie geprüft wird: ABDECKUNG.md).
-Arbeitspakete: docs/start/ARBEITSPAKETE.md. Handbuch: docs/handbuch/ (A-06).
+Arbeitspakete: docs/start/ARBEITSPAKETE.md. Handbuch: docs/handbuch-neu/ (A-06).
 
 ## Regeln
 - Oberfläche, Commits und Handbuch auf Deutsch in Du-Form, alle gleichermaßen angesprochen

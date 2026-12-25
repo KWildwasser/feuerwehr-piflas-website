@@ -9,7 +9,7 @@ Die Demo zeigt, wie die Website aussehen und funktionieren soll. Sie ist eine ei
 | `app-src.html` | Quelltext (Aufbau siehe Kommentar am Anfang des Skripts) – **hier wird geändert** |
 | `build.py` | Baut `index.html`: bettet Logo, Schrift und Fotos aus `../assets` ein |
 | `index.html` | Fertige Demo, läuft offline im Browser |
-| `handbuch.pdf` | Handbuch, nach dem Login in der Demo verlinkt |
+| `handbuch.pdf` | Hinweisblatt „Das Handbuch gibt es im Mitgliederbereich“, in der Demo nach dem Login verlinkt |
 | `test_app.py` | Testsuite (Playwright), Ergebnis in `test_results.json`, Bilder in `shots/` |
 | `test_security.py` | Sicherheits- und Ausfalltests (Rechte je Aktion, Schadcode, Anmelde-Sperre, Störungen), Ergebnis in `security_results.json` |
 | `ABDECKUNG.md` | Jede Lastenheft-ID mit ihrer Prüfung in der Demo und in der echten Website – erzeugt mit `python ../tools/abdeckung.py` (aus `docs/`) |

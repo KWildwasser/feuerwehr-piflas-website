@@ -15,8 +15,6 @@ Dieses Paket enthält alles, was bisher entstanden ist: Dokumente, Code, Skripte
 | `lastenheft/Lastenheft-Feuerwehr-Piflas-v1.30.pdf` | Dieselbe Fassung zum Drucken, mit Diagramm |
 | `lastenheft/make_pdf.py` | Erzeugt das PDF aus der neuesten `lastenheft-vX.Y.md` |
 | `lastenheft/CLAUDE.md`, `start-prompt-phase1.txt` | Vorlagen für das Code-Repository und die erste Claude-Code-Sitzung |
-| `handbuch/Handbuch-Website-Feuerwehr-Piflas.pdf` | Handbuch Mitgliederbereich 1.20 (alle Rollen) |
-| `handbuch/inhalt.html`, `shots.py`, `make.py`, `img/` | Quellen: Text, Bildschirmfotos aus der Demo, PDF-Erzeugung |
 | `demo/README.md` | Aufbau der Demo und Zuordnung der Prüfungen zu den Lastenheft-IDs |
 | `demo/app-src.html` | Quelltext der Demo – **hier wird geändert** |
 | `demo/build.py` → `demo/index.html` | Baut die fertige Demo (eine Datei, läuft offline) |
@@ -30,7 +28,7 @@ Dieses Paket enthält alles, was bisher entstanden ist: Dokumente, Code, Skripte
 | `index.html`, `assets/screens/`, `assets/qr-projektseite.svg` | Projektseite auf GitHub Pages (mit QR-Code für den Pitch) |
 | `../tools/sketches.py`, `demo/sketches/` | Eigene Skizzen für die Beispiel-Lernthemen (SVG); erzeugt `demo/sketches.js` für die Demo |
 | `../tools/make_qr.js` | Erzeugt den QR-Code offline: `node tools/make_qr.js <URL> <ziel.svg>` |
-| `demo/handbuch.pdf` | Handbuch, wie es in der Demo nach dem Login verlinkt ist |
+| `demo/handbuch.pdf` | Hinweisblatt: Das Handbuch gibt es im Mitgliederbereich |
 | `design/corporate-design.md` | Logo, Farben, Schrift, Gestaltungsprinzipien |
 | `design/mockups/` | Frühe Entwürfe (Bürgerinfo, Einsätze, Freigabe) – überholt durch die Demo |
 | `assets/logo.svg`, `logo-weiss.svg`, `logo-png/` | Logo aus dem Briefpapier (Vektor und PNG) |
@@ -69,15 +67,11 @@ python build.py          # erzeugt index.html (ca. 2,3 MB)
 python test_app.py       # 2–4 Minuten, Ergebnis: "747 von 747 Prüfungen bestanden", Exit-Code 1 bei Fehlern
 python test_security.py  # 1–2 Minuten, "68 von 68 Sicherheits- und Ausfallprüfungen bestanden"
 
-cd ../handbuch
-python shots.py          # neue Bildschirmfotos aus der Demo
-python make.py           # Handbuch-PDF; danach nach demo/handbuch.pdf kopieren
-
 cd ../lastenheft
 python make_pdf.py       # PDF aus der neuesten lastenheft-vX.Y.md
 ```
 
-Reihenfolge bei jeder Änderung: **Lastenheft (ID) → Demo → Prüfung in test_app.py bzw. test_security.py → `python ../tools/abdeckung.py` (aus `docs/`) → Handbuch-Abschnitt → PDFs → Backup.**
+Reihenfolge bei jeder Änderung: **Lastenheft (ID) → Demo → Prüfung in test_app.py bzw. test_security.py → `python ../tools/abdeckung.py` (aus `docs/`) → Handbuch-Abschnitt (liegt im privaten WordPress-Projekt) → PDFs → Backup.**
 
 Feste Uhr: Beide Testsuiten starten die Uhr im Browser am 23.11.2026, 12 Uhr (`TESTZEIT` in test_app.py), damit sie an jedem Tag gleich laufen. Die Beispieltermine der Demo liegen relativ zum heutigen Tag.
 
