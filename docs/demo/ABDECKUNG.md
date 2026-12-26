@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 25.12.2026 · Lastenheft 1.134 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 26.12.2026 · Lastenheft 1.135 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -34,7 +34,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-10 | Muss | Nach dem Speichern oder Veröffentlichen bleibt man angemeldet in der b… | 4× direkt, z. B. „B-10: nach dem Veröffentlichen bleibt man in „Inhalte“,“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-11 | Muss | Fotos (alle Rollen): mehrere aus Kamera oder Galerie, vor dem Absenden… | Bereich „Beiträge und Fotos“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-12 |  | Entfällt (Lastenheft 1.55): keine eigene Seite „Fotos“ mehr. Fotos wer… | 2× direkt, z. B. „B-12 (1.55): kein Link mehr auf eine Seite „Fotos““ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-13 | Muss | Handbuch: Das PDF „Handbuch Mitgliederbereich“ ist nach dem Anmelden i… | Bereich „System“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-13 | Muss | Handbuch: Das PDF „Handbuch Mitgliederbereich“ ist nur für angemeldete… | Bereich „System“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-14 | Muss | Bearbeiten im Editor (B-19): Beiträge (Titel, Kategorie, Text, Fotos, … | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-15 | Muss | Ausblenden: Mit denselben Rechten wie bei B-14, aber ohne Freigabe, lä… | Bereich „Bearbeiten, Ausblenden, Löschen“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-16 | Muss | Löschen: Kommandanten und Admins, für alle Inhalte (Beiträge, Einsatzb… | 7× direkt, z. B. „B-35/B-16: Löschen fragt an der Stelle nach“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -74,7 +74,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-50 | Muss | Mitmach-Anfragen bearbeiten (Lastenheft 1.109, #62; Freigabe Eigentüme… | 11× direkt, z. B. „B-50/B-47: Kachel „offene Mitmach-Anfragen“ vorn mit ro“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-51 | Muss | Handy-Editor in drei Schritten (Lastenheft 1.111, #71; Freigabe Eigent… | – (nur WordPress: Handy-Editor, tests/handyeditor.py) | Playwright tests/handyeditor.py (Handy 390 px mit Touch und Rechner): Schritte, Ausschnitt, Pinch, Sortieren, automatisch sichern, Arbeitsstand |
 | B-52 | Muss | Merkmal „Jugendwart“ (Lastenheft 1.112, #72): Keine eigene Rolle, sond… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-53 | Muss | Cockpit „Jugend“ (Lastenheft 1.118, #72, Mockup freigegeben 14.12.2026… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-53 | Muss | Jugend ohne eigenen Bereich (#508, Mockup freigegeben 25.12.2026; erse… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-54 | Muss | Liste importieren (Lastenheft 1.124, #175, Konzept und Mockup freigege… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-56 | Muss | Anmelden mit Passkey ohne Passwort (Lastenheft 1.120, #102; Plugin „Se… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-57 | Muss | Redaktions-Assistent (KI) (Lastenheft 1.126, #289): Ein KI-Assistent d… | – | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -98,7 +98,8 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | D-07 |  | Entfällt (Lastenheft 1.62): keine Einsatzzahlen und keine Jahresstatis… | 1× direkt, z. B. „D-07 entfällt: keine Einsatzzahlen auf der Einsatzseite“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-08 | Muss | Fällt DIVERA aus, läuft die Website normal weiter. Der Fehler erschein… | 3× direkt, z. B. „D-08/A-11: beide Schnittstellen gestört – alle öffentli“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | D-09 | Muss | Einsatz von Hand: Nur Kommandanten legen Einsätze ohne DIVERA an (z. B… | Bereich „Einsatz von Hand“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
-| D-10 | Muss | Termine und Einsätze aus DIVERA sind zwei eigenständige Module (K-04).… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
+| D-10 | Muss | Termine und Einsätze aus DIVERA sind zwei eigenständige Module (K-04);… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
+| D-11 | Muss | Mitglieder-Abgleich mit DIVERA (Admins und Kommandanten, eigenes Modul… | Bereich „Freigabe und DIVERA“ | PHPUnit: Vertragstests mit anonymisierten Beispielantworten, Anonymisierer, Cron-Lauf |
 | E-01 | Muss | Rolle „Mitglied“: nur lesen und lernen. Die untere Leiste zeigt nur „L… | 2× direkt, z. B. „E-01: Mitglied hat keinen Zugriff auf #r (keine Schreib“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-02 | Muss | Ein Thema besteht aus Titel, Monat, Symbol, Einleitung, Abschnitten (Ü… | 1× direkt, z. B. „E-02: „Das Wichtigste“ als eigene Seite“ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
 | E-03 | Muss | Ein Thema je Monat. Am Monatsersten wird das geplante Thema automatisc… | 7× direkt, z. B. „E-03: Thema des Monats steht oben, Status „offen““ | PHPUnit: Rechteprüfung „Lernstand sehen“, Löschfrist per Cron; Playwright: Ablauf |
@@ -304,7 +305,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | W-09 | Muss | E-Mail an die Kommandanten: Solange etwas auf Freigabe wartet (Einsätz… | Bereich „Freigabe und DIVERA“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 | W-10 | Muss | Kurz korrigieren und Vorschau in der Freigabe (Lastenheft 1.92, #31): … | 5× direkt, z. B. „W-10: „Vorschau“ klappt den Beitrag in der Karte auf“ | PHPUnit: Rechte und Pflicht-Häkchen auf dem Server; Playwright: Ablauf |
 
-**Summe:** 297 Anforderungen. 168 prüft die Demo, 129 lassen sich nur in der echten Website oder von Hand prüfen.
+**Summe:** 298 Anforderungen. 169 prüft die Demo, 129 lassen sich nur in der echten Website oder von Hand prüfen.
 
 ## Sicherheit und Ausfallsicherheit (`test_security.py`)
 
