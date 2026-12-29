@@ -1,6 +1,6 @@
 # Testabdeckung: Lastenheft-IDs → Prüfungen
 
-Stand 28.12.2026 · Lastenheft 1.138 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
+Stand 29.12.2026 · Lastenheft 1.139 · Demo v73 · `test_app.py` (1148 Prüfungen) und `test_security.py` (80 Prüfungen)
 
 So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testname oder Bereich der Testsuite). „Echte Website“ sagt, wie sie in WordPress zusätzlich geprüft wird. „–“ heißt: in der Demo nicht prüfbar (Server, Mail, Menschen, Verträge). Diese Liste ist die Abnahmeliste für Claude Code: Jede Zeile braucht vor dem Go-live einen grünen Test oder eine abgehakte Abnahme.
 
@@ -25,7 +25,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | B-01 | Muss | Konten nur per Einladung durch einen Admin oder Kommandanten (Vorname,… | 2× direkt, z. B. „Login: keine Rollenauswahl – die Rolle steht im Konto (“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-02 | Muss | Benutzerverwaltung (Bereich „Mitglieder“, Admins und Kommandanten), am… | 21× direkt, z. B. „B-02 (1.74): Enter in Schritt 1 führt zu Schritt 2 stat“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-03 | Muss | Die Rechte sind laut Rollentabelle fest im eigenen Plugin hinterlegt. … | 4× direkt, z. B. „B-03: ohne Anmeldung kein Zugriff auf #r (weiter zum Lo“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
-| B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins, Kommandanten und für alle K… | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
+| B-04 | Muss | 2-Faktor-Anmeldung ist Pflicht für Admins, Kommandanten, Vorstand und … | 2× direkt, z. B. „B-02/B-04 (1.56): Wechsel in den Vorstand – keine Pflic“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-05 | Muss | „Passwort vergessen“ per Mail (B-39): Der Link gilt 24 Stunden und läs… | 5× direkt, z. B. „B-44: nach 5 Fehlversuchen 15 Minuten Pause (wie B-05)“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-06 |  | Der Mitgliederbereich ist voll am Handy bedienbar. Die untere Leiste z… | 5× direkt, z. B. „B-06/B-23 (1.60): Menü am Handy – oben „Abmelden“, daru“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
 | B-07 | Muss | Verlauf: Jeder Beitrag, Einsatzbericht, jedes Fahrzeug und Gerät und d… | 4× direkt, z. B. „B-07: Liste zeigt „Zuletzt geändert … von …“ und Schild“ | PHPUnit je Rolle: Capabilities, Nonces, Escaping; Playwright: Ablauf |
@@ -166,7 +166,7 @@ So lesen: „Demo“ nennt, wo die Referenz-Demo die Anforderung prüft (Testnam
 | G-13 | Soll | Prüffristen (#220). Je Gerät optional „Nächste Prüfung am“ (z. B. DGUV… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-14 | Muss | Bedienung. Am Handy zuerst gedacht (390 px), kein Popup (N-15), klare … | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
 | G-15 | Soll | Mails im Verleih (Paket 2, #219). Wer im Verleih einträgt, bekommt ein… | – | PHPUnit: Rechte, Nonces, Verfügbarkeitsprüfung, Löschfrist per Cron; Playwright: Ablauf je Rolle und Bildbreite (Paket 1 bis 3) |
-| I-01 | Muss | Die Startseite zeigt die neuesten 6 Instagram-Beiträge als Kacheln (PC… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
+| I-01 | Muss | Die Startseite zeigt die neuesten 6 Instagram-Beiträge als eigene Kach… | 1× direkt, z. B. „I-01/A-11: Instagram gestört – statt Vorschau nur ein L“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-02 | Muss | Freigegebene Einsätze und Beiträge mit Häkchen werden als Bild- oder K… | „Instagram-Kachel erscheint“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-03 | Muss | Die Bildunterschrift kommt aus einer Vorlage mit Text, „Link in Bio“ u… | – | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
 | I-04 | Muss | Der Zugangsschlüssel (Token) erneuert sich automatisch. Bei Problemen … | „Wartbarkeit: Instagram mit einem Klick neu verbinden“ | PHPUnit: Vertragstests mit Beispielantworten; Testpost mit Meta-Testkonto |
