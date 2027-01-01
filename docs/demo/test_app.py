@@ -423,7 +423,7 @@ async def main():
                 cols: document.querySelectorAll('#nw-chart .nw-col').length, ges: document.querySelector('#nw-ges').textContent, text: document.querySelector('#nw').innerText,
                 vorKonten: document.querySelector('#konten').compareDocumentPosition(document.querySelector('#nw')) & 4, nachKpi: document.querySelector('#m-kpi').compareDocumentPosition(document.querySelector('#nw')) & 4}; })()""")
             rec(nw['jetzt'][0] == nw0[0] + 1 and nw['jetzt'][1] == nw0[1] + 1, 'B-36/F-06: jede Anfrage zählt anonym mit – Startseite und Seite „Mitmachen“ getrennt', f"{nw0} → {nw['jetzt']}")
-            rec(nw['ist'] == nw['soll'] and nw['cols'] == 12 and str(datetime.now().year) in nw['ges'] and nw['vorKonten'] and nw['nachKpi'], 'B-36 (1.71): „Nachwuchs“ unter den Konten – Kacheln je Interesse, 12 Monate im Diagramm', str(nw['ist']) + ' / ' + str(nw['soll']))
+            rec(nw['ist'] == nw['soll'] and nw['cols'] == 12 and str(TESTZEIT.year) in nw['ges'] and nw['vorKonten'] and nw['nachKpi'], 'B-36 (1.71): „Nachwuchs“ unter den Konten – Kacheln je Interesse, 12 Monate im Diagramm', str(nw['ist']) + ' / ' + str(nw['soll']))
             rec(not any(n in nw['text'] for n in ['Lisa', 'Tom', '0171']) and 'Vorjahr' in nw['text'] and 'Woher:' in nw['text'] and 'Brandschutzerziehung' in nw['text'], 'B-36: nur Zahlen, keine Namen oder Kontaktdaten; Vorjahr, Woher und Brandschutzerziehung')
             await pg.click('#nw [data-act=nwz][data-v=alle]'); await pg.wait_for_timeout(100)
             na = await pg.evaluate("[document.querySelectorAll('#nw-chart .nw-col').length, new Set(Object.keys(window.__demo.state().nw).map(k => k.slice(0, 4))).size, document.querySelector('#nw').innerText]")
@@ -469,8 +469,8 @@ async def main():
             await pg.click('#tm-neu'); await pg.wait_for_timeout(120)
             await pg.click('#f-termin [type=submit]'); await pg.wait_for_timeout(60)
             rec('Titel' in await pg.inner_text('#e-termin') and await hash() == '#mtermin', 'B-35: ohne Titel wird nichts angelegt')
-            from datetime import date, timedelta
-            d1 = (date.today() + timedelta(days=9)).isoformat(); dz = (date.today() + timedelta(days=800)).isoformat()
+            from datetime import timedelta
+            d1 = (TESTZEIT.date() + timedelta(days=9)).isoformat(); dz = (TESTZEIT.date() + timedelta(days=800)).isoformat()  # Datum wie die feste Browser-Uhr
             await pg.fill('#f-termin [name=t]', 'Maibaumaufstellen'); await pg.fill('#f-termin [name=d]', dz); await pg.click('#f-termin [type=submit]'); await pg.wait_for_timeout(60)
             rec('zwei Jahre' in await pg.inner_text('#e-termin'), 'B-35: höchstens zwei Jahre im Voraus')
             await pg.fill('#f-termin [name=d]', d1); await pg.fill('#f-termin [name=z]', '18:30'); await pg.fill('#f-termin [name=o]', 'Dorfplatz'); await pg.select_option('#f-termin [name=k]', 'Verein')
